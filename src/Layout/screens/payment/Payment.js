@@ -1,0 +1,144 @@
+import { StyleSheet, View, } from "react-native";
+import { Header } from "../../../components/Header";
+import { SwishView } from "./SwishView";
+import CheckoutView from "./CheckoutView";
+import { useState, useCallback } from "react";
+import { showItems } from "../../../services/handleItems";
+import { showSwishSettings } from "../../../services/handleSwish";
+import { useTranslation } from "react-i18next";
+import { ToastKatjing } from "../../../services/Toast";
+import { useFocusEffect } from "@react-navigation/core";
+
+export function Payment(props) {
+  const { t } = useTranslation();
+  const [cart, setCart] = useState([]);
+  const [totalSum, setTotalSum] = useState([]);
+  const [swishSetting, setSwishSetting] = useState([]);
+  const [showModal, setShowModal] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      //SwishQrCode (number, amount, message)
+
+      async function viewSwish() {
+        const SwishSettings = await showSwishSettings();
+        if (SwishSettings.length != 0) {
+          setSwishSetting(SwishSettings);
+        }
+      }
+      async function viewItems() {
+        const Items = await showItems();
+        setCart(
+          Items.map((Item, index) => {
+            return { ...Item, amount: 0 };
+          })
+        );
+      }
+      viewItems();
+      viewSwish();
+      setTotalSum(0);
+    }, [])
+  );
+
+  function onPressRemoveOneItemToAmount(id) {
+    const newRemovedCart = cart.map((Item) => {
+      if (Item.id === id && Item.amount > 0) {
+        return { ...Item, amount: Item.amount - 1 };
+      } else {
+        return Item;
+      }
+    });
+    setCart(newRemovedCart);
+    calculationTotalSum(newRemovedCart);
+  }
+
+  function onPressAddOneItemToAmount(id) {
+    const newAddedCart = cart.map((Item) => {
+      if (Item.id === id) {
+        return { ...Item, amount: Item.amount + 1 };
+      } else {
+        return Item;
+      }
+    });
+    setCart(newAddedCart);
+    calculationTotalSum(newAddedCart);
+  }
+
+  function onPressAddItemOnce(oneName, onePrice) {
+    if (!oneName.length) {
+      oneName = t("oneItemNoName");
+    }
+    if (onePrice != "") {
+      //Varan läggs till i varukorgen om den har värde på namn och pris.
+      const addedOneSum = [
+        ...cart,
+        { name: oneName, price: onePrice, amount: 1, id: cart.length + 1 },
+      ];
+      setCart(addedOneSum);
+      calculationTotalSum(addedOneSum);
+      console.log("hey", cart);
+      ToastKatjing(t("saveOneItem"));
+    } else {
+      ToastKatjing(t("errorSaved"));
+    }
+  }
+
+  function calculationTotalSum(newPayment) {
+    const itemCosts = newPayment.map((Item) => {
+      if (Item.amount > 0) {
+        return Item.amount * +Item.price;
+      } else {
+        return 0;
+      }
+    });
+    const initialValue = 0;
+    const totalSum = itemCosts.reduce(
+      (accumulatior, currentValue) => accumulatior + currentValue,
+      initialValue
+    );
+    setTotalSum(totalSum);
+  }
+  return (
+    <View style={styles.container}>
+      <Header navigation={props.navigation} showModal={showModal} setShowModal={setShowModal}></Header>
+      <View style={styles.partsContainer}>
+        <CheckoutView
+          totalSum={totalSum}
+          cart={cart}
+          onPressRemoveOneItemToAmount={onPressRemoveOneItemToAmount}
+          onPressAddOneItemToAmount={onPressAddOneItemToAmount}
+          onPressAddItemOnce={onPressAddItemOnce}
+          setCart={setCart}
+          swishSetting={swishSetting}
+          calculationTotalSum={calculationTotalSum}
+        />
+        <SwishView
+          swishSetting={swishSetting}
+          totalSum={totalSum}
+          cart={cart}
+          setCart={setCart}
+        />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor:'white'
+  },
+  partsContainer: {
+    flex: 1,
+    flexDirection: "row",
+    padding: 5,
+  },
+  headerPageText: {
+    justifyContent: "center",
+    fontSize: 25,
+    backgroundColor: "#457F24",
+    textAlign: "center",
+    padding: 30,
+    paddingBottom: 0,
+  },
+});

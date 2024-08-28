@@ -1,0 +1,75 @@
+import { NavigationContainer } from "@react-navigation/native";
+import { Home } from "../Layout/screens/home/Home";
+import { Settings } from "../Layout/screens/settings/Settings";
+import { Payment } from "../Layout/screens/payment/Payment";
+import { AntDesign } from "@expo/vector-icons";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { createStackNavigator } from "@react-navigation/stack";
+import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
+import { useTranslation } from "react-i18next";
+
+const Stack = createStackNavigator();
+const Tab = createBottomTabNavigator();
+const Switch = createMaterialTopTabNavigator();
+
+function StackNavigatorSettings() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="Settings" component={Settings}></Stack.Screen>
+      <Stack.Screen name="Home" component={Home}></Stack.Screen>
+    </Stack.Navigator>
+  );
+}
+
+function StackNavigatorPayment() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="Settings" component={Payment}></Stack.Screen>
+      <Stack.Screen name="Home" component={Home}></Stack.Screen>
+    </Stack.Navigator>
+  );
+}
+
+function SwitchNavigator() {
+  const { t } = useTranslation();
+  return (
+    <Switch.Navigator
+      //tabBar={props => <BottomTabBar {...props} state={{...props.state, routes: props.state.routes.slice(1,3)}}></BottomTabBar>}
+      screenOptions={({ route, navigation }) => ({
+        headerShown: false,
+        tabBarIcon: ({ focused, color, size }) => {
+          if (route.name === t('navigationSettings')) {
+            return <AntDesign name="setting" size={24} color={color} />;
+          } else if (route.name === t('navigationPayment')) {
+            return <AntDesign name="shoppingcart" size={24} color={color} />;
+          }
+        },
+        tabBarInactiveTintColor: "#DDD",
+        tabBarActiveTintColor: "#FFF",
+        tabBarIndicatorContainerStyle: {
+          backgroundColor: "#457F24",
+          shadowColor: "#171717",
+          shadowOffset: { width: 0, height: -1 },
+          shadowOpacity: 0.2,
+          shadowRadius: 3,
+        },
+        tabBarIndicatorStyle: {
+          backgroundColor: "#ffffff",
+        },
+      })}
+      tabBarPosition="bottom"
+    >
+      <Switch.Screen name={t('navigationSettings')} component={StackNavigatorSettings} />
+      <Switch.Screen name={t('navigationPayment')} component={StackNavigatorPayment} />
+    </Switch.Navigator>
+  );
+}
+
+export default function Navigator() {
+  return (
+    <NavigationContainer>
+      <SwitchNavigator />
+    </NavigationContainer>
+  );
+}
+

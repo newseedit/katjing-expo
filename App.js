@@ -1,20 +1,16 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import Navigator from "./src/components/Navigator";
+import './src/services/i18next';
+import { RootSiblingParent } from 'react-native-root-siblings';
+import "setimmediate"
 
-export default function App() {
+export default function App() {  
+  console.log("App.js")
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <>
+      <RootSiblingParent>
+        <Navigator></Navigator>
+      </RootSiblingParent>
+    </>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
