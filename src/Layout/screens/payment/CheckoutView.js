@@ -8,12 +8,12 @@ import {
   KeyboardAvoidingView
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/core";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { ToastKatjing } from "../../../services/Toast";
 import { Audio } from "expo-av";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import c4 from "../../../../assets/tunes/c4.mp3";
+
 import d4 from "../../../../assets/tunes/d4.mp3";
 import e4 from "../../../../assets/tunes/e4.mp3";
 import f4 from "../../../../assets/tunes/f4.mp3";
@@ -21,6 +21,7 @@ import g4 from "../../../../assets/tunes/g4.mp3";
 import a4 from "../../../../assets/tunes/a4.mp3";
 import b4 from "../../../../assets/tunes/b4.mp3";
 import c5 from "../../../../assets/tunes/c5.mp3";
+import c4 from "../../../../assets/tunes/c4.mp3";
 import { AntDesign } from "@expo/vector-icons";
 import { ScrollView } from "react-native-gesture-handler";
 import { showItems } from "../../../services/handleItems";
@@ -82,6 +83,7 @@ export default function CheckoutView(props) {
   async function playNote(file) {
     const { sound } = await Audio.Sound.createAsync(file);
     setSound(sound);
+    console.log("Playing Sound", file);
     // sound.setPositionAsync(300)
     // await sound.playFromPositionAsync(500);
     await sound.playAsync();
@@ -129,15 +131,6 @@ export default function CheckoutView(props) {
     };
     saveAllInfo();
   }
-
-  useEffect(() => {
-    return sound
-      ? () => {
-          console.log('Unloading Sound');
-          sound.unloadAsync();
-        }
-      : undefined;
-  }, [sound]);
 
   return (
     <View>
