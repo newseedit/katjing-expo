@@ -75,6 +75,10 @@ export default function CheckoutView(props) {
     await sound.playAsync();
   }
 
+ 
+
+
+
   async function playNote(file) {
     const { sound } = await Audio.Sound.createAsync(file);
     setSound(sound);
@@ -125,6 +129,15 @@ export default function CheckoutView(props) {
     };
     saveAllInfo();
   }
+
+  useEffect(() => {
+    return sound
+      ? () => {
+          console.log('Unloading Sound');
+          sound.unloadAsync();
+        }
+      : undefined;
+  }, [sound]);
 
   return (
     <View>
