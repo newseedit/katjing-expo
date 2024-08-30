@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
+export const styles = ({checkDimension}) => StyleSheet.create({
     settingsContainer: {
       flex: 4,
       marginLeft: 20,
@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
       marginTop: 10,
     },
     header: {
-      fontSize: 20,
+      fontSize: checkDimension? 20 : 20,
       color: "#457F24",
       fontFamily: "Avenir"
     },
@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
       flexDirection: "row",
     },
     text: {
-      fontSize: 18,
+      fontSize: checkDimension? 18 : 16,
       marginTop: 5,
       marginBottom: 0,
       fontFamily: "Avenir"
@@ -38,7 +38,7 @@ export const styles = StyleSheet.create({
       marginBottom: 5,
       padding: 5,
       marginTop: 8,
-      fontSize: 18,
+      fontSize: checkDimension? 18 : 16,
       fontFamily: "Avenir"
     },
     textInputMessage: {
@@ -49,7 +49,7 @@ export const styles = StyleSheet.create({
       marginBottom: 5,
       padding: 5,
       marginTop: 8,
-      fontSize: 18,
+      fontSize: checkDimension? 18 : 16,
       fontFamily: "Avenir"
     },
     button: {
@@ -67,13 +67,13 @@ export const styles = StyleSheet.create({
     addSwishBtnText: {
       justifyContent:'center',
       color: "#457F24",
-      fontSize: 18,
+      fontSize: checkDimension? 18 : 15,
       fontWeight: "bold",
       textAlign: "center",
       fontFamily: "Avenir"
     },
     googleHeaderView: {
-      marginTop: 25,
+      marginTop: checkDimension? 25 : 22,
       display: "flex",
       flexDirection: "row",
       borderTopColor: "#ccc",
@@ -96,7 +96,7 @@ export const styles = StyleSheet.create({
     },
     openGoogleBtnText: {
       color: "#457F24",
-      fontSize: 18,
+      fontSize: checkDimension? 18 : 15,
       fontWeight: "bold",
       padding: 10,
       textAlign: "center",
@@ -110,7 +110,7 @@ export const styles = StyleSheet.create({
     },
     resetGoogleBtnText: {
       color: "#457F24",
-      fontSize: 18,
+      fontSize: checkDimension? 18 : 15,
       fontWeight: "bold",
       padding: 10,
       textAlign: "center",
@@ -167,10 +167,33 @@ export const styles = StyleSheet.create({
     lockBtnText: {
       justifyContent: 'center',
       color: "#457F24",
-      fontSize: 18,
+      fontSize: checkDimension? 18 : 15,
       fontWeight: "bold",
       textAlign: "center",
       fontFamily: "Avenir",
       padding: 8,
+    },
+    iconflags: {
+      width: 45,
+      height: 30,
+      marginRight: 10,
+      marginTop: checkDimension? 45: 30,
+      marginBottom: 10,
+      backgroundColor: 'rgba(255, 255, 255, 0.9)',
+      borderRadius:10,
+      borderColor: 'darkgrey',
+      borderWidth: 1,
+      borderRadius: 5,
+    },
+    container: {
+      padding: 20,
+      paddingLeft: 0,
+      paddingTop: 5,
+      display: "flex",
+      flexDirection: "column",
+    },
+    header: {
+      fontSize: 20,
+      marginBottom: 10,
     },
   });

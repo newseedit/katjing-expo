@@ -1,6 +1,6 @@
-import { View, Text, TouchableOpacity, TextInput, SafeAreaView, Linking } from "react-native";
-import { useState, useCallback } from "react";
-import { onPressAddSwish } from "../../../services/handleSwish";
+import { StyleSheet, View, Text, TouchableOpacity, TextInput, SafeAreaView, Linking, useWindowDimensions, TouchableHighlight, Image,} from "react-native";
+import React, { useState, useCallback } from "react";
+import { onPressAddPayment } from "../../../services/handleSwish";
 import { useTranslation } from "react-i18next";
 import { filterEmojis } from "../../../services/filterEmojis";
 import { GoogleSignInComponent } from "./GoogleSettingsView";
@@ -9,14 +9,26 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ToastKatjing } from "../../../services/Toast";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { styles } from "./swishGoogleViewStyle";
+import CustomRadioButton from '../../../components/CustomRadioButton';
+
 
 export function SettingsView(props) {
-  const { t } = useTranslation();
+  const { height, width } = useWindowDimensions();
+  const checkDimension = height / width > 0.65; 
+  const { t, i18n } = useTranslation();
+  const [selectedOption, setSelectedOption] = useState("1");
   const [swishNumber, setSwishNumber] = useState("");
   const [swishName, setSwishName] = useState("");
   const [message, setMessage] = useState("");
   const [InputErrorSwishnumber, setInputErrorSwishnumber] = useState();
   const navigation = useNavigation();
+
+  // Select payment method
+  const options = [
+    { id: 'Swish', label: 'Swish' },
+    { id: 'MoPDk', label: 'Mobile Pay - Dk' },
+    { id: 'MoPFi', label: 'Mobile Pay - Fi' },
+  ];
 
   useFocusEffect(
     useCallback(() => {
@@ -37,21 +49,21 @@ export function SettingsView(props) {
 
     if (expPrice.test(swishNumber.valueOf()) || swishNumber === "") {
       setInputErrorSwishnumber("");
-      saveSwish();
+      savePaymentMethod();
     } else {
       setInputErrorSwishnumber(t("inputMessageSwishNumber"));
     }
   }
 
-  function saveSwish() {
-    onPressAddSwish(
-      swishNumber,
-      swishName,
-      filterEmojis(message),
-      t("savedSwish"),
-      t("errorSaved")
-    );
-    // clearSwishInput();
+  function savePaymentMethod() {
+      onPressAddPayment(
+        selectedOption,
+        swishNumber,
+        swishName,
+        filterEmojis(message),
+        t("savedSwish"),
+        t("errorSaved")
+      );
   }
 
   function clearSwishInput() {
@@ -74,19 +86,32 @@ export function SettingsView(props) {
     />*/
 
   return (
-    <View style={styles.settingsContainer}>
-      <View style={styles.swishHeaderContainer}>
-        <Text style={styles.header}>{t("addSwishTextHeader")}</Text>
+    <View style={styles({ checkDimension: checkDimension }).settingsContainer}>
+      <View style={styles({ checkDimension: checkDimension }).swishHeaderContainer}>
+        <Text style={styles({ checkDimension: checkDimension }).header}>{t("addPaymentInformationTextHeader")}</Text>
       </View>
       <SafeAreaView>
-        <View style={styles.swishInnerContainer}>
+        <View>
+          <Text style={styles({ checkDimension: checkDimension }).text}>{t("PaymentAlternativeText")}</Text>
+          <View style={styles({ checkDimension: checkDimension }).container}>
+          {options.map(option => (
+            <CustomRadioButton
+              key={option.id}
+              label={option.label}
+              selected={selectedOption === option.id}
+              onPress={() => setSelectedOption(option.id)}
+            />
+          ))}
+          </View>
+        </View>
+        <View style={styles({ checkDimension: checkDimension }).swishInnerContainer}>
           <View
-            style={styles.swishNumberNameView}
+            style={styles({ checkDimension: checkDimension }).swishNumberNameView}
           >
             <View style={{flex:1}}>
-              <Text style={styles.text}>{t("addSwishText1")}</Text>
+              <Text style={styles({ checkDimension: checkDimension }).text}>{t("addSwishText1")}</Text>
               <TextInput
-                style={styles.textInput}
+                style={styles({ checkDimension: checkDimension }).textInput}
                 value={swishNumber}
                 placeholder={t("addSwishTextPlaceholder1")}
                 keyboardType="numeric"
@@ -96,9 +121,9 @@ export function SettingsView(props) {
             <View style={{width:20}}>
             </View>
             <View style={{flex:1}}>
-              <Text style={styles.text}>{t("swishNameText")}</Text>
+              <Text style={styles({ checkDimension: checkDimension }).text}>{t("swishNameText")}</Text>
               <TextInput
-                style={styles.textInput}
+                style={styles({ checkDimension: checkDimension }).textInput}
                 value={swishName}
                 placeholder={t("swishNameTextPlaceholder")}
                 onChangeText={setSwishName}
@@ -106,20 +131,20 @@ export function SettingsView(props) {
             </View>
           </View>
           <Text>{InputErrorSwishnumber}</Text>
-          <Text style={styles.text}>{t("addSwishTextMessage")}</Text>
+          <Text style={styles({ checkDimension: checkDimension }).text}>{t("addSwishTextMessage")}</Text>
           <TextInput
-            style={styles.textInputMessage}
+            style={styles({ checkDimension: checkDimension }).textInputMessage}
             value={message}
             placeholder={t("addSwishTextMessagePlaceholder")}
             onChangeText={setMessage}
           ></TextInput>
           <TouchableOpacity
-            style={styles.addSwishBtn}
+            style={styles({ checkDimension: checkDimension }).addSwishBtn}
             onPress={() => {
               validate();
             }}
           >
-            <Text style={styles.addSwishBtnText}>
+            <Text style={styles({ checkDimension: checkDimension }).addSwishBtnText}>
               {t("addSwishButtonText")}
             </Text>
           </TouchableOpacity>
@@ -128,10 +153,10 @@ export function SettingsView(props) {
         {/* Google settings */}
         <View>
           <View
-            style={ styles.googleHeaderView }>
+            style={ styles({ checkDimension: checkDimension }).googleHeaderView }>
             <View
-              style={ styles.googleHeaderTextView}>
-              <Text style={styles.header}>{t("settingHeaderGoogleInfo")}</Text>
+              style={ styles({ checkDimension: checkDimension }).googleHeaderTextView}>
+              <Text style={styles({ checkDimension: checkDimension }).header}>{t("settingHeaderGoogleInfo")}</Text>
           </View>
           </View>
           <GoogleSignInComponent />
@@ -139,15 +164,15 @@ export function SettingsView(props) {
   
         {/* Child lock */}
         <View>
-          <View style={styles.headerView}>
-            <Text style={styles.header}>{t("settingHeaderLockInfo")}</Text>
+          <View style={styles({ checkDimension: checkDimension }).headerView}>
+            <Text style={styles({ checkDimension: checkDimension }).header}>{t("settingHeaderLockInfo")}</Text>
           </View>
           <View
-            style={[styles.childBtnview,{flexDirection: props.childLockData ? 'row' : null,}]}
+            style={[styles({ checkDimension: checkDimension }).childBtnview,{flexDirection: props.childLockData ? 'row' : null,}]}
           >
             {props.childLockData ? (
               <TouchableOpacity
-                style={styles.lockBtn}
+                style={styles({ checkDimension: checkDimension }).lockBtn}
                 onPress={() => {
                   props.setChildLockData({
                     status: "changePassword",
@@ -156,21 +181,21 @@ export function SettingsView(props) {
                   props.setChildLock(true);
                 }}
               >
-                <Text style={styles.lockBtnText}>
+                <Text style={styles({ checkDimension: checkDimension }).lockBtnText}>
                   {t("childlockChangeBtnText")}
                 </Text>
               </TouchableOpacity>
             ) : null}
 
             <TouchableOpacity
-              style={styles.lockBtnRight}
+              style={styles({ checkDimension: checkDimension }).lockBtnRight}
               onPress={() => {
                 if (!props.childLockData) {
                   props.setChildLock(true);
                 } else if (props.childLockData?.status === "active") {
                   AsyncStorage.removeItem("childLock");
                   props.setChildLockData(null);
-                  ToastKatjing("Barnlås inaktiverat");
+                  ToastKatjing(t("ChildLockDeactivated"));
                 } else if (props.childLockData?.status === "inactive") {
                   AsyncStorage.setItem(
                     "childLock",
@@ -179,19 +204,65 @@ export function SettingsView(props) {
                       password: props.childLockData.password,
                     })
                   );
-                  navigation.navigate("Kassa");
-                  ToastKatjing("Barnlås aktiverat");
+                  navigation.navigate(t('navigationPayment'));
+                  ToastKatjing (t("ChildLockActivated"));
                   // props.setChildLock(true)
                 }
               }}
             >
-              <Text style={styles.lockBtnText}>
+              <Text style={styles({ checkDimension: checkDimension }).lockBtnText}>
                 {props.childLockData?.status === "active"
                   ? t("activeChildLockDeactivateBtn")
                   : t("childLockBtn")}
               </Text>
             </TouchableOpacity>
           </View>
+        </View>
+        {/* Language settings */}
+        <View>
+        <Text style={styles({ checkDimension: checkDimension }).header}>{t("ChangeLanguageHeader")}</Text>
+        <View style = {{flexDirection: "row"}}>
+        <TouchableHighlight
+        onPress={() => {
+          i18n.changeLanguage("sv");
+        }}
+        > 
+          <Image
+            style={styles({ checkDimension: checkDimension }).iconflags}
+            source={require("../../../assets/swedish.png")}
+          />
+        </TouchableHighlight>
+        <TouchableHighlight
+          onPress={() => {
+            i18n.changeLanguage("en");
+          }}
+        >
+          <Image
+            style={styles({ checkDimension: checkDimension }).iconflags}
+            source={require("../../../assets/english.png")}
+          />
+        </TouchableHighlight>
+      <TouchableHighlight
+          onPress={() => {
+            i18n.changeLanguage("dk")
+          }}
+        >
+          <Image
+            style={styles({ checkDimension: checkDimension }).iconflags}
+            source={require("../../../assets/danish.png")}
+          />
+        </TouchableHighlight>
+      <TouchableHighlight
+          onPress={() => {
+            i18n.changeLanguage("fi");
+          }}
+        >
+          <Image
+            style={styles({ checkDimension: checkDimension }).iconflags}
+            source={require("../../../assets/suomi.png")}
+          />
+        </TouchableHighlight>
+        </View>
         </View>
       </SafeAreaView>
     </View>

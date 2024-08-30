@@ -4,6 +4,7 @@ import {
   View,
   Image,
   TouchableHighlight,
+  useWindowDimensions,
 } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Modal } from "react-native";
@@ -11,21 +12,25 @@ import { Home } from "../Layout/screens/home/Home";
 import { TouchableOpacity } from "react-native-gesture-handler";
 
 export function Header(props) {
+  const { height, width } = useWindowDimensions();
+  const checkDimension = height / width > 0.65;
   const { t } = useTranslation();
+
+
   return (
-    <View style= {styles.headerContainer}> 
-      <View style= {styles.headerTextContainer}>
-        <Text style={styles.headertext1}>{t("appNamePart1")}</Text>
-        <Text style={styles.headertext2}>{t("appNamePart2")}</Text>
-        <Text style={styles.headerInfoText}>{t("appInfo")}</Text>
-      </View>
+    <View style= {styles({ checkDimension: checkDimension }).headerContainer}> 
+      <View style= {styles({ checkDimension: checkDimension }).headerTextContainer}>
+        <Text style={styles({ checkDimension: checkDimension }).headertext1}>{t("appNamePart1")}</Text>
+        <Text style={styles({ checkDimension: checkDimension }).headertext2}>{t("appNamePart2")}</Text>
+        <Text style={styles({ checkDimension: checkDimension }).headerInfoText}>{t("appInfo")}</Text>
+      </View>    
       <TouchableHighlight
         onPress={() => {
           props.setShowModal(true);
         }}
       >
         <Image
-          style={styles.icon}
+          style={styles({ checkDimension: checkDimension }).icon}
           source={require("../assets/newseedLogo.png")}
         />
       </TouchableHighlight>
@@ -51,21 +56,22 @@ export function Header(props) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles =  ({checkDimension}) => StyleSheet.create({
   headerContainer: {
     flexDirection: "row",
     lexWrap: "wrap",
     justifyContent: "space-between",
     backgroundColor: "#457F24",
-    zIndex:3
+    zIndex:3,
   },
   headerTextContainer: {
-    flexDirection:'row'
+    flexDirection:'row',
   },
   headertext1: {
     fontSize: 45,
     paddingLeft: 10,
-    paddingTop: 30,
+    paddingTop: checkDimension? 30 : 10,
+    
     paddingBottom: 5,
     color: "white",
     fontFamily: "Helvetica",
@@ -74,7 +80,7 @@ const styles = StyleSheet.create({
   headertext2: {
     fontSize: 28,
     paddingLeft: 0,
-    paddingTop: 45,
+    paddingTop: checkDimension? 45 : 28,
     paddingBottom: 5,
     color: "white",
     fontFamily: "Helvetica",
@@ -83,7 +89,7 @@ const styles = StyleSheet.create({
   headerInfoText: {
     fontSize: 15,
     paddingLeft: 20,
-    paddingTop: 56,
+    paddingTop: checkDimension? 56 : 40,
     paddingBottom: 5,
     color: "white",
     fontFamily: "Avenir",
@@ -92,9 +98,19 @@ const styles = StyleSheet.create({
     width: 45,
     height: 45,
     marginRight: 10,
-    marginTop: 30,
+    marginTop: checkDimension? 30: 15,
     marginBottom: 10,
+    marginLeft: 30,
     backgroundColor: 'rgba(255, 255, 255, 0.9)',
     borderRadius:20,
+  },
+  iconflags: {
+    width: 45,
+    height: 30,
+    marginRight: 10,
+    marginTop: checkDimension? 45: 30,
+    marginBottom: 10,
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+    borderRadius:10,
   },
 });

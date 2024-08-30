@@ -6,6 +6,8 @@ import {
   Platform,
   StyleSheet,
   Linking,
+  Dimensions,
+  useWindowDimensions
 } from "react-native";
 import * as Google from "expo-auth-session/providers/google";
 import * as AuthSession from "expo-auth-session";
@@ -18,6 +20,8 @@ import { ToastKatjing } from "../../../services/Toast";
 // const redirectUri = AuthSession.makeRedirectUri()
 
 export const GoogleSignInComponent = (props) => {
+  const { height, width } = useWindowDimensions();
+  const checkDimension = height / width > 0.65;
   const [accessToken, setAccessToken] = useState(null);
   const [refreshToken, setRefreshToken] = useState(null);
   const [spreadsheetId, setSpreadsheetId] = useState(null);
@@ -220,19 +224,19 @@ export const GoogleSignInComponent = (props) => {
   if (!refreshToken){
     // the user is not logged in
     return (
-      <View style={styles.googleViewContainer}>
+      <View style={styles({ checkDimension: checkDimension }).googleViewContainer}>
         <Text>{t('settingGoogleInfoText')}</Text>
-        <View style={styles.googleButtonContainer}>
-          <TouchableOpacity style={styles.googleButtonDisabled} onPress={() => { handleNotLoggedIn(); }}>
-            <Text style={styles.googleButtonTextDisabled}>{t("googleUploadBtn")}</Text>
+        <View style={styles({ checkDimension: checkDimension }).googleButtonContainer}>
+          <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButtonDisabled} onPress={() => { handleNotLoggedIn(); }}>
+            <Text style={styles({ checkDimension: checkDimension }).googleButtonTextDisabled}>{t("googleUploadBtn")}</Text>
           </TouchableOpacity>
-          <View style={styles.googleButtonSpace}></View>
-          <TouchableOpacity style={styles.googleButtonDisabled} onPress={() => { handleNotLoggedIn(); }}>
-            <Text style={styles.googleButtonTextDisabled}>{t("googleBtnText")}</Text>
+          <View style={styles({ checkDimension: checkDimension }).googleButtonSpace}></View>
+          <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButtonDisabled} onPress={() => { handleNotLoggedIn(); }}>
+            <Text style={styles({ checkDimension: checkDimension }).googleButtonTextDisabled}>{t("googleBtnText")}</Text>
           </TouchableOpacity>
-          <View style={styles.googleButtonSpace}></View>
-          <TouchableOpacity style={styles.googleButton} onPress={() => { handleLogin(); }}>
-            <Text style={styles.googleButtonText}>{t("googleSignInBtn")}</Text>
+          <View style={styles({ checkDimension: checkDimension }).googleButtonSpace}></View>
+          <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButton} onPress={() => { handleLogin(); }}>
+            <Text style={styles({ checkDimension: checkDimension }).googleButtonText}>{t("googleSignInBtn")}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -241,19 +245,19 @@ export const GoogleSignInComponent = (props) => {
   else{
     // the user is logged in
     return (
-      <View style={styles.googleViewContainer}>
+      <View style={styles({ checkDimension: checkDimension }).googleViewContainer}>
         <Text>{t("settingsGoogleSheetLastSync")} { lastSynced ? lastSynced : t('googleNotUploaded') }</Text>
-        <View style={styles.googleButtonContainer}>
-          <TouchableOpacity style={styles.googleButton} onPress={() => { handleUpload(); }}>
-            <Text style={styles.googleButtonText}>{t("googleUploadBtn")}</Text>
+        <View style={styles({ checkDimension: checkDimension }).googleButtonContainer}>
+          <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButton} onPress={() => { handleUpload(); }}>
+            <Text style={styles({ checkDimension: checkDimension }).googleButtonText}>{t("googleUploadBtn")}</Text>
           </TouchableOpacity>
-          <View style={styles.googleButtonSpace}></View>
-          <TouchableOpacity style={styles.googleButton} onPress={() => { openLastSpreadsheet(); }}>
-            <Text style={styles.googleButtonText}>{t("googleBtnText")}</Text>
+          <View style={styles({ checkDimension: checkDimension }).googleButtonSpace}></View>
+          <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButton} onPress={() => { openLastSpreadsheet(); }}>
+            <Text style={styles({ checkDimension: checkDimension }).googleButtonText}>{t("googleBtnText")}</Text>
           </TouchableOpacity>
-          <View style={styles.googleButtonSpace}></View>
-          <TouchableOpacity style={styles.googleButton} onPress={() => { resetGoogleData(); }}>
-            <Text style={styles.googleButtonText}>{t("googleSignoutBtn")}</Text>
+          <View style={styles({ checkDimension: checkDimension }).googleButtonSpace}></View>
+          <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButton} onPress={() => { resetGoogleData(); }}>
+            <Text style={styles({ checkDimension: checkDimension }).googleButtonText}>{t("googleSignoutBtn")}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -261,10 +265,10 @@ export const GoogleSignInComponent = (props) => {
   }
 };
 
-const styles = StyleSheet.create({
+const styles = ({checkDimension}) => StyleSheet.create({
   googleViewContainer: {
     paddingTop: 20,
-    paddingBottom: 20
+    paddingBottom: 20,
   },
   googleButtonSpace: {
     width: 20
@@ -288,17 +292,17 @@ const styles = StyleSheet.create({
   },
   googleButtonText: {
     color: "#457F24",
-    fontSize: 18,
+    fontSize: checkDimension? 18 : 15,
     fontWeight: "bold",
-    padding: 10,
+    padding: checkDimension? 10 : 5,
     textAlign: "center",
     fontFamily: "Avenir"
   },
   googleButtonTextDisabled: {
     color: "gray",
-    fontSize: 18,
+    fontSize: checkDimension? 18 : 15,
     fontWeight: "bold",
-    padding: 10,
+    padding: checkDimension? 10 : 5,
     textAlign: "center",
     fontFamily: "Avenir"
   }

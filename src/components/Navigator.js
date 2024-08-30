@@ -7,16 +7,16 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createStackNavigator } from "@react-navigation/stack";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { useTranslation } from "react-i18next";
+import { Platform } from "react-native";
 
 const Stack = createStackNavigator();
-const Tab = createBottomTabNavigator();
 const Switch = createMaterialTopTabNavigator();
 
 function StackNavigatorSettings() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Settings" component={Settings}></Stack.Screen>
-      <Stack.Screen name="Home" component={Home}></Stack.Screen>
+      <Stack.Screen name="Settings" component={Settings} options={{tabBarLabel : 'Settings!'}}></Stack.Screen>
+      <Stack.Screen name="Home" component={Home} options={{tabBarLabel : 'Home!'}}></Stack.Screen>
     </Stack.Navigator>
   );
 }
@@ -24,14 +24,15 @@ function StackNavigatorSettings() {
 function StackNavigatorPayment() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Settings" component={Payment}></Stack.Screen>
-      <Stack.Screen name="Home" component={Home}></Stack.Screen>
+      <Stack.Screen name="Settings" component={Payment} options={{tabBarLabel : 'Settings!'}}></Stack.Screen>
+      <Stack.Screen name="Home" component={Home} options={{tabBarLabel : 'Home!'}}></Stack.Screen>
     </Stack.Navigator>
   );
 }
 
 function SwitchNavigator() {
   const { t } = useTranslation();
+  
   return (
     <Switch.Navigator
       //tabBar={props => <BottomTabBar {...props} state={{...props.state, routes: props.state.routes.slice(1,3)}}></BottomTabBar>}
@@ -60,7 +61,7 @@ function SwitchNavigator() {
       tabBarPosition="bottom"
     >
       <Switch.Screen name={t('navigationSettings')} component={StackNavigatorSettings} />
-      <Switch.Screen name={t('navigationPayment')} component={StackNavigatorPayment} />
+      <Switch.Screen name={t('navigationPayment')} component={StackNavigatorSettings} />
     </Switch.Navigator>
   );
 }

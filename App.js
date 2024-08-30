@@ -1,5 +1,5 @@
 import Navigator from "./src/components/Navigator";
-import './src/services/i18next';
+import './src/services/i18n';
 import { RootSiblingParent } from 'react-native-root-siblings';
 import "setimmediate"
 

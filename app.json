@@ -2,7 +2,8 @@
   "expo": {
     "name": "Katjing",
     "slug": "Katjing",
-    "version": "1.0.3",
+    "version": "1.0.4",
+    "notification": false,
     "orientation": "landscape",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -13,24 +14,43 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "se.newseed.katjing"
-    },
-    "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+      "bundleIdentifier": "katjing.newseed.se",
+      "requireFullScreen": true,
+      "buildNumber": "13",
+      "entitlements": {
+        "aps-environment": "development"
       },
-      "package": "se.newseed.katjing",
-      "versionCode": 5
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
+      "infoPlist": {
+        "UISupportedInterfaceOrientations": [
+          "UIInterfaceOrientationPortrait",
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
+        ],
+        "UIDeviceFamily": [
+          2
+        ]
+      },
+      "android": {
+        "adaptiveIcon": {
+          "foregroundImage": "./assets/adaptive-icon.png",
+          "backgroundColor": "#ffffff"
+        },
+        "package": "se.newseed.katjing",
+        "versionCode": 6
+      },
+      "web": {
+        "favicon": "./assets/favicon.png"
+      },
+      "owner": "newseedorganization"
     },
     "extra": {
       "eas": {
         "projectId": "751e6d41-ae3c-4eb3-b957-496ae71df9ec"
       }
     },
-    "owner": "newseedorganization"
+    "owner": "newseedorganization",
+    "android": {
+      "package": "se.newseed.katjing"
+    }
   }
 }

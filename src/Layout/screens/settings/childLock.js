@@ -1,4 +1,4 @@
-import { StyleSheet, View, ScrollView, Text, SafeAreaView, TextInput, Button} from 'react-native';
+import { StyleSheet, View, ScrollView, Text, SafeAreaView, TextInput, Button, useWindowDimensions, Pressable} from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useCallback, useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -18,6 +18,9 @@ export const ChildLock = (props) => {
     const navigation = useNavigation();
     const [timerMinutes, setTimerMinutes] = useState(1);
     const [timerSeconds, setTimerSeconds] = useState(0);
+
+    const { height, width } = useWindowDimensions();
+    const checkDimension = height / width > 0.65;
   
     useEffect(() => {
         if(unlockAttempts === 0) {
@@ -52,15 +55,15 @@ export const ChildLock = (props) => {
     const validate = () => {
         let error = false
         if(!password || !repeatPassword) {
-            setInputErrorMessage("Denna fält måste fyllas i")
+            setInputErrorMessage(t("PasswordErrorMsg"))
             error = true
         }
         if(isNaN(password) || isNaN(repeatPassword)) {
-            setInputErrorMessage("Lösenordet måste vara siffror")
+            setInputErrorMessage(t("PasswordErrorNum"))
             error = true
         }
         if(password !== repeatPassword) {
-            setInputErrorMessage("Lösenord matchar inte")
+            setInputErrorMessage(t("PasswordMatchError"))
             error = true
         }
 
@@ -81,14 +84,14 @@ export const ChildLock = (props) => {
 
     const unlockChildLock = async () => {
         if(!password) {
-            setInputErrorMessage("Denna fält måste fyllas i")
+            setInputErrorMessage(t("PasswordErrorMsg"))
             return
         }
         if(password !== childLockData?.password) {
             setUnlockAttempts(prev => {
                 return prev - 1;
             });
-            setInputErrorMessage(`Felaktigt lösenord. Var god försök igen. Du har ${unlockAttempts - 1} försök kvar`)
+            setInputErrorMessage(`${t("LockedPasswordErrorMsgFirst")} ${unlockAttempts - 1} ${t("LockedPasswordErrorMsgSecond")}`)
             return
         }
         setChildLock(false);
@@ -99,8 +102,8 @@ export const ChildLock = (props) => {
     return (
         <View style={{backgroundColor: 'white', flex: 1}}>
             <SafeAreaView>
-                <View style={styles.childLockContainer}>
-                    <Text style={styles.header}>
+                <ScrollView style={styles({ checkDimension: checkDimension }).childLockContainer}>
+                    <Text style={styles({ checkDimension: checkDimension }).header}>
                         {
                             childLockData?.status === 'active' ? 
                             t('activeChildLockHeader')
@@ -110,7 +113,7 @@ export const ChildLock = (props) => {
                             t('childLockHeader')
                         }
                     </Text>
-                    <Text style={styles.instruction}>
+                    <Text style={styles({ checkDimension: checkDimension }).instruction}>
                         {
                             childLockData?.status === 'active' ?
                             t('activeChildLockInstruction')
@@ -120,8 +123,8 @@ export const ChildLock = (props) => {
                             t('childLockInstruction')
                         }
                     </Text>
-                    <View style={styles.textFieldContainer}>
-                        <Text style={styles.textField}>
+                    <View style={styles({ checkDimension: checkDimension }).textFieldContainer}>
+                        <Text style={styles({ checkDimension: checkDimension }).textField}>
                             {
                                 childLockData?.status === 'active' ?
                                 t('activeChildLockText1')
@@ -130,7 +133,7 @@ export const ChildLock = (props) => {
                             }
                         </Text>
                         <TextInput
-                            style={styles.textInput}
+                            style={styles({ checkDimension: checkDimension }).textInput}
                             value={password}
                             inputMode='numeric'
                             onChangeText={(value) => {
@@ -149,13 +152,13 @@ export const ChildLock = (props) => {
                             childLockData?.status !== 'active' ? 
                             (
                                 <>
-                                    <Text style={styles.textField}>
+                                    <Text style={styles({ checkDimension: checkDimension }).textField}>
                                         {
                                             t('childLockText2')
                                         }
                                     </Text>
                                     <TextInput
-                                        style={styles.textInput}
+                                        style={styles({ checkDimension: checkDimension }).textInput}
                                         value={repeatPassword}
                                         inputMode='numeric'
                                         onChangeText={(value) => {
@@ -180,18 +183,18 @@ export const ChildLock = (props) => {
                         childLockData?.status === 'active' ? (
                             // Display timer when unlockAttempts is 0
                             unlockAttempts === 0 ? (
-                              <Text style={styles.timer}>
-                                {`Forsok igen om: ${timerMinutes}:${timerSeconds < 10 ? '0' : ''}${timerSeconds}`}
+                              <Text style={styles({ checkDimension: checkDimension }).timer}>
+                                {`${t("TryAgainIn")} ${timerMinutes}:${timerSeconds < 10 ? '0' : ''}${timerSeconds}`}
                               </Text>
                             ) : (
                             // Show "Unlock" button when unlockAttempts > 0
                             <TouchableOpacity 
-                                style={{...styles.lockBtn, alignSelf: 'flex-end', width: 'auto', alignContent: 'flex-end', marginBottom: 20}}
+                                style={{...styles({ checkDimension: checkDimension }).lockBtn, alignSelf: 'flex-end', width: 'auto', alignContent: 'flex-end', marginBottom: 20}}
                                 onPress={() => {
                                     unlockChildLock();
                                 }}
                             >
-                              <Text style={styles.lockBtnText}>
+                              <Text style={styles({ checkDimension: checkDimension }).lockBtnText}>
                                   {t('activeChildLockUnlockBtn')}
                               </Text>
                             </TouchableOpacity>
@@ -202,11 +205,11 @@ export const ChildLock = (props) => {
                     }
                     {
                         childLockData?.status === 'active' ? 
-                        <Text style={styles.header}>{t('activeChildLockForgotPass')}</Text>
+                        <Text style={styles({ checkDimension: checkDimension }).header}>{t('activeChildLockForgotPass')}</Text>
                         :
                         null
                     }
-                    <Text style={styles.instruction}>
+                    <Text style={styles({ checkDimension: checkDimension }).instruction}>
                         {
                             childLockData?.status === 'active' ?
                             t('activeChildLockNote')
@@ -218,53 +221,53 @@ export const ChildLock = (props) => {
                         {
                             childLockData?.status === 'active' ? 
                             <TouchableOpacity 
-                                style={{...styles.lockBtn, alignSelf: 'flex-end', width: 'auto', alignContent: 'flex-end', marginBottom: 20}}
+                                style={{...styles({ checkDimension: checkDimension }).lockBtn, alignSelf: 'flex-end', width: 'auto', alignContent: 'flex-end', marginBottom: 20}}
                                 onPress={() => {
                                     setShowModal(true)
                                 }}
                             >
-                                <Text style={{...styles.lockBtnText, color: '#D60000'}}>
+                                <Text style={{...styles({ checkDimension: checkDimension }).lockBtnText, color: '#D60000'}}>
                                     {t('activeChildLockResetBtn')}
                                 </Text>
                             </TouchableOpacity>
                             :
                             <>
                             <TouchableOpacity 
-                                style={styles.lockBtn}
+                                style={styles({ checkDimension: checkDimension }).lockBtn}
                                 onPress={() => {
                                     if(childLockData?.status === 'changePassword') {
-                                        navigation.navigate('Kassa')
+                                        navigation.navigate(t('navigationPayment'))
                                     } else {
                                         setChildLock(false)
                                     }
                                 }}
                             >
-                                <Text style={{...styles.lockBtnText, color: '#D60000'}}>
+                                <Text style={{...styles({ checkDimension: checkDimension }).lockBtnText, color: '#D60000'}}>
                                     {t('childLockCancelBtn')}
                                 </Text>
                             </TouchableOpacity>
                             <TouchableOpacity 
-                                style={styles.lockBtn}
+                                style={styles({ checkDimension: checkDimension }).lockBtn}
                                 onPress={() => {
                                     const activated = activateChildLock();
                                     if(activated) {
-                                        navigation.navigate('Kassa');
+                                        navigation.navigate(t('navigationPayment'));
                                         if(childLockData?.status === 'changePassword') {
-                                            ToastKatjing('Lösenord bytat')
+                                            ToastKatjing (t("PasswordChanged"))
                                         } else {
-                                            ToastKatjing('Barnlås aktiverat')
+                                            ToastKatjing (t("ChildLockActivated"))
                                         }
                                     }
                                 }}
                             >
-                                <Text style={styles.lockBtnText}>
+                                <Text style={styles({ checkDimension: checkDimension }).lockBtnText}>
                                     {childLockData?.status === 'changePassword' ? t('activeChildLockChangePassConfirmBtn') : t('childLockConfirmBtn')}
                                 </Text>
                             </TouchableOpacity>
                             </>
                         }
                     </View>
-                </View>
+                </ScrollView>
                 <Modal
                     animationType='slide'
                     visible={showModal}
@@ -273,44 +276,44 @@ export const ChildLock = (props) => {
                     }}
                     transparent={true}
                 >
-                    <View style={styles.modalContainer}>
+                    <View style={styles({ checkDimension: checkDimension }).modalContainer}>
                         <SafeAreaView>
-                            <Text style={styles.header}>
+                            <Text style={styles({ checkDimension: checkDimension }).header}>
                                 {t('childLockModalHeader')}
                             </Text>
-                            <Text style={styles.instruction}>
+                            <Text style={styles({ checkDimension: checkDimension }).instruction}>
                                 {t('childLockModalInfo')}
                             </Text>
-                            <View style={styles.modalButtonContainer}>
-                                <TouchableOpacity
-                                    style={styles.lockBtn}
+                            <View style={styles({ checkDimension: checkDimension }).modalButtonContainer}>
+                                <Pressable
+                                style={styles({ checkDimension: checkDimension }).lockBtnReset}
                                     onPress={() => {
                                         setShowModal(false)
                                     }}
                                 >
-                                    <Text style={{...styles.lockBtnText, color: '#D60000'}}>
+                                    <Text style={{...styles({ checkDimension: checkDimension }).lockBtnText, color: '#D60000',}}>
                                         {t('childLockCancelBtn')}
                                     </Text>
-                                </TouchableOpacity>
-                                <TouchableOpacity
-                                    style={styles.lockBtn}
+                                </Pressable>
+                                <Pressable
+                                style={styles({ checkDimension: checkDimension }).lockBtnReset}
                                     onPress={() => {
                                         AsyncStorage.removeItem('Items');
                                         AsyncStorage.removeItem('Swish');
                                         AsyncStorage.removeItem('childLock');
                                         setShowModal(false);
                                         setChildLock(false);
-                                        ToastKatjing('Återställt inställningar');
+                                        ToastKatjing(t("ResetSettings"));
                                         props.setChildLockData({
                                             status: 'inactive',
                                             password: ''
                                         })
                                     }}
                                 >
-                                    <Text style={styles.lockBtnText}>
+                                    <Text style={styles({ checkDimension: checkDimension }).lockBtnText}>
                                         {t('activeChildLockResetBtn')}
                                     </Text>
-                                </TouchableOpacity>
+                                </Pressable>
                             </View>
                         </SafeAreaView>
                     </View>
@@ -320,7 +323,7 @@ export const ChildLock = (props) => {
     )
 }
 
-const styles = StyleSheet.create({
+const styles = ({checkDimension}) => StyleSheet.create({
     text: {
         fontSize: 18,
         marginTop: 20,
@@ -328,9 +331,9 @@ const styles = StyleSheet.create({
         fontFamily: "Avenir"
     },
     textField: {
-        fontSize: 18,
-        marginTop: 20,
-        marginBottom: 10,
+        fontSize: checkDimension? 18 : 16,
+        marginTop: checkDimension? 20 : 10,
+        marginBottom: checkDimension? 10 : 5,
         fontFamily: "Avenir"
     },
     textFieldContainer: {
@@ -345,28 +348,29 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         marginBottom:20,
         fontFamily: "Avenir",
+        fontSize: checkDimension? 18 : 16,
+        paddingLeft: 15,
     },
     header: {
-        fontSize:30,
-        marginTop:15,
+        fontSize: checkDimension? 30 : 25,
+        marginTop:checkDimension? 15 : 15,
         alignSelf: 'center',
         fontFamily: "Avenir"
     },
     childLockContainer: {
-        // backgroundColor: '#FBFBFB',
-        // borderRadius: 15,
         maxHeight: 700,
         width: '60%',
         marginLeft: 'auto',
         marginRight: 'auto',
-        marginTop: '5%',
+        marginTop: checkDimension? '5%' : '0%',
         textAlign: 'center',
-        padding: 30
+        padding: 30,
+        paddingTop: checkDimension? 30 : 0,
     },
     instruction: {
-        fontSize: 18,
-        marginTop: 20,
-        marginBottom: 30,
+        fontSize: checkDimension? 18 : 15,
+        marginTop: checkDimension? 20  : 10,
+        marginBottom: checkDimension? 30 : 5,
         fontFamily: "Avenir"
     },
     buttonContainer: {
@@ -409,13 +413,23 @@ const styles = StyleSheet.create({
     lockBtn: {
       width:'100%',
       height:40,
+      marginTop: checkDimension? 0 : 5,
       borderColor:'darkgrey',
       borderWidth:1,
       borderRadius: 10,
     },
+    lockBtnReset: {
+        width: checkDimension? '100%': '60%',
+        height:40,
+        marginTop: checkDimension? 0 : 5,
+        borderColor:'darkgrey',
+        borderWidth:1,
+        borderRadius: 10,
+    },
+
     lockBtnText: {
       color: '#457F24',
-      fontSize: 18,
+      fontSize: checkDimension? 18 : 15,
       fontWeight: 'bold',
       padding: 8,
       paddingLeft: 10,

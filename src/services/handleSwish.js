@@ -1,9 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ToastKatjing } from './Toast';
 
-export function onPressAddSwish (swishNumber,swishName, message, savedSwish, errorSaved) {
-  const storeSwish = async (swishNumber, swishName, message) => { 
-    const newStorageSwish = {swishNumber:swishNumber, swishName:swishName, message:message}; 
+export function onPressAddPayment (selectedOption,swishNumber,swishName, message, savedSwish, errorSaved) { 
+  const storeSwish = async (selectedOption, swishNumber, swishName, message) => { 
+    const newStorageSwish = {selectedOption:selectedOption, swishNumber:swishNumber, swishName:swishName, message:message}; 
     //Sparas över om data finns. 
     try {
       const jsonValue = JSON.stringify(newStorageSwish);
@@ -14,10 +14,8 @@ export function onPressAddSwish (swishNumber,swishName, message, savedSwish, err
       console.log(e);
     }
   }
-  storeSwish(swishNumber, swishName, message); 
+  storeSwish(selectedOption, swishNumber, swishName, message); 
 }
-
-  
 
 export function showSwishSettings () {
   //const storageSwish = await getItem();

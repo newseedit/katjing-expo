@@ -5,15 +5,17 @@ import {
   StyleSheet,
   TextInput,
   SafeAreaView,
-  KeyboardAvoidingView
+  KeyboardAvoidingView,
+  Dimensions,
+  useWindowDimensions,
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/core";
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { ToastKatjing } from "../../../services/Toast";
 import { Audio } from "expo-av";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-
+import c4 from "../../../../assets/tunes/c4.mp3";
 import d4 from "../../../../assets/tunes/d4.mp3";
 import e4 from "../../../../assets/tunes/e4.mp3";
 import f4 from "../../../../assets/tunes/f4.mp3";
@@ -21,7 +23,6 @@ import g4 from "../../../../assets/tunes/g4.mp3";
 import a4 from "../../../../assets/tunes/a4.mp3";
 import b4 from "../../../../assets/tunes/b4.mp3";
 import c5 from "../../../../assets/tunes/c5.mp3";
-import c4 from "../../../../assets/tunes/c4.mp3";
 import { AntDesign } from "@expo/vector-icons";
 import { ScrollView } from "react-native-gesture-handler";
 import { showItems } from "../../../services/handleItems";
@@ -30,6 +31,9 @@ import { styles } from "./checkoutViewStyle";
 // sdk.dir = /Users/subhojit.saha/Library/Android/sdk
 
 export default function CheckoutView(props) {
+  const { height, width } = useWindowDimensions();
+  const checkDimension = height / width > 0.65;
+
   const [sound, setSound] = useState();
   const { t } = useTranslation();
 
@@ -55,8 +59,8 @@ export default function CheckoutView(props) {
     const expPrice = /^[0-9]{1,}$/;
 
     if (expPrice.test(onePrice.valueOf())) {
-      console.log('Value of:', expPrice.test(onePrice.valueOf()))
-      setPrice("")
+      console.log("Value of:", expPrice.test(onePrice.valueOf()));
+      setPrice("");
       setInputErrorPrice("");
       saveItemOnce();
     } else {
@@ -76,14 +80,9 @@ export default function CheckoutView(props) {
     await sound.playAsync();
   }
 
- 
-
-
-
   async function playNote(file) {
     const { sound } = await Audio.Sound.createAsync(file);
     setSound(sound);
-    console.log("Playing Sound", file);
     // sound.setPositionAsync(300)
     // await sound.playFromPositionAsync(500);
     await sound.playAsync();
@@ -93,14 +92,15 @@ export default function CheckoutView(props) {
     const Items = await showItems();
     const newCart = Items.map((Item, index) => {
       return { ...Item, amount: 0 };
-    })
+    });
     props.setCart(newCart);
-    props.calculationTotalSum(newCart)
+    props.calculationTotalSum(newCart);
   }
 
   function registration() {
     const saveAllInfo = async () => {
-      const localData = JSON.parse(await AsyncStorage.getItem("PaymentLog")) || [];
+      const localData =
+        JSON.parse(await AsyncStorage.getItem("PaymentLog")) || [];
       const date = new Date().toLocaleString();
       let buyCart = [];
       cart.map((item) => {
@@ -120,13 +120,13 @@ export default function CheckoutView(props) {
           });
           const jsonValue = JSON.stringify(localData);
           await AsyncStorage.setItem("PaymentLog", jsonValue);
-          resetCart()
+          resetCart();
           playSound();
-          ToastKatjing(t('checkoutSaveSuccess'));
+          ToastKatjing(t("checkoutSaveSuccess"));
         }
       } catch (e) {
-        ToastKatjing(t('checkoutSaveFailed'));
-        console.log('PaymentLog Failed:', e);
+        ToastKatjing(t("checkoutSaveFailed"));
+        console.log("PaymentLog Failed:", e);
       }
     };
     saveAllInfo();
@@ -135,142 +135,246 @@ export default function CheckoutView(props) {
   return (
     <View>
       <KeyboardAvoidingView
-      behavior={'position'}
-      enable= {true}
-      keyboardVerticalOffset= {170}
-      style={styles.CheckoutContainer}>
-      <View>
+        behavior={"position"}
+        enable={true}
+        keyboardVerticalOffset={170}
+        style={styles({ checkDimension: checkDimension }).CheckoutContainer}
+      >
+        <View>
+          <Text style={styles({ checkDimension: checkDimension }).header}>
+            {t("checkoutHeaderText")}
+          </Text>
+          <ScrollView
+            style={styles({ checkDimension: checkDimension }).itemScrollView}
+          >
+            {cart?.map((cartItem, index, arr) => {
+              console.log("cartItem", cartItem);
+              if (cartItem) {
+                return (
+                  <View
+                    style={
+                      styles({ checkDimension: checkDimension }).itemContainer
+                    }
+                    key={cartItem?.id}
+                  >
+                    <View
+                      style={
+                        styles({ checkDimension: checkDimension })
+                          .itemInnerContainerLeft
+                      }
+                    >
+                      <Text
+                        style={
+                          styles({ checkDimension: checkDimension }).itemText
+                        }
+                      >
+                        {cartItem?.name}
+                      </Text>
+                      <Text
+                        style={
+                          styles({ checkDimension: checkDimension }).itemText
+                        }
+                      >
+                        {cartItem?.price} {t("checkoutAmountCost")}
+                      </Text>
+                    </View>
+                    <View
+                      style={
+                        styles({ checkDimension: checkDimension })
+                          .itemInnerContainerRight
+                      }
+                    >
+                      <TouchableOpacity
+                        style={
+                          styles({ checkDimension: checkDimension })
+                            .modifyItemInCartButton
+                        }
+                        onPress={async () => {
+                          props.onPressRemoveOneItemToAmount(cartItem.id);
+                          playNote(minusNotes[index % (minusNotes.length - 1)]);
+                        }}
+                      >
+                        <AntDesign
+                          style={{ padding: 7 }}
+                          name="minus"
+                          size={checkDimension ? 28 : 23}
+                          color="black"
+                        />
+                      </TouchableOpacity>
+                      <Text
+                        style={
+                          styles({ checkDimension: checkDimension }).amountText
+                        }
+                      >
+                        {cartItem?.amount} {t("checkoutAmountText")}
+                      </Text>
+                      <TouchableOpacity
+                        style={
+                          styles({ checkDimension: checkDimension })
+                            .modifyItemInCartButton
+                        }
+                        onPress={() => {
+                          props.onPressAddOneItemToAmount(cartItem.id);
+                          playNote(plusNotes[index % (plusNotes.length - 1)]);
+                        }}
+                      >
+                        <AntDesign
+                          style={{ padding: 7 }}
+                          name="plus"
+                          size={checkDimension ? 28 : 23}
+                          color="black"
+                        />
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                );
+              }
+            })}
+          </ScrollView>
 
-        <Text style={styles.header}>{t("checkoutHeaderText")}</Text>
-        <ScrollView style={styles.itemScrollView}>
-          {cart?.map((cartItem, index, arr) => {
-            console.log("cartItem", cartItem);
-            if (cartItem) {
-              return (
-                <View style={styles.itemContainer} key={cartItem?.id}>
-                  <View style={styles.itemInnerContainerLeft}>
-                    <Text style={styles.itemText}>{cartItem?.name}</Text>
-                    <Text style={styles.itemText}>
-                      {cartItem?.price} {t("checkoutAmountCost")}
-                    </Text>
-                  </View>
-                  <View style={styles.itemInnerContainerRight}>
-                    <TouchableOpacity
-                      style={styles.modifyItemInCartButton}
-                      onPress={async () => {
-                        props.onPressRemoveOneItemToAmount(cartItem.id);
-                        playNote(minusNotes[index % (minusNotes.length - 1)]);
-                      }}
-                    >
-                      <AntDesign
-                        style={{ padding: 7}}
-                        name="minus"
-                        size={28}
-                        color="black"
-                      />
-                    </TouchableOpacity>
-                    <Text style={styles.amountText}>
-                      {cartItem?.amount} {t("checkoutAmountText")}
-                    </Text>
-                    <TouchableOpacity
-                      style={styles.modifyItemInCartButton}
-                      onPress={() => {
-                        props.onPressAddOneItemToAmount(cartItem.id);
-                        playNote(plusNotes[index % (plusNotes.length - 1)]);
-                      }}
-                    >
-                      <AntDesign
-                        style={{ padding: 7}}
-                        name="plus"
-                        size={28}
-                        color="black"
-                      />
-                    </TouchableOpacity>
-                  </View>
+          <View>
+            <SafeAreaView>
+              <View
+                style={
+                  styles({ checkDimension: checkDimension }).onePriceContainer
+                }
+              >
+                <View
+                  style={
+                    styles({ checkDimension: checkDimension })
+                      .onePriceMassageview
+                  }
+                >
+                  <Text
+                    style={
+                      styles({ checkDimension: checkDimension }).textToInput
+                    }
+                  >
+                    {t("oneCostNameText")}
+                  </Text>
+                  <TextInput
+                    style={
+                      styles({ checkDimension: checkDimension })
+                        .textInputMessage
+                    }
+                    value={oneName}
+                    placeholder={t("oneCostNamePlaceholder")}
+                    textInput="sentences"
+                    maxLength={50}
+                    onChangeText={setName}
+                  ></TextInput>
+                  <Text
+                    style={
+                      styles({ checkDimension: checkDimension }).inputErrorName
+                    }
+                  >
+                    {InputErrorName}
+                  </Text>
                 </View>
-              );
-            }
-          })}
-        </ScrollView>
+                <View
+                  style={
+                    styles({ checkDimension: checkDimension }).onePricePriceview
+                  }
+                >
+                  <Text
+                    style={
+                      styles({ checkDimension: checkDimension }).textToInput
+                    }
+                  >
+                    {t("oneCostPriceText")}
+                  </Text>
+                  <TextInput
+                    style={
+                      styles({ checkDimension: checkDimension }).textInputPrice
+                    }
+                    value={onePrice}
+                    keyboardType="numeric"
+                    maxLength={4}
+                    placeholder={t("oneCostPricePlaceholder")}
+                    onChangeText={setPrice}
+                  ></TextInput>
+                  <Text
+                    style={
+                      styles({ checkDimension: checkDimension }).inputErrorPrice
+                    }
+                  >
+                    {InputErrorPrice}
+                  </Text>
+                </View>
+                <TouchableOpacity
+                  style={styles({ checkDimension: checkDimension }).addBtnStyle}
+                  onPress={() => {
+                    validate();
+                  }}
+                >
+                  <Text
+                    style={
+                      styles({ checkDimension: checkDimension }).addBtnStyleText
+                    }
+                  >
+                    {t("oneCostButtonText")}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </SafeAreaView>
+          </View>
+        </View>
 
         <View>
-          <SafeAreaView>
-            <View style={styles.onePriceContainer}>
-              <View style={styles.onePriceMassageview}>
-                <Text style={styles.textToInput}>{t("oneCostNameText")}</Text>
-                <TextInput
-                  style={styles.textInputMessage}
-                  value={oneName}
-                  placeholder={t("oneCostNamePlaceholder")}
-                  textInput="sentences"
-                  maxLength={50}
-                  onChangeText={setName}
-                ></TextInput>
-                <Text style={styles.inputErrorName}>
-                  {InputErrorName}
+          <View>
+            <SafeAreaView>
+              <View
+                style={
+                  styles({ checkDimension: checkDimension }).newCustumerBtnView
+                }
+              >
+                <TouchableOpacity
+                  style={
+                    styles({ checkDimension: checkDimension })
+                      .newCustumerBtnViewBtn
+                  }
+                  onPress={() => {
+                    resetCart();
+                  }}
+                >
+                  <Text
+                    style={
+                      styles({ checkDimension: checkDimension })
+                        .newCustumerBtnViewText
+                    }
+                  >
+                    {t("swishViewNewCustumerText")}
+                  </Text>
+                </TouchableOpacity>
+                <Text
+                  style={
+                    styles({ checkDimension: checkDimension }).headerTotalSum
+                  }
+                >
+                  {totalSum} {t("checkoutTotalSumValue")}
                 </Text>
+                <TouchableOpacity
+                  style={
+                    styles({ checkDimension: checkDimension })
+                      .newCustumerBtnViewBtn
+                  }
+                  onPress={() => {
+                    registration();
+                  }}
+                >
+                  <Text
+                    style={
+                      styles({ checkDimension: checkDimension })
+                        .newCustumerBtnViewText
+                    }
+                  >
+                    {t("swishViewRegBuyText")}
+                  </Text>
+                </TouchableOpacity>
               </View>
-              <View style={styles.onePricePriceview}>
-                <Text style={styles.textToInput}>{t("oneCostPriceText")}</Text>
-                <TextInput
-                  style={styles.textInputPrice}
-                  value={onePrice}
-                  keyboardType="numeric"
-                  maxLength={4}
-                  placeholder={t("oneCostPricePlaceholder")}
-                  onChangeText={setPrice}
-                ></TextInput>
-                <Text style={styles.inputErrorPrice}>
-                  {InputErrorPrice}
-                </Text>
-              </View>
-              <TouchableOpacity
-                style={styles.addBtnStyle}
-                onPress={() => {
-                  validate();
-                }}
-              >
-                <Text style={styles.addBtnStyleText}>
-                  {t("oneCostButtonText")}
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </SafeAreaView>
+            </SafeAreaView>
+          </View>
         </View>
-        
-      </View>
-
-      <View>
-        <View>
-          <SafeAreaView>
-            <View style={styles.newCustumerBtnView}>
-              <TouchableOpacity
-                style={styles.newCustumerBtnViewBtn}
-                onPress={() => {
-                  resetCart();
-                }}
-              >
-                <Text style={styles.newCustumerBtnViewText}>
-                  {t("swishViewNewCustumerText")}
-                </Text>
-              </TouchableOpacity>
-              <Text style={styles.headerTotalSum}>
-                {totalSum} {t("checkoutTotalSumValue")}
-              </Text>
-              <TouchableOpacity
-                style={styles.newCustumerBtnViewBtn}
-                onPress={() => {
-                  registration();
-                }}
-              >
-                <Text style={styles.newCustumerBtnViewText}>
-                  {t("swishViewRegBuyText")}
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </SafeAreaView>
-        </View>
-      </View>
       </KeyboardAvoidingView>
     </View>
   );

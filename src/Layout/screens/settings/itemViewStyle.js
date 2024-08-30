@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
+export const styles = ({checkDimension}) => StyleSheet.create({
     addItemsContainer: {
       flex: 4,
       padding: 23,
@@ -14,26 +14,26 @@ export const styles = StyleSheet.create({
         flexDirection: "row",
     },
     header: {
-      fontSize: 20,
+      fontSize: checkDimension? 20 : 20,
       color: "#457F24",
       textShadowColor: "white",
       textShadowRadius: 2,
       fontFamily: "Avenir"
     },
     text: {
-      fontSize: 18,
+      fontSize: checkDimension? 18 : 15,
       marginTop: 5,
       marginBottom: 10,
       fontFamily: "Avenir"
     },
     textInputAddItemName: {
       height: 40,
-      width: 240,
+      width: checkDimension? 260 : 240,
       borderColor: "gray",
       borderWidth: 1,
       padding: 5,
       borderRadius: 10,
-      fontSize: 18,
+      fontSize: checkDimension? 18 : 16,
       fontFamily: "Avenir",
       marginRight: 10,
     },
@@ -44,7 +44,7 @@ export const styles = StyleSheet.create({
       borderWidth: 1,
       padding: 10,
       borderRadius: 10,
-      fontSize: 18,
+      fontSize: checkDimension? 18 : 16,
       fontFamily: "Avenir"
     },
     deliteAllItemBtnView: {
@@ -66,23 +66,24 @@ export const styles = StyleSheet.create({
       flexDirection: "row",
       justifyContent: "space-between",
       borderLeftWidth: 2,
+      marginRight: checkDimension? 0 : -20,
       borderLeftColor: "#FAFAFA",
     },
     itemInnerContainerLeft: {
       flexDirection: "row",
       justifyContent: "space-between",
-      width: 230,
+      width: checkDimension? 230 : 200,
     },
     itemText: {
       paddingTop: 8,
       paddingBottom: 8,
-      fontSize: 18,
+      fontSize: checkDimension? 18 : 16,
       fontFamily: "Avenir"
     },
     itemNameText: {
       paddingTop: 8,
       paddingBottom: 8,
-      fontSize: 18,
+      fontSize: checkDimension? 18 : 16,
       fontFamily: "Avenir",
       width:230, 
       marginRight: 20
@@ -95,7 +96,7 @@ export const styles = StyleSheet.create({
     },
     innerItemContainer: {
         flexDirection:'row', 
-        width: '93%'
+        width:'90%',
     },
     innerItemContainerLeft: {
         width:'67%'
@@ -111,9 +112,10 @@ export const styles = StyleSheet.create({
     },
     deliteBtnStyleText: {
       color: "#D60000",
-      fontSize: 16,
+      fontSize: checkDimension? 16 : 14,
       width: 130,
-      fontFamily: "Avenir"
+      fontFamily: "Avenir",
+      marginTop: checkDimension? 0 : -5,
     },
     InputErrorName: {
         width: 300, 
@@ -130,11 +132,11 @@ export const styles = StyleSheet.create({
       borderWidth: 1,
       borderRadius: 10,
       position: "relative",
-      top: 39,
+      top: checkDimension? 39 : 35,
     },
     addBtnStyleText: {
       color: "#457F24",
-      fontSize: 18,
+      fontSize: checkDimension? 18 : 15,
       fontWeight: "bold",
       paddingLeft: 10,
       paddingTop: 8,

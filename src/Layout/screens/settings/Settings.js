@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
-import { StyleSheet, View, ScrollView, Text,TouchableOpacity} from 'react-native';
+import { StyleSheet, View, ScrollView, Text, useWindowDimensions} from 'react-native';
 import { Header } from '../../../components/Header';
 import { ItemsView } from './ItemsView';
 import { SettingsView } from './SettingsView';
@@ -13,6 +13,8 @@ import { AntDesign } from '@expo/vector-icons';
 WebBrowser.maybeCompleteAuthSession();
 
 export function Settings(props) {
+  const { height, width } = useWindowDimensions();
+  const checkDimension = height / width > 0.65;
   const { t } = useTranslation() 
 
   const [childLock, setChildLock] = useState(false);
@@ -47,15 +49,15 @@ export function Settings(props) {
   } else {
     return (
       <>
-      <ScrollView style={styles.container} keyboardShouldPersistTaps='always'>
+      <ScrollView style={styles({ checkDimension: checkDimension }).container} keyboardShouldPersistTaps='always'>
         <Header navigation={props.navigation} showModal={showModal} setShowModal={setShowModal}></Header>
         {
           childLockData?.status === 'active' ?
-            <View style={styles.alertContainer}>
-              <Text style={{textAlign: 'center', margin:2, fontSize: 20,color:'white'}}>
+            <View style={styles({ checkDimension: checkDimension }).alertContainer}>
+              <Text style={{textAlign: 'center', margin:2, fontSize: checkDimension? 20 : 15 ,color:'white'}}>
                 <AntDesign
                   name='warning'
-                  size={20}
+                  size={checkDimension? 20 : 15}
                   color={'white'}
                 /> {t('activeChildLockWarning')}
               </Text>
@@ -64,7 +66,7 @@ export function Settings(props) {
             null
 
         }
-        <View style={styles.partsContainer}>
+        <View style={styles({ checkDimension: checkDimension }).partsContainer}>
           <ItemsView></ItemsView>        
           <SettingsView
             setShowModal ={setShowModal}
@@ -81,7 +83,7 @@ export function Settings(props) {
 
 }
 
-const styles = StyleSheet.create({
+const styles = ({checkDimension}) => StyleSheet.create({
   container: {
     flex:1,
     backgroundColor: '#ffffff',
@@ -89,7 +91,7 @@ const styles = StyleSheet.create({
   partsContainer: {
     flex:1,
     flexDirection: 'row',
-    padding:20,
+    padding: checkDimension? 20 : 10,
   },
   alertContainer: {
     color: 'black',

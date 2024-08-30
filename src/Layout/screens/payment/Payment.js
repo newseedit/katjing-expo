@@ -1,6 +1,6 @@
-import { StyleSheet, View, } from "react-native";
+import { StatusBar, StyleSheet, View,} from "react-native";
 import { Header } from "../../../components/Header";
-import { SwishView } from "./SwishView";
+import { PaymentView } from "./PaymentView";
 import CheckoutView from "./CheckoutView";
 import { useState, useCallback } from "react";
 import { showItems } from "../../../services/handleItems";
@@ -100,6 +100,7 @@ export function Payment(props) {
   }
   return (
     <View style={styles.container}>
+      <StatusBar hidden={true}/>
       <Header navigation={props.navigation} showModal={showModal} setShowModal={setShowModal}></Header>
       <View style={styles.partsContainer}>
         <CheckoutView
@@ -112,7 +113,7 @@ export function Payment(props) {
           swishSetting={swishSetting}
           calculationTotalSum={calculationTotalSum}
         />
-        <SwishView
+        <PaymentView
           swishSetting={swishSetting}
           totalSum={totalSum}
           cart={cart}

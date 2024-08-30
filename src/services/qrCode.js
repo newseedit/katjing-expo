@@ -2,12 +2,12 @@ import QRCode from 'react-native-qrcode-svg';
 
 const swishLogo = require('../assets/SwishLogoPrimaryPNG.png');
 
+// Generate QR code for Swish
 export const SwishQrCode = (props) => {
     const {number, amount, message} = props
 
     if (amount != 0) {
-        const url = `https://app.swish.nu/1/p/sw/?sw=${number}&amt=${amount}.0&msg=${message}`
-        console.log(url);
+        const url = `https://app.swish.nu/1/p/sw/?sw=${number}&amt=${amount}.0&msg=`+encodeURIComponent(message);
         return (
             <QRCode
                 value={url}
@@ -20,8 +20,7 @@ export const SwishQrCode = (props) => {
             />
         )
     } else {
-        const url = `https://app.swish.nu/1/p/sw/?sw=${number}.0&msg=${message}`
-        console.log(url);
+        const url = `https://app.swish.nu/1/p/sw/?sw=${number}&msg=`+encodeURIComponent(message);
         return (
             <QRCode
                 value={url}
@@ -34,4 +33,30 @@ export const SwishQrCode = (props) => {
             />
         )
     }
+}
+
+// Generate QR code for MobilePay Denmark
+export const DkQrCode = (props) => {
+    const {number, amount, message} = props
+    const url = `https://mobilepay.dk/erhverv/betalingslink/betalingslink-svar?phone=${number}&amount=${amount}&comment=${message}`;
+    
+    return(
+        <QRCode
+            value={url}
+            size={170}
+        />
+    )
+}
+
+// Generate QR code for MobilePay Finland
+export const FiQrCode = (props) => {
+    const {number, amount, message} = props
+    const url = `https://www.mobilepay.fi/Yrityksille/Maksulinkki/maksulinkki-vastaus?phone=${number}&amount=${amount}&comment=${message}`;
+    
+    return(
+        <QRCode
+            value={url}
+            size={170}
+        />
+    )
 }

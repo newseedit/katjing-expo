@@ -11,12 +11,13 @@ import { Entypo } from "@expo/vector-icons";
 
 export function AppInfoView() {
   const { t } = useTranslation();
+
   return (
     <View style={styles.infoAppContainer}>
       <Text style={styles.topheader}>{t("aboutHeaderText")}</Text>
       <Text style={styles.topHeadertext}>{t("aboutText")}</Text>
       <View>
-        <Text style={styles.header}>{t("settingsHeader 2")}</Text>
+        <Text style={styles.header}>{t("settingsHeader")}</Text>
         <View
           style={styles.settingsTextView}
         >
