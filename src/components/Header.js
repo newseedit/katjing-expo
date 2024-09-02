@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { Modal } from "react-native";
 import { Home } from "../Layout/screens/home/Home";
 import { TouchableOpacity } from "react-native-gesture-handler";
+import i18n from "../services/i18n";
 
 export function Header(props) {
   const { height, width } = useWindowDimensions();

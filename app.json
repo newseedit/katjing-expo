@@ -51,6 +51,9 @@
     "owner": "newseedorganization",
     "android": {
       "package": "se.newseed.katjing"
-    }
+    },
+    "plugins": [
+      "expo-localization"
+    ]
   }
 }

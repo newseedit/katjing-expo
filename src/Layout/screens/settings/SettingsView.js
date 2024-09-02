@@ -10,12 +10,13 @@ import { ToastKatjing } from "../../../services/Toast";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { styles } from "./swishGoogleViewStyle";
 import CustomRadioButton from '../../../components/CustomRadioButton';
+import i18n from "../../../services/i18n";
 
 
 export function SettingsView(props) {
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65; 
-  const { t, i18n } = useTranslation();
+  const { t} = useTranslation();
   const [selectedOption, setSelectedOption] = useState("1");
   const [swishNumber, setSwishNumber] = useState("");
   const [swishName, setSwishName] = useState("");

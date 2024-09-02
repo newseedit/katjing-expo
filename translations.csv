@@ -1,144 +1,130 @@
 KEY;SV;EN;DK;FI
-appNamePart1: 'KA';'KA';'KA';'KA'
-appNamePart2: 'TJING';'TJING';'TJING';'TJING'
-appInfo: 'by NewSeed';'by NewSeed';'by NewSeed';'by NewSeed'
-navigationSettings: 'Inställningar';'Settings';'Indstillinger';'Asetukset'
-navigationPayment: 'Kassa';'Checkout';'Kassen';'Kassa'
-aboutHeaderText: 'Välkommen till Katjing!'; 'Welcome to Katjing!'; 'Velkommen til Katjing!'; 'Tervetuloa Katjingiin!'
-aboutText: 'Appen som underlättar kioskförsäljning för idrottsföreningar.'; 'The app that simplifies kiosk sales for sports clubs.'; 'Appen, der gør det lettere at sælge i kiosken for sportsklubber.'; 'Sovellus, joka helpottaa kioskimyyntiä urheiluseuroille.'
-settingsHeader: 'Inställningar'; 'Settings'; 'Indstillinger'; 'Asetukset'
-settingsText1: 'I inställningar finns det möjlighet att lägga till varor, med namn och pris. Förslagsvis kan man lägga till en emoji som föreställer/symboliserar varan. Se exempel i bilden.'; 'In settings, you can add items with name and price. You can add an emoji that represents/symbolizes the item. See example in the image.'; 'I indstillingerne er der mulighed for at tilføje varer, med navn og pris. Du kan f.eks. tilføje en emoji, der repræsenterer/symboliserer varen. Se eksempel på billedet.'; 'Asetuksissa voit lisätä tuotteita, joilla on nimi ja hinta. Voit esimerkiksi lisätä emojin, joka edustaa/symboloi tuotetta. Katso esimerkki kuvasta.'
-settingsText2: 'Varorna läggs i en lista med namn och pris. Denna syns under fältet där man lägger till varor.  När varorna är tillagda har man möjlighet att byta plats på dessa. Det finns även möjlighet att radera enskild vara.'; 'The items are added to a list with name and price. This is shown under the field where you add items. When the items are added, you can change the order of the items. You can also delete individual items.'; 'Varerne tilføjes til en liste med navn og pris. Dette vises under feltet, hvor du tilføjer varer. Når varerne er tilføjet, kan du ændre rækkefølgen af varerne. Du kan også slette enkelte varer.'; 'Tuotteet lisätään luetteloon, jossa on nimi ja hinta. Tämä näkyy kentän alla, johon lisäät tuotteita. Kun tuotteet on lisätty, voit muuttaa tuotteiden järjestystä. Voit myös poistaa yksittäisiä tuotteita.'
-settingsText3: 'Man kan lägga till swishnummer, mottagare och meddelande i inställningar som visas i kassavyn där en QR-kod automatiskt kommer att skapas. '; 'You can add Swish number, recipient and message in settings that will be shown in the checkout view where a QR code will automatically be created.'; 'Du kan tilføje Swish-nummer, modtager og besked i indstillinger, der vises i kassevisningen, hvor en QR-kode automatisk oprettes.'; 'Voit lisätä Swish-numeron, vastaanottajan ja viestin asetuksiin, jotka näkyvät kassanäkymässä, jossa QR-koodi luodaan automaattisesti.'
-settingsText4: 'Det finns även en möjlighet att koppla ett Google Sheet för att där kunna spara information om försäljningen. Genom att registrera köpen på i kassan så kan man genom att trycka på "Synkronisera med Google Sheets" skapa ett ark med alla sparade köp. '; 'There is also an option to connect a Google Sheet to save information about the sales. By registering the purchases in the checkout, you can create a sheet with all saved purchases by pressing "Sync with Google Sheets".'; 'Der er også mulighed for at tilslutte et Google Sheet for at gemme oplysninger om salget. Ved at registrere købene i kassen kan du oprette et ark med alle gemte køb ved at trykke på "Synkroniser med Google Sheets".'; 'On myös mahdollista kytkeä Google Sheet tallentaaksesi tietoja myynnistä. Rekisteröimällä ostokset kassalla voit luoda taulukon kaikista tallennetuista ostoksista painamalla "Synkronisera med Google Sheets".'
-settingsText5: 'När alla inställningar är klara finns det möjlighet att låsa inställningar genom ett barnlås. Då krävs det ett lösenkod för att komma in på inställningsvyn. Om man gör en ändring och går tillbaka till inställningar kommer vyn återigen låsas. Vill stänga av barnlås trycker man på inaktivera barnlås.'; 'When all settings are done, you can lock the settings with a child lock. A password is required to access the settings view. If you make a change and go back to settings, the view will be locked again. To turn off the child lock, press deactivate child lock.'; 'Når alle indstillinger er færdige, kan du låse indstillingerne med et børnelås. Der kræves en adgangskode for at få adgang til indstillingsvisningen. Hvis du foretager en ændring og går tilbage til indstillinger, låses visningen igen. For at slukke for børnelåsen skal du trykke på deaktiver børnelås.'; 'Kun kaikki asetukset on tehty, voit lukita asetukset lapsilukolla. Asetusnäkymään tarvitaan salasana. Jos teet muutoksen ja palaat asetuksiin, näkymä lukittuu uudelleen. Voit poistaa lapsilukon käytöstä painamalla poista lapsilukko.'
-paymentHeader: 'Kassa'; 'Checkout'; 'Kassen'; 'Kassa'
-paymentText1: 'I kassan finns varukorgen med de sparade varorna. Man kan lägga varor i varukrogen genom att öka antal på högra sidan om varorna. Det finns möjlighet att lägga till ett valfritt belopp i varukorgen. Totalsumman av varorna syns i nedre delen av vyn. När kunden har betalt finns det två val. ”Nollställ” som nollar antal i varukorgen eller ”Registrera” vilken förutom att nolla antal i varukorgen även sparar köpet lokalt så att dessa senare kan laddas upp till Google Sheet.'; 'In the checkout, there is a shopping cart with the saved items. You can add items to the shopping cart by increasing the quantity on the right side of the items. You can add an optional amount to the shopping cart. The total amount of the items is shown in the lower part of the view. When the customer has paid, there are two options. "Reset" which resets the quantity in the shopping cart or "Register" which, in addition to resetting the quantity in the shopping cart, also saves the purchase locally so that they can later be uploaded to Google Sheet.'; 'I kassen er der en indkøbskurv med de gemte varer. Du kan tilføje varer til indkøbskurven ved at øge antallet på højre side af varerne. Du kan tilføje et valgfrit beløb til indkøbskurven. Den samlede mængde af varerne vises i den nederste del af visningen. Når kunden har betalt, er der to muligheder. "Nulstil", som nulstiller mængden i indkøbskurven eller "Registrer", som ud over at nulstille mængden i indkøbskurven også gemmer købet lokalt, så de senere kan uploades til Google Sheet.'; 'Kassalla on ostoskori tallennetuilla tuotteilla. Voit lisätä tuotteita ostoskoriin lisäämällä määrän oikealla puolella olevien tuotteiden määrää. Voit lisätä valinnaisen määrän ostoskoriin. Tuotteiden kokonaismäärä näkyy näkymän alaosassa. Kun asiakas on maksanut, on kaksi vaihtoehtoa. "Nollaa", joka nollaa määrän ostoskorissa tai "Rekisteröi", joka nollaa määrän ostoskorissa ja tallentaa ostoksen paikallisesti, jotta ne voidaan myöhemmin ladata Google Sheetiin.'
-paymentText2: 'I betalningsvyn syns swishuppgifter med Qr-kod, nummer och mottagare (om det är angivet). Här står även totalsumman av köpet. Denna vy går att vända upp och ner genom att trycka på pilarna i övre hörnan. Detta är praktiskt om köparen står på motsatta sida och man ser vyn från vars ett håll.'; 'In the payment view, Swish information is shown with QR code, number and recipient (if specified). The total amount of the purchase is also shown here. This view can be turned upside down by pressing the arrows in the upper corner. This is useful if the buyer is on the opposite side and you see the view from both directions.'; 'I betalingsvisningen vises Swish-oplysninger med QR-kode, nummer og modtager (hvis angivet). Den samlede mængde af købet vises også her. Denne visning kan vendes på hovedet ved at trykke på pilene i øverste hjørne. Dette er nyttigt, hvis køberen er på den modsatte side, og du ser visningen fra begge retninger.'; 'Maksunäkymässä näkyy Swish-tiedot QR-koodilla, numerolla ja vastaanottajalla (jos määritetty). Ostoksen kokonaismäärä näkyy myös täällä. Tätä näkymää voidaan kääntää ylösalaisin painamalla nuolia yläkulmassa. Tämä on hyödyllistä, jos ostaja on vastakkaisella puolella ja näet näkymän molemmista suunnista.'
-paymentText3: 'Man kan använda funktionen med eller utan Swish. Appen kan fungera som en förenklad räknemaskin. Lycka till med försäljningen!'; 'You can use the function with or without Swish. The app can function as a simplified calculator. Good luck with the sales!'; 'Du kan bruge funktionen med eller uden Swish. Appen kan fungere som en forenklet lommeregner. Held og lykke med salget!'; 'Voit käyttää toimintoa Swishin kanssa tai ilman. Sovellus voi toimia yksinkertaistettuna laskimena. Onnea myyntiin!'
-paymentText4: 'Läs mer om Katjing på vår hemsida som du når via knappen här bredvid.'; 'Read more about Katjing on our website that you reach via the button next to it.'; 'Læs mere om Katjing på vores hjemmeside, som du når via knappen ved siden af.'; 'Lue lisää Katjingista verkkosivustollamme, johon pääset painamalla vieressä olevaa painiketta.'
-appLink: 'https://katjing.newseed.se/'; 'https://katjing.newseed.se/'; 'https://katjing.newseed.se/'; 'https://katjing.newseed.se/'
-companyHeaderText: 'NewSeed'; 'NewSeed'; 'NewSeed'; 'NewSeed'
-companyHeaderTextPart2: '- förverkligar idéer.'; '- realizes ideas.'; '- realiserer ideer.'; '- toteuttaa ideoita.'
-companyText1: 'NewSeed förverkligar idéer. Med det menar vi att vilken svår idé du än har, eller vilket IT-problem du än sitter fast med, så vill vi göra allt vi kan för att lösa det. Vi har över 20 års erfarenhet av webb-, app-, och systemutveckling och drivs av att lösa problem andra tror är omöjliga - saker är bara omöjliga så länge ingen har lyckats göra dem!'; 'NewSeed realizes ideas. By that we mean that whatever difficult idea you have, or whatever IT problem you are stuck with, we want to do everything we can to solve it. We have over 20 years of experience in web, app, and system development and are driven by solving problems others think are impossible - things are only impossible as long as no one has managed to do them!'; 'NewSeed realiserer ideer. Med det mener vi, at uanset hvilken vanskelig idé du har, eller hvilket IT-problem du sidder fast i, vil vi gøre alt, hvad vi kan for at løse det. Vi har over 20 års erfaring med web-, app- og systemudvikling og drives af at løse problemer, som andre tror er umulige - ting er kun umulige, så længe ingen har formået at gøre dem!'; 'NewSeed toteuttaa ideoita. Tarkoitamme, että riippumatta siitä, kuinka vaikea idea sinulla on, tai millaisessa IT-ongelmassa olet jumissa, haluamme tehdä kaikkemme sen ratkaisemiseksi. Meillä on yli 20 vuoden kokemus verkkosivujen, sovellusten ja järjestelmien kehittämisestä ja meitä ajaa ratkaisemaan ongelmia, joita muut pitävät mahdottomina - asiat ovat mahdottomia vain niin kauan kuin kukaan ei ole onnistunut tekemään niitä!'
-companyText2: 'NewSeed ska vara en partner att lita på inom IT-utveckling. Vi hjälper till att förenkla och förbättra. Vårt mål är att IT-systemen ska upplevas som enkla och skapa mervärde för verksamheten.'; 'NewSeed should be a partner to trust in IT development. We help to simplify and improve. Our goal is that IT systems should be perceived as simple and create added value for the business.'; 'NewSeed skal være en partner at stole på inden for IT-udvikling. Vi hjælper med at forenkle og forbedre. Vores mål er, at IT-systemerne skal opfattes som enkle og skabe merværdi for virksomheden.'; 'NewSeedin tulee olla luotettava kumppani IT-kehityksessä. Autamme yksinkertaistamaan ja parantamaan. Tavoitteenamme on, että IT-järjestelmät koetaan yksinkertaisina ja luovat lisäarvoa yritykselle.' 
-companyLink: 'https://newseed.se/' ; 'https://newseed.se/' ; 'https://newseed.se/' ; 'https://newseed.se/'
-closeHomebtn: 'Stäng'; 'Close'; 'Luk'; 'Sulje'
-                
-                
-                //settings
-settingText: 'Inställningar'; 'Settings'; 'Indstillinger'; 'Asetukset'
-addItemTextHeader: 'Lägg till vara i säljvyn'; 'Add item to sales view'; 'Tilføj vare til salgsvisning'; 'Lisää tuote myyntinäkymään'   
-addItemText1: 'Namn'; 'Name'; 'Navn'; 'Nimi'
-addItemTextPlaceholder1: '\uD83C\uDF6B choklad', '\uD83C\uDF6B chocolate', '\uD83C\uDF6B chokolade', '\uD83C\uDF6B suklaa'
-addItemText2: 'Pris'; 'Price'; 'Pris'; 'Hinta'
-addItemTextPlaceholder2: '15'; '15'; '15'; '15'
-addItemButtonText: 'Lägg till'; 'Add'; 'Tilføj'; 'Lisää'
-addSwishTextHeader: 'Swish-information'; 'Swish information'; 'Swish-information'; 'Swish-tiedot'
-addSwishText1: 'Swishnummer'; 'Swish number'; 'Swish-nummer'; 'Swish-numero'
-addSwishTextPlaceholder1: 'Endast siffror'; 'Only numbers'; 'Kun tal'; 'Vain numerot'
-addSwishTextMessage: 'Meddelande'; 'Message'; 'Besked'; 'Viesti'
-addSwishTextMessagePlaceholder: 'Meddelande till köparen, max 25 tecken'; 'Message to the buyer, max 25 characters'; 'Besked til køberen, maks. 25 tegn'; 'Viesti ostajalle, enintään 25 merkkiä'
-swishNameText: 'Mottagare'; 'Recipient'; 'Modtager'; 'Vastaanottaja'
-addSwishButtonText: 'Spara Swish-information'; 'Save Swish information'; 'Gem Swish-information'; 'Tallenna Swish-tiedot'
-itemList: 'Varor'; 'Items'; 'Varer'; 'Tuotteet'
-deliteOneItemBtn: 'Radera varan'; 'Delete item'; 'Slet varen'; 'Poista tuote'
-deliteAllItemsBtn: 'Radera alla varor'; 'Delete all items'; 'Slet alle varer'; 'Poista kaikki tuotteet'
-settingHeaderGoogleInfo: 'Sälj-rapporter i Google Sheets'; 'Sales reports in Google Sheets'; 'Salgsrapporter i Google Sheets'; 'Myyntiraportit Google Sheetsissä'
-settingGoogleInfoText: 'Genom att logga in i ditt Google-konto kan du ladda upp sälj-rapporter till Google Sheets.'; 'By logging in to your Google account, you can upload sales reports to Google Sheets.'; 'Ved at logge ind på din Google-konto kan du uploade salgsrapporter til Google Sheets.'; 'Kirjautumalla Google-tilillesi voit ladata myyntiraportteja Google Sheetsiin.'
-childLockBtn: 'Aktivera Barnlås'; 'Activate Child Lock'; 'Aktiver Børnelås'; 'Aktivoi lapsilukko'
-googleBtnText: 'Visa senaste'; 'Show latest'; 'Vis seneste'; 'Näytä viimeisin'
-googleSignoutBtn: 'Logga ut'; 'Sign out'; 'Log ud'; 'Kirjaudu ulos'
-googleSignInBtn: 'Logga in'; 'Sign in'; 'Log ind'; 'Kirjaudu sisään'
-googleUploadBtn: 'Ladda upp'; 'Upload'; 'Upload'; 'Lataa'
-settingsGoogleSheetLastSync: 'Senast uppladdad:'; 'Last uploaded:'; 'Senest uploadet:'; 'Viimeksi ladattu:'
-settingGoogleDataDeleteHeader: 'Logga ut från Google Sheets?'; 'Sign out from Google Sheets?'; 'Log ud fra Google Sheets?'; 'Kirjaudu ulos Google Sheetsistä?'
-settingGoogleDataDeleteInfo: 'Genom att gå vidare kommer all användardata till google drive att nollställas i appen. Dina Google Sheets hittar du fortfarande i Google Drive på webben. Dessa måste du radera manuellt där.'; 'By proceeding, all user data to google drive will be reset in the app. You will still find your Google Sheets in Google Drive on the web. You must delete these manually there.'; 'Ved at fortsætte nulstilles alle brugerdata til Google Drive i appen. Du finder stadig dine Google Sheets i Google Drive på nettet. Du skal slette disse manuelt der.'; 'Jatkamalla kaikki käyttäjätiedot nollataan Google Driveen sovelluksessa. Löydät silti Google Sheetsisi Google Drivesta verkossa. Sinun on poistettava ne manuaalisesti siellä.'
-settingGoogleDataDeleteCancelBtn: 'Avbryt'; 'Cancel'; 'Annuller'; 'Peruuta'
-settingGoogleDataDeleteConfirmBtn: 'Logga ut'; 'Sign out'; 'Log ud'; 'Kirjaudu ulos'
-settingGoogleDataDeleteToast: 'Google Data Nollställd'; 'Google Data Reset'; 'Google Data Nulstillet'; 'Google Data Nollattu'
-googleSheetRefreshTokenError: 'Fel uppstod vid uppladdning till Google. Prova att logga ut och in igen.'; 'Error occurred when uploading to Google. Try logging out and in again.'; 'Der opstod en fejl under upload til Google. Prøv at logge ud og ind igen.'; 'Virhe Googleen lataamisessa. Yritä kirjautua ulos ja takaisin sisään.'
-settingHeaderLockInfo: 'Lås inställningar genom att aktivera barnlås'; 'Lock settings by activating child lock'; 'Lås indstillinger ved at aktivere børnelås'; 'Lukitse asetukset aktivoimalla lapsilukko'
-settingLockInfoText: 'Genom att aktivera barnlåset låses inställningar och kan endast öppnas med rätt lösenkod.'; 'By activating the child lock, settings are locked and can only be opened with the correct password.'; 'Ved at aktivere børnelåsen låses indstillingerne og kan kun åbnes med den korrekte adgangskode.'; 'Aktivoimalla lapsilukon asetukset lukitaan ja ne voidaan avata vain oikealla salasanalla.'
-settingDeliteAllItemsHeader:'Vill du verkligen radera alla varor?'; 'Do you really want to delete all items?'; 'Vil du virkelig slette alle varer?';
-settingDeliteAllItemText:'Om du går vidare kommer alla varor i listan att raderas.'; 'If you proceed, all items in the list will be deleted.'; 'Hvis du fortsætter, slettes alle varer på listen.'; 'Jos jatkat, kaikki luettelossa olevat tuotteet poistetaan.'
-settingDeliteAllItemBtnBack:'Avbryt'; 'Cancel'; 'Annuller'; 'Peruuta'
-settingDeliteAllItemBtnDelete: 'Radera'; 'Delete'; 'Slet'; 'Poista'
-
-                //childLock - Not Set
-childLockHeader: 'Aktivera barnlås',
-childLockInstruction: 'Aktivera barnlås och lås inställningar genom att skriva in din valda sex-siffriga kod i fälten nedan.'; 'Activate child lock and lock settings by entering your chosen six-digit code in the fields below.'; 'Aktiver børnelås og lås indstillinger ved at indtaste din valgte seks-cifrede kode i felterne nedenfor.'; 'Aktivoi lapsilukko ja lukitse asetukset kirjoittamalla valitsemasi kuusinumeroinen koodi alla oleviin kenttiin.'
-childLockText1: 'Ange lösenkod:'; 'Lösenkod:'; 'Indtast adgangskode:'; 'Syötä salasana:'
-childLockText2: 'Upprepa lösenkod:'; 'Repeat password:'; 'Gentag adgangskode:'; 'Toista salasana:'
-childLockNote: 'OBS När du väljer att aktivera barnlås är det viktigt att du/ ni kommer ihåg denna. Det är endast genom denna kod man kan öppna upp vyn för inställningarna.'; 'NOTE When you choose to activate the child lock, it is important that you remember this. It is only through this code that you can open the settings view.'; 'BEMÆRK Når du vælger at aktivere børnelås, er det vigtigt, at du husker dette. Det er kun gennem denne kode, at du kan åbne indstillingsvisningen.'; 'HUOM Kun valitset lapsilukon aktivoimisen, on tärkeää, että muistat tämän. Vain tämän koodin avulla voit avata asetusnäkymän.'
-childLockCancelBtn: 'Avbryt'; 'Cancel'; 'Annuller'; 'Peruuta'
-childLockConfirmBtn: 'Aktivera barnlås'; 'Activate child lock'; 'Aktiver børnelås'; 'Aktivoi lapsilukko'
-
-                //childLock - Active
-activeChildLockHeader: 'Lås upp barnlås'; 'Unlock child lock'; 'Lås op børnelås'; 'Avaa lapsilukko'
-activeChildLockInstruction: 'Fyll i din 6-siffriga kod för att öppna inställningar. Du har fem försök att öppna låset innan inloggningen till inställningar låses.'; 'Enter your 6-digit code to open settings. You have five attempts to open the lock before the login to settings is locked.'; 'Indtast din 6-cifrede kode for at åbne indstillinger. Du har fem forsøg på at åbne låsen, før login til indstillinger er låst.'; 'Syötä 6-numeroinen koodi avataksesi asetukset. Sinulla on viisi yritystä avata lukko ennen kuin kirjautuminen asetuksiin lukitaan.'
-activeChildLockText1: 'Lösenkod:'; 'Password:'; 'Adgangskode:'; 'Salasana:'
-activeChildLockForgotPass: 'Glömt ditt lösenkod?'; 'Forgot your password?'; 'Glemt din adgangskode?'; 'Unohditko salasanasi?'
-activeChildLockNote: 'Om du glömt ditt lösenkod kan du låsa upp inställningarna genom denna knapp. MEN all sparad data i inställningar kommer att nollställas och behövas fyllas i på nytt.'; 'If you have forgotten your password, you can unlock the settings through this button. BUT all saved data in settings will be reset and need to be filled in again.'; 'Hvis du har glemt din adgangskode, kan du låse indstillingerne op gennem denne kn
-activeChildLockUnlockBtn: 'Lås upp barnlås'; 'Unlock child lock'; 'Lås op børnelås'; 'Avaa lapsilukko'
-activeChildLockDeactivateBtn: 'Inaktivera barnlås'; 'Deactivate child lock'; 'Deaktiver børnelås'; 'Poista lapsilukko'
-activeChildLockResetBtn: 'Återställ inställningar'; 'Reset settings'; 'Nulstil indstillinger'; 'Palauta asetukset'
-activeChildLockChangePassHeader: 'Byt lösenkod'; 'Change password'; 'Skift adgangskode'; 'Vaihda salasana'
-activeChildLockChangePassInfo: 'Byt lösenkod till barnlås genom att skriva in din valda sex-siffriga kod i fälten nedan.'; 'Change password to child lock by entering your chosen six-digit code in the fields below.'; 'Skift adgangskode til børnelås ved at indtaste din valgte seks-cifrede kode i felterne nedenfor.'; 'Vaihda salasana lapsilukkoon kirjoittamalla valitsemasi kuusinumeroinen koodi alla oleviin kenttiin.'
-activeChildLockChangePassConfirmBtn: 'Byt lösenkod'; 'Change password'; 'Skift adgangskode'; 'Vaihda salasana'
-activeChildLockWarning: 'Barnlås är aktivt'; 'Child lock is active'; 'Børnelås er aktiv'; 'Lapsilukko on aktiivinen'
-
-                //childLockModal
-childLockModalHeader: 'Är du säker på att du vill återställa inställningar?'; 'Are you sure you want to reset settings?'; 'Er du sikker på, at du vil nulstille indstillinger?'; 'Oletko varma, että haluat palauttaa asetukset?'
-childLockModalInfo: 'All sparad data i inställningar kommer att nollställas och behövas fyllas i på nytt.'; 'All saved data in settings will be reset and need to be filled in again.'; 'Alle gemte data i indstillingerne nulstilles, og de skal udfyldes igen.'; 'Kaikki tallennetut tiedot asetuksissa nollataan ja ne on täytettävä uudelleen.'
-
-                // Payment
-paymentHeaderText: 'Kassa'; 'Checkout'; 'Kassen'; 'Kassa'
-checkoutHeaderText: 'Varulista'; 'Shopping list'; 'Indkøbsliste'; 'Ostoslista'
-checkoutAmountCost: 'kr': 'kr'; 'kr'; 'kr'
-checkoutAmountText: 'st'; 'pcs'; 'stk'; 'kpl'
-oneCostNameText: 'Extra vara'; 'Extra item'; 'Ekstra vare'; 'Lisätuote'
-oneCostNamePlaceholder: 'Loppisvaror'; 'Flea market items'; 'Loppemarkedsvarer'; 'Kirpputori-tuotteet'
-oneCostPriceText: 'Pris'; 'Price'; 'Pris'; 'Hinta'
-oneCostPricePlaceholder: '100'; '100'; '100'; '100'
-oneCostButtonText: 'Lägg till'; 'Add'; 'Tilføj'; 'Lisää'
-checkoutTotalSumText: 'Totalsumma:'; 'Total amount:'; 'Totalbeløb:'; 'Kokonaissumma:'
-checkoutTotalSumValue: 'kr'; 'kr'; 'kr'; 'kr'
-checkoutSaveSuccess: 'Köpet är registrerat'; 'The purchase is registered'; 'Købet er registreret'; 'O
-checkoutSaveFailed: 'Köpet gick inte att registrera'; 'The purchase could not be registered'; 'Købet kunne ikke registreres'; 'Ostosta ei voitu rekisteröidä'
-                //swishViewHeaderText: 'Betalningsinformation'; 'Payment information'; 'Betalingsinformation'; 'Maksutiedot'
-swishSumText: 'Summa att betala:'; 'Amount to pay:'; 'Beløb at betale:'; 'Maksettava summa:'
-swishMsgText: 'Meddelande:'; 'Message:'; 'Besked:'; 'Viesti:'
-swishInfoTextAboutSwish: 'Katjing har inget samarbete med Swish men vi älskar deras tjänst!'; 'Katjing has no collaboration with Swish but we love their service!'; 'Katjing har intet samarbejde med Swish, men vi elsker deres tjeneste!'; 'Katjing ei tee yhteistyötä Swishin kanssa, mutta rakastamme heidän palveluaan!'
-swishViewNewCustumerText: 'Nollställ'; 'Reset'; 'Nulstil'; 'Nollaa'
-swishViewRegBuyText: 'Registrera'; 'Register'; 'Registrer'; 'Rekisteröi'
-oneItemNoName: 'Eget belopp'; 'Own amount'; 'Egen pris'; 'Oma summa'
-                
-
-                //message
-savedItem: 'Varan är sparad',
-savedSwish: 'Swishuppgifterna är sparade'; 'The Swish information is saved'; 'Swish-oplysningerne er gemt'; 'Swish-tiedot on tallennettu'
-saveOneItem: 'Engångsbeloppet är sparat'; 'The one-time amount is saved'; 'Engangsbetalingen er gemt'; 'Kertamaksu on tallennettu'
-errorSaved: 'Ej sparad. Fyll i båda fälten'; 'Not saved. Fill in both fields'; 'Ikke gemt. Udfyld begge felter'; 'Ei tallennettu. Täytä molemmat kentät'
-inputMessagePrice: 'Fyll i pris. Endast siffor utan mellanslag eller tecken.'; 'Enter the price. Numbers only without spaces or characters.'; 'Indtast pris. Kun tal uden mellemrum eller tegn.'; 'Syötä hinta. Vain numerot ilman välilyöntejä tai merkkejä.'
-inputMessageName: 'Fyll i varans namn. Minst två tecken.'; 'Enter the item name. At least two characters.'; 'Indtast varenavn. Mindst to tegn.'; 'Syötä tuotteen nimi. Vähintään kaksi merkkiä.'
-inputMessageSwishNumber: 'Fyll i swishnummer. Endast siffor.'; 'Enter Swish number. Numbers only.'; 'Indtast Swish-nummer. Kun tal.'; 'Syötä Swish-numero. Vain numerot.'
-googleSheetToastSuccess: 'Säljrapport uppladdad till Google Sheets!'; 'Sales report uploaded to Google Sheets!'; 'Salgsrapport uploadet til Google Sheets!'; 'Myyntiraportti ladattu Google Sheetsiin!'
-googleSheetAddError: 'Det gick inte att spara till Google Sheets!'; 'Unable to save to Google Sheets!'; 'Kunne ikke gemme til Google Sheets!'; 'Ei voitu tallentaa Google Sheetsiin!'
-googleSheetToastEmptyStorage: 'Inga köp registrerade som går att ladda upp!'; 'No purchases registered to upload!'; 'Ingen køb registreret til upload!'; 'Ei rekisteröityjä ostoksia ladattavaksi!'
-googleSheetToastError: 'Går ej att ladda upp'; 'Unable to upload'; 'Kan ikke uploades'; 'Ei voida ladata'
-googleNotUploaded: 'Aldrig'; 'Never'; 'Aldrig'; 'Koskaan'
-googleSheetOpenError: 'Det finns ännu ingen uppladdad rapport.'; 'There is no uploaded report yet.'; 'Der er endnu ingen uploadet rapport.'; 'Ei ole vielä ladattu raporttia.'
-                //googleSheetsMessage2: ''; ''; ''; ''
-childlockChangeBtnText: 'Byt lösenkod till barnlås'; 'Change password to child lock'; 'Skift adgangskode til børnelås'; 'Vaihda salasana lapsilukkoon'
-googleSheetNotLoggedIn: 'Logga först in för att använda rapporter i Google Sheets.'; 'Log in first to use reports in Google Sheets.'; 'Log ind først for at bruge rapporter i Google Sheets.'; 'Kirjaudu ensin sisään käyttääksesi raportteja Google Sheetsissä.'
-
-
-                // Sheets
-sheetColumnId: 'Id'; 'Id'; 'Id'; 'Id'
-sheetColumnPrice: 'Pris'; 'Price'; 'Pris'; 'Hinta'
-sheetColumnAmount: 'Antal'; 'Amount'; 'Antal'; 'Määrä'
-sheetColumnPaid: 'Betalt'; 'Paid'; 'Betalt'; 'Maksettu'
-sheetColumnDate: 'Datum'; 'Date'; 'Dato'; 'Päivämäärä'
-sheetColumnSwishNumber: 'Swishnummer'; 'Swish Number'; 'Swish-nummer'; 'Swish-numero'
-sheetColumnSum: 'Summa'; 'Sum'; 'Sum'; 'Summa'
+appNamePart1;KA;KA;KA;KA
+appNamePart2;TJING;TJING;TJING;TJING
+appInfo;by NewSeed;by NewSeed;by NewSeed;by NewSeed
+navigationSettings;Inställningar;Settings;Indstillinger;Asetukset
+navigationPayment;Kassa;Checkout;Kassen;Kassa
+aboutHeaderText;Välkommen till Katjing!;Welcome to Katjing!; Velkommen til Katjing!; Tervetuloa Katjingiin!
+aboutText;Appen som underlättar kioskförsäljning för idrottsföreningar.;The app that facilitates kiosk sales for sports clubs.; Appen, der letter kiosksalg for sportsklubber.; Sovellus, joka helpottaa kioskimyyntiä urheiluseuroille. 
+settingsHeader;Inställningar;Settings;Indstillinger;Asetukset
+settingsText1;I inställningar finns det möjlighet att lägga till varor, med namn och pris. Förslagsvis kan man lägga till en emoji som föreställer/symboliserar varan. Se exempel i bilden.;In settings, you can add items with name and price. You can add an emoji that represents/symbolizes the item. See example in the image.;I indstillingerne er der mulighed for at tilføje varer, med navn og pris. Du kan f.eks. tilføje en emoji, der repræsenterer/symboliserer varen. Se eksempel på billedet.;Asetuksissa voit lisätä tuotteita, joilla on nimi ja hinta. Voit esimerkiksi lisätä emojin, joka edustaa/symboloi tuotetta. Katso esimerkki kuvasta.
+settingsText2;Varorna läggs i en lista med namn och pris. Denna syns under fältet där man lägger till varor.  När varorna är tillagda har man möjlighet att byta plats på dessa. Det finns även möjlighet att radera enskild vara.;The items are added to a list with name and price. This is shown under the field where you add items. When the items are added, you can change the order of the items. You can also delete individual items.;Varerne tilføjes til en liste med navn og pris. Dette vises under feltet, hvor du tilføjer varer. Når varerne er tilføjet, kan du ændre rækkefølgen af varerne. Du kan også slette enkelte varer.;Tuotteet lisätään luetteloon, jossa on nimi ja hinta. Tämä näkyy kentän alla, johon lisäät tuotteita. Kun tuotteet on lisätty, voit muuttaa tuotteiden järjestystä. Voit myös poistaa yksittäisiä tuotteita.
+settingsText3;Man kan lägga till swishnummer, mottagare och meddelande i inställningar som visas i kassavyn där en QR-kod automatiskt kommer att skapas.;You can add Swish number, recipient and message in settings that will be shown in the checkout view where a QR code will automatically be created.;Du kan tilføje Swish-nummer, modtager og besked i indstillinger, der vises i kassevisningen, hvor en QR-kode automatisk oprettes.;Voit lisätä Swish-numeron, vastaanottajan ja viestin asetuksiin, jotka näkyvät kassanäkymässä, jossa QR-koodi luodaan automaattisesti.
+settingsText4;Det finns även en möjlighet att koppla ett Google Sheet för att där kunna spara information om försäljningen. Genom att registrera köpen på i kassan så kan man genom att trycka på "Synkronisera med Google Sheets" skapa ett ark med alla sparade köp.;There is also an option to connect a Google Sheet to save information about the sales. By registering the purchases in the checkout, you can create a sheet with all saved purchases by pressing "Sync with Google Sheets".;Der er også mulighed for at tilslutte et Google Sheet for at gemme oplysninger om salget. Ved at registrere købene i kassen kan du oprette et ark med alle gemte køb ved at trykke på "Synkroniser med Google Sheets".;On myös mahdollista kytkeä Google Sheet tallentaaksesi tietoja myynnistä. Rekisteröimällä ostokset kassalla voit luoda taulukon kaikista tallennetuista ostoksista painamalla "Synkronisera med Google Sheets".
+settingsText5;När alla inställningar är klara finns det möjlighet att låsa inställningar genom ett barnlås. Då krävs det ett lösenkod för att komma in på inställningsvyn. Om man gör en ändring och går tillbaka till inställningar kommer vyn återigen låsas. Vill stänga av barnlås trycker man på inaktivera barnlås.;When all settings are done, you can lock the settings with a child lock. A password is required to access the settings view. If you make a change and go back to settings, the view will be locked again. To turn off the child lock, press deactivate child lock.;Når alle indstillinger er færdige, kan du låse indstillingerne med et børnelås. Der kræves en adgangskode for at få adgang til indstillingsvisningen. Hvis du foretager en ændring og går tilbage til indstillinger, låses visningen igen. For at slukke for børnelåsen skal du trykke på deaktiver børnelås.;Kun kaikki asetukset on tehty, voit lukita asetukset lapsilukolla. Asetusnäkymään tarvitaan salasana. Jos teet muutoksen ja palaat asetuksiin, näkymä lukittuu uudelleen. Voit poistaa lapsilukon käytöstä painamalla poista lapsilukko.
+paymentHeader;Kassa;Checkout;Kassen;Kassa
+paymentText1;I kassan finns varukorgen med de sparade varorna. Man kan lägga varor i varukrogen genom att öka antal på högra sidan om varorna. Det finns möjlighet att lägga till ett valfritt belopp i varukorgen. Totalsumman av varorna syns i nedre delen av vyn. När kunden har betalt finns det två val. ”Nollställ” som nollar antal i varukorgen eller ”Registrera” vilken förutom att nolla antal i varukorgen även sparar köpet lokalt så att dessa senare kan laddas upp till Google Sheet.;In the checkout, there is a shopping cart with the saved items. You can add items to the shopping cart by increasing the quantity on the right side of the items. You can add an optional amount to the shopping cart. The total amount of the items is shown in the lower part of the view. When the customer has paid, there are two options. "Reset" which resets the quantity in the shopping cart or "Register" which, in addition to resetting the quantity in the shopping cart, also saves the purchase locally so that they can later be uploaded to Google Sheet.;I kassen er der en indkøbskurv med de gemte varer. Du kan tilføje varer til indkøbskurven ved at øge antallet på højre side af varerne. Du kan tilføje et valgfrit beløb til indkøbskurven. Den samlede mængde af varerne vises i den nederste del af visningen. Når kunden har betalt, er der to muligheder. "Nulstil", som nulstiller mængden i indkøbskurven eller "Registrer", som ud over at nulstille mængden i indkøbskurven også gemmer købet lokalt, så de senere kan uploades til Google Sheet.;Kassalla on ostoskori tallennetuilla tuotteilla. Voit lisätä tuotteita ostoskoriin lisäämällä määrän oikealla puolella olevien tuotteiden määrää. Voit lisätä valinnaisen määrän ostoskoriin. Tuotteiden kokonaismäärä näkyy näkymän alaosassa. Kun asiakas on maksanut, on kaksi vaihtoehtoa. "Nollaa", joka nollaa määrän ostoskorissa tai "Rekisteröi", joka nollaa määrän ostoskorissa ja tallentaa ostoksen paikallisesti, jotta ne voidaan myöhemmin ladata Google Sheetiin.
+paymentText2;I betalningsvyn syns swishuppgifter med Qr-kod, nummer och mottagare (om det är angivet). Här står även totalsumman av köpet. Denna vy går att vända upp och ner genom att trycka på pilarna i övre hörnan. Detta är praktiskt om köparen står på motsatta sida och man ser vyn från vars ett håll.;In the payment view, Swish information is shown with QR code, number and recipient (if specified). The total amount of the purchase is also shown here. This view can be turned upside down by pressing the arrows in the upper corner. This is useful if the buyer is on the opposite side and you see the view from both directions.;I betalingsvisningen vises Swish-oplysninger med QR-kode, nummer og modtager (hvis angivet). Den samlede mængde af købet vises også her. Denne visning kan vendes på hovedet ved at trykke på pilene i øverste hjørne. Dette er nyttigt, hvis køberen er på den modsatte side, og du ser visningen fra begge retninger.;Maksunäkymässä näkyy Swish-tiedot QR-koodilla, numerolla ja vastaanottajalla (jos määritetty). Ostoksen kokonaismäärä näkyy myös täällä. Tätä näkymää voidaan kääntää ylösalaisin painamalla nuolia yläkulmassa. Tämä on hyödyllistä, jos ostaja on vastakkaisella puolella ja näet näkymän molemmista suunnista.
+paymentText3;Man kan använda funktionen med eller utan Swish. Appen kan fungera som en förenklad räknemaskin. Lycka till med försäljningen!;You can use the function with or without Swish. The app can function as a simplified calculator. Good luck with the sales!;Du kan bruge funktionen med eller uden Swish. Appen kan fungere som en forenklet lommeregner. Held og lykke med salget!;Voit käyttää toimintoa Swishin kanssa tai ilman. Sovellus voi toimia yksinkertaistettuna laskimena. Onnea myyntiin!
+paymentText4;Läs mer om Katjing på vår hemsida som du når via knappen här bredvid.;Read more about Katjing on our website that you reach via the button next to it.;Læs mere om Katjing på vores hjemmeside, som du når via knappen ved siden af.;Lue lisää Katjingista verkkosivustollamme, johon pääset painamalla vieressä olevaa painiketta.
+appLink;https://katjing.newseed.se/;https://katjing.newseed.se/;https://katjing.newseed.se/;https://katjing.newseed.se/
+companyHeaderText;NewSeed;NewSeed;NewSeed;NewSeed
+companyHeaderTextPart2;- förverkligar idéer.;- realizes ideas.;- realiserer ideer.;- toteuttaa ideoita.
+companyText1;NewSeed förverkligar idéer. Med det menar vi att vilken svår idé du än har, eller vilket IT-problem du än sitter fast med, så vill vi göra allt vi kan för att lösa det. Vi har över 20 års erfarenhet av webb-, app-, och systemutveckling och drivs av att lösa problem andra tror är omöjliga - saker är bara omöjliga så länge ingen har lyckats göra dem!;NewSeed realizes ideas. By that we mean that whatever difficult idea you have, or whatever IT problem you are stuck with, we want to do everything we can to solve it. We have over 20 years of experience in web, app, and system development and are driven by solving problems others think are impossible - things are only impossible as long as no one has managed to do them!;NewSeed realiserer ideer. Med det mener vi, at uanset hvilken vanskelig idé du har, eller hvilket IT-problem du sidder fast i, vil vi gøre alt, hvad vi kan for at løse det. Vi har over 20 års erfaring med web-, app- og systemudvikling og drives af at løse problemer, som andre tror er umulige - ting er kun umulige, så længe ingen har formået at gøre dem!;NewSeed toteuttaa ideoita. Tarkoitamme, että riippumatta siitä, kuinka vaikea idea sinulla on, tai millaisessa IT-ongelmassa olet jumissa, haluamme tehdä kaikkemme sen ratkaisemiseksi. Meillä on yli 20 vuoden kokemus verkkosivujen, sovellusten ja järjestelmien kehittämisestä ja meitä ajaa ratkaisemaan ongelmia, joita muut pitävät mahdottomina - asiat ovat mahdottomia vain niin kauan kuin kukaan ei ole onnistunut tekemään niitä!
+companyText2;NewSeed ska vara en partner att lita på inom IT-utveckling. Vi hjälper till att förenkla och förbättra. Vårt mål är att IT-systemen ska upplevas som enkla och skapa mervärde för verksamheten.;NewSeed should be a partner to trust in IT development. We help to simplify and improve. Our goal is that IT systems should be perceived as simple and create added value for the business.;NewSeed skal være en partner at stole på inden for IT-udvikling. Vi hjælper med at forenkle og forbedre. Vores mål er, at IT-systemerne skal opfattes som enkle og skabe merværdi for virksomheden.;NewSeedin tulee olla luotettava kumppani IT-kehityksessä. Autamme yksinkertaistamaan ja parantamaan. Tavoitteenamme on, että IT-järjestelmät koetaan yksinkertaisina ja luovat lisäarvoa yritykselle.
+companyLink;https://newseed.se/;https://newseed.se/;https://newseed.se;https://newseed.se/
+closeHomebtn;Stäng;Close;Luk;Sulje
+settingText;Inställningar;Settings;Indstillinger;Asetukset
+addItemTextHeader;Lägg till vara i säljvyn;Add item to sales view;Tilføj vare til salgsvisning;Lisää tuote myyntinäkymään  
+addItemText1;Namn;Name;Navn;Nimi
+addItemTextPlaceholder1;choklad;chocolate;chokolade;suklaa
+addItemText2;Pris;Price;Pris;Hinta
+addItemTextPlaceholder2;15;15;15;15
+addItemButtonText;Lägg till;Add;Tilføj;Lisää
+addSwishTextHeader;Swish-information;Swish information;Swish-information;Swish-tiedot
+addSwishText1;Swishnummer;Swish number;Swish-nummer;Swish-numero
+addSwishTextPlaceholder1;Endast siffror;Only numbers;Kun tal;Vain numerot
+addSwishTextMessage;Meddelande;Message;Besked;Viesti
+addSwishTextMessagePlaceholder;Meddelande till köparen, max 25 tecken;Message to the buyer, max 25 characters;Besked til køberen, maks. 25 tegn;Viesti ostajalle, enintään 25 merkkiä
+swishNameText;Mottagare;Recipient;Modtager;Vastaanottaja
+addSwishButtonText;Spara Swish-information;Save Swish information;Gem Swish-information;Tallenna Swish-tiedot
+itemList;Varor;Items;Varer;Tuotteet
+deliteOneItemBtn;Radera varan;Delete item;Slet varen;Poista tuote
+deliteAllItemsBtn;Radera alla varor;Delete all items;Slet alle varer;Poista kaikki tuotteet
+settingHeaderGoogleInfo;Sälj-rapporter i Google Sheets;Sales reports in Google Sheets;Salgsrapporter i Google Sheets;Myyntiraportit Google Sheetsissä
+settingGoogleInfoText;Genom att logga in i ditt Google-konto kan du ladda upp sälj-rapporter till Google Sheets.;By logging in to your Google account, you can upload sales reports to Google Sheets.;Ved at logge ind på din Google-konto kan du uploade salgsrapporter til Google Sheets.;Kirjautumalla Google-tilillesi voit ladata myyntiraportteja Google Sheetsiin.
+childLockBtn;Aktivera Barnlås;Activate Child Lock;Aktiver Børnelås;Aktivoi lapsilukko
+googleBtnText;Visa senaste;Show latest;Vis seneste;Näytä viimeisin
+googleSignoutBtn;Logga ut;Sign out;Log ud;Kirjaudu ulos
+googleSignInBtn;Logga in;Sign in;Log ind;Kirjaudu sisään
+googleUploadBtn;Ladda upp;Upload;Upload;Lataa
+settingsGoogleSheetLastSync;Senast uppladdad:;Last uploaded:;Senest uploadet:;Viimeksi ladattu:
+settingGoogleDataDeleteHeader;Logga ut från Google Sheets?;Sign out from Google Sheets?;Log ud fra Google Sheets?;Kirjaudu ulos Google Sheetsistä?
+settingGoogleDataDeleteInfo;Genom att gå vidare kommer all användardata till google drive att nollställas i appen. Dina Google Sheets hittar du fortfarande i Google Drive på webben. Dessa måste du radera manuellt där.;By proceeding, all user data to google drive will be reset in the app. You will still find your Google Sheets in Google Drive on the web. You must delete these manually there.;Ved at fortsætte nulstilles alle brugerdata til Google Drive i appen. Du finder stadig dine Google Sheets i Google Drive på nettet. Du skal slette disse manuelt der.;Jatkamalla kaikki käyttäjätiedot nollataan Google Driveen sovelluksessa. Löydät silti Google Sheetsisi Google Drivesta verkossa. Sinun on poistettava ne manuaalisesti siellä.
+settingGoogleDataDeleteCancelBtn;Avbryt;Cancel;Annuller;Peruuta
+settingGoogleDataDeleteConfirmBtn;Logga ut;Sign out;Log ud;Kirjaudu ulos
+settingGoogleDataDeleteToast;Google Data Nollställd;Google Data Reset;Google Data Nulstillet;Google Data Nollattu
+googleSheetRefreshTokenError;Fel uppstod vid uppladdning till Google. Prova att logga ut och in igen.;Error occurred when uploading to Google. Try logging out and in again.;Der opstod en fejl under upload til Google. Prøv at logge ud og ind igen.;Virhe Googleen lataamisessa. Yritä kirjautua ulos ja takaisin sisään.
+settingHeaderLockInfo;Lås inställningar genom att aktivera barnlås;Lock settings by activating child lock;Lås indstillinger ved at aktivere børnelås;Lukitse asetukset aktivoimalla lapsilukko
+settingLockInfoText;Genom att aktivera barnlåset låses inställningar och kan endast öppnas med rätt lösenkod.;By activating the child lock, settings are locked and can only be opened with the correct password.;Ved at aktivere børnelåsen låses indstillingerne og kan kun åbnes med den korrekte adgangskode.;Aktivoimalla lapsilukon asetukset lukitaan ja ne voidaan avata vain oikealla salasanalla.
+settingDeliteAllItemsHeader;Vill du verkligen radera alla varor?;Do you really want to delete all items?;Vil du virkelig slette alle varer?;
+settingDeliteAllItemText;Om du går vidare kommer alla varor i listan att raderas.;If you proceed, all items in the list will be deleted.;Hvis du fortsætter, slettes alle varer på listen.;Jos jatkat, kaikki luettelossa olevat tuotteet poistetaan.
+settingDeliteAllItemBtnBack;Avbryt;Cancel;Annuller;Peruuta
+settingDeliteAllItemBtnDelete;Radera;Delete;Slet;Poista
+childLockHeader;Aktivera barnlås;Activate child lock;Aktiver børnelås;Aktivoi lapsilukko
+childLockInstruction;Aktivera barnlås och lås inställningar genom att skriva in din valda sex-siffriga kod i fälten nedan.; Activate child lock and lock settings by entering your chosen six-digit code in the fields below.;Aktiver børnelås og lås indstillinger ved at indtaste din valgte seks-cifrede kode i felterne nedenfor.;Aktivoi lapsilukko ja lukitse asetukset kirjoittamalla valitsemasi kuusinumeroinen koodi alla oleviin kenttiin.
+childLockText1;Ange lösenkod:;Lösenkod:;Indtast adgangskode:;Syötä salasana:
+childLockText2;Upprepa lösenkod:;Repeat password:;Gentag adgangskode:;Toista salasana:
+childLockNote;OBS När du väljer att aktivera barnlås är det viktigt att du/ ni kommer ihåg denna. Det är endast genom denna kod man kan öppna upp vyn för inställningarna.;NOTE When you choose to activate the child lock, it is important that you remember this. It is only through this code that you can open the settings view.;BEMÆRK Når du vælger at aktivere børnelås, er det vigtigt, at du husker dette. Det er kun gennem denne kode, at du kan åbne indstillingsvisningen.;HUOM Kun valitset lapsilukon aktivoimisen, on tärkeää, että muistat tämän. Vain tämän koodin avulla voit avata asetusnäkymän.
+childLockCancelBtn;Avbryt;Cancel;Annuller;Peruuta
+childLockConfirmBtn;Aktivera barnlås;Activate child lock;Aktiver børnelås;Aktivoi lapsilukko
+activeChildLockHeader;Lås upp barnlås;Unlock child lock;Lås op børnelås;Avaa lapsilukko
+activeChildLockInstruction;Fyll i din 6-siffriga kod för att öppna inställningar. Du har fem försök att öppna låset innan inloggningen till inställningar låses.;Enter your 6-digit code to open settings. You have five attempts to open the lock before the login to settings is locked.;Indtast din 6-cifrede kode for at åbne indstillinger. Du har fem forsøg på at åbne låsen, før login til indstillinger er låst.;Syötä 6-numeroinen koodi avataksesi asetukset. Sinulla on viisi yritystä avata lukko ennen kuin kirjautuminen asetuksiin lukitaan.
+activeChildLockText1;Lösenkod:;Password:;Adgangskode:;Salasana:
+activeChildLockForgotPass;Glömt ditt lösenkod?;Forgot your password?;Glemt din adgangskode?;Unohditko salasanasi?
+activeChildLockNote;Om du glömt ditt lösenkod kan du låsa upp inställningarna genom denna knapp. MEN all sparad data i inställningar kommer att nollställas och behövas fyllas i på nytt.;If you have forgotten your password, you can unlock the settings through this button. BUT all saved data in settings will be reset and need to be filled in again.;Hvis du har glemt din adgangskode, kan du låse indstillingerne op gennem denne kn
+activeChildLockUnlockBtn;Lås upp barnlås;Unlock child lock;Lås op børnelås;Avaa lapsilukko
+activeChildLockDeactivateBtn;Inaktivera barnlås;Deactivate child lock;Deaktiver børnelås;Poista lapsilukko
+activeChildLockResetBtn;Återställ inställningar;Reset settings;Nulstil indstillinger;Palauta asetukset
+activeChildLockChangePassHeader;Byt lösenkod;Change password;Skift adgangskode;Vaihda salasana
+activeChildLockChangePassInfo;Byt lösenkod till barnlås genom att skriva in din valda sex-siffriga kod i fälten nedan.;Change password to child lock by entering your chosen six-digit code in the fields below.;Skift adgangskode til børnelås ved at indtaste din valgte seks-cifrede kode i felterne nedenfor.;Vaihda salasana lapsilukkoon kirjoittamalla valitsemasi kuusinumeroinen koodi alla oleviin kenttiin.
+activeChildLockChangePassConfirmBtn;Byt lösenkod;Change password;Skift adgangskode;Vaihda salasana
+activeChildLockWarning;Barnlås är aktivt;Child lock is active;Børnelås er aktiv;Lapsilukko on aktiivinen
+childLockModalHeader;Är du säker på att du vill återställa inställningar?;Are you sure you want to reset settings?;Er du sikker på, at du vil nulstille indstillinger?;Oletko varma, että haluat palauttaa asetukset?
+childLockModalInfo;All sparad data i inställningar kommer att nollställas och behövas fyllas i på nytt.;All saved data in settings will be reset and need to be filled in again.;Alle gemte data i indstillingerne nulstilles, og de skal udfyldes igen.;Kaikki tallennetut tiedot asetuksissa nollataan ja ne on täytettävä uudelleen.
+paymentHeaderText;Kassa;Checkout;Kassen;Kassa
+checkoutHeaderText;Varulista;Shopping list;Indkøbsliste;Ostoslista
+checkoutAmountCost;kr;kr;kr;kr
+checkoutAmountText;st;pcs;stk;kpl
+oneCostNameText;Extra vara;Extra item;Ekstra vare;Lisätuote
+oneCostNamePlaceholder;Loppisvaror;Flea market items;Loppemarkedsvarer;Kirpputori-tuotteet
+oneCostPriceText;Pris;Price;Pris;Hinta
+oneCostPricePlaceholder;100;100;100;100
+oneCostButtonText;Lägg till;Add;Tilføj;Lisää
+checkoutTotalSumText;Totalsumma:;Total amount:;Totalbeløb:;Kokonaissumma:
+checkoutTotalSumValue;kr;kr;kr;kr
+checkoutSaveSuccess;Köpet är registrerat;The purchase is registered;Købet er registreret;Ostos on rekisteröity
+checkoutSaveFailed;Köpet gick inte att registrera;The purchase could not be registered;Købet kunne ikke registreres;Ostosta ei voitu rekisteröidä
+swishViewHeaderText;Betalningsinformation;Payment information;Betalingsinformation;Maksutiedot
+swishSumText;Summa att betala:;Amount to pay:;Beløb at betale:;Maksettava summa:
+swishMsgText;Meddelande:;Message:;Besked:;Viesti:
+swishInfoTextAboutSwish;Katjing har inget samarbete med Swish men vi älskar deras tjänst!;Katjing has no collaboration with Swish but we love their service!;Katjing har intet samarbejde med Swish, men vi elsker deres tjeneste!;Katjing ei tee yhteistyötä Swishin kanssa, mutta rakastamme heidän palveluaan!
+swishViewNewCustumerText;Nollställ;Reset;Nulstil;Nollaa
+swishViewRegBuyText;Registrera;Register;Registrer;Rekisteröi
+oneItemNoName;Eget belopp;Own amount;Egen pris;Oma summa
+savedItem;Varan är sparad;The item is saved;Varen er gemt;Tuote tallennettu
+savedSwish;Swishuppgifterna är sparade;The Swish information is saved;Swish-oplysningerne er gemt;Swish-tiedot on tallennettu
+saveOneItem;Engångsbeloppet är sparat;The one-time amount is saved;Engangsbetalingen er gemt;Kertamaksu on tallennettu
+errorSaved;Ej sparad. Fyll i båda fälten;Not saved. Fill in both fields;Ikke gemt. Udfyld begge felter;Ei tallennettu. Täytä molemmat kentät
+inputMessagePrice;Fyll i pris. Endast siffor utan mellanslag eller tecken.;Enter the price. Numbers only without spaces or characters.;Indtast pris. Kun tal uden mellemrum eller tegn.;Syötä hinta. Vain numerot ilman välilyöntejä tai merkkejä.
+inputMessageName;Fyll i varans namn. Minst två tecken.;Enter the item name. At least two characters.;Indtast varenavn. Mindst to tegn.;Syötä tuotteen nimi. Vähintään kaksi merkkiä.
+inputMessageSwishNumber;Fyll i swishnummer. Endast siffor.;Enter Swish number. Numbers only.;Indtast Swish-nummer. Kun tal.;Syötä Swish-numero. Vain numerot.
+googleSheetToastSuccess;Säljrapport uppladdad till Google Sheets!;Sales report uploaded to Google Sheets!;Salgsrapport uploadet til Google Sheets!;Myyntiraportti ladattu Google Sheetsiin!
+googleSheetAddError;Det gick inte att spara till Google Sheets!;Unable to save to Google Sheets!;Kunne ikke gemme til Google Sheets!;Ei voitu tallentaa Google Sheetsiin!
+googleSheetToastEmptyStorage;Inga köp registrerade som går att ladda upp!;No purchases registered to upload!;Ingen køb registreret til upload!;Ei rekisteröityjä ostoksia ladattavaksi!
+googleSheetToastError;Går ej att ladda upp;Unable to upload;Kan ikke uploades;Ei voida ladata
+googleNotUploaded;Aldrig;Never;Aldrig;Koskaan
+googleSheetOpenError;Det finns ännu ingen uppladdad rapport.;There is no uploaded report yet.;Der er endnu ingen uploadet rapport.;Ei ole vielä ladattu raporttia.
+childlockChangeBtnText;Byt lösenkod till barnlås;Change password to child lock;Skift adgangskode til børnelås;Vaihda salasana lapsilukkoon
+googleSheetNotLoggedIn;Logga först in för att använda rapporter i Google Sheets.;Log in first to use reports in Google Sheets.;Log ind først for at bruge rapporter i Google Sheets.;Kirjaudu ensin sisään käyttääksesi raportteja Google Sheetsissä.
+sheetColumnId;Id;Id;Id;Id
+sheetColumnPrice;Pris;Price;Pris;Hinta
+sheetColumnAmount;Antal;Amount;Antal;Määrä
+sheetColumnPaid;Betalt;Paid;Betalt;Maksettu
+sheetColumnDate;Datum;Date;Dato;Päivämäärä
+sheetColumnSwishNumber;Swishnummer;Swish Number;Swish-nummer;Swish-numero
+sheetColumnSum;Summa;Sum;Sum;Summa
+ChangeLanguageHeader;Byt språk;Change language;Skift sprog;Vaihda kieli
+PaymentAlternativeText;Välj betalningsmetod;Choose payment method;Vælg betalingsmetode;Valitse maksutapa
+addPaymentInformationTextHeader;Betalningsinformation;Payment information;Betalingsinformation;Maksutiedot
+swishNameTextPlaceholder;Mottagarens namn;Recipient's name;Modtagerens navn;Vastaanottajan nimi

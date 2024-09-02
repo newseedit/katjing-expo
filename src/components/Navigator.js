@@ -61,7 +61,7 @@ function SwitchNavigator() {
       tabBarPosition="bottom"
     >
       <Switch.Screen name={t('navigationSettings')} component={StackNavigatorSettings} />
-      <Switch.Screen name={t('navigationPayment')} component={StackNavigatorSettings} />
+      <Switch.Screen name={t('navigationPayment')} component={StackNavigatorPayment} />
     </Switch.Navigator>
   );
 }
