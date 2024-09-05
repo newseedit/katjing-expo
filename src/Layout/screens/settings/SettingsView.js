@@ -1,12 +1,10 @@
-<<<<<<< Updated upstream
+
 import { View, Text, TouchableOpacity, TextInput, SafeAreaView, Linking } from "react-native";
 import { useState, useCallback } from "react";
 import { onPressAddSwish } from "../../../services/handleSwish";
-=======
 import { StyleSheet, View, Text, TouchableOpacity, TextInput, SafeAreaView, Linking, useWindowDimensions, TouchableHighlight, Image, Menu, MenuItem,Button} from "react-native";
 import React, { useState, useCallback, useEffect } from "react";
 import { onPressAddPayment } from "../../../services/handleSwish";
->>>>>>> Stashed changes
 import { useTranslation } from "react-i18next";
 import { filterEmojis } from "../../../services/filterEmojis";
 import { GoogleSignInComponent } from "./GoogleSettingsView";
@@ -15,30 +13,21 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ToastKatjing } from "../../../services/Toast";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { styles } from "./swishGoogleViewStyle";
-<<<<<<< Updated upstream
-
-export function SettingsView(props) {
-  const { t } = useTranslation();
-=======
 import CustomRadioButton from '../../../components/CustomRadioButton';
 import "../../../services/i18n";
-
-
-
 
 export function SettingsView(props) {
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65; 
   const { t, i18n} = useTranslation();
   const [selectedOption, setSelectedOption] = useState("1");
->>>>>>> Stashed changes
   const [swishNumber, setSwishNumber] = useState("");
   const [swishName, setSwishName] = useState("");
   const [message, setMessage] = useState("");
   const [InputErrorSwishnumber, setInputErrorSwishnumber] = useState();
   const navigation = useNavigation();
-<<<<<<< Updated upstream
-=======
+
+
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
   };
@@ -48,7 +37,6 @@ export function SettingsView(props) {
     { id: 'MoPDk', label: 'Mobile Pay - Dk' },
     { id: 'MoPFi', label: 'Mobile Pay - Fi' },
   ];
->>>>>>> Stashed changes
 
   useFocusEffect(
     useCallback(() => {
@@ -225,8 +213,6 @@ export function SettingsView(props) {
             </TouchableOpacity>
           </View>
         </View>
-<<<<<<< Updated upstream
-=======
         {/* Language settings */}
         <Text style={styles({ checkDimension: checkDimension }).header}>{t("ChangeLanguageHeader")}</Text>
         <View style = {{flexDirection: "row"}}>
@@ -279,9 +265,11 @@ export function SettingsView(props) {
         </TouchableOpacity>
 
         </View>
->>>>>>> Stashed changes
+
       </SafeAreaView>
     </View>
   );
 }
+
+
 
