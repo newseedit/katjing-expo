@@ -13,6 +13,7 @@
     },
     "ios": {
       "supportsTablet": true,
+<<<<<<< Updated upstream
       "bundleIdentifier": "se.newseed.katjing"
     },
     "android": {
@@ -25,12 +26,61 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+=======
+      "bundleIdentifier": "katjing.newseed.se",
+      "requireFullScreen": true,
+      "buildNumber": "14",
+      "entitlements": {
+        "aps-environment": "development"
+      },
+      "infoPlist": {
+        "UISupportedInterfaceOrientations": [
+          "UIInterfaceOrientationPortrait",
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
+        ],
+        "UIDeviceFamily": [
+          2
+        ],
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleDevelopmentRegion": "sv"
+      },
+      "locales": {
+        "en": "./locales/en.json",
+        "sv": "./locales/sv.json",
+        "fi": "./locales/fi.json",
+        "dk": "./locales/dk.json"
+      },
+      "android": {
+        "adaptiveIcon": {
+          "foregroundImage": "./assets/adaptive-icon.png",
+          "backgroundColor": "#ffffff"
+        },
+        "package": "se.newseed.katjing",
+        "versionCode": 6
+      },
+      "web": {
+        "favicon": "./assets/favicon.png"
+      },
+      "owner": "newseedorganization"
+>>>>>>> Stashed changes
     },
     "extra": {
       "eas": {
         "projectId": "751e6d41-ae3c-4eb3-b957-496ae71df9ec"
       }
     },
+<<<<<<< Updated upstream
     "owner": "newseedorganization"
+=======
+    "owner": "newseedorganization",
+    "plugins": [
+      "expo-localization"
+    ],
+    "android": {
+      "package": "se.newseed.katjing",
+      "versionCode": 6
+    }
+>>>>>>> Stashed changes
   }
 }

@@ -15,8 +15,13 @@ const Switch = createMaterialTopTabNavigator();
 function StackNavigatorSettings() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
+<<<<<<< Updated upstream
       <Stack.Screen name="Settings" component={Settings}></Stack.Screen>
       <Stack.Screen name="Home" component={Home}></Stack.Screen>
+=======
+      <Stack.Screen name="SettingsMain" component={Settings} options={{ tabBarLabel: 'Settings!' }} />
+      <Stack.Screen name="HomeFromSettings" component={Home} options={{ tabBarLabel: 'Home!' }} />
+>>>>>>> Stashed changes
     </Stack.Navigator>
   );
 }
@@ -34,13 +39,12 @@ function SwitchNavigator() {
   const { t } = useTranslation();
   return (
     <Switch.Navigator
-      //tabBar={props => <BottomTabBar {...props} state={{...props.state, routes: props.state.routes.slice(1,3)}}></BottomTabBar>}
       screenOptions={({ route, navigation }) => ({
         headerShown: false,
         tabBarIcon: ({ focused, color, size }) => {
-          if (route.name === t('navigationSettings')) {
+          if (route.name === ('navigationSettings')) {
             return <AntDesign name="setting" size={24} color={color} />;
-          } else if (route.name === t('navigationPayment')) {
+          } else if (route.name === ('navigationPayment')) {
             return <AntDesign name="shoppingcart" size={24} color={color} />;
           }
         },
@@ -59,8 +63,8 @@ function SwitchNavigator() {
       })}
       tabBarPosition="bottom"
     >
-      <Switch.Screen name={t('navigationSettings')} component={StackNavigatorSettings} />
-      <Switch.Screen name={t('navigationPayment')} component={StackNavigatorPayment} />
+      <Switch.Screen name="navigationSettings" component={StackNavigatorSettings} options={{ tabBarLabel: t('navigationSettings') }} />
+      <Switch.Screen name={('navigationPayment')} component={StackNavigatorPayment} options={{ tabBarLabel: t('navigationPayment') }}/>
     </Switch.Navigator>
   );
 }
