@@ -31,6 +31,7 @@ import { styles } from "./checkoutViewStyle";
 // sdk.dir = /Users/subhojit.saha/Library/Android/sdk
 
 export default function CheckoutView(props) {
+  const { viewSwish } = props;
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65;
 
@@ -44,6 +45,7 @@ export default function CheckoutView(props) {
   const minusNotes = [c5, b4, a4, g4, f4, e4, d4, c4];
   const [InputErrorName, setInputErrorName] = useState();
   const [InputErrorPrice, setInputErrorPrice] = useState();
+  const [showSwish, setShowSwish] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -362,14 +364,27 @@ export default function CheckoutView(props) {
                     registration();
                   }}
                 >
+                {showSwish ? (
                   <Text
-                    style={
-                      styles({ checkDimension: checkDimension })
-                        .newCustumerBtnViewText
-                    }
+                    style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
+                    onPress={() => {
+                      resetCart();
+                      setShowSwish(false);
+                    }}
                   >
                     {t("swishViewRegBuyText")}
                   </Text>
+                ) : (
+                  <Text
+                    style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
+                    onPress={() => {
+                      setShowSwish(true);
+                      viewSwish();
+                    }}
+                  >
+                    {t("showQRcodetext")}
+                  </Text>
+                )}
                 </TouchableOpacity>
               </View>
             </SafeAreaView>

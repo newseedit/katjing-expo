@@ -20,12 +20,7 @@ export function Payment(props) {
     useCallback(() => {
       //SwishQrCode (number, amount, message)
 
-      async function viewSwish() {
-        const SwishSettings = await showSwishSettings();
-        if (SwishSettings.length != 0) {
-          setSwishSetting(SwishSettings);
-        }
-      }
+
       async function viewItems() {
         const Items = await showItems();
         setCart(
@@ -35,10 +30,20 @@ export function Payment(props) {
         );
       }
       viewItems();
-      viewSwish();
       setTotalSum(0);
     }, [])
   );
+
+  // Called from Checkoutview
+  async function viewSwish() {
+    const SwishSettings = await showSwishSettings();
+    setSwishSetting(SwishSettings);
+    console.log(SwishSettings);
+
+    /*if (SwishSettings.length != 0) {
+    }*/
+    console.log('viewSwish function triggered');
+  }
 
   function onPressRemoveOneItemToAmount(id) {
     const newRemovedCart = cart.map((Item) => {
@@ -112,6 +117,7 @@ export function Payment(props) {
           setCart={setCart}
           swishSetting={swishSetting}
           calculationTotalSum={calculationTotalSum}
+          viewSwish={viewSwish}
         />
         <PaymentView
           swishSetting={swishSetting}
