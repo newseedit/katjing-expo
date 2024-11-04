@@ -1,6 +1,7 @@
 import QRCode from 'react-native-qrcode-svg';
 
-const swishLogo = require('../assets/SwishLogoPrimaryPNG.png');
+const swishLogo = require('../../assets/SwishLogo.png');
+console.log(swishLogo);
 
 // Generate QR code for Swish
 export const SwishQrCode = (props) => {

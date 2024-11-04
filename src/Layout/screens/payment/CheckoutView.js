@@ -318,7 +318,7 @@ export default function CheckoutView(props) {
               </View>
             </SafeAreaView>
           </View>
-        </View>
+        
 
         <View>
           <View>
@@ -374,6 +374,7 @@ export default function CheckoutView(props) {
               </View>
             </SafeAreaView>
           </View>
+        </View>
         </View>
       </KeyboardAvoidingView>
     </View>

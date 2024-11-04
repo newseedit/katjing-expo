@@ -75,7 +75,7 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       marginTop: 10,
       marginBottom: 10,
       fontFamily: "Avenir",
-      width:100,
+      width:"auto",
     },
     amountText: {
       fontSize: checkDimension? 20 : 15,
