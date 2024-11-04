@@ -25,14 +25,14 @@ export function AppInfoView() {
             <Text style={styles.text}>{t("settingsText1")}</Text>
             <Text style={styles.text}>{t("settingsText2")}</Text>
             <Text style={styles.text}>{t("settingsText3")}</Text>
-            <Text style={styles.text}>{t("settingsText4")}</Text>
+            <Text style={styles.text}>{t("settingsText5")}</Text>
           </View>
           <Image
             source={require("../../../assets/settingView.jpg")}
             style={styles.imageStyleSettings}
           />
         </View>
-        <Text style={styles.text}>{t("settingsText5")}</Text>
+        
       </View>
       <Text style={styles.header}>{t("paymentHeader")}</Text>
       <View

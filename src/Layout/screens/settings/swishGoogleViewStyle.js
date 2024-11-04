@@ -56,13 +56,14 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       color: "#457F24",
     },
     addSwishBtn: {
-      width:225,
+      width:"auto",
       borderColor: "darkgrey",
       borderWidth: 1,
       borderRadius: 10,
       padding:8,
       alignSelf: "flex-end",
       marginTop: 15,
+      marginBottom: 20,
     },
     addSwishBtnText: {
       justifyContent:'center',
@@ -158,6 +159,7 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       borderColor: "darkgrey",
       borderWidth: 1,
       borderRadius: 10, 
+      marginBottom: 20,
     },
     lockBtn: {
       borderColor: "darkgrey",
@@ -187,6 +189,7 @@ export const styles = ({checkDimension}) => StyleSheet.create({
     },
     container: {
       padding: 20,
+      paddingBottom: 0,
       paddingLeft: 0,
       paddingTop: 5,
       display: "flex",

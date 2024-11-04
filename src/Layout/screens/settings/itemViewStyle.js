@@ -126,7 +126,7 @@ export const styles = ({checkDimension}) => StyleSheet.create({
         color: "red"
     },
     addBtnStyle: {
-      width: 90,
+      width: "auto",
       height: 40,
       borderColor: "darkgrey",
       borderWidth: 1,
@@ -139,6 +139,7 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       fontSize: checkDimension? 18 : 15,
       fontWeight: "bold",
       paddingLeft: 10,
+      paddingRight: 10,
       paddingTop: 8,
       fontFamily: "Avenir"
     },
