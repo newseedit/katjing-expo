@@ -26,6 +26,7 @@ export function AppInfoView() {
             <Text style={styles.text}>{t("settingsText2")}</Text>
             <Text style={styles.text}>{t("settingsText3")}</Text>
             <Text style={styles.text}>{t("settingsText5")}</Text>
+            <Text style={styles.text}>{t("settingsText6")}</Text>
           </View>
           <Image
             source={require("../../../assets/settingView.jpg")}
