@@ -42,7 +42,7 @@ export const GoogleSignInComponent = (props) => {
     redirectUri = "se.newseed.katjing:/oauthredirect";
   }
   const [request, response, promptAsync] = Google.useAuthRequest({
-    // webClientId: webClientId,
+    webClientId: webClientId,
     iosClientId: iosClientId,
     androidClientId: androidClientId,
     scopes: ["https://www.googleapis.com/auth/drive.file"],
