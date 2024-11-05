@@ -15,14 +15,9 @@ const Switch = createMaterialTopTabNavigator();
 function StackNavigatorSettings() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-<<<<<<< HEAD
-      <Stack.Screen name="SettingsMain" component={Settings} options={{ tabBarLabel: 'Settings!' }} />
-      <Stack.Screen name="HomeFromSettings" component={Home} options={{ tabBarLabel: 'Home!' }} />
-=======
-      <Stack.Screen name="Settings" component={Settings} options={{tabBarLabel : 'Settings!'}}></Stack.Screen>
-      <Stack.Screen name="Home" component={Home} options={{tabBarLabel : 'Home!'}}></Stack.Screen>
->>>>>>> feature/working
-    </Stack.Navigator>
+    <Stack.Screen name="Settings" component={Settings} options={{tabBarLabel : 'Settings!'}}></Stack.Screen>
+    <Stack.Screen name="Home" component={Home} options={{tabBarLabel : 'Home!'}}></Stack.Screen>
+  </Stack.Navigator>
   );
 }
 

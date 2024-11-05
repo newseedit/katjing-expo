@@ -1,4 +1,4 @@
-import 'intl-pluralrules';
+//import 'intl-pluralrules';
 import { registerRootComponent } from 'expo';
 
 import Navigator from "./src/components/Navigator";
