@@ -6,15 +6,19 @@ import {
   StyleSheet,
   TouchableOpacity,
   Dimensions,
+  useWindowDimensions
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { SwishQrCode } from "../../../services/qrCode";
+import { SwishQrCode, DkQrCode, FiQrCode } from "../../../services/qrCode";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as WebBrowser from "expo-web-browser";
 
 WebBrowser.maybeCompleteAuthSession();
 
-export function SwishView(props) {
+export function PaymentView(props) {
+  const { height, width } = useWindowDimensions();
+  const checkDimension = height / width > 0.65;
+  
   const { t } = useTranslation();
   const totalSum = props.totalSum;
   const cart = props.cart;
@@ -24,6 +28,7 @@ export function SwishView(props) {
   const amount = totalSum;
   const message = swishSetting.message;
   const showSwishName = swishSetting.swishName;
+  const Payment = swishSetting.selectedOption;
 
   const styleSheet = (props) =>
     StyleSheet.create({ transform: [{ rotate: props.rotate }] });
@@ -38,55 +43,68 @@ export function SwishView(props) {
   }
 
   return (
-    <View style={styles.swishContainer}>
+    <View style={
+      styles({ checkDimension: checkDimension })
+        .swishContainer
+      }>
       <TouchableOpacity
-        style={styles.rotateBtnIconView}
+        style={styles({ checkDimension: checkDimension }).rotateBtnIconView}
         onPress={() => {
           rotateSwishView();
         }}
       >
         <MaterialCommunityIcons
-          style={styles.rotateBtnIcon}
+          style={styles({ checkDimension: checkDimension }).rotateBtnIcon}
           name="rotate-3d-variant"
         />
       </TouchableOpacity>
       <View style={styleSheet({ rotate: rotateSwish })}>     
-        <View style={styles.rotateView}>
+        <View style={styles({ checkDimension: checkDimension }).rotateView}>
           {
             swishSetting.swishNumber ?
-            <View style={styles.swishView}>
-              <View style={styles.qrArea}>
-              <View style={styles.qrImage}>
-                <SwishQrCode number={number} amount={amount} message={message} />
+            <View style={styles({ checkDimension: checkDimension }).swishView}>
+              <View style={styles({ checkDimension: checkDimension }).qrArea}>
+              <View style={styles({ checkDimension: checkDimension }).qrImage}>
+                {Payment === "Swish" ? <SwishQrCode number={number} amount={amount} message={message} /> : null}
+                {Payment === "MoPDk" ? <DkQrCode number={number} amount={amount} message={message} /> : null}
+                {Payment === "MoPFi" ? <FiQrCode number={number} amount={amount} message={message} /> : null}
               </View>
             </View>
-            <Text style={styles.swishNumber}>
+            <Text style={styles({ checkDimension: checkDimension }).swishNumber}>
               {swishSetting.swishNumber}
             </Text>
-            <Text style={styles.InfoSwishText}>{showSwishName}</Text>
+            <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>{showSwishName}</Text>
             </View>
             :
             null
           }
-          <Text style={styles.totalSumText}>{t("swishSumText")}</Text>
-          <Text style={styles.totalSum}>
+          <Text style={styles({ checkDimension: checkDimension }).totalSumText}>{t("swishSumText")}</Text>
+          <Text style={styles({ checkDimension: checkDimension }).totalSum}>
             {totalSum} {t("checkoutTotalSumValue")}
           </Text>
           {
             swishSetting.message ?
           <View>
-            <Text style={styles.swishMessageText}>
+            <Text style={styles({ checkDimension: checkDimension }).swishMessageText}>
               {t("swishMsgText")}
             </Text>
-            <Text style={styles.SwishText}> {swishSetting.message} </Text>
+            <Text style={styles({ checkDimension: checkDimension }).SwishText}> {swishSetting.message} </Text>
           </View>
           :
           null
           }
           {
-            swishSetting.swishNumber ?
-            <Text style={styles.InfoSwishText}>
+            swishSetting.swishNumber && Payment === "1" ?
+            <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>
               {t("swishInfoTextAboutSwish")}
+            </Text>
+            :
+            null
+          }
+          {
+            swishSetting.swishNumber && Payment === "2" || Payment === "3" ?
+            <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>
+              {t("swishInfoTextAboutMobilepay")}
             </Text>
             :
             null
@@ -97,7 +115,7 @@ export function SwishView(props) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = ({checkDimension}) => StyleSheet.create({
   swishContainer: {
     flex: 4,
     height: "100%",
@@ -146,44 +164,44 @@ const styles = StyleSheet.create({
   qrArea: {
     marginTop: Dimensions.get("screen").height<750? 0 : 5,
     width: 210,
-    height: 210,
+    height: checkDimension? 210 : 190,
     borderRadius: 20,
   },
   qrImage: {
     margin: 20,
-    marginTop: -2,
+    marginTop: checkDimension? -2 : -20,
     width: 220,
     height: 220,
     justifyContent: "center",
   },
   swishNumber: {
-    fontSize: 40, 
-    paddingTop: 10, 
+    fontSize: checkDimension? 40 : 25, 
+    paddingTop: checkDimension? 10 : 0, 
     fontFamily: "Avenir",
   },
   SwishText: {
-    fontSize: 40,
+    fontSize: checkDimension? 40 : 25,
     textAlign: "center",
     fontFamily: "Avenir",
   },
   InfoSwishText: {
     fontSize: 14,
-    paddingBottom: 5,
-    paddingTop: 5,
+    paddingBottom: checkDimension? 5 : 0,
+    paddingTop: checkDimension? 5 : 0,
     fontFamily: "Avenir",
   },
   totalSumText: {
-    fontSize: 25,
-    marginTop: 15, 
+    fontSize: checkDimension? 25 : 15,
+    marginTop: checkDimension? 15 : 0, 
     fontFamily: "Avenir", 
   },
   totalSum: {
-    fontSize: 70, 
+    fontSize: checkDimension? 70 : 25, 
     textAlign: "center",  
     fontFamily: "Avenir",
   },
   swishMessageText: {
-    fontSize: 20, 
+    fontSize: checkDimension? 20 : 15, 
     textAlign: "center", 
     marginTop: 15, 
     fontFamily: "Avenir", 

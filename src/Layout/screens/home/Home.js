@@ -7,7 +7,7 @@ import { AntDesign } from '@expo/vector-icons';
 
 export function Home(props) {
   const { t } = useTranslation();
-  console.log("test")
+
   return (
     <View style={styles.container}>
       <ScrollView>

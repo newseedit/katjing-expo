@@ -7,16 +7,21 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createStackNavigator } from "@react-navigation/stack";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { useTranslation } from "react-i18next";
+import { Platform } from "react-native";
 
 const Stack = createStackNavigator();
-const Tab = createBottomTabNavigator();
 const Switch = createMaterialTopTabNavigator();
 
 function StackNavigatorSettings() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
+<<<<<<< HEAD
       <Stack.Screen name="SettingsMain" component={Settings} options={{ tabBarLabel: 'Settings!' }} />
       <Stack.Screen name="HomeFromSettings" component={Home} options={{ tabBarLabel: 'Home!' }} />
+=======
+      <Stack.Screen name="Settings" component={Settings} options={{tabBarLabel : 'Settings!'}}></Stack.Screen>
+      <Stack.Screen name="Home" component={Home} options={{tabBarLabel : 'Home!'}}></Stack.Screen>
+>>>>>>> feature/working
     </Stack.Navigator>
   );
 }
@@ -24,14 +29,15 @@ function StackNavigatorSettings() {
 function StackNavigatorPayment() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Settings" component={Payment}></Stack.Screen>
-      <Stack.Screen name="Home" component={Home}></Stack.Screen>
+      <Stack.Screen name="Settings" component={Payment} options={{tabBarLabel : 'Settings!'}}></Stack.Screen>
+      <Stack.Screen name="Home" component={Home} options={{tabBarLabel : 'Home!'}}></Stack.Screen>
     </Stack.Navigator>
   );
 }
 
 function SwitchNavigator() {
   const { t } = useTranslation();
+  
   return (
     <Switch.Navigator
       screenOptions={({ route, navigation }) => ({
