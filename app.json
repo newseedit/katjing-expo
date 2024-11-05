@@ -16,7 +16,7 @@
       "supportsTablet": true,
       "bundleIdentifier": "katjing.newseed.se",
       "requireFullScreen": true,
-      "buildNumber": "13",
+      "buildNumber": "14",
       "entitlements": {
         "aps-environment": "development"
       },
@@ -28,20 +28,27 @@
         ],
         "UIDeviceFamily": [
           2
-        ]
+        ],
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleDevelopmentRegion": "sv"
       },
-      "android": {
-        "adaptiveIcon": {
-          "foregroundImage": "./assets/adaptive-icon.png",
-          "backgroundColor": "#ffffff"
-        },
-        "package": "se.newseed.katjing",
-        "versionCode": 6
+      "locales": {
+        "en": "./locales/en.json",
+        "sv": "./locales/sv.json",
+        "fi": "./locales/fi.json",
+        "dk": "./locales/dk.json"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
       },
-      "web": {
-        "favicon": "./assets/favicon.png"
-      },
-      "owner": "newseedorganization"
+      "package": "se.newseed.katjing",
+      "versionCode": 6
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
     },
     "extra": {
       "eas": {
@@ -49,9 +56,6 @@
       }
     },
     "owner": "newseedorganization",
-    "android": {
-      "package": "se.newseed.katjing"
-    },
     "plugins": [
       "expo-localization"
     ]

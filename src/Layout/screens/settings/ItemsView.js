@@ -138,7 +138,7 @@ export function ItemsView() {
               <TextInput
                 style={styles({ checkDimension: checkDimension }).textInputAddItemName}
                 value={name}
-                placeholder={t("addItemTextPlaceholder1")}
+                placeholder={"\uD83C\uDF6B" + t("addItemTextPlaceholder1")}
                 onChangeText={setName}
               ></TextInput>
               <Text style= {styles({ checkDimension: checkDimension }).InputErrorName}>{InputErrorName}</Text>
