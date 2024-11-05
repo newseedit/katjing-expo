@@ -143,7 +143,7 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       justifyContent: "space-around",
     },
     newCustumerBtnViewBtn: {
-      width: 150,
+      width: "auto",
       height: 35,
       borderColor: "darkgrey",
       backgroundColor: "#FAFAFA",
@@ -158,6 +158,8 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       fontSize: checkDimension? 18 : 15,
       fontWeight: "bold",
       paddingTop: 5,
+      paddingLeft: 10,
+      paddingRight: 10,
       textAlign: "center",
       fontFamily: "Avenir",
     },
