@@ -143,7 +143,7 @@ export const styles = ({checkDimension}) => StyleSheet.create({
     childBtnview: {   
       display: "flex",
       justifyContent: "space-between",
-      paddingTop: 20,
+      paddingTop: 0,
       fontFamily: "Avenir",
     },
     textGoggleLock: {
@@ -165,6 +165,8 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       borderColor: "darkgrey",
       borderWidth: 1,
       borderRadius: 10,    
+      height: 44,
+      width: "auto",
     },
     lockBtnText: {
       justifyContent: 'center',
@@ -179,7 +181,7 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       width: 45,
       height: 30,
       marginRight: 10,
-      marginTop: checkDimension? 45: 30,
+      marginTop: checkDimension? 0 : 0,
       marginBottom: 10,
       backgroundColor: 'rgba(255, 255, 255, 0.9)',
       borderRadius:10,
@@ -193,7 +195,9 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       paddingLeft: 0,
       paddingTop: 5,
       display: "flex",
-      flexDirection: "column",
+      flexDirection: "row",
+      justifyContent: "space-between",
+      marginBottom: 15,
     },
     header: {
       fontSize: 20,

@@ -100,7 +100,7 @@ swishSumText;Summa att betala:;Amount to pay:;Beløb at betale:;Maksettava summa
 swishMsgText;Meddelande:;Message:;Besked:;Viesti:
 swishInfoTextAboutSwish;Katjing har inget samarbete med Swish men vi älskar deras tjänst!;Katjing has no collaboration with Swish but we love their service!;Katjing har intet samarbejde med Swish, men vi elsker deres tjeneste!;Katjing ei tee yhteistyötä Swishin kanssa, mutta rakastamme heidän palveluaan!
 swishViewNewCustumerText;Nollställ;Reset;Nulstil;Nollaa
-swishViewRegBuyText;Registrera;Register;Registrer;Rekisteröi
+swishViewRegBuyText;Ny kund;New customer;Ny kunde;Uusi asiakas
 oneItemNoName;Eget belopp;Own amount;Egen pris;Oma summa
 savedItem;Varan är sparad;The item is saved;Varen er gemt;Tuote tallennettu
 savedSwish;Swishuppgifterna är sparade;The Swish information is saved;Swish-oplysningerne er gemt;Swish-tiedot on tallennettu

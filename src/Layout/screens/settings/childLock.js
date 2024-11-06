@@ -247,7 +247,7 @@ export const ChildLock = (props) => {
                                 </Text>
                             </TouchableOpacity>
                             <TouchableOpacity 
-                                style={styles({ checkDimension: checkDimension }).lockBtn}
+                                style={{...styles({ checkDimension: checkDimension }).lockBtn, marginTop: 15 }}
                                 onPress={() => {
                                     const activated = activateChildLock();
                                     if(activated) {
@@ -371,6 +371,7 @@ const styles = ({checkDimension}) => StyleSheet.create({
         fontSize: checkDimension? 18 : 15,
         marginTop: checkDimension? 20  : 10,
         marginBottom: checkDimension? 30 : 5,
+        alignSelf: 'center',
         fontFamily: "Avenir"
     },
     buttonContainer: {
@@ -378,6 +379,7 @@ const styles = ({checkDimension}) => StyleSheet.create({
         marginTop: 30,
         flexDirection: 'row',
         justifyContent: 'space-between',
+        alignSelf: 'center',
     },
     activeLockButtonContainer: {
         width: '100%',
@@ -409,14 +411,17 @@ const styles = ({checkDimension}) => StyleSheet.create({
         marginTop: 30,
         flexDirection: 'row',
         justifyContent: 'space-between',
+        alignSelf: 'center',
+        width: '45%',
     },
     lockBtn: {
-      width:'100%',
-      height:40,
-      marginTop: checkDimension? 0 : 5,
-      borderColor:'darkgrey',
-      borderWidth:1,
-      borderRadius: 10,
+        width:'100%',
+        height:40,
+        marginTop: checkDimension? 0 : 5,
+        borderColor:'darkgrey',
+        borderWidth:1,
+        borderRadius: 10,
+        marginLeft: 20,
     },
     lockBtnReset: {
         width: checkDimension? '100%': '60%',
@@ -425,6 +430,7 @@ const styles = ({checkDimension}) => StyleSheet.create({
         borderColor:'darkgrey',
         borderWidth:1,
         borderRadius: 10,
+        marginRight: 20,
     },
 
     lockBtnText: {

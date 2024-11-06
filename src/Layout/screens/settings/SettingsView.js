@@ -245,7 +245,7 @@ export function SettingsView(props) {
         </View>
         {/* Language settings */}
         <View>
-          <Text style={[styles({ checkDimension: checkDimension }).header, styles({marginBottom: 0})]}>
+          <Text style={styles({ checkDimension: checkDimension }).header}>
             {t("ChangeLanguageHeader")}
           </Text>
           <View style={{ flexDirection: "row", height: 20 }}>
