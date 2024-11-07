@@ -27,7 +27,7 @@ export function SettingsView(props) {
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65;
   const { t } = useTranslation();
-  const [selectedOption, setSelectedOption] = useState("1");
+  const [selectedOption, setSelectedOption] = useState("Swish");
   const [swishNumber, setSwishNumber] = useState("");
   const [swishName, setSwishName] = useState("");
   const [message, setMessage] = useState("");
@@ -177,7 +177,17 @@ export function SettingsView(props) {
             </Text>
           </TouchableOpacity>
         </View>
-
+        {/* Google settings */}
+        <View>
+          <View
+            style={ styles.googleHeaderView }>
+            <View
+              style={ styles.googleHeaderTextView}>
+              <Text style={styles({ checkDimension: checkDimension }).header}>{t("settingHeaderGoogleInfo")}</Text>
+          </View>
+          </View>
+          <GoogleSignInComponent />
+        </View>
         {/* Child lock */}
         <View>
           <View style={styles({ checkDimension: checkDimension }).headerView}>

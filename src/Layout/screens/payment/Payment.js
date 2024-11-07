@@ -15,11 +15,11 @@ export function Payment(props) {
   const [totalSum, setTotalSum] = useState([]);
   const [swishSetting, setSwishSetting] = useState([]);
   const [showModal, setShowModal] = useState(false);
+  const [showSwish, setShowSwish] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
       //SwishQrCode (number, amount, message)
-
 
       async function viewItems() {
         const Items = await showItems();
@@ -37,12 +37,12 @@ export function Payment(props) {
   // Called from Checkoutview
   async function viewSwish() {
     const SwishSettings = await showSwishSettings();
-    setSwishSetting(SwishSettings);
-    console.log(SwishSettings);
 
-    /*if (SwishSettings.length != 0) {
-    }*/
-    console.log('viewSwish function triggered');
+    if (SwishSettings.length != 0 && totalSum != 0 && SwishSettings != undefined) {
+        setSwishSetting(SwishSettings);
+    } else {
+      ToastKatjing(t("noSwishSettings"));
+    }
   }
 
   function onPressRemoveOneItemToAmount(id) {
@@ -117,6 +117,8 @@ export function Payment(props) {
           setCart={setCart}
           swishSetting={swishSetting}
           calculationTotalSum={calculationTotalSum}
+          showSwish={showSwish}
+          setShowSwish={setShowSwish}
           viewSwish={viewSwish}
         />
         <PaymentView
@@ -124,6 +126,7 @@ export function Payment(props) {
           totalSum={totalSum}
           cart={cart}
           setCart={setCart}
+          showSwish={showSwish}
         />
       </View>
     </View>

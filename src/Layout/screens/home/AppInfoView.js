@@ -18,56 +18,52 @@ export function AppInfoView() {
       <Text style={styles.topHeadertext}>{t("aboutText")}</Text>
       <View>
         <Text style={styles.header}>{t("settingsHeader")}</Text>
-        <View
-          style={styles.settingsTextView}
-        >
+        <View style={styles.settingsTextView}>
           <View style={styles.InfoView}>
             <Text style={styles.text}>{t("settingsText1")}</Text>
             <Text style={styles.text}>{t("settingsText2")}</Text>
             <Text style={styles.text}>{t("settingsText3")}</Text>
-            <Text style={styles.text}>{t("settingsText5")}</Text>
-            <Text style={styles.text}>{t("settingsText6")}</Text>
           </View>
           <Image
-            source={require("../../../assets/settingView.jpg")}
+            source={require("../../../../src/assets/settingView.png")}
             style={styles.imageStyleSettings}
           />
         </View>
-        
+        <Text style={styles.text}>{t("settingsText4")}</Text>
+        <Text style={styles.text}>{t("settingsText5")}</Text>
+        <Text style={styles.text}>{t("settingsText6")}</Text>
       </View>
       <Text style={styles.header}>{t("paymentHeader")}</Text>
-      <View
-        style={styles.paymentView}
-      >
+      <View style={styles.paymentView}>
         <View style={styles.InfoView}>
           <Text style={styles.text}>{t("paymentText1")}</Text>
           <Text style={styles.text}>{t("paymentText2")}</Text>
           <Text style={styles.text}>{t("paymentText3")}</Text>
-        </View>
-        <Image
-          source={require("../../../assets/paymentView.jpg")}
-          style={styles.imageStylePayment}
-        />
-      </View>
-      <Text style={styles.text}>{t("paymentText4")}</Text>
-      <View style={styles.linkView}>
-        <TouchableOpacity
-          style={styles.linkViewInner}
-          onPress={() => {
-            Linking.openURL(t("appLink"));
-          }}
-        >
-          <View
-            style={styles.linkTextView}
-          >
-            <Entypo name="export" size={20} color="black" />
-            <Text
-              style={styles.linkText}
+          <Text style={styles.text}>{t("paymentText4")}</Text>
+          <View style={styles.linkView}>
+            <TouchableOpacity
+              style={styles.linkViewInner}
+              onPress={() => {
+                Linking.openURL(t("appLink"));
+              }}
             >
-              {t("appLink")}
-            </Text>
+              <View style={styles.linkTextView}>
+                <Entypo name="export" size={20} color="black" />
+                <Text style={styles.linkText}>{t("appLink")}</Text>
+              </View>
+            </TouchableOpacity>
           </View>
-        </TouchableOpacity>
+        </View>
+        <View style={{ display: "flex", flexDirection: "column" }}>
+          <Image
+            source={require("../../../../src/assets/paymentView1.png")}
+            style={styles.imageStylePayment}
+          />
+          <Image
+            source={require("../../../../src/assets/paymentView2.png")}
+            style={styles.imageStylePayment}
+          />
+        </View>
       </View>
     </View>
   );
@@ -87,11 +83,11 @@ const styles = StyleSheet.create({
     marginTop: 15,
     fontFamily: "Avenir",
   },
-  topHeadertext:{ 
-    fontSize: 20, 
-    marginTop: 5, 
+  topHeadertext: {
+    fontSize: 20,
+    marginTop: 5,
     marginBottom: 15,
-    fontFamily: "Avenir" 
+    fontFamily: "Avenir",
   },
   header: {
     fontSize: 24,
@@ -130,28 +126,28 @@ const styles = StyleSheet.create({
   },
   InfoView: {
     flex: 1,
-    marginRight: 25, 
-  }, 
-  linkView: { 
-    alignSelf: "flex-end", 
-    paddingTop: 10
+    marginRight: 25,
+  },
+  linkView: {
+    alignSelf: "flex-end",
+    paddingTop: 10,
   },
   linkViewInner: {
     height: "auto",
     borderColor: "darkgrey",
     borderWidth: 1,
     borderRadius: 10,
-    padding:8,
+    padding: 8,
   },
   linkTextView: {
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-around",
-    },
+  },
   linkText: {
     color: "black",
     fontSize: 18,
     textAlign: "center",
     paddingLeft: 10,
-  }
+  },
 });

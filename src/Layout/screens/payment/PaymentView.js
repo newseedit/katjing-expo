@@ -16,6 +16,7 @@ import * as WebBrowser from "expo-web-browser";
 WebBrowser.maybeCompleteAuthSession();
 
 export function PaymentView(props) {
+  const { showSwish } = props;
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65;
   
@@ -43,6 +44,8 @@ export function PaymentView(props) {
   }
 
   return (
+    //If showSwish is true, then render the following:
+    showSwish ? (
     <View style={
       styles({ checkDimension: checkDimension })
         .swishContainer
@@ -111,7 +114,7 @@ export function PaymentView(props) {
           }
         </View>
       </View>
-    </View>
+    </View>) : <></>
   );
 }
 

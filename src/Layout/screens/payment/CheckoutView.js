@@ -31,7 +31,7 @@ import { styles } from "./checkoutViewStyle";
 // sdk.dir = /Users/subhojit.saha/Library/Android/sdk
 
 export default function CheckoutView(props) {
-  const { viewSwish } = props;
+  const { viewSwish, showSwish, setShowSwish } = props;
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65;
 
@@ -45,7 +45,6 @@ export default function CheckoutView(props) {
   const minusNotes = [c5, b4, a4, g4, f4, e4, d4, c4];
   const [InputErrorName, setInputErrorName] = useState();
   const [InputErrorPrice, setInputErrorPrice] = useState();
-  const [showSwish, setShowSwish] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -62,11 +61,15 @@ export default function CheckoutView(props) {
 
     if (expPrice.test(onePrice.valueOf())) {
       console.log("Value of:", expPrice.test(onePrice.valueOf()));
+      setName("");
       setPrice("");
       setInputErrorPrice("");
       saveItemOnce();
     } else {
       setInputErrorPrice(t("inputMessagePrice"));
+      setTimeout(() => {
+        setInputErrorPrice(t(""));
+      }, 3000);
     }
   }
 
