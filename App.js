@@ -7,8 +7,14 @@ import { RootSiblingParent } from 'react-native-root-siblings';
 import { I18nextProvider } from 'react-i18next'; // Import I18nextProvider
 import "setimmediate"
 import React, { useEffect } from 'react';
+import * as ScreenOrientation from 'expo-screen-orientation';
 
-export default function App() {  
+export default function App() { 
+  useEffect(() => {
+    // Lock the screen orientation to landscape
+    ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE);
+  }, []);
+ 
   console.log("App.js")
 
   return (
