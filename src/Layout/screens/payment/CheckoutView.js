@@ -59,7 +59,7 @@ export default function CheckoutView(props) {
     }, [])
   );
 
-  function validate() {
+  function validateItemOnce() {
     const expPrice = /^[0-9]{1,}$/;
 
     if (expPrice.test(onePrice.valueOf())) {
@@ -68,6 +68,7 @@ export default function CheckoutView(props) {
       setPrice("");
       setInputErrorPrice("");
       saveItemOnce();
+      // TODO: Dismiss keyboard
     } else {
       setInputErrorPrice(t("inputMessagePrice"));
       setTimeout(() => {
@@ -314,6 +315,7 @@ export default function CheckoutView(props) {
                   onPress={() => {
                     validate();
                     Keyboard.dismiss();
+                    validateItemOnce();
                   }}
                 >
                   <Text
