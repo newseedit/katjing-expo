@@ -39,7 +39,7 @@ addSwishTextMessagePlaceholder;Meddelande till köparen, max 25 tecken;Message t
 swishNameText;Mottagare;Recipient;Modtager;Vastaanottaja
 addSwishButtonText;Spara betalningsinformation;Save payment information;Gem betalingsinformation;Tallenna maksutiedot
 itemList;Varor;Items;Varer;Tuotteet
-deliteOneItemBtn;Radera varan;Delete item;Slet varen;Poista tuote
+deleteItemBtn;Radera varan;Delete item;Slet varen;Poista tuote
 deliteAllItemsBtn;Radera alla varor;Delete all items;Slet alle varer;Poista kaikki tuotteet
 settingHeaderGoogleInfo;Sälj-rapporter i Google Sheets;Sales reports in Google Sheets;Salgsrapporter i Google Sheets;Myyntiraportit Google Sheetsissä
 settingGoogleInfoText;Genom att logga in i ditt Google-konto kan du ladda upp sälj-rapporter till Google Sheets.;By logging in to your Google account, you can upload sales reports to Google Sheets.;Ved at logge ind på din Google-konto kan du uploade salgsrapporter til Google Sheets.;Kirjautumalla Google-tilillesi voit ladata myyntiraportteja Google Sheetsiin.
@@ -98,7 +98,8 @@ checkoutSaveFailed;Köpet gick inte att registrera;The purchase could not be reg
 swishViewHeaderText;Betalningsinformation;Payment information;Betalingsinformation;Maksutiedot
 swishSumText;Summa att betala:;Amount to pay:;Beløb at betale:;Maksettava summa:
 swishMsgText;Meddelande:;Message:;Besked:;Viesti:
-swishInfoTextAboutSwish;Katjing har inget samarbete med Swish eller MobilePay men vi älskar deras tjänster!;Katjing has no collaboration with Swish or MobilePay but we love their service!;Katjing har intet samarbejde med Swish eller MobilePay, men vi elsker deres tjeneste!;Katjingilla ei ole kumppanuutta Swishin tai MobilePayn kanssa, mutta rakastamme heidän palvelujaan!
+swishInfoTextAboutSwish;Katjing har inget samarbete med Swish men vi älskar deras tjänst!;Katjing has no collaboration with Swish but we love their service!;Katjing har intet samarbejde med Swish, men vi elsker deres tjeneste!;Katjing ei tee yhteistyötä Swishin kanssa, mutta rakastamme heidän palveluaan!
+swishInfoTextAboutSwish;Katjing har inget samarbete med Swish men vi älskar deras tjänst!;Katjing has no collaboration with Swish but we love their service!;Katjing har intet samarbejde med Swish, men vi elsker deres tjeneste!;Katjing ei tee yhteistyötä Swishin kanssa, mutta rakastamme heidän palveluaan!
 swishViewNewCustumerText;Nollställ;Reset;Nulstil;Nollaa
 swishViewRegBuyText;Registrera/Ny kund;Register/New customer;Registrer/Ny kunde;Rekisteröi/Uusi asiakas
 oneItemNoName;Eget belopp;Own amount;Egen pris;Oma summa

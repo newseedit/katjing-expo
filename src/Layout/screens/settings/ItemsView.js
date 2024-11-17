@@ -29,7 +29,7 @@ export function ItemsView() {
   const [InputErrorName, setInputErrorName] = useState();
   const [InputErrorPrice, setInputErrorPrice] = useState();
 
-  function validate() {
+  function validateAddItem() {
     const expName = /^.{2,}$/;
     const expPrice = /^[0-9]{1,}$/;
 
@@ -109,7 +109,7 @@ export function ItemsView() {
     setCart(newCart);
   };
 
-  function deliteOneItem (key) {
+  function deleteItemId (key) {
     const id = key
     setCart(cart.filter((item) => item.id !== id))
   }
@@ -161,6 +161,7 @@ export function ItemsView() {
                onPress={() => {
                validate();
                Keyboard.dismiss();
+               validateAddItem();
               }}
             >
               <Text style={styles({ checkDimension: checkDimension }).addBtnStyleText}>{t("addItemButtonText")}</Text>
@@ -226,9 +227,9 @@ export function ItemsView() {
              }
 
                 <TouchableOpacity
-                  style={styles({ checkDimension: checkDimension }).deliteOneItemBtn}
+                  style={styles({ checkDimension: checkDimension }).deleteItemBtn}
                   onPress={() => {
-                    deliteOneItem(itemInCart.id);
+                    deleteItemId(itemInCart.id);
                   }}
                 >
                   <AntDesign

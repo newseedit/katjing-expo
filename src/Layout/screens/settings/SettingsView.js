@@ -55,7 +55,7 @@ export function SettingsView(props) {
     }, [])
   );
 
-  function validate() {
+  function validatePaymentInfo() {
     const expPrice = /^[0-9]{1,}$/;
 
     if (expPrice.test(swishNumber.valueOf()) ) {
@@ -167,7 +167,7 @@ export function SettingsView(props) {
           <TouchableOpacity
             style={styles({ checkDimension: checkDimension }).addSwishBtn}
             onPress={() => {
-              validate();
+              validatePaymentInfo();
             }}
           >
             <Text
