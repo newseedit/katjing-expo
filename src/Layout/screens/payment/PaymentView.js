@@ -9,7 +9,7 @@ import {
   useWindowDimensions
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { SwishQrCode, DkQrCode, FiQrCode } from "../../../services/qrCode";
+import { SwishQrCode, MobilePayDkQrCode, MobilePayFiQrCode } from "../../../services/qrCode";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as WebBrowser from "expo-web-browser";
 
@@ -69,8 +69,8 @@ export function PaymentView(props) {
               <View style={styles({ checkDimension: checkDimension }).qrArea}>
               <View style={styles({ checkDimension: checkDimension }).qrImage}>
                 {Payment === "Swish" ? <SwishQrCode number={number} amount={amount} message={message} /> : null}
-                {Payment === "MoPDk" ? <DkQrCode number={number} amount={amount} message={message} /> : null}
-                {Payment === "MoPFi" ? <FiQrCode number={number} amount={amount} message={message} /> : null}
+                {Payment === "MoPDk" ? <MobilePayDkQrCode number={number} amount={amount} message={message} /> : null}
+                {Payment === "MoPFi" ? <MobilePayFiQrCode number={number} amount={amount} message={message} /> : null}
               </View>
             </View>
             <Text style={styles({ checkDimension: checkDimension }).swishNumber}>

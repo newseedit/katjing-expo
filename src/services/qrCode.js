@@ -37,7 +37,7 @@ export const SwishQrCode = (props) => {
 }
 
 // Generate QR code for MobilePay Denmark
-export const DkQrCode = (props) => {
+export const MobilePayDkQrCode = (props) => {
     const {number, amount, message} = props
     const url = `https://mobilepay.dk/erhverv/betalingslink/betalingslink-svar?phone=${number}&amount=${amount}&comment=${message}`;
     
@@ -50,7 +50,7 @@ export const DkQrCode = (props) => {
 }
 
 // Generate QR code for MobilePay Finland
-export const FiQrCode = (props) => {
+export const MobilePayFiQrCode = (props) => {
     const {number, amount, message} = props
     const url = `https://www.mobilepay.fi/Yrityksille/Maksulinkki/maksulinkki-vastaus?phone=${number}&amount=${amount}&comment=${message}`;
     
