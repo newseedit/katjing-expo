@@ -35,10 +35,10 @@ export function SettingsView(props) {
   const navigation = useNavigation();
 
   // Select payment method
-  const options = [
+  const paymentOptions = [
     { id: "Swish", label: "Swish" },
-    { id: "MoPDk", label: "Mobile Pay - Dk" },
-    { id: "MoPFi", label: "Mobile Pay - Fi" },
+    { id: "MoPDK", label: "Mobile Pay - DK" },
+    { id: "MoPFI", label: "Mobile Pay - FI" },
   ];
 
   useFocusEffect(
@@ -111,7 +111,7 @@ export function SettingsView(props) {
             {t("PaymentAlternativeText")}
           </Text>
           <View style={styles({ checkDimension: checkDimension }).container}>
-            {options.map((option) => (
+            {paymentOptions.map((option) => (
               <CustomRadioButton
                 key={option.id}
                 label={option.label}

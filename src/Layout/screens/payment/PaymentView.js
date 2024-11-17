@@ -29,7 +29,8 @@ export function PaymentView(props) {
   const amount = totalSum;
   const message = swishSetting.message;
   const showSwishName = swishSetting.swishName;
-  const Payment = swishSetting.selectedOption;
+  // Default to Swish for backwards compatibility
+  const Payment = swishSetting.selectedOption || "Swish";
 
   const styleSheet = (props) =>
     StyleSheet.create({ transform: [{ rotate: props.rotate }] });
@@ -69,8 +70,8 @@ export function PaymentView(props) {
               <View style={styles({ checkDimension: checkDimension }).qrArea}>
               <View style={styles({ checkDimension: checkDimension }).qrImage}>
                 {Payment === "Swish" ? <SwishQrCode number={number} amount={amount} message={message} /> : null}
-                {Payment === "MoPDk" ? <MobilePayDkQrCode number={number} amount={amount} message={message} /> : null}
-                {Payment === "MoPFi" ? <MobilePayFiQrCode number={number} amount={amount} message={message} /> : null}
+                {Payment === "MoPDK" ? <MobilePayDkQrCode number={number} amount={amount} message={message} /> : null}
+                {Payment === "MoPFI" ? <MobilePayFiQrCode number={number} amount={amount} message={message} /> : null}
               </View>
             </View>
             <Text style={styles({ checkDimension: checkDimension }).swishNumber}>
@@ -97,7 +98,7 @@ export function PaymentView(props) {
           null
           }
           {
-            swishSetting.swishNumber && Payment === "1" ?
+            swishSetting.swishNumber && Payment === "Swish" ?
             <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>
               {t("swishInfoTextAboutSwish")}
             </Text>
@@ -105,7 +106,7 @@ export function PaymentView(props) {
             null
           }
           {
-            swishSetting.swishNumber && Payment === "2" || Payment === "3" ?
+            swishSetting.swishNumber && Payment === "MoPDK" || Payment === "MoPFI" ?
             <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>
               {t("swishInfoTextAboutMobilepay")}
             </Text>
