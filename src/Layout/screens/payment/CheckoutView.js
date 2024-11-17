@@ -153,6 +153,7 @@ export default function CheckoutView(props) {
           <Text style={styles({ checkDimension: checkDimension }).header}>
             {t("checkoutHeaderText")}
           </Text>
+          {/* TODO: Add visual hint for scrolling */}
           <ScrollView
             style={styles({ checkDimension: checkDimension }).itemScrollView}
           >
