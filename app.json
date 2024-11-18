@@ -2,7 +2,8 @@
   "expo": {
     "name": "Katjing",
     "slug": "Katjing",
-    "version": "1.0.4",
+    "version": "1.5.1",
+    "notification": false,
     "orientation": "landscape",
     "icon": "./assets/icon.png",
     "newArchEnabled": true,
