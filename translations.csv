@@ -33,18 +33,18 @@ addItemText2;Pris;Price;Pris;Hinta
 addItemTextPlaceholder2;15;15;15;15
 addItemButtonText;Lägg till;Add;Tilføj;Lisää
 addSwishTextHeader;Swish-information;Swish information;Swish-information;Swish-tiedot
-addSwishText1;Swishnummer;Swish number;Swish-nummer;Swish-numero
+addSwishText1;Mobilnummer;Mobile number;Mobilnummer;Matkapuhelinnumero
 addSwishTextPlaceholder1;Endast siffror;Only numbers;Kun tal;Vain numerot
 addSwishTextMessage;Meddelande;Message;Besked;Viesti
 addSwishTextMessagePlaceholder;Meddelande till köparen, max 25 tecken;Message to the buyer, max 25 characters;Besked til køberen, maks. 25 tegn;Viesti ostajalle, enintään 25 merkkiä
 swishNameText;Mottagare;Recipient;Modtager;Vastaanottaja
-addSwishButtonText;Spara Betalningsinformation;Save the Payment Information;Gem Betalingsoplysningerne;Tallenna Maksutiedot
+addSwishButtonText;Spara betalningsinformation;Save payment information;Gem betalingsinformation;Tallenna maksutiedot
 itemList;Varor;Items;Varer;Tuotteet
 deliteOneItemBtn;Radera varan;Delete item;Slet varen;Poista tuote
 deliteAllItemsBtn;Radera alla varor;Delete all items;Slet alle varer;Poista kaikki tuotteet
 settingHeaderGoogleInfo;Sälj-rapporter i Google Sheets;Sales reports in Google Sheets;Salgsrapporter i Google Sheets;Myyntiraportit Google Sheetsissä
 settingGoogleInfoText;Genom att logga in i ditt Google-konto kan du ladda upp sälj-rapporter till Google Sheets.;By logging in to your Google account, you can upload sales reports to Google Sheets.;Ved at logge ind på din Google-konto kan du uploade salgsrapporter til Google Sheets.;Kirjautumalla Google-tilillesi voit ladata myyntiraportteja Google Sheetsiin.
-childLockBtn;Aktivera Barnlås;Activate Child Lock;Aktiver Børnelås;Aktivoi lapsilukko
+childLockBtn;Aktivera bårnlås;Activate child lock;Aktiver børnelås;Aktivoi lapsilukko
 googleBtnText;Visa senaste;Show latest;Vis seneste;Näytä viimeisin
 googleSignoutBtn;Logga ut;Sign out;Log ud;Kirjaudu ulos
 googleSignInBtn;Logga in;Sign in;Log ind;Kirjaudu sisään
@@ -88,7 +88,7 @@ checkoutHeaderText;Varulista;Shopping list;Indkøbsliste;Ostoslista
 checkoutAmountCost;kr;kr;kr;kr
 checkoutAmountText;st;pcs;stk;kpl
 oneCostNameText;Extra vara;Extra item;Ekstra vare;Lisätuote
-oneCostNamePlaceholder;Loppisvaror;Flea market items;Loppemarkedsvarer;Kirpputori-tuotteet
+oneCostNamePlaceholder;Eget belopp;Own amount;Egen pris;Oma summa
 oneCostPriceText;Pris;Price;Pris;Hinta
 oneCostPricePlaceholder;100;100;100;100
 oneCostButtonText;Lägg till;Add;Tilføj;Lisää
@@ -104,12 +104,12 @@ swishViewNewCustumerText;Nollställ;Reset;Nulstil;Nollaa
 swishViewRegBuyText;Registrera/Ny kund;Register/New customer;Registrer/Ny kunde;Rekisteröi/Uusi asiakas
 oneItemNoName;Eget belopp;Own amount;Egen pris;Oma summa
 savedItem;Varan är sparad;The item is saved;Varen er gemt;Tuote tallennettu
-savedSwish;Swishuppgifterna är sparade;The Swish information is saved;Swish-oplysningerne er gemt;Swish-tiedot on tallennettu
+savedSwish;Betalingsinformation är sparad;Payment information is saved;Betalingsinformation er gemt;Maksutiedot tallennettu
 saveOneItem;Engångsbeloppet är sparat;The one-time amount is saved;Engangsbetalingen er gemt;Kertamaksu on tallennettu
 errorSaved;Ej sparad. Fyll i båda fälten;Not saved. Fill in both fields;Ikke gemt. Udfyld begge felter;Ei tallennettu. Täytä molemmat kentät
 inputMessagePrice;Fyll i pris. Endast siffor utan mellanslag eller tecken.;Enter the price. Numbers only without spaces or characters.;Indtast pris. Kun tal uden mellemrum eller tegn.;Syötä hinta. Vain numerot ilman välilyöntejä tai merkkejä.
 inputMessageName;Fyll i varans namn. Minst två tecken.;Enter the item name. At least two characters.;Indtast varenavn. Mindst to tegn.;Syötä tuotteen nimi. Vähintään kaksi merkkiä.
-inputMessageSwishNumber;Fyll i swishnummer. Endast siffor.;Enter Swish number. Numbers only.;Indtast Swish-nummer. Kun tal.;Syötä Swish-numero. Vain numerot.
+inputMessageSwishNumber;Fyll i mobilnummer. Endast siffor.;Enter mobile number. Numbers only.;Indtast mobilnummer. Kun tal.;Syötä matkapuhelinnumero. Vain numerot.
 googleSheetToastSuccess;Säljrapport uppladdad till Google Sheets!;Sales report uploaded to Google Sheets!;Salgsrapport uploadet til Google Sheets!;Myyntiraportti ladattu Google Sheetsiin!
 googleSheetAddError;Det gick inte att spara till Google Sheets!;Unable to save to Google Sheets!;Kunne ikke gemme til Google Sheets!;Ei voitu tallentaa Google Sheetsiin!
 googleSheetToastEmptyStorage;Inga köp registrerade som går att ladda upp!;No purchases registered to upload!;Ingen køb registreret til upload!;Ei rekisteröityjä ostoksia ladattavaksi!
@@ -130,3 +130,4 @@ PaymentAlternativeText;Välj betalningsmetod;Choose payment method;Vælg betalin
 addPaymentInformationTextHeader;Betalningsinformation;Payment information;Betalingsinformation;Maksutiedot
 swishNameTextPlaceholder;Mottagarens namn;Recipient's name;Modtagerens navn;Vastaanottajan nimi
 showQRcodetext;Visa QR-kod;Show QR code;Vis QR-kode;Näytä QR-koodi
+errorRegister;Lägg till produkterna för att registrera dig;Add the products to register;Tilføj produkterne for at registrere dig;Lisää tuotteet rekisteröityäksesi

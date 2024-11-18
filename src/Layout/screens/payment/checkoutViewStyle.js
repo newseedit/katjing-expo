@@ -29,6 +29,10 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       fontFamily: "Avenir",
     },
     itemScrollView: {
+      display: "flex",
+      borderTopWidth: 2,
+      borderBottomWidth: 2,
+      borderColor: "Black",
       minHeight: checkDimension? "67%" : "60%", 
       maxHeight: checkDimension? "69%" : "60%",
     },

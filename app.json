@@ -2,10 +2,15 @@
   "expo": {
     "name": "Katjing",
     "slug": "Katjing",
+<<<<<<< HEAD
     "version": "1.5.1",
     "notification": false,
+=======
+    "version": "1.0.4",
+>>>>>>> b86bfd5 (Resolve the minor issues related to language and functions in the code.)
     "orientation": "landscape",
     "icon": "./assets/icon.png",
+    "newArchEnabled": true,
     "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/splash.png",
@@ -62,7 +67,8 @@
     },
     "owner": "newseedorganization",
     "plugins": [
-      "expo-localization"
+      "expo-localization",
+      "expo-font"
     ]
   }
 }

@@ -114,7 +114,8 @@ export function PaymentView(props) {
           }
         </View>
       </View>
-    </View>) : <></>
+    </View>) : <>
+    </>
   );
 }
 

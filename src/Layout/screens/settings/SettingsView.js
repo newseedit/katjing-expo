@@ -58,7 +58,7 @@ export function SettingsView(props) {
   function validate() {
     const expPrice = /^[0-9]{1,}$/;
 
-    if (expPrice.test(swishNumber.valueOf()) || swishNumber === "") {
+    if (expPrice.test(swishNumber.valueOf()) ) {
       setInputErrorSwishnumber("");
       savePaymentMethod();
     } else {

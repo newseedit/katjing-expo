@@ -8,6 +8,8 @@ import {
   KeyboardAvoidingView,
   Dimensions,
   useWindowDimensions,
+  keyboard,
+  Keyboard
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/core";
 import { useState, useCallback } from "react";
@@ -27,6 +29,7 @@ import { AntDesign } from "@expo/vector-icons";
 import { ScrollView } from "react-native-gesture-handler";
 import { showItems } from "../../../services/handleItems";
 import { styles } from "./checkoutViewStyle";
+
 // Create a file "local.properties" and add the line below for a succesfull build in android
 // sdk.dir = /Users/subhojit.saha/Library/Android/sdk
 
@@ -310,6 +313,7 @@ export default function CheckoutView(props) {
                   style={styles({ checkDimension: checkDimension }).addBtnStyle}
                   onPress={() => {
                     validate();
+                    Keyboard.dismiss();
                   }}
                 >
                   <Text
@@ -323,76 +327,87 @@ export default function CheckoutView(props) {
               </View>
             </SafeAreaView>
           </View>
-        
 
-        <View>
+
           <View>
-            <SafeAreaView>
-              <View
-                style={
-                  styles({ checkDimension: checkDimension }).newCustumerBtnView
-                }
-              >
-                <TouchableOpacity
+            <View>
+              <SafeAreaView>
+                <View
                   style={
-                    styles({ checkDimension: checkDimension })
-                      .newCustumerBtnViewBtn
+                    styles({ checkDimension: checkDimension }).newCustumerBtnView
                   }
-                  onPress={() => {
-                    resetCart();
-                  }}
                 >
-                  <Text
+                  <TouchableOpacity
                     style={
                       styles({ checkDimension: checkDimension })
-                        .newCustumerBtnViewText
+                        .newCustumerBtnViewBtn
                     }
-                  >
-                    {t("swishViewNewCustumerText")}
-                  </Text>
-                </TouchableOpacity>
-                <Text
-                  style={
-                    styles({ checkDimension: checkDimension }).headerTotalSum
-                  }
-                >
-                  {totalSum} {t("checkoutTotalSumValue")}
-                </Text>
-                <TouchableOpacity
-                  style={
-                    styles({ checkDimension: checkDimension })
-                      .newCustumerBtnViewBtn
-                  }
-                  onPress={() => {
-                    registration();
-                  }}
-                >
-                {showSwish ? (
-                  <Text
-                    style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
                     onPress={() => {
                       resetCart();
-                      setShowSwish(false);
                     }}
                   >
-                    {t("swishViewRegBuyText")}
-                  </Text>
-                ) : (
+                    <Text
+                      style={
+                        styles({ checkDimension: checkDimension })
+                          .newCustumerBtnViewText
+                      }
+                    >
+                      {t("swishViewNewCustumerText")}
+                    </Text>
+                  </TouchableOpacity>
                   <Text
-                    style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
+                    style={
+                      styles({ checkDimension: checkDimension }).headerTotalSum
+                    }
+                  >
+                    {totalSum} {t("checkoutTotalSumValue")}
+                  </Text>
+                  <TouchableOpacity
+                    style={
+                      styles({ checkDimension: checkDimension })
+                        .newCustumerBtnViewBtn
+                    }
                     onPress={() => {
-                      setShowSwish(true);
-                      viewSwish();
+                      registration();
                     }}
                   >
-                    {t("showQRcodetext")}
-                  </Text>
-                )}
-                </TouchableOpacity>
-              </View>
-            </SafeAreaView>
+                    {/* if user press the show QR code button, and the total sum is equal to 0, 
+                then show the button of QR code and setShowSwish false and 
+                if the total sum is greater than 0 and user press show QR code then setShowSwish true*/}
+                    {showSwish ? (
+                      <Text
+                        style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
+                        onPress={() => {
+                          resetCart();
+                          setShowSwish(false);
+                        }}
+                      >
+                        {t("swishViewRegBuyText")}
+                      </Text>
+                    ) : (
+                      <Text
+                        style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
+                        onPress={() => {
+                          if (totalSum === 0) {
+                            // If the total sum is 0, show error message 
+                            setShowSwish(false);
+                            ToastKatjing(t("errorRegister"));
+                          } else if (totalSum > 0) {
+                            // If the total sum is greater than 0, show Swish view
+                            setShowSwish(true);
+                            viewSwish(); // Show Swish flow
+                          }
+                        }}
+                      >
+                        {t("showQRcodetext")}
+                      </Text>
+                    )}
+
+                  </TouchableOpacity>
+                </View>
+              </SafeAreaView>
+            </View>
           </View>
-        </View>
         </View>
       </KeyboardAvoidingView>
     </View>

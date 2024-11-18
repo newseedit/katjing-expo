@@ -5,7 +5,8 @@ import {
   SafeAreaView,
   TouchableOpacity,
   Modal,
-  useWindowDimensions
+  useWindowDimensions,
+  Keyboard
 } from "react-native";
 import { onPressAddCart } from "../../../services/handleItems";
 import { useState, useCallback } from "react";
@@ -159,6 +160,7 @@ export function ItemsView() {
               style={styles({ checkDimension: checkDimension }).addBtnStyle}
                onPress={() => {
                validate();
+               Keyboard.dismiss();
               }}
             >
               <Text style={styles({ checkDimension: checkDimension }).addBtnStyleText}>{t("addItemButtonText")}</Text>

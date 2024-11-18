@@ -41,7 +41,7 @@ export function Payment(props) {
     if (SwishSettings.length != 0 && totalSum != 0 && SwishSettings != undefined) {
         setSwishSetting(SwishSettings);
     } else {
-      ToastKatjing(t("noSwishSettings"));
+      ToastKatjing(t("errorRegister"));
     }
   }
 
