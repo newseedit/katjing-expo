@@ -32,12 +32,21 @@ addItemTextPlaceholder1;choklad;chocolate;chokolade;suklaa
 addItemText2;Pris;Price;Pris;Hinta
 addItemTextPlaceholder2;15;15;15;15
 addItemButtonText;Lägg till;Add;Tilføj;Lisää
+<<<<<<< HEAD
 addSwishText1;Mottagar-nummer;Recipient Number;Modtager nummer;Vastaanottajan numero
+=======
+addSwishTextHeader;Swish-information;Swish information;Swish-information;Swish-tiedot
+addSwishText1;Mobilnummer;Mobile number;Mobilnummer;Matkapuhelinnumero
+>>>>>>> 4ba244a (Resolve the minor issues related to language and functions in the code.)
 addSwishTextPlaceholder1;Endast siffror;Only numbers;Kun tal;Vain numerot
 addSwishTextMessage;Meddelande;Message;Besked;Viesti
 addSwishTextMessagePlaceholder;Meddelande till köparen, max 25 tecken;Message to the buyer, max 25 characters;Besked til køberen, maks. 25 tegn;Viesti ostajalle, enintään 25 merkkiä
 swishNameText;Mottagare;Recipient;Modtager;Vastaanottaja
+<<<<<<< HEAD
 addSwishButtonText;Spara betalningsinformation;Save the payment information;Gem betalingsoplysningerne;Tallenna maksutiedot
+=======
+addSwishButtonText;Spara betalningsinformation;Save payment information;Gem betalingsinformation;Tallenna maksutiedot
+>>>>>>> 4ba244a (Resolve the minor issues related to language and functions in the code.)
 itemList;Varor;Items;Varer;Tuotteet
 deliteOneItemBtn;Radera varan;Delete item;Slet varen;Poista tuote
 deliteAllItemsBtn;Radera alla varor;Delete all items;Slet alle varer;Poista kaikki tuotteet
@@ -103,12 +112,20 @@ swishViewNewCustumerText;Nollställ;Reset;Nulstil;Nollaa
 swishViewRegBuyText;Registrera/Ny kund;Register/New customer;Registrer/Ny kunde;Rekisteröi/Uusi asiakas
 oneItemNoName;Eget belopp;Own amount;Egen pris;Oma summa
 savedItem;Varan är sparad;The item is saved;Varen er gemt;Tuote tallennettu
+<<<<<<< HEAD
 savedSwish;Uppgifterna är sparade;The information is saved;Oplysningerne er gemt;Tiedot on tallennettu
+=======
+savedSwish;Betalingsinformation är sparad;Payment information is saved;Betalingsinformation er gemt;Maksutiedot tallennettu
+>>>>>>> 4ba244a (Resolve the minor issues related to language and functions in the code.)
 saveOneItem;Engångsbeloppet är sparat;The one-time amount is saved;Engangsbetalingen er gemt;Kertamaksu on tallennettu
 errorSaved;Ej sparad. Fyll i båda fälten;Not saved. Fill in both fields;Ikke gemt. Udfyld begge felter;Ei tallennettu. Täytä molemmat kentät
 inputMessagePrice;Fyll i pris. Endast siffor utan mellanslag eller tecken.;Enter the price. Numbers only without spaces or characters.;Indtast pris. Kun tal uden mellemrum eller tegn.;Syötä hinta. Vain numerot ilman välilyöntejä tai merkkejä.
 inputMessageName;Fyll i varans namn. Minst två tecken.;Enter the item name. At least two characters.;Indtast varenavn. Mindst to tegn.;Syötä tuotteen nimi. Vähintään kaksi merkkiä.
+<<<<<<< HEAD
 inputMessageSwishNumber;Fyll i nummer. Endast siffor.;Enter number. Numbers only.;Indtast nummer. Kun tal.;Syötä numero. Vain numerot.
+=======
+inputMessageSwishNumber;Fyll i mobilnummer. Endast siffor.;Enter mobile number. Numbers only.;Indtast mobilnummer. Kun tal.;Syötä matkapuhelinnumero. Vain numerot.
+>>>>>>> 4ba244a (Resolve the minor issues related to language and functions in the code.)
 googleSheetToastSuccess;Säljrapport uppladdad till Google Sheets!;Sales report uploaded to Google Sheets!;Salgsrapport uploadet til Google Sheets!;Myyntiraportti ladattu Google Sheetsiin!
 googleSheetAddError;Det gick inte att spara till Google Sheets!;Unable to save to Google Sheets!;Kunne ikke gemme til Google Sheets!;Ei voitu tallentaa Google Sheetsiin!
 googleSheetToastEmptyStorage;Inga köp registrerade som går att ladda upp!;No purchases registered to upload!;Ingen køb registreret til upload!;Ei rekisteröityjä ostoksia ladattavaksi!
