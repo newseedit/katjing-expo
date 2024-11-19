@@ -1,9 +1,10 @@
 import { StyleSheet, View, TouchableOpacity, Text } from "react-native";
 import { AppInfoView } from "./AppInfoView";
 import { CompanyInfoView } from "./CompanyInfoView";
-import { ScrollView } from "react-native-gesture-handler";
+import { Pressable, ScrollView } from "react-native-gesture-handler";
 import { useTranslation } from "react-i18next";
 import { AntDesign } from '@expo/vector-icons';
+import { Pre } from "@expo/html-elements";
 
 export function Home(props) {
   const { t } = useTranslation();
@@ -12,7 +13,7 @@ export function Home(props) {
     <View style={styles.container}>
       <ScrollView>
         <View style={styles.partsContainer}>
-        <TouchableOpacity
+        <Pressable
             style={styles.closeHomeViewIcon}
             onPress={() => {
               props.setShowModal(false);
@@ -22,10 +23,10 @@ export function Home(props) {
               name="close" 
               size={24} 
               color="#457F24" />
-          </TouchableOpacity>
+          </Pressable>
           <AppInfoView></AppInfoView>
           <CompanyInfoView></CompanyInfoView>
-          <TouchableOpacity
+          <Pressable
             style={styles.closeHomeBtnView} 
             onPress={() => {
               props.setShowModal(false);
@@ -36,7 +37,7 @@ export function Home(props) {
             >
               {t("closeHomebtn")}
             </Text>
-          </TouchableOpacity>
+          </Pressable>
         </View>
       </ScrollView>
     </View>

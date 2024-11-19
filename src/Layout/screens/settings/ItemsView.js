@@ -159,7 +159,6 @@ export function ItemsView() {
               <TouchableOpacity
               style={styles({ checkDimension: checkDimension }).addBtnStyle}
                onPress={() => {
-               validate();
                Keyboard.dismiss();
                validateAddItem();
               }}

@@ -314,7 +314,6 @@ export default function CheckoutView(props) {
                 <TouchableOpacity
                   style={styles({ checkDimension: checkDimension }).addBtnStyle}
                   onPress={() => {
-                    validate();
                     Keyboard.dismiss();
                     validateItemOnce();
                   }}

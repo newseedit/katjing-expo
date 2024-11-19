@@ -34,6 +34,7 @@ export function Payment(props) {
     }, [])
   );
 
+  console.log ("show Modal", showModal);
   // Called from Checkoutview
   async function viewSwish() {
     const SwishSettings = await showSwishSettings();
