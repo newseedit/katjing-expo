@@ -43,6 +43,7 @@ export function Header(props) {
           props.setShowModal(false);
         }
         }
+        supportedOrientations={["portrait", "landscape"]}
         transparent={false}
       >
         <TouchableOpacity

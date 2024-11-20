@@ -2,7 +2,7 @@
   "expo": {
     "name": "Katjing",
     "slug": "Katjing",
-    "version": "1.5.1",
+    "version": "1.5.2",
     "notification": false,
     "orientation": "landscape",
     "icon": "./assets/icon.png",
@@ -13,22 +13,21 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "expo-screen-orientation": {
-      "initialOrientation": "LANDSCAPE"
-    },
     "ios": {
       "deploymentTarget": "8.0",
       "supportsTablet": true,
       "bundleIdentifier": "katjing.newseed.se",
       "requireFullScreen": true,
       "isTabletOnly": true,
-      "buildNumber": "16",
+      "buildNumber": "17",
       "entitlements": {
         "aps-environment": "development"
       },
       "infoPlist": {
         "UIRequiredDeviceCapabilities": ["ipad"],
+        "UIRequiresFullScreen": true,
         "UISupportedInterfaceOrientations": [
+          "UIInterfaceOrientationPortrait",
           "UIInterfaceOrientationLandscapeLeft",
           "UIInterfaceOrientationLandscapeRight"
         ],
