@@ -2,7 +2,7 @@
   "expo": {
     "name": "Katjing",
     "slug": "Katjing",
-    "version": "1.5.2",
+    "version": "1.5.3",
     "notification": false,
     "orientation": "landscape",
     "icon": "./assets/icon.png",
@@ -24,7 +24,6 @@
         "aps-environment": "development"
       },
       "infoPlist": {
-        "UIRequiredDeviceCapabilities": ["ipad"],
         "UIRequiresFullScreen": true,
         "UISupportedInterfaceOrientations": [
           "UIInterfaceOrientationPortrait",

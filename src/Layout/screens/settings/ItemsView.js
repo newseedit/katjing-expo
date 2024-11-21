@@ -250,6 +250,7 @@ export function ItemsView() {
           setShowModal(false)
         }}
           transparent={true}
+          supportedOrientations={["portrait", "landscape"]}
         >
           <View style={styles({ checkDimension: checkDimension }).modalContainer}>
             <SafeAreaView>
