@@ -9,7 +9,9 @@ import {
   Dimensions,
   useWindowDimensions,
   keyboard,
-  Keyboard
+  Keyboard,
+  Platform,
+  ToastAndroid
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/core";
 import { useState, useCallback } from "react";
@@ -29,6 +31,7 @@ import { AntDesign } from "@expo/vector-icons";
 import { ScrollView } from "react-native-gesture-handler";
 import { showItems } from "../../../services/handleItems";
 import { styles } from "./checkoutViewStyle";
+
 
 // Create a file "local.properties" and add the line below for a succesfull build in android
 // sdk.dir = /Users/subhojit.saha/Library/Android/sdk
@@ -331,7 +334,7 @@ export default function CheckoutView(props) {
           </View>
 
 
-          <View>
+         
             <View>
               <SafeAreaView>
                 <View
@@ -373,9 +376,6 @@ export default function CheckoutView(props) {
                       registration();
                     }}
                   >
-                    {/* if user press the show QR code button, and the total sum is equal to 0, 
-                then show the button of QR code and setShowSwish false and 
-                if the total sum is greater than 0 and user press show QR code then setShowSwish true*/}
                     {showSwish ? (
                       <Text
                         style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
@@ -393,6 +393,7 @@ export default function CheckoutView(props) {
                           if (totalSum === 0) {
                             // If the total sum is 0, show error message 
                             setShowSwish(false);
+                            //for android to show the message
                             ToastKatjing(t("errorRegister"));
                           } else if (totalSum > 0) {
                             // If the total sum is greater than 0, show Swish view
@@ -410,7 +411,7 @@ export default function CheckoutView(props) {
               </SafeAreaView>
             </View>
           </View>
-        </View>
+      
       </KeyboardAvoidingView>
     </View>
   );

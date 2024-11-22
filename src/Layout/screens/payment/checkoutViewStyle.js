@@ -1,4 +1,5 @@
-import { Dimensions, StyleSheet, useWindowDimensions } from 'react-native';
+import { Dimensions, StyleSheet, useWindowDimensions, Platform } from 'react-native';
+
 
 export const styles = ({checkDimension}) => StyleSheet.create({
 
@@ -33,8 +34,8 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       borderTopWidth: 2,
       borderBottomWidth: 2,
       borderColor: "Black",
-      minHeight: checkDimension? "67%" : "60%", 
-      maxHeight: checkDimension? "69%" : "60%",
+      minHeight: checkDimension? "67%" : "55%", 
+      maxHeight: checkDimension? "69%" : "55%",
     },
     headerTotalSum: {
       fontSize: checkDimension? 40 : 30,
@@ -92,12 +93,12 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       flexDirection: "row",
     },
     onePriceMassageview: {
-      marginRight: 10,
-      width: 290,
+      marginRight: 14,
+      width: Platform.OS === "Android" ? 270 : 290,
     },
     onePricePriceview: {
       flex: 1,
-      marginRight: 35,
+      marginRight: 10,
     },
     inputErrorPrice: {
       width: 190, 

@@ -8,6 +8,7 @@ import { createStackNavigator } from "@react-navigation/stack";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { useTranslation } from "react-i18next";
 import { Platform } from "react-native";
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const Stack = createStackNavigator();
 const Switch = createMaterialTopTabNavigator();
@@ -34,19 +35,20 @@ function SwitchNavigator() {
   const { t } = useTranslation();
   
   return (
+    <SafeAreaView style={{ flex: 1 }}>
     <Switch.Navigator
       screenOptions={({ route, navigation }) => ({
         headerShown: false,
         tabBarIcon: ({ focused, color, size }) => {
-          if (route.name === ('navigationSettings')) {
+          if (route.name === 'navigationSettings') {
             return <AntDesign name="setting" size={24} color={color} />;
-          } else if (route.name === ('navigationPayment')) {
+          } else if (route.name === 'navigationPayment') {
             return <AntDesign name="shoppingcart" size={24} color={color} />;
           }
         },
         tabBarInactiveTintColor: "#DDD",
         tabBarActiveTintColor: "#FFF",
-        tabBarIndicatorContainerStyle: {
+        tabBarStyle: {
           backgroundColor: "#457F24",
           shadowColor: "#171717",
           shadowOffset: { width: 0, height: -1 },
@@ -59,9 +61,18 @@ function SwitchNavigator() {
       })}
       tabBarPosition="bottom"
     >
-      <Switch.Screen name="navigationSettings" component={StackNavigatorSettings} options={{ tabBarLabel: t('navigationSettings') }} />
-      <Switch.Screen name={('navigationPayment')} component={StackNavigatorPayment} options={{ tabBarLabel: t('navigationPayment') }}/>
+      <Switch.Screen 
+        name="navigationSettings" 
+        component={StackNavigatorSettings} 
+        options={{ tabBarLabel: t('navigationSettings') }} 
+      />
+      <Switch.Screen 
+        name="navigationPayment" 
+        component={StackNavigatorPayment} 
+        options={{ tabBarLabel: t('navigationPayment') }} 
+      />
     </Switch.Navigator>
+  </SafeAreaView>
   );
 }
 
