@@ -1,19 +1,63 @@
-import { StyleSheet, View, TouchableOpacity, Text } from "react-native";
+import { StyleSheet, View, TouchableOpacity, Text, TouchableHighlight, Button, Platform } from "react-native";
 import { AppInfoView } from "./AppInfoView";
 import { CompanyInfoView } from "./CompanyInfoView";
 import { Pressable, ScrollView } from "react-native-gesture-handler";
 import { useTranslation } from "react-i18next";
 import { AntDesign } from '@expo/vector-icons';
-import { Pre } from "@expo/html-elements";
+import { P, Pre } from "@expo/html-elements";
+import React, { useRef, useEffect } from "react";
 
 export function Home(props) {
   const { t } = useTranslation();
+  const scrollViewRef = useRef(null);
+
+  useEffect(() => {
+    scrollViewRef.current?.scrollTo({ x: 0, y: 0, animated: true });
+  }, []);
 
   return (
+    
     <View style={styles.container}>
-      <ScrollView>
+     <ScrollView
+      ref={scrollViewRef}
+       keyboardShouldPersistTaps="always"
+       style={{ flex: 1 }}
+       contentContainerStyle={{ flexGrow: 1 }}
+        >
+      {Platform.OS === "android" && (
         <View style={styles.partsContainer}>
-        <Pressable
+        <TouchableOpacity
+            style={styles.closeHomeViewIcon}
+            onPressIn={() => {
+              props.setShowModal(false);
+            }}
+          >
+            <AntDesign
+              name="close" 
+              size={24} 
+              color="#457F24" 
+
+            />
+          </TouchableOpacity>
+          <AppInfoView></AppInfoView>
+          <CompanyInfoView></CompanyInfoView>
+          <TouchableOpacity
+            style={styles.closeHomeBtnView} 
+            onPress={() => {
+              props.setShowModal(false);
+            }}
+          >
+            <Text
+              style={styles.closeHomeBtnText}
+            >
+              {t("closeHomebtn")}
+            </Text>
+          </TouchableOpacity>
+        </View>
+      )}
+      {Platform.OS === "ios" && (
+        <View style={styles.partsContainer}>
+          <Pressable
             style={styles.closeHomeViewIcon}
             onPress={() => {
               props.setShowModal(false);
@@ -22,12 +66,15 @@ export function Home(props) {
             <AntDesign
               name="close" 
               size={24} 
-              color="#457F24" />
+              color="#457F24" 
+            />
           </Pressable>
+          <View>
           <AppInfoView></AppInfoView>
           <CompanyInfoView></CompanyInfoView>
+          </View>
           <Pressable
-            style={styles.closeHomeBtnView} 
+            style={styles.closeHomeBtnView}
             onPress={() => {
               props.setShowModal(false);
             }}
@@ -39,8 +86,12 @@ export function Home(props) {
             </Text>
           </Pressable>
         </View>
-      </ScrollView>
-    </View>
+      )}
+        </ScrollView>
+</View>
+
+
+    
   );
 }
 
@@ -48,9 +99,6 @@ const styles = StyleSheet.create({
   container: {
     height: "100%",
     width: "100%",
-    margin: 0,
-    padding: 0,
-    borderWidth: 0,
     backgroundColor: "white",
     position: "relative",
   },
@@ -62,14 +110,15 @@ const styles = StyleSheet.create({
     marginBottom: 100,
   },
   closeHomeViewIcon: {
-    alignSelf: "flex-end",
+    alignSelf: "flex-center",
     width: 75,
     height: 75,
     display:"flex",
     position:"absolute",
     top: 60,
     right: 5,
-    zIndex:2
+    backgroundColor: 'transparent',
+    zIndex: 10,
   }, 
     closeHomeBtnView: {
     alignSelf: "center",

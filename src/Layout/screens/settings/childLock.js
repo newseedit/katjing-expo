@@ -275,6 +275,7 @@ export const ChildLock = (props) => {
                         setShowModal(false)
                     }}
                     transparent={true}
+                    
                 >
                     <View style={styles({ checkDimension: checkDimension }).modalContainer}>
                         <SafeAreaView>

@@ -1,30 +1,23 @@
 //import { useState } from 'react';
+import { Platform, ToastAndroid } from 'react-native';
 import Toast from 'react-native-root-toast';
 
 export function ToastKatjing (message) {
-    // Add a Toast on screen.
-    let toast = Toast.show(message, {
-        duration: Toast.durations.LONG,
-        position: Toast.positions.TOP,
-        shadow: true,
-        animation: true,
-        hideOnPress: true,
-        delay: 0,
-        onShow: () => {
-            // calls on toast\`s appear animation start
-        },
-        onShown: () => {
-            // calls on toast\`s appear animation end.
-        },
-        onHide: () => {
-            // calls on toast\`s hide animation start.
-        },
-        onHidden: () => {
-            // calls on toast\`s hide animation end.
-        }
-    });
-    
-    setTimeout(function () {
-        Toast.hide(toast);
-    }, 5000);
+
+    console.log("ToastKatjing: ", message);
+    if (Platform.OS === 'ios') {
+        let toast = Toast.show(message, {
+            duration: Toast.durations.LONG,
+            position: Toast.positions.TOP,
+            shadow: true,
+            animation: true,
+            hideOnPress: true,
+            delay: 0,
+        });
+    }
+    else if (Platform.OS === 'android') {
+        let toast = ToastAndroid.showWithGravity( message, ToastAndroid.LONG, ToastAndroid.TOP);
+    }
+
+    return;
 }

@@ -130,4 +130,4 @@ PaymentAlternativeText;Välj betalningsmetod;Choose payment method;Vælg betalin
 addPaymentInformationTextHeader;Betalningsinformation;Payment information;Betalingsinformation;Maksutiedot
 swishNameTextPlaceholder;Mottagarens namn;Recipient's name;Modtagerens navn;Vastaanottajan nimi
 showQRcodetext;Visa QR-kod;Show QR code;Vis QR-kode;Näytä QR-koodi
-errorRegister;Lägg till produkterna för att registrera dig;Add the products to register;Tilføj produkterne for at registrere dig;Lisää tuotteet rekisteröityäksesi
+errorRegister;Lägg till produkterna för att titta på QR-koden;Add the products to view the QR code;Tilføj produkterne for at se QR-koden;Lisää tuotteet nähdäksesi QR-koodin

@@ -38,13 +38,13 @@ export function Header(props) {
       <Modal
         animationType="slide"
         visible={props.showModal}
-        onBackdropPress={() => {
+        onRequestClose={() => {
           console.log("close home from header");
           props.setShowModal(false);
         }
         }
         supportedOrientations={["portrait", "landscape"]}
-        transparent={false}
+        transparent={true}
       >
         <TouchableOpacity
           onPressOut={() => {

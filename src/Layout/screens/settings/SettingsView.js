@@ -258,7 +258,7 @@ export function SettingsView(props) {
           <Text style={styles({ checkDimension: checkDimension }).header}>
             {t("ChangeLanguageHeader")}
           </Text>
-          <View style={{ flexDirection: "row", height: 20 }}>
+          <View style={{ flexDirection: "row", height: 20, marginBottom: 20 }}>
             <TouchableHighlight
               onPress={() => {
                 i18n.changeLanguage("sv");
