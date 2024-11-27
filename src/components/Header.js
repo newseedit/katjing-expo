@@ -46,16 +46,10 @@ export function Header(props) {
         supportedOrientations={["portrait", "landscape"]}
         transparent={true}
       >
-        <TouchableOpacity
-          onPressOut={() => {
-            console.log("close home from header");
-            props.setShowModal(false);
-          }}
-        >
-          <View>
+        
             <Home setShowModal={props.setShowModal} />
-          </View>
-        </TouchableOpacity>
+          
+        
       </Modal>
     </View>
   );

@@ -9,20 +9,12 @@ import React, { useRef, useEffect } from "react";
 
 export function Home(props) {
   const { t } = useTranslation();
-  const scrollViewRef = useRef(null);
-
-  useEffect(() => {
-    scrollViewRef.current?.scrollTo({ x: 0, y: 0, animated: true });
-  }, []);
+ 
 
   return (
     
-    <View style={styles.container}>
      <ScrollView
-      ref={scrollViewRef}
-       keyboardShouldPersistTaps="always"
-       style={{ flex: 1 }}
-       contentContainerStyle={{ flexGrow: 1 }}
+     style={styles.container}
         >
       {Platform.OS === "android" && (
         <View style={styles.partsContainer}>
@@ -88,7 +80,7 @@ export function Home(props) {
         </View>
       )}
         </ScrollView>
-</View>
+
 
 
     
