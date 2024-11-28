@@ -2,7 +2,7 @@
   "expo": {
     "name": "Katjing",
     "slug": "Katjing",
-    "version": "1.5.3",
+    "version": "1.1.0",
     "notification": false,
     "orientation": "landscape",
     "icon": "./assets/icon.png",
@@ -49,7 +49,7 @@
         "backgroundColor": "#ffffff"
       },
       "package": "se.newseed.katjing",
-      "versionCode": 6
+      "versionCode": 8
     },
     "web": {
       "favicon": "./assets/favicon.png"
