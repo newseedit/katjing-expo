@@ -372,14 +372,12 @@ export default function CheckoutView(props) {
                       styles({ checkDimension: checkDimension })
                         .newCustumerBtnViewBtn
                     }
-                    onPress={() => {
-                      registration();
-                    }}
                   >
                     {showSwish ? (
                       <Text
                         style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
                         onPress={() => {
+                          registration();
                           resetCart();
                           setShowSwish(false);
                         }}

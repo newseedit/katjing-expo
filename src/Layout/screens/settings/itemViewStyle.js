@@ -101,6 +101,24 @@ export const styles = ({checkDimension}) => StyleSheet.create({
     innerItemContainerLeft: {
         width:'67%'
     },
+    googlesheetBtnStyle: {
+      width:"auto",
+      borderColor: "darkgrey",
+      borderWidth: 1,
+      borderRadius: 10,
+      padding:8,
+      alignSelf: "flex-end",
+      marginTop: 15,
+      marginBottom: 20,
+    },
+    googlesheetBtnStyleText: {
+      justifyContent:'center',
+      color: "#457F24",
+      fontSize: checkDimension? 18 : 15,
+      fontWeight: "bold",
+      textAlign: "center",
+      fontFamily: "Avenir"
+    },
     deliteBtnStyle: {
       display: "flex",
       width: 150,

@@ -16,62 +16,18 @@ import { filterEmojis } from "../../../services/filterEmojis";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useTranslation } from "react-i18next";
 import { ToastKatjing } from "../../../services/Toast";
+import useGoogleLogin from "./useGoogleLogin";
 
-// const redirectUri = AuthSession.makeRedirectUri()
 
 export const GoogleSignInComponent = (props) => {
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65;
-  const [accessToken, setAccessToken] = useState(null);
-  const [refreshToken, setRefreshToken] = useState(null);
   const [spreadsheetId, setSpreadsheetId] = useState(null);
   const [lastSynced, setLastSynced] = useState(null);
-  const webClientId =
-    "503987732124-2g4gm2ou3klb9qmvtimfhv3c45h54v5b.apps.googleusercontent.com";
-    //"459133340580-4ofdto0tt267465krdgregk7kqhiuo80.apps.googleusercontent.com";
-  const iosClientId =
-    "503987732124-2g4gm2ou3klb9qmvtimfhv3c45h54v5b.apps.googleusercontent.com";
-  const androidClientId =
-    "503987732124-hatvig36vbj0gfsbue68ca3r8h2rde3b.apps.googleusercontent.com";
-    //"459133340580-hc1686nj3crvedjrh5hn77bs747dv30o.apps.googleusercontent.com";
   const useProxy = Platform.select({ default: false });
   const { t } = useTranslation();
 
-  let redirectUri = "katjing.newseed.se://";
-  if (Platform.OS === "android") {
-    redirectUri = "se.newseed.katjing:/oauthredirect";
-  }
-  const [request, response, promptAsync] = Google.useAuthRequest({
-    webClientId: webClientId,
-    iosClientId: iosClientId,
-    androidClientId: androidClientId,
-    scopes: ["https://www.googleapis.com/auth/drive.file"],
-    redirectUri: redirectUri,
-  });
-
-  useEffect(() => {
-    // this happens in a callback from the async login
-    if (response !== null) {
-      loginAsync();
-    }
-  }, [response]);
-
-  const refreshAccessToken = async () => {
-    try {
-      const response = await AuthSession.refreshAsync(
-        {
-          clientId: Platform.OS === "ios" ? iosClientId : androidClientId,
-          refreshToken: refreshToken,
-        },
-        {
-          tokenEndpoint: "https://oauth2.googleapis.com/token",
-        }
-      );
-      return response.accessToken;
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  const {login, logout, accessToken, refreshToken, refreshAccessToken} = useGoogleLogin();
 
   const handleUploadSpreadSheet = async () => {
     try {
@@ -157,29 +113,10 @@ export const GoogleSignInComponent = (props) => {
     }
   }
 
-  const loginAsync = async () => {
-    try {
-      if (response?.type === "success") {
-        const sheetData = {
-          accessToken: response.authentication.accessToken,
-          refreshToken: response.authentication.refreshToken,
-          sheetId: null,
-          lastSynced: null,
-        };
-        await AsyncStorage.setItem("SheetData", JSON.stringify(sheetData));
-        setAccessToken(sheetData.accessToken);
-        setRefreshToken(sheetData.refreshToken);
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
   const resetGoogleData = async () => {
     try {
       await AsyncStorage.removeItem("SheetData");
-      setAccessToken(null);
-      setRefreshToken(null);
+      logout();
       setSpreadsheetId(null);
       setLastSynced(null);
     } catch (error) {
@@ -187,8 +124,8 @@ export const GoogleSignInComponent = (props) => {
     }
   };
 
-  const handleLogin = async () => {
-    promptAsync({ useProxy, showInRecents: true });
+   const handleLogin = async () => {
+    login();
   };
 
   const handleNotLoggedIn = async () => {
@@ -202,7 +139,15 @@ export const GoogleSignInComponent = (props) => {
     } else {
       // first make sure we have a current access token
       const newAccessToken = await refreshAccessToken();
-      setAccessToken(newAccessToken);
+      if (newAccessToken) {
+        // update the access token
+        await AsyncStorage.setItem("SheetData", JSON.stringify({
+          accessToken: newAccessToken,
+          refreshToken: refreshToken,
+          sheetId: spreadsheetId,
+          lastSynced: lastSynced,
+        }));
+      }
       // then upload spreadsheet
       handleUploadSpreadSheet();
     }

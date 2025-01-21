@@ -6,16 +6,20 @@ import {
   TouchableOpacity,
   Modal,
   useWindowDimensions,
-  Keyboard
+  Keyboard, 
+  Linking
 } from "react-native";
 import { onPressAddCart } from "../../../services/handleItems";
-import { useState, useCallback } from "react";
+import { useState, useCallback, use } from "react";
 import { useTranslation } from "react-i18next";
 import { showItems } from "../../../services/handleItems";
 import { useFocusEffect } from "@react-navigation/core";
 import { deleteAllItems } from "../../../services/handleItems";
 import { AntDesign } from "@expo/vector-icons";
 import { styles } from "./itemViewStyle";
+import useGoogleLogin from "./useGoogleLogin";
+import { useEffect } from "react";
+
 
 export function ItemsView() {
   const { height, width } = useWindowDimensions();
@@ -28,6 +32,45 @@ export function ItemsView() {
   const [cart, setCart] = useState([]);
   const [InputErrorName, setInputErrorName] = useState();
   const [InputErrorPrice, setInputErrorPrice] = useState();
+  const { login, accessToken, refreshAccessToken } = useGoogleLogin();
+
+  const handleLogin = async () => {
+    login();
+  };
+
+  const createSpreadsheet = async () => {
+    try {
+      const response = await fetch("https://sheets.googleapis.com/v4/spreadsheets", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          properties: {
+            title: "Varor",
+          },
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.spreadsheetId) {
+        const spreadsheetUrl = `https://docs.google.com/spreadsheets/d/${data.spreadsheetId}`;
+        Linking.openURL(spreadsheetUrl);
+      } else {
+        console.error("Failed to create spreadsheet:", data);
+      }
+    } catch (error) {
+      console.error("Error creating spreadsheet:", error);
+    }
+  };
+
+  useEffect(() => {
+    if (accessToken) {
+      createSpreadsheet();
+    }
+  }, [accessToken]);
 
   function validateAddItem() {
     const expName = /^.{2,}$/;
@@ -119,7 +162,18 @@ export function ItemsView() {
       <View>
         <View style={styles({ checkDimension: checkDimension }).addItemContainerInner}>
           <Text style={styles({ checkDimension: checkDimension }).header}>{t("addItemTextHeader")}</Text>
-           {
+          <TouchableOpacity
+            style={styles({ checkDimension: checkDimension }).googlesheetBtnStyle}
+            onPress={() => {
+              handleLogin();
+            }}
+          >
+            <Text style={styles({ checkDimension: checkDimension }).googlesheetBtnStyleText}>
+              {t("Varor från Google Sheet")}
+            </Text>
+          </TouchableOpacity>
+
+           {/*
           <TouchableOpacity
             style={styles({ checkDimension: checkDimension }).deliteBtnStyle}
             onPress={() => {
@@ -130,7 +184,7 @@ export function ItemsView() {
               {t("deliteAllItemsBtn")}
             </Text>
           </TouchableOpacity>
-            }
+            */}
         </View>
         <SafeAreaView style={styles({ checkDimension: checkDimension }).saveAreaContainer}>
           <View style= {styles({ checkDimension: checkDimension }).innerItemContainer}>
