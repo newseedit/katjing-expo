@@ -52,6 +52,7 @@ export default function CheckoutView(props) {
   const [InputErrorName, setInputErrorName] = useState();
   const [InputErrorPrice, setInputErrorPrice] = useState();
 
+
   useFocusEffect(
     useCallback(() => {
       async function clearview() {
@@ -143,7 +144,6 @@ export default function CheckoutView(props) {
     };
     saveAllInfo();
   }
-
   return (
     <View>
       <KeyboardAvoidingView
@@ -320,6 +320,7 @@ export default function CheckoutView(props) {
                     Keyboard.dismiss();
                     validateItemOnce();
                   }}
+                  disabled = {onePrice === ""}
                 >
                   <Text
                     style={
@@ -349,6 +350,7 @@ export default function CheckoutView(props) {
                     }
                     onPress={() => {
                       resetCart();
+                      setShowSwish(false);
                     }}
                   >
                     <Text
@@ -367,17 +369,22 @@ export default function CheckoutView(props) {
                   >
                     {totalSum} {t("checkoutTotalSumValue")}
                   </Text>
-                  <TouchableOpacity
+
+                  {cart?.some((item) => item.amount > 0) ?(
+                    
+                    <TouchableOpacity
                     style={
                       styles({ checkDimension: checkDimension })
                         .newCustumerBtnViewBtn
                     }
+                    onPress={() => {
+                      registration();
+                    }}
                   >
                     {showSwish ? (
                       <Text
                         style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
                         onPress={() => {
-                          registration();
                           resetCart();
                           setShowSwish(false);
                         }}
@@ -388,23 +395,40 @@ export default function CheckoutView(props) {
                       <Text
                         style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
                         onPress={() => {
-                          if (totalSum === 0) {
-                            // If the total sum is 0, show error message 
-                            setShowSwish(false);
-                            //for android to show the message
-                            ToastKatjing(t("errorRegister"));
-                          } else if (totalSum > 0) {
                             // If the total sum is greater than 0, show Swish view
                             setShowSwish(true);
                             viewSwish(); // Show Swish flow
                           }
-                        }}
+                        }
                       >
                         {t("showQRcodetext")}
                       </Text>
                     )}
 
                   </TouchableOpacity>
+                  ) : (
+                    <TouchableOpacity
+                      style={
+                        styles({ checkDimension: checkDimension })
+                          .newCustumerBtnViewBtn
+                      }
+                    >
+                      <Text
+                        style={
+                          styles({ checkDimension: checkDimension })
+                            .newCustumerBtnViewText
+                        }
+                        onPress={() => {
+                          ToastKatjing(t("errorRegister"));
+                          setShowSwish(false);
+                        }
+                        }
+                      >
+
+                        {t("showQRcodetext")}
+                      </Text>
+                    </TouchableOpacity>
+                  )}
                 </View>
               </SafeAreaView>
             </View>
