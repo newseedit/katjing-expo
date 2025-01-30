@@ -58,20 +58,8 @@ const useGoogleLogin = () => {
         setAccessToken(null);
         setRefreshToken(null);
     };
-    // if the user is logged in on same device and again tries to login, the promptAsync will not show the login screen direct to the success screen
-
-
-
-    const login = async () => {
-        try {
-            const result = await promptAsync();
-            if (result.type === "success") {
-                loginAsync();
-            }
-        } catch (error) {
-            console.log(error);
-        }
-    }
+    
+    const login = () => promptAsync();
 
     const refreshAccessToken = async () => {
         try {

@@ -19,6 +19,10 @@ import { AntDesign } from "@expo/vector-icons";
 import { styles } from "./itemViewStyle";
 import useGoogleLogin from "./useGoogleLogin";
 import { useEffect } from "react";
+import { createSpreadsheet, fetchSpreadsheetData } from "../../../services/GoogleDrive";
+import { AsyncStorage } from "react-native";
+
+
 
 
 export function ItemsView() {
@@ -33,44 +37,63 @@ export function ItemsView() {
   const [InputErrorName, setInputErrorName] = useState();
   const [InputErrorPrice, setInputErrorPrice] = useState();
   const { login, accessToken, refreshAccessToken } = useGoogleLogin();
+  const [spreadsheetId, setSpreadsheetId] = useState(null);
 
   const handleLogin = async () => {
-    login();
-  };
-
-  const createSpreadsheet = async () => {
-    try {
-      const response = await fetch("https://sheets.googleapis.com/v4/spreadsheets", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          properties: {
-            title: "Varor",
-          },
-        }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok && data.spreadsheetId) {
-        const spreadsheetUrl = `https://docs.google.com/spreadsheets/d/${data.spreadsheetId}`;
-        Linking.openURL(spreadsheetUrl);
-      } else {
-        console.error("Failed to create spreadsheet:", data);
+    // if user login is successful login save the accessToken to the local storage
+    if (!accessToken) {
+      const loginSuccess = await login();
+      if (loginSuccess) {
+        const sheetData = {
+          accessToken: accessToken,
+        };
+        await AsyncStorage.setItem("SheetData", JSON.stringify(sheetData));
       }
-    } catch (error) {
-      console.error("Error creating spreadsheet:", error);
+      
+    }
+    else {
+      handleOpenSpreadSheet(spreadsheetId);
     }
   };
 
   useEffect(() => {
     if (accessToken) {
-      createSpreadsheet();
+     const createSheet = async () => {
+      const sheetId = await createSpreadsheet(accessToken);
+      setSpreadsheetId(sheetId);
+     }
+      createSheet();
+      handleOpenSpreadSheet(spreadsheetId);
     }
+    
   }, [accessToken]);
+
+
+  const handleOpenSpreadSheet = async (spreadsheetId) => {
+    if (spreadsheetId) {
+      Linking.openURL(`https://docs.google.com/spreadsheets/d/${spreadsheetId}/edit`);
+    }
+  };
+
+  const handleFetchSpreadSheet = async () => {
+    if (spreadsheetId) {
+      const data = await fetchSpreadsheetData(spreadsheetId, accessToken);
+     
+     if (data && data.length > 1)
+      {
+        const cartItems = data.slice(1).map((row, index) => ({
+          id: index + 1, // Unique ID for React rendering
+          name: row[0] || "Unknown Product", // Product Name
+          price: row[1] ? Number(row[1]) : 0, // Convert Price to Number
+        }));
+        setCart(cartItems);
+      }
+      else {
+        console.log("No data in the spreadsheet");
+      }
+
+  }
+  };
 
   function validateAddItem() {
     const expName = /^.{2,}$/;
@@ -162,16 +185,25 @@ export function ItemsView() {
       <View>
         <View style={styles({ checkDimension: checkDimension }).addItemContainerInner}>
           <Text style={styles({ checkDimension: checkDimension }).header}>{t("addItemTextHeader")}</Text>
-          <TouchableOpacity
-            style={styles({ checkDimension: checkDimension }).googlesheetBtnStyle}
-            onPress={() => {
-              handleLogin();
-            }}
-          >
-            <Text style={styles({ checkDimension: checkDimension }).googlesheetBtnStyleText}>
-              {t("Varor från Google Sheet")}
-            </Text>
-          </TouchableOpacity>
+         
+            <TouchableOpacity
+              style={styles({ checkDimension: checkDimension }).deliteBtnStyle}
+              onPress={handleLogin}
+            >
+              <Text style={styles({ checkDimension: checkDimension }).deliteBtnStyleText}>
+                {t("varor på Google Drive")}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles({ checkDimension: checkDimension }).deliteBtnStyle}
+              onPress={handleFetchSpreadSheet}
+            >
+              <Text style={styles({ checkDimension: checkDimension }).deliteBtnStyleText}>
+                {t("hämta varor från Google Drive")}
+              </Text>
+            </TouchableOpacity>
+          
+
 
            {/*
           <TouchableOpacity
