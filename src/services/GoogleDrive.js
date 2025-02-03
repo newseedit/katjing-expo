@@ -133,7 +133,7 @@ export const getSheetName = async (spreadsheetId, accessToken) => {
 export const fetchSpreadsheetData = async (spreadsheetId, accessToken) => {
   try {
     const sheetName = await getSheetName(spreadsheetId, accessToken); // Get correct sheet name
-    const sheetRange = "Blad1!A1:C"; // Use the correct sheet name dynamically
+    const sheetRange = `${sheetName}!A1:C` // Use the correct sheet name dynamically
 
     const response = await fetch(
       `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${encodeURIComponent(sheetRange)}`,
