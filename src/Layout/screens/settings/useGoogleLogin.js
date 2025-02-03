@@ -30,6 +30,33 @@ const useGoogleLogin = () => {
     });
 
     useEffect(() => {
+        const checkStoredAuth = async () => {
+            try {
+                const storedData = await AsyncStorage.getItem("SheetData");
+                if (storedData) {
+                    const parsedData = JSON.parse(storedData);
+                    if (parsedData.accessToken) {
+                        setAccessToken(parsedData.accessToken);
+                        setRefreshToken(parsedData.refreshToken);
+                        
+                        // Optionally refresh the access token if it's expired
+                        const newAccessToken = await refreshAccessToken(parsedData.refreshToken);
+                        if (newAccessToken) {
+                            setAccessToken(newAccessToken);
+                            parsedData.accessToken = newAccessToken;
+                            await AsyncStorage.setItem("SheetData", JSON.stringify(parsedData));
+                        }
+                    }
+                }
+            } catch (error) {
+                console.log("Error retrieving stored authentication data:", error);
+            }
+        };
+    
+        checkStoredAuth();
+    }, []);
+
+    useEffect(() => {
         // this happens in a callback from the async login
         if (response !== null) {
             loginAsync();

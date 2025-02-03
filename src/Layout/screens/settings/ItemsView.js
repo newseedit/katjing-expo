@@ -20,7 +20,8 @@ import { styles } from "./itemViewStyle";
 import useGoogleLogin from "./useGoogleLogin";
 import { useEffect } from "react";
 import { createSpreadsheet, fetchSpreadsheetData } from "../../../services/GoogleDrive";
-import { AsyncStorage } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { GoogleSignInComponent } from "./GoogleSettingsView";
 
 
 
@@ -40,16 +41,10 @@ export function ItemsView() {
   const [spreadsheetId, setSpreadsheetId] = useState(null);
 
   const handleLogin = async () => {
+    console.log["accessToken", accessToken];
     // if user login is successful login save the accessToken to the local storage
     if (!accessToken) {
-      const loginSuccess = await login();
-      if (loginSuccess) {
-        const sheetData = {
-          accessToken: accessToken,
-        };
-        await AsyncStorage.setItem("SheetData", JSON.stringify(sheetData));
-      }
-      
+     await login();
     }
     else {
       handleOpenSpreadSheet(spreadsheetId);
@@ -57,16 +52,28 @@ export function ItemsView() {
   };
 
   useEffect(() => {
-    if (accessToken) {
-     const createSheet = async () => {
-      const sheetId = await createSpreadsheet(accessToken);
-      setSpreadsheetId(sheetId);
-     }
-      createSheet();
-      handleOpenSpreadSheet(spreadsheetId);
-    }
-    
-  }, [accessToken]);
+    const loadSpreadsheet = async () => {
+        if (!accessToken) return; // Wait for accessToken
+
+        try {
+            const storedSheetId = await AsyncStorage.getItem("spreadsheetId");
+
+            if (storedSheetId) {
+                setSpreadsheetId(storedSheetId); // Use existing sheet
+            } else {
+                const newSheetId = await createSpreadsheet(accessToken);
+                if (newSheetId) {
+                    setSpreadsheetId(newSheetId);
+                    await AsyncStorage.setItem("spreadsheetId", newSheetId); // Save new sheet ID
+                }
+            }
+        } catch (error) {
+            console.error("Error loading spreadsheet:", error);
+        }
+    };
+
+    loadSpreadsheet();
+}, [accessToken]);
 
 
   const handleOpenSpreadSheet = async (spreadsheetId) => {
@@ -181,7 +188,9 @@ export function ItemsView() {
   }
 
   return (
+    
     <View style={styles({ checkDimension: checkDimension }).addItemsContainer}>
+      <GoogleSignInComponent />
       <View>
         <View style={styles({ checkDimension: checkDimension }).addItemContainerInner}>
           <Text style={styles({ checkDimension: checkDimension }).header}>{t("addItemTextHeader")}</Text>
