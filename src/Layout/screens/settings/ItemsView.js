@@ -19,7 +19,7 @@ import { AntDesign } from "@expo/vector-icons";
 import { styles } from "./itemViewStyle";
 import useGoogleLogin from "./useGoogleLogin";
 import { useEffect } from "react";
-import { createSpreadsheet, fetchSpreadsheetData } from "../../../services/GoogleDrive";
+import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName } from "../../../services/GoogleDrive";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 
@@ -53,29 +53,33 @@ export function ItemsView() {
   useEffect(() => {
     const loadSpreadsheet = async () => {
       if (!accessToken) return; // Wait for accessToken
-
+  
       try {
         const storedSheetId = await AsyncStorage.getItem("spreadsheetId");
-
-        if (storedSheetId) {
-          setSpreadsheetId(storedSheetId); // Use existing sheet
-        } else {
-          const newSheetId = await createSpreadsheet(accessToken);
-          if (newSheetId) {
-            setSpreadsheetId(newSheetId);
-            await AsyncStorage.setItem("spreadsheetId", newSheetId); // Save new sheet ID
+        
+          if (storedSheetId) {
+            setSpreadsheetId(storedSheetId);
+            await AsyncStorage.setItem("spreadsheetId", storedSheetId); // Save existing sheet ID
+          } else {
+            // Create a new spreadsheet
+            const newSheetId = await createSpreadsheet(accessToken);
+            if (newSheetId) {
+              setSpreadsheetId(newSheetId);
+              await AsyncStorage.setItem("spreadsheetId", newSheetId); // Save new sheet ID
+            }
           }
         }
-      } catch (error) {
+       catch (error) {
         console.error("Error loading spreadsheet:", error);
       }
     };
-
+  
     loadSpreadsheet();
   }, [accessToken]);
 
 
   const handleOpenSpreadSheet = async (spreadsheetId) => {
+
     if (spreadsheetId) {
       Linking.openURL(`https://docs.google.com/spreadsheets/d/${spreadsheetId}/edit`);
     }
@@ -101,8 +105,6 @@ export function ItemsView() {
   };
   const handleLogout = async () => {
     await logout();
-    await AsyncStorage.removeItem("spreadsheetId");
-    setSpreadsheetId(null);
   };
 
   function validateAddItem() {

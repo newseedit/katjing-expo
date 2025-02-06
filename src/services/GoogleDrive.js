@@ -55,7 +55,7 @@ export const createSpreadsheet = async (accessToken) => {
   const createSpreadsheetData = {
 
     properties: {
-      title: `Katjing ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}`,
+      title: `KatjingVaror ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}`,
     },
     sheets: [
       {
@@ -156,6 +156,27 @@ export const fetchSpreadsheetData = async (spreadsheetId, accessToken) => {
     }
   } catch (error) {
     console.error("Error fetching spreadsheet data:", error);
+    return null;
+  }
+};
+
+const findSpreadsheetByName = async (namePrefix, accessToken) => {
+  try {
+    const response = await fetch(
+      `https://www.googleapis.com/drive/v3/files?q=name contains '${namePrefix}' and mimeType='application/vnd.google-apps.spreadsheet'&fields=files(id, name)`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          Accept: "application/json",
+        },
+      }
+    );
+
+    const data = await response.json();
+    return data.files.length > 0 ? data.files[0] : null; // Return first matching spreadsheet
+  } catch (error) {
+    console.error("Error finding spreadsheet:", error);
     return null;
   }
 };
