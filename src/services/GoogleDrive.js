@@ -160,7 +160,7 @@ export const fetchSpreadsheetData = async (spreadsheetId, accessToken) => {
   }
 };
 
-const findSpreadsheetByName = async (namePrefix, accessToken) => {
+export const findSpreadsheetByName = async (namePrefix, accessToken) => {
   try {
     const response = await fetch(
       `https://www.googleapis.com/drive/v3/files?q=name contains '${namePrefix}' and mimeType='application/vnd.google-apps.spreadsheet'&fields=files(id, name)`,

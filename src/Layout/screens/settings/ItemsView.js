@@ -56,10 +56,17 @@ export function ItemsView() {
   
       try {
         const storedSheetId = await AsyncStorage.getItem("spreadsheetId");
-        
-          if (storedSheetId) {
-            setSpreadsheetId(storedSheetId);
-            await AsyncStorage.setItem("spreadsheetId", storedSheetId); // Save existing sheet ID
+  
+        if (storedSheetId) {
+          setSpreadsheetId(storedSheetId); // Use existing sheet
+        } else {
+          // Check for an existing "katjing" spreadsheet
+          const existingSheet = await findSpreadsheetByName("Katjing", accessToken);
+          console.log("Existing Sheet:", existingSheet);
+          
+          if (existingSheet) {
+            setSpreadsheetId(existingSheet.id);
+            await AsyncStorage.setItem("spreadsheetId", existingSheet.id); // Save existing sheet ID
           } else {
             // Create a new spreadsheet
             const newSheetId = await createSpreadsheet(accessToken);
@@ -69,7 +76,7 @@ export function ItemsView() {
             }
           }
         }
-       catch (error) {
+      } catch (error) {
         console.error("Error loading spreadsheet:", error);
       }
     };
@@ -79,7 +86,6 @@ export function ItemsView() {
 
 
   const handleOpenSpreadSheet = async (spreadsheetId) => {
-
     if (spreadsheetId) {
       Linking.openURL(`https://docs.google.com/spreadsheets/d/${spreadsheetId}/edit`);
     }
@@ -105,6 +111,8 @@ export function ItemsView() {
   };
   const handleLogout = async () => {
     await logout();
+    await AsyncStorage.removeItem("spreadsheetId");
+    setSpreadsheetId(null);
   };
 
   function validateAddItem() {
