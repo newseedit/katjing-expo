@@ -41,14 +41,15 @@ export const uploadSpreadsheet = async (accessToken, jsonData) => {
       }
     );
 
-    const spreadsheetId = response.data.spreadsheetId;
-    return spreadsheetId;
+     const spreadsheetId = response.data.spreadsheetId;
+     return spreadsheetId;
 
   } catch (error) {
     console.error('Error uploading spreadsheet:', error);
     return null;
   }
 };
+
 
 export const createSpreadsheet = async (accessToken) => {
   // how to add the values to the spreadsheet data that the Product is showed on app or not
@@ -178,5 +179,85 @@ export const findSpreadsheetByName = async (namePrefix, accessToken) => {
   } catch (error) {
     console.error("Error finding spreadsheet:", error);
     return null;
+  }
+};
+
+export const checkSheetExists = async (spreadsheetId, sheetName, accessToken) => {
+  try {
+    const response = await fetch(
+      `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}?fields=sheets(properties(title))`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+      }
+    );
+    const data = await response.json();
+    return data.sheets.some(sheet => sheet.properties.title === sheetName);
+  } catch (error) {
+    console.error("Error checking sheet:", error);
+    return false;
+  }
+};
+
+export const createNewSheet = async (spreadsheetId, sheetName, accessToken) => {
+  try {
+    const response = await fetch(
+      `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}:batchUpdate`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          requests: [
+            {
+              addSheet: {
+                properties: {
+                  title: sheetName,
+                },
+              },
+            },
+          ],
+        }),
+      }
+    );
+    return response.ok;
+  } catch (error) {
+    console.error("Error creating sheet:", error);
+    return false;
+  }
+};
+
+export const uploadSpreadsheetData = async (spreadsheetId, sheetName, jsonData, accessToken) => {
+  try {
+    // format the array as rowData to sheets
+    rowData = helperConvertArrayToRowData(jsonData);
+
+    const spreadsheetData = {
+      data: [
+        {
+          rowData,
+        },
+      ],
+    };
+    const range = `${sheetName}!A1`; // Start writing from A1 in the new sheet
+    const response = await fetch(
+      `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}?valueInputOption=RAW`,
+      spreadsheetData,
+      {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+      }
+    );
+    return response.ok;
+  } catch (error) {
+    console.error("Error uploading data:", error);
+    return false;
   }
 };

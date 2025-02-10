@@ -421,6 +421,7 @@ export default function CheckoutView(props) {
                         onPress={() => {
                           ToastKatjing(t("errorRegister"));
                           setShowSwish(false);
+                          registration();
                         }
                         }
                       >
