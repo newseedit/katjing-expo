@@ -40,6 +40,7 @@ export const GoogleSignInComponent = (props) => {
         }
 
         const newSpreadSheet = await uploadSpreadsheet(accessToken,paymentLog);
+        console.log("new",newSpreadSheet);
         if (newSpreadSheet) {
           // everything went well, save the sheet id and last synced date
           const sheetData = {

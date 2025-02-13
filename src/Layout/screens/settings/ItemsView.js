@@ -19,7 +19,7 @@ import { AntDesign } from "@expo/vector-icons";
 import { styles } from "./itemViewStyle";
 import useGoogleLogin from "./useGoogleLogin";
 import { useEffect } from "react";
-import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName, uploadSpreadsheet, checkSheetExists, uploadSpreadsheetData, createNewSheet } from "../../../services/GoogleDrive";
+import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName, uploadSpreadsheet, checkSheetExists, uploadSpreadsheetData, createNewSheet, getSheetName } from "../../../services/GoogleDrive";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { filterEmojis } from "../../../services/filterEmojis";
 import { ToastKatjing } from "../../../services/Toast";
@@ -112,26 +112,6 @@ export function ItemsView() {
   };
 
 
-  const handleUpload = async () => {
-    const sheetName = "Försaljning Rapport";
-    try {
-      if (spreadsheetId) {
-        console.log("Uploading data to sheet:", sheetName);
-
-        // Check if the sheet exists, if not create a new sheet
-        const sheetExists = await checkSheetExists(spreadsheetId, sheetName, accessToken);
-
-        console.log("Sheet exists:", sheetExists);
-        if (!sheetExists) {
-          await createNewSheet(spreadsheetId, sheetName, accessToken);
-        }
-      }
-    } catch (error) {
-      console.log(error);
-      ToastKatjing(t('googleSheetNoAccess'));
-    }
-  };
-
   const handleUploadSpreadSheet = async () => {
     const sheetName = "Försaljning Rapport";
     try {
@@ -148,40 +128,31 @@ export function ItemsView() {
               }
 
               console.log("Payment Log Item:", paymentLog);
-      
-              const data = await uploadSpreadsheetData(spreadsheetId,sheetName, paymentLog, accessToken );
-              console.log("Data:", data);
-              if ( data) {
-                console.log("New Sheet:", data);
-                // everything went well, save the sheet id and last synced date§
+              const newSheet = await uploadSpreadsheetData(spreadsheetId, sheetName, paymentLog, accessToken);
+              console.log("New Sheet:", newSheet);
+              if (newSheet) {
+                // everything went well, save the sheet id and last synced date
                 const sheetData = {
                   accessToken: accessToken,
-                  spreadsheetId: spreadsheetId,
-  
+                  refreshToken: refreshToken,
+                  sheetId: newSheet,
+                  lastSynced: new Date(),
                 };
-
                 // save the sheet data to local storage for reference
                 await AsyncStorage.setItem("SheetData", JSON.stringify(sheetData));
-                
-                // clear the log for next upload
                 AsyncStorage.removeItem('PaymentLog');
-                ToastKatjing(t('googleSheetToastSuccess'));
               }
               else {
                 ToastKatjing(t('googleSheetAddError'));
               }
-            }
-    } catch (error) {
+              }
+            
+            
+        } catch (error) {
       console.log(error);
       ToastKatjing(t('googleSheetNoAccess'));
     }
   };
-
-  
-  
-     
-
-
 
   const getPaymentLog = async () => {
     const paymentLog = JSON.parse(await AsyncStorage.getItem('PaymentLog'));
@@ -230,8 +201,36 @@ export function ItemsView() {
     }
   };
 
-
-
+  const handleAppendPaymentLog = async () => {
+    try {
+      const paymentLog = await getPaymentLog();
+      if (!paymentLog) {
+        ToastKatjing(t('googleSheetToastEmptyStorage'));
+        return;
+      }
+  
+      const newData = paymentLog.flatMap(entry => {
+        return entry.cart.map(item => [
+          item.id,
+          filterEmojis(item.name),
+          item.price,
+          item.amount,
+          '',  // Empty for "Paid" column
+          '',  // Empty for "Date" column
+        ]);
+      });
+  
+      // Append data to the "PaymentLog" sheet
+      await appendDataToSpreadsheet(spreadsheetId, 'PaymentLog', newData, accessToken);
+  
+      // Optionally, update the last sync time
+      setLastSynced(new Date().toLocaleString());
+      ToastKatjing(t('googleSheetToastSuccess'));
+    } catch (error) {
+      console.log(error);
+      ToastKatjing(t('googleSheetNoAccess'));
+    }
+  };
 
   const handleLogout = async () => {
     await logout();

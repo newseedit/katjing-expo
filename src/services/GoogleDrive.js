@@ -2,11 +2,16 @@ import axios from 'axios';
 
 export const helperConvertArrayToRowData = (inputArray) => {
   return inputArray.map((row) => ({
-    values: [...row].map((cellValue) => ({
-      userEnteredValue: { 
-        [typeof cellValue === 'number' ? 'numberValue' : 'stringValue']: String(cellValue) 
-      },
-    })),
+    values: row.map((cellValue) => {
+      if (cellValue === undefined || cellValue === null) {
+        return { userEnteredValue: { stringValue: '' } }; // Handle undefined or null values
+      }
+      return {
+        userEnteredValue: {
+          [typeof cellValue === 'number' ? 'numberValue' : 'stringValue']: String(cellValue),
+        },
+      };
+    }),
   }));
 };
 
@@ -231,35 +236,54 @@ export const createNewSheet = async (spreadsheetId, sheetName, accessToken) => {
   }
 };
 
-export const uploadSpreadsheetData = async (spreadsheetId, sheetName, jsonData, accessToken) => {
+export const uploadSpreadsheetData = async (spreadsheetId, sheetName, data, accessToken) => {
   try {
-    // format the array as rowData to sheets
-    rowData = helperConvertArrayToRowData(jsonData);
-
-    const spreadsheetData = {
-      data: [
-        {
-          rowData,
-        },
-      ],
-    };
- console.log("spreadsheetData",spreadsheetData);
-    const range = `${sheetName}!A1`; // Start writing from A1 in the new sheet
-    
+    const range = `${sheetName}!A1`; 
     const response = await fetch(
-    `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${sheetName}!A1?valueInputOption=RAW`,
-      spreadsheetData,
+      `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}?valueInputOption=RAW`,
       {
-        method: "POST",
+        method: "PUT",
         headers: {
           Authorization: `Bearer ${accessToken}`,
           "Content-Type": "application/json",
         },
+        body: JSON.stringify({ values: data }),
       }
     );
     return response.ok;
   } catch (error) {
     console.error("Error uploading data:", error);
     return false;
+  }
+};
+
+export const appendDataToSpreadsheet = async (spreadsheetId, sheetName, newData, accessToken) => {
+  try {
+    // Define the range where new data will be appended (e.g., after the last row)
+    const range = `${sheetName}!A1`;  // Starting point for the append operation
+    
+    // Make an API call to append data to the spreadsheet
+    const response = await fetch(
+      `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}:append?valueInputOption=RAW`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          values: newData, // The new data you want to append (2D array)
+        }),
+      }
+    );
+
+    if (response.ok) {
+      console.log('Data appended successfully!');
+    } else {
+      const errorData = await response.json();
+      console.error('Error appending data:', errorData);
+    }
+  } catch (error) {
+    console.error('Error appending data:', error);
   }
 };
