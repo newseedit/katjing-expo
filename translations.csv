@@ -121,6 +121,7 @@ googleSheetOpenError;Det finns ännu ingen uppladdad rapport.;There is no upload
 childlockChangeBtnText;Byt lösenkod till barnlås;Change password to child lock;Skift adgangskode til børnelås;Vaihda salasana lapsilukkoon
 googleSheetNotLoggedIn;Logga först in för att använda rapporter i Google Sheets.;Log in first to use reports in Google Sheets.;Log ind først for at bruge rapporter i Google Sheets.;Kirjaudu ensin sisään käyttääksesi raportteja Google Sheetsissä.
 sheetColumnId;Id;Id;Id;Id
+sheetColumnName;Namn;Name;Navn;Navn
 sheetColumnPrice;Pris;Price;Pris;Hinta
 sheetColumnAmount;Antal;Amount;Antal;Määrä
 sheetColumnPaid;Betalt;Paid;Betalt;Maksettu

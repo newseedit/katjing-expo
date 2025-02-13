@@ -19,9 +19,10 @@ import { AntDesign } from "@expo/vector-icons";
 import { styles } from "./itemViewStyle";
 import useGoogleLogin from "./useGoogleLogin";
 import { useEffect } from "react";
-import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName, uploadSpreadsheet, checkSheetExists, uploadSpreadsheetData, createNewSheet} from "../../../services/GoogleDrive";
+import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName, uploadSpreadsheet, checkSheetExists, uploadSpreadsheetData, createNewSheet } from "../../../services/GoogleDrive";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-
+import { filterEmojis } from "../../../services/filterEmojis";
+import { ToastKatjing } from "../../../services/Toast";
 
 
 
@@ -53,17 +54,17 @@ export function ItemsView() {
   useEffect(() => {
     const loadSpreadsheet = async () => {
       if (!accessToken) return; // Wait for accessToken
-  
+
       try {
         const storedSheetId = await AsyncStorage.getItem("spreadsheetId");
-  
+
         if (storedSheetId) {
           setSpreadsheetId(storedSheetId); // Use existing sheet
         } else {
           // Check for an existing "katjing" spreadsheet
           const existingSheet = await findSpreadsheetByName("Katjing", accessToken);
           console.log("Existing Sheet:", existingSheet);
-          
+
           if (existingSheet) {
             setSpreadsheetId(existingSheet.id);
             await AsyncStorage.setItem("spreadsheetId", existingSheet.id); // Save existing sheet ID
@@ -80,7 +81,7 @@ export function ItemsView() {
         console.error("Error loading spreadsheet:", error);
       }
     };
-  
+
     loadSpreadsheet();
   }, [accessToken]);
 
@@ -109,95 +110,125 @@ export function ItemsView() {
 
     }
   };
- 
-  
+
+
   const handleUpload = async () => {
+    const sheetName = "Försaljning Rapport";
     try {
       if (spreadsheetId) {
+        console.log("Uploading data to sheet:", sheetName);
+
+        // Check if the sheet exists, if not create a new sheet
+        const sheetExists = await checkSheetExists(spreadsheetId, sheetName, accessToken);
+
+        console.log("Sheet exists:", sheetExists);
+        if (!sheetExists) {
+          await createNewSheet(spreadsheetId, sheetName, accessToken);
+        }
+      }
+    } catch (error) {
+      console.log(error);
+      ToastKatjing(t('googleSheetNoAccess'));
+    }
+  };
+
+  const handleUploadSpreadSheet = async () => {
     const sheetName = "Försaljning Rapport";
+    try {
+      if (spreadsheetId) {
+          const sheetExists = await checkSheetExists(spreadsheetId, sheetName, accessToken);
+          if (!sheetExists) {
+            await createNewSheet(spreadsheetId, sheetName, accessToken);
+          }
+      
+              const paymentLog = await getPaymentLog();
+              if (!paymentLog) {
+                ToastKatjing(t('googleSheetToastEmptyStorage'));
+                return false;
+              }
 
-    console.log("Uploading data to sheet:", sheetName);
+              console.log("Payment Log Item:", paymentLog);
+      
+              const data = await uploadSpreadsheetData(spreadsheetId,sheetName, paymentLog, accessToken );
+              console.log("Data:", data);
+              if ( data) {
+                console.log("New Sheet:", data);
+                // everything went well, save the sheet id and last synced date§
+                const sheetData = {
+                  accessToken: accessToken,
+                  spreadsheetId: spreadsheetId,
+  
+                };
 
-    // Check if the sheet exists, if not create a new sheet
-    const sheetExists = await checkSheetExists(spreadsheetId, sheetName, accessToken);
-
-    console.log("Sheet exists:", sheetExists);
-    if (!sheetExists) {
-      await createNewSheet(spreadsheetId, sheetName, accessToken);
+                // save the sheet data to local storage for reference
+                await AsyncStorage.setItem("SheetData", JSON.stringify(sheetData));
+                
+                // clear the log for next upload
+                AsyncStorage.removeItem('PaymentLog');
+                ToastKatjing(t('googleSheetToastSuccess'));
+              }
+              else {
+                ToastKatjing(t('googleSheetAddError'));
+              }
+            }
+    } catch (error) {
+      console.log(error);
+      ToastKatjing(t('googleSheetNoAccess'));
     }
-    const paymentLog = await getPaymentLog();
-    if (!paymentLog) {
-      ToastKatjing(t('googleSheetToastEmptyStorage'));
-      return false;
-    }
-    const success = await uploadSpreadsheetData(spreadsheetId, sheetName, paymentLog, accessToken);
-    if (success) {
-      const sheetData = {
-        accessToken: accessToken,
-        sheetId: spreadsheetId,
-      };
-      await AsyncStorage.setItem("SheetData", JSON.stringify(sheetData));
+  };
 
-      ToastKatjing(t('googleSheetToastSuccess'));
-    } else {
-      ToastKatjing(t('googleSheetAddError'));
+  
+  
+     
 
-  }
-} else {
-  ToastKatjing(t('googleSheetNoAccess'));
-}
-} catch (error) {
-  console.log(error);
-  ToastKatjing(t('googleSheetNoAccess'));
 
-}
-};
 
-const getPaymentLog = async () => {
-  const paymentLog = JSON.parse(await AsyncStorage.getItem('PaymentLog'));
-  if (paymentLog) {
-    // set headers in first row
-    let jsonData = [];
-    jsonData.push([
-      t('sheetColumnId'),
-      t('sheetColumnName'),
-      t('sheetColumnPrice'),
-      t('sheetColumnAmount'),
-      t('sheetColumnPaid'),
-      t('sheetColumnDate'),
-    ]);
+  const getPaymentLog = async () => {
+    const paymentLog = JSON.parse(await AsyncStorage.getItem('PaymentLog'));
+    console.log("Payment Log:", paymentLog);
+    if (paymentLog) {
+      // set headers in first row
+      let jsonData = [];
+      jsonData.push([
+        t('sheetColumnId'),
+        t('sheetColumnName'),
+        t('sheetColumnPrice'),
+        t('sheetColumnAmount'),
+        t('sheetColumnPaid'),
+        t('sheetColumnDate'),
+      ]);
 
-    // insert the payment data into the array
-    paymentLog.forEach(entry => {
-      entry.cart.forEach((item, itemIndex, arr) => {
-        let rowItem = [
-          item.id,
-          filterEmojis(item.name),
-          item.price,
-          item.amount,
-          '',
-          '',
-        ];
-        jsonData.push(rowItem);
-        if ((itemIndex+1) == arr.length){
-          // last row is a sum row
+      // insert the payment data into the array
+      paymentLog.forEach(entry => {
+        entry.cart.forEach((item, itemIndex, arr) => {
           let rowItem = [
+            item.id,
+            filterEmojis(item.name),
+            item.price,
+            item.amount,
             '',
-            t('sheetColumnSum'),
             '',
-            '',
-            entry.totalSum,
-            entry.date,
           ];
           jsonData.push(rowItem);
-        }
+          if ((itemIndex + 1) == arr.length) {
+            // last row is a sum row
+            let rowItem = [
+              '',
+              t('sheetColumnSum'),
+              '',
+              '',
+              entry.totalSum,
+              entry.date,
+            ];
+            jsonData.push(rowItem);
+          }
+        });
       });
-    });
-    return jsonData;
-  } else {
-    return null;
-  }
-};
+      return jsonData;
+    } else {
+      return null;
+    }
+  };
 
 
 
@@ -312,7 +343,7 @@ const getPaymentLog = async () => {
               <Text style={styles({ checkDimension: checkDimension }).googleButtonText}>{t("googleSignoutBtn")}</Text>
             </TouchableOpacity>
             <View style={styles({ checkDimension: checkDimension }).googleButtonSpace}></View>
-            <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButton} onPress={() => { handleUpload(); }}>
+            <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButton} onPress={() => { handleUploadSpreadSheet(); }}>
               <Text style={styles({ checkDimension: checkDimension }).googleButtonText}>{t("googleUploadBtn")}</Text>
             </TouchableOpacity>
 
@@ -331,7 +362,7 @@ const getPaymentLog = async () => {
       <View>
         <View style={styles({ checkDimension: checkDimension }).addItemContainerInner}>
           <Text style={styles({ checkDimension: checkDimension }).header}>{t("addItemTextHeader")}</Text>
-  
+
           <TouchableOpacity
             style={styles({ checkDimension: checkDimension }).deliteBtnStyle}
             onPress={() => {

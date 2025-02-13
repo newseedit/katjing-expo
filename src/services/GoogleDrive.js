@@ -243,12 +243,14 @@ export const uploadSpreadsheetData = async (spreadsheetId, sheetName, jsonData, 
         },
       ],
     };
+ console.log("spreadsheetData",spreadsheetData);
     const range = `${sheetName}!A1`; // Start writing from A1 in the new sheet
+    
     const response = await fetch(
-      `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}?valueInputOption=RAW`,
+    `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${sheetName}!A1?valueInputOption=RAW`,
       spreadsheetData,
       {
-        method: "PUT",
+        method: "POST",
         headers: {
           Authorization: `Bearer ${accessToken}`,
           "Content-Type": "application/json",
