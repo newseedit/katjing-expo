@@ -19,7 +19,7 @@ import { AntDesign } from "@expo/vector-icons";
 import { styles } from "./itemViewStyle";
 import useGoogleLogin from "./useGoogleLogin";
 import { useEffect } from "react";
-import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName, uploadSpreadsheet, checkSheetExists, uploadSpreadsheetData, createNewSheet, getSheetName } from "../../../services/GoogleDrive";
+import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName,appendDataToSpreadsheet, uploadSpreadsheet, checkSheetExists, uploadSpreadsheetData, createNewSheet, getSheetName } from "../../../services/GoogleDrive";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { filterEmojis } from "../../../services/filterEmojis";
 import { ToastKatjing } from "../../../services/Toast";
@@ -120,14 +120,13 @@ export function ItemsView() {
           if (!sheetExists) {
             await createNewSheet(spreadsheetId, sheetName, accessToken);
           }
-      
-              const paymentLog = await getPaymentLog();
-              if (!paymentLog) {
-                ToastKatjing(t('googleSheetToastEmptyStorage'));
-                return false;
-              }
+          const paymentLog = await getPaymentLog();
+          if (!paymentLog) {
+            ToastKatjing(t('googleSheetToastEmptyStorage'));
+            return;
+          }
+            
 
-              console.log("Payment Log Item:", paymentLog);
               const newSheet = await uploadSpreadsheetData(spreadsheetId, sheetName, paymentLog, accessToken);
               console.log("New Sheet:", newSheet);
               if (newSheet) {
@@ -140,7 +139,6 @@ export function ItemsView() {
                 };
                 // save the sheet data to local storage for reference
                 await AsyncStorage.setItem("SheetData", JSON.stringify(sheetData));
-                AsyncStorage.removeItem('PaymentLog');
               }
               else {
                 ToastKatjing(t('googleSheetAddError'));
@@ -221,16 +219,15 @@ export function ItemsView() {
       });
   
       // Append data to the "PaymentLog" sheet
-      await appendDataToSpreadsheet(spreadsheetId, 'PaymentLog', newData, accessToken);
-  
-      // Optionally, update the last sync time
-      setLastSynced(new Date().toLocaleString());
+      await appendDataToSpreadsheet(spreadsheetId, "Försaljning Rapport", newData, accessToken);
       ToastKatjing(t('googleSheetToastSuccess'));
     } catch (error) {
       console.log(error);
       ToastKatjing(t('googleSheetNoAccess'));
     }
   };
+
+  
 
   const handleLogout = async () => {
     await logout();
