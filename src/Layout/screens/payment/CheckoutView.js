@@ -387,6 +387,7 @@ export default function CheckoutView(props) {
                         onPress={() => {
                           resetCart();
                           setShowSwish(false);
+                          registration();
                         }}
                       >
                         {t("swishViewRegBuyText")}
@@ -421,7 +422,7 @@ export default function CheckoutView(props) {
                         onPress={() => {
                           ToastKatjing(t("errorRegister"));
                           setShowSwish(false);
-                          registration();
+                          
                         }
                         }
                       >

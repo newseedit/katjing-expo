@@ -77,11 +77,6 @@ export function ItemsView() {
             }
           }
         }
-        // const newSheetId = await createSpreadsheet(accessToken);
-        //     if (newSheetId) {
-        //       setSpreadsheetId(newSheetId);
-        //       await AsyncStorage.setItem("spreadsheetId", newSheetId); // Save new sheet ID
-        //     }
       } catch (error) {
         console.error("Error loading spreadsheet:", error);
       }
@@ -130,7 +125,7 @@ export function ItemsView() {
           ToastKatjing(t('googleSheetToastEmptyStorage'));
           return;
         }
-  
+        console.log("Payment Log Item:", paymentLog);
         const newSheet = await uploadSpreadsheetData(spreadsheetId, sheetName, paymentLog, accessToken);
         console.log("New Sheet:", newSheet);
         if (newSheet) {
@@ -141,10 +136,12 @@ export function ItemsView() {
           // Save the sheet data to local storage for reference
           await AsyncStorage.setItem("SheetData", JSON.stringify(sheetData));
           ToastKatjing(t('googleSheetToastSuccess'));
+          await AsyncStorage.removeItem('PaymentLog');
         } else {
           ToastKatjing(t('googleSheetAddError'));
         }
       }
+      
     } catch (error) {
       console.log(error);
       ToastKatjing(t('googleSheetNoAccess'));
@@ -197,7 +194,7 @@ export function ItemsView() {
       return null;
     }
   };
-  // Utility to remove emojis from strings (up
+
 
 
 

@@ -242,7 +242,7 @@ export const uploadSpreadsheetData = async (spreadsheetId, sheetName, data, acce
     const response = await fetch(
       `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}?valueInputOption=RAW`,
       {
-        method: "POST",
+        method: "PUT",
         headers: {
           Authorization: `Bearer ${accessToken}`,
           "Content-Type": "application/json",
@@ -254,38 +254,5 @@ export const uploadSpreadsheetData = async (spreadsheetId, sheetName, data, acce
   } catch (error) {
     console.error("Error uploading data:", error);
     return false;
-  }
-};
-
-export const appendDataToSpreadsheet = async (spreadsheetId, sheetName, newData, accessToken) => {
-  try {
-    // Define the range where new data will be appended (e.g., after the last row)
-    const range = `${sheetName}!A1`;  // Starting point for the append operation
-
-    rowData = helperConvertArrayToRowData(newData);
-    
-    // Make an API call to append data to the spreadsheet
-    const response = await fetch(
-      `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}:append?valueInputOption=RAW`,
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          values: rowData, // The new data you want to append (2D array)
-        }),
-      }
-    );
-
-    if (response.ok) {
-      console.log('Data appended successfully!');
-    } else {
-      const errorData = await response.json();
-      console.error('Error appending data:', errorData);
-    }
-  } catch (error) {
-    console.error('Error appending data:', error);
   }
 };
