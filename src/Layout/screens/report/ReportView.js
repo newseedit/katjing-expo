@@ -86,8 +86,7 @@ export function ReportView({
           <View style={styles.numberUnit}>
             <Text style={styles.numberUnitHeader}>{t("reportText1")}</Text>
             <Text style={styles.numberUnitNumber}>
-              {totalSales}
-              {t("checkoutTotalSumValue")}
+              {totalSales} {t("checkoutTotalSumValue")}
             </Text>
           </View>
           {/* Amount sold */}
