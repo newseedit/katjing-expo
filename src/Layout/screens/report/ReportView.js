@@ -36,25 +36,6 @@ export function ReportView({
     getItems();
   }, []);
 
-  // useEffect(() => {
-  //   const datesLine = () => {
-  //     const dates = salesData.map((purchase) => purchase.date);
-  //     console.log('Original dates:', dates);  // Log the original dates for inspection
-  
-  //     // Replace commas with 'T' and remove any space after 'T'
-  //     const fixedDates = dates.map((date) => date.replace(",", "T").replace(" ", ""));
-  //     console.log('Fixed dates:', fixedDates);  // Log the corrected dates
-  
-  //     // Convert the corrected date strings to Date objects and sort them
-  //     const sortedDates = fixedDates
-  //       .map((date) => new Date(date)) // Convert to Date object
-  //       .sort((a, b) => b - a); // Sort in descending order
-  
-  //     console.log("sorted dates:", sortedDates);
-  //   };
-  //   datesLine();
-  // }, []);
-
   // Calculates how many of each item has been sold
   const getItemCounts = (salesData) => {
     const productSales = {};
