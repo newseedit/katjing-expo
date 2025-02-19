@@ -382,6 +382,7 @@ export default function CheckoutView(props) {
                         onPress={() => {
                           resetCart();
                           setShowSwish(false);
+                          registration();
                         }}
                       >
                         {t("swishViewRegBuyText")}
