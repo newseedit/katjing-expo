@@ -19,7 +19,7 @@ import { AntDesign } from "@expo/vector-icons";
 import { styles } from "./itemViewStyle";
 import useGoogleLogin from "./useGoogleLogin";
 import { useEffect } from "react";
-import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName, appendDataToSpreadsheet, uploadSpreadsheet, checkSheetExists, uploadSpreadsheetData, createNewSheet, getSheetName } from "../../../services/GoogleDrive";
+import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName, checkSheetExists, uploadSpreadsheetData, createNewSheet} from "../../../services/GoogleDrive";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { filterEmojis } from "../../../services/filterEmojis";
 import { ToastKatjing } from "../../../services/Toast";

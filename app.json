@@ -62,7 +62,9 @@
     "owner": "newseedorganization",
     "plugins": [
       "expo-localization",
-      "expo-font"
+      "expo-font",
+      "react-native-iap"
+    
     ]
   }
 }

@@ -46,6 +46,7 @@
     "react-native-confetti-cannon": "^1.5.2",
     "react-native-device-info": "^11.1.0",
     "react-native-gesture-handler": "~2.20.2",
+    "react-native-iap": "^12.16.2",
     "react-native-material-menu": "^2.0.0",
     "react-native-modal": "^13.0.1",
     "react-native-pager-view": "6.5.1",
