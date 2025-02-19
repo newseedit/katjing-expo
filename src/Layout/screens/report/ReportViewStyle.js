@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   container: {
@@ -69,15 +69,15 @@ export const styles = StyleSheet.create({
     borderColor: "#457F24",
     borderRadius: 8,
     padding: 10,
-    flexDirection:'row',
-    alignItems: 'center',
-    columnGap: 8
+    flexDirection: "row",
+    alignItems: "center",
+    columnGap: 8,
   },
   refreshButtonText: {
-    color: '#457F24'
+    color: "#457F24",
   },
   resetButtonContainer: {
-    justifyContent: 'center',
+    justifyContent: "center",
     marginVertical: 32,
   },
   resetButton: {
@@ -85,10 +85,24 @@ export const styles = StyleSheet.create({
     borderColor: "red",
     borderRadius: 8,
     padding: 10,
-    margin: 'auto'
+    margin: "auto",
   },
   resetButtonText: {
-    color:'red',
+    color: "red",
+  },
+  detailHeaderSection: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  toggleButton: {
+    borderWidth: 1,
+    borderColor: "#457F24",
+    borderRadius: 8,
+    padding: 10,
+  },
+  toggleButtonText: {
+    color: "#457F24",
   },
   listContainer: {
     marginTop: 20,
@@ -141,5 +155,5 @@ export const styles = StyleSheet.create({
   },
   mediumCell: {
     flex: 0.6,
-  }
+  },
 });

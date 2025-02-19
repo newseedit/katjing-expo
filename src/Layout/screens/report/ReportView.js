@@ -60,11 +60,11 @@ export function ReportView({
     // Format the date to replace the comma with a T for valid ISO format
     const formattedDateA = a.date.replace(",", "T").replace(" ", "");
     const formattedDateB = b.date.replace(",", "T").replace(" ", "");
-  
+
     // Convert the formatted date strings into timestamps
     const timestampA = Date.parse(formattedDateA);
     const timestampB = Date.parse(formattedDateB);
-  
+
     // Sort descending (newest first)
     return sortOrder ? timestampB - timestampA : timestampA - timestampB;
   });
@@ -130,18 +130,19 @@ export function ReportView({
         </View> */}
       </View>
 
-      {/* Toggle sort order button */}
-      <TouchableOpacity
-        style={styles.toggleButton}
-        onPress={() => setSortOrder(!sortOrder)}
-      >
-        <Text style={styles.toggleButtonText}>
-          {sortOrder ? "new to old" : "old to new"}
-        </Text>
-      </TouchableOpacity>
-
       {/* Sales details table */}
-      <Text style={styles.header}>{t("reportDetailHeader")}</Text>
+      <View style={styles.detailHeaderSection}>
+        <Text style={styles.header}>{t("reportDetailHeader")}</Text>
+        {/* Toggle sort order button */}
+        <TouchableOpacity
+          style={styles.toggleButton}
+          onPress={() => setSortOrder(!sortOrder)}
+        >
+          <Text style={styles.toggleButtonText}>
+            {sortOrder ? t('newestToOldest') : t('oldestToNewest')}
+          </Text>
+        </TouchableOpacity>
+      </View>
       <View style={styles.listContainer}>
         <View style={styles.tableHeader}>
           <Text style={styles.bigCellHeader}>{t("itemList")}</Text>
