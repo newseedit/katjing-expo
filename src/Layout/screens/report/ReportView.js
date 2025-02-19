@@ -15,7 +15,6 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 export function ReportView({
   totalSales,
   salesData,
-  totalItemsSold,
   refreshPaymentLog,
   resetPaymentLog,
 }) {
@@ -110,24 +109,13 @@ export function ReportView({
             yAxisInterval={1}
           />
         </View>
-
-        {/* Side Cards */}
-        {/* <View style={styles.sideCards}> */}
         {/* Total earnings */}
-        {/* <View style={styles.numberUnit}>
-            <Text style={styles.numberUnitHeader}>{t("reportText1")}</Text>
-            <Text style={styles.numberUnitNumber}>
-              {totalSales} {t("checkoutTotalSumValue")}
-            </Text>
-          </View> */}
-        {/* Amount sold */}
-        {/* <View style={styles.numberUnit}>
-            <Text style={styles.numberUnitHeader}>{t("reportText3")}</Text>
-            <Text style={styles.numberUnitNumber}>
-              {totalItemsSold} {t("checkoutAmountText")}
-            </Text>
-          </View>
-        </View> */}
+        <View style={styles.numberUnit}>
+          <Text style={styles.numberUnitHeader}>{t("reportText1")}</Text>
+          <Text style={styles.numberUnitNumber}>
+            {totalSales} {t("checkoutTotalSumValue")}
+          </Text>
+        </View>
       </View>
 
       {/* Sales details table */}
@@ -139,7 +127,7 @@ export function ReportView({
           onPress={() => setSortOrder(!sortOrder)}
         >
           <Text style={styles.toggleButtonText}>
-            {sortOrder ? t('newestToOldest') : t('oldestToNewest')}
+            {sortOrder ? t("newestToOldest") : t("oldestToNewest")}
           </Text>
         </TouchableOpacity>
       </View>
