@@ -4,6 +4,7 @@ appNamePart2;TJING;TJING;TJING;TJING
 appInfo;by NewSeed;by NewSeed;by NewSeed;by NewSeed
 navigationSettings;Inställningar;Settings;Indstillinger;Asetukset
 navigationPayment;Kassa;Checkout;Kassen;Kassa
+navigationReport;Rapport;Report;Rapport;Raportti
 aboutHeaderText;Välkommen till Katjing!;Welcome to Katjing!; Velkommen til Katjing!; Tervetuloa Katjingiin!
 aboutText;Appen som underlättar kioskförsäljning för idrottsföreningar.;The app that facilitates kiosk sales for sports clubs.; Appen, der letter kiosksalg for sportsklubber.; Sovellus, joka helpottaa kioskimyyntiä urheiluseuroille. 
 settingsHeader;Inställningar;Settings;Indstillinger;Asetukset
@@ -131,3 +132,15 @@ addPaymentInformationTextHeader;Betalningsinformation;Payment information;Betali
 swishNameTextPlaceholder;Mottagarens namn;Recipient's name;Modtagerens navn;Vastaanottajan nimi
 showQRcodetext;Visa QR-kod;Show QR code;Vis QR-kode;Näytä QR-koodi
 errorRegister;Lägg till produkterna för att titta på QR-koden;Add the products to view the QR code;Tilføj produkterne for at se QR-koden;Lisää tuotteet nähdäksesi QR-koodin
+reportHeader;Försäljningsrapport;Sales report;Salgsrapport;Myyntiraportti
+reportText1;Total försäljning:;Total Sales:;Samlet salg:;Kokonaismyynti:
+reportText2;Aktuell försäljning:;Current sales:;Nuværende salg:;Nykyinen myynti:
+reportText3;Totalt antal sålda varor:;Total number of products sold:;Antal solgte varer:;Myytyjen tavaroiden kokonaismäärä:
+reportText4;Aktuellt antal sålda varor:;Current number of products sold:;Nuværende antal solgte varer:;Nykyinen myytyjen tavaroiden määrä:
+reportLapButton;Starta ny varvtid;Start new lap time;Start ny omgangstid;Aloita uusi kierrosaika
+reportResetButton;Återställ försäljning;Reset sales;Nulstil salg;Nollaa myynti
+reportDetailHeader;Försäljningsdetaljer;Sales details;Salgsoplysninger;Myynnin tiedot
+reportCustomerColumn;Kund;Customer;Kunde;Asiakas
+resetReportWarningHeader;Varning!;Warning!;Advarsel!;Varoitus!
+resetReportWarningMessage;Se till att ladda upp datan till Google Sheets innan du rensar. Om du fortsätter kommer all data raderas permanent och kan ej återställas.;Make sure to upload the data to Google Sheets before clearing. If you proceed, all data will be permanently deleted and cannot be recovered.;Sørg for at uploade dataene til Google Sheets, før du rydder. Hvis du fortsætter, vil alle data blive permanent slettet og kan ikke gendannes.;Varmista, että lataat tiedot Google Sheetsiä ennen tyhjentämistä. Jos jatkat, kaikki tiedot poistetaan pysyvästi eikä niitä voi palauttaa.
+resetButtonText;Nollställ rapport;Reset report;Nulstil rapport;Nollaa raportti
