@@ -120,7 +120,7 @@ export function ReportView({
                 {item.cart.map((product) => (
                   <Text style={styles.cell} key={product.id}>
                     {product.name} ({product.amount} x {product.price}{" "}
-                    {t("checkoutAmountCost")}),
+                    {t("checkoutAmountCost")}),{" "}
                   </Text>
                 ))}
               </Text>
