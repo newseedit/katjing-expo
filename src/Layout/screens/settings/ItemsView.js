@@ -23,8 +23,9 @@ import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName, checkSh
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { filterEmojis } from "../../../services/filterEmojis";
 import { ToastKatjing } from "../../../services/Toast";
+import * as RNIap from 'react-native-iap';
 
-
+const subscriptionIds = ['com.katjing.googleSheetAccess∂'];
 
 export function ItemsView() {
   const { height, width } = useWindowDimensions();
@@ -40,6 +41,29 @@ export function ItemsView() {
   const { login, accessToken, refreshAccessToken, logout } = useGoogleLogin();
   const [spreadsheetId, setSpreadsheetId] = useState(null);
 
+  useEffect(() => {
+    const fetchSubscriptions = async () => {
+      try {
+        // Initialize the IAP connection
+        await RNIap.initConnection();
+
+        // Fetch subscriptions
+        const subscriptions = await RNIap.getSubscriptions(subscriptionIds);
+        console.log('Subscriptions:', subscriptions);
+      } catch (err) {
+        console.error('Error fetching subscriptions:', err);
+        Alert.alert('Error', `Error fetching subscriptions: ${err.message}`);
+      }
+    };
+
+    fetchSubscriptions();
+
+    return () => {
+      // End the IAP connection when the component unmounts
+      RNIap.endConnection();
+    };
+  }, []);
+
   const handleLogin = async () => {
     console.log["accessToken", accessToken];
     // if user login is successful login save the accessToken to the local storage
@@ -50,6 +74,7 @@ export function ItemsView() {
       handleOpenSpreadSheet(spreadsheetId);
     }
   };
+  
 
   useEffect(() => {
     const loadSpreadsheet = async () => {
@@ -110,6 +135,8 @@ export function ItemsView() {
 
     }
   };
+
+  
 
 
   const handleUploadSpreadSheet = async () => {

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Katjing",
     "slug": "Katjing",
-    "version": "1.1.0",
+    "version": "1.6.0",
     "notification": false,
     "orientation": "landscape",
     "icon": "./assets/icon.png",
@@ -19,7 +19,7 @@
       "bundleIdentifier": "katjing.newseed.se",
       "requireFullScreen": true,
       "isTabletOnly": true,
-      "buildNumber": "17",
+      "buildNumber": "18",
       "entitlements": {
         "aps-environment": "development"
       },
@@ -28,13 +28,17 @@
         "UISupportedInterfaceOrientations": [
           "UIInterfaceOrientationPortrait",
           "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight",
+          "UIInterfaceOrientationPortrait",
+          "UIInterfaceOrientationLandscapeLeft",
           "UIInterfaceOrientationLandscapeRight"
         ],
         "UIDeviceFamily": [
           2
         ],
         "CFBundleAllowMixedLocalizations": true,
-        "CFBundleDevelopmentRegion": "sv"
+        "CFBundleDevelopmentRegion": "sv",
+        "ITSAppUsesNonExemptEncryption": false
       },
       "locales": {
         "en": "./locales/en.json",
@@ -64,7 +68,6 @@
       "expo-localization",
       "expo-font",
       "react-native-iap"
-    
     ]
   }
 }
