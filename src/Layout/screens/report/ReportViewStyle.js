@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     flexDirection: "column",
     justifyContent: "center",
-    columnGap: 8,
+    rowGap: 8,
     borderRadius: 8,
   },
   numberUnitHeader: {

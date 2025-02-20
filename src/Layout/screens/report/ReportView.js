@@ -24,32 +24,6 @@ export function ReportView({
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
 
-  // // Calculates how many of each item has been sold
-  // const getItemCounts = (salesData) => {
-  //   const productSales = {};
-
-  //   // Initialize only if items exist
-  //   if (items.length) {
-  //     // Initialize all products with 0
-  //     items.forEach((item) => {
-  //       productSales[item] = 0;
-  //     });
-  //   }
-
-  //   // Update the counts based on sales data
-  //   salesData.forEach((transaction) => {
-  //     transaction.cart.forEach((product) => {
-  //       if (!productSales[product.name]) {
-  //         productSales[product.name] = 0; // Ensure it exists
-  //       }
-  //       productSales[product.name] += product.amount;
-  //     });
-  //   });
-
-  //   return productSales;
-  // };
-  // const amountOfEachItem = getItemCounts(salesData);
-
   // Table order toggle (new to old, old to new)
   const sortedSalesData = [...salesData].sort((a, b) => {
     // Format the date to replace the comma with a T for valid ISO format
@@ -64,12 +38,21 @@ export function ReportView({
     return sortOrder ? timestampB - timestampA : timestampA - timestampB;
   });
 
+  // Calculates the most sold product
   const bestProduct = Object.entries(amountOfEachItem).reduce(
     (max, [name, count]) => (count > max.count ? { name, count } : max),
     { name: "-", count: 0 }
   );
 
-  console.log("bestProduct:", bestProduct);
+  // Changes the order of the report table (ascending/descending)
+  const handleToggle = () => {
+    setSortOrder(!sortOrder);
+    if (sortOrder === true) {
+      console.log("Descending order");
+    } else {
+      console.log("Ascending order");
+    }
+  };
 
   return (
     <View style={styles.container} nestedScrollEnabled={true}>
@@ -96,7 +79,7 @@ export function ReportView({
               color: (opacity = 1) => `rgba(69, 127, 36, ${opacity})`,
               decimalPlaces: 0,
             }}
-            verticalLabelRotation={75}
+            verticalLabelRotation={45}
             showValuesOnTopOfBars={true}
             fromZero={true}
             style={styles.chartBorder}
@@ -117,17 +100,19 @@ export function ReportView({
               {totalItemsSold} {t("checkoutAmountText")}
             </Text>
           </View> */}
-          <View style={styles.numberUnit}>
-            <Text style={styles.numberUnitHeader}>
-              <MaterialCommunityIcons
-                name="cart-heart"
-                size={28}
-                color="#457F24"
-              />
-              {t("mostSoldItemText")}
-            </Text>
-            <Text style={styles.numberUnitNumber}>{bestProduct.name}!</Text>
-          </View>
+          {bestProduct.count != 0 && (
+            <View style={styles.numberUnit}>
+              <Text style={styles.numberUnitHeader}>
+                <MaterialCommunityIcons
+                  name="cart-heart"
+                  size={28}
+                  color="#457F24"
+                />
+                {t("mostSoldItemText")}
+              </Text>
+              <Text style={styles.numberUnitNumber}>{bestProduct.name}!</Text>
+            </View>
+          )}
         </View>
       </View>
 
@@ -135,10 +120,7 @@ export function ReportView({
       <View style={styles.detailHeaderSection}>
         <Text style={styles.header}>{t("reportDetailHeader")}</Text>
         {/* Toggle sort order button */}
-        <TouchableOpacity
-          style={styles.toggleButton}
-          onPress={() => setSortOrder(!sortOrder)}
-        >
+        <TouchableOpacity style={styles.toggleButton} onPress={handleToggle}>
           {sortOrder ? (
             // Newest to oldest
             <MaterialCommunityIcons
