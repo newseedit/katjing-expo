@@ -50,6 +50,7 @@ export const uploadSpreadsheet = async (accessToken, jsonData) => {
   }
 };
 
+// Fetch all the spreadsheets white Katjing in the mane
 export const fetchSpreadsheets = async (accessToken) => {
   try {
     const response = await axios.get(
@@ -72,6 +73,7 @@ export const fetchSpreadsheets = async (accessToken) => {
   }
 };
 
+// Fetches the data of the given sheed ID
 export const fetchSheetData = async (accessToken, spreadsheetId) => {
   try {
     const response = await axios.get(

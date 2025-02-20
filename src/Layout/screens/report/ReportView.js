@@ -4,58 +4,54 @@ import {
   FlatList,
   useWindowDimensions,
   TouchableOpacity,
+  ScrollView,
 } from "react-native";
 import { useTranslation } from "react-i18next";
-import React, { useState, useEffect } from "react";
-import { AntDesign } from "@expo/vector-icons";
+import React, { useState } from "react";
 import { BarChart } from "react-native-chart-kit";
 import { styles } from "./ReportViewStyle";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { MaterialCommunityIcons, Fontisto } from "@expo/vector-icons";
 
 export function ReportView({
-  totalSales,
   salesData,
-  refreshPaymentLog,
+  totalSales,
+  totalItemsSold,
+  amountOfEachItem,
   resetPaymentLog,
+  items,
 }) {
-  const [items, setItems] = useState([]);
   const [sortOrder, setSortOrder] = useState(true);
-
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
 
-  // Getting items from asyncStorage to set as labels
-  useEffect(() => {
-    const getItems = async () => {
-      const items = await AsyncStorage.getItem("Items");
-      const parsedItems = items ? JSON.parse(items) : [];
-      const names = parsedItems.map((item) => item.name);
-      setItems(names);
-    };
-    getItems();
-  }, []);
+  // // Calculates how many of each item has been sold
+  // const getItemCounts = (salesData) => {
+  //   const productSales = {};
 
-  // Calculates how many of each item has been sold
-  const getItemCounts = (salesData) => {
-    const productSales = {};
+  //   // Initialize only if items exist
+  //   if (items.length) {
+  //     // Initialize all products with 0
+  //     items.forEach((item) => {
+  //       productSales[item] = 0;
+  //     });
+  //   }
 
-    // Initialize all products with 0
-    items.forEach((item) => {
-      productSales[item] = 0;
-    });
+  //   // Update the counts based on sales data
+  //   salesData.forEach((transaction) => {
+  //     transaction.cart.forEach((product) => {
+  //       if (!productSales[product.name]) {
+  //         productSales[product.name] = 0; // Ensure it exists
+  //       }
+  //       productSales[product.name] += product.amount;
+  //     });
+  //   });
 
-    // Update the counts based on sales data
-    salesData.forEach((transaction) => {
-      transaction.cart.forEach((product) => {
-        productSales[product.name] += product.amount;
-      });
-    });
+  //   return productSales;
+  // };
+  // const amountOfEachItem = getItemCounts(salesData);
 
-    return productSales;
-  };
-  const itemCounts = getItemCounts(salesData);
-
-  const sortedSalesData = salesData.sort((a, b) => {
+  // Table order toggle (new to old, old to new)
+  const sortedSalesData = [...salesData].sort((a, b) => {
     // Format the date to replace the comma with a T for valid ISO format
     const formattedDateA = a.date.replace(",", "T").replace(" ", "");
     const formattedDateB = b.date.replace(",", "T").replace(" ", "");
@@ -68,20 +64,18 @@ export function ReportView({
     return sortOrder ? timestampB - timestampA : timestampA - timestampB;
   });
 
+  const bestProduct = Object.entries(amountOfEachItem).reduce(
+    (max, [name, count]) => (count > max.count ? { name, count } : max),
+    { name: "-", count: 0 }
+  );
+
+  console.log("bestProduct:", bestProduct);
+
   return (
     <View style={styles.container} nestedScrollEnabled={true}>
       {/* Header and sync button */}
       <View style={styles.headerSection}>
         <Text style={styles.header}>{t("reportHeader")}</Text>
-        <TouchableOpacity
-          onPress={() => {
-            refreshPaymentLog(), console.log("Refreshed");
-          }}
-          style={styles.refreshButton}
-        >
-          <AntDesign name="sync" size={24} color={"#457F24"} />
-          <Text style={styles.refreshButtonText}>Sync</Text>
-        </TouchableOpacity>
       </View>
 
       {/* Chart and overview */}
@@ -90,10 +84,10 @@ export function ReportView({
         <View style={styles.chart}>
           <BarChart
             data={{
-              labels: items.map((item) => item), // Product name
-              datasets: [{ data: Object.values(itemCounts) }], // Amount sold
+              labels: items.map((item) => item),
+              datasets: [{ data: Object.values(amountOfEachItem) }],
             }}
-            width={(width / 3) * 2 - 48}
+            width={(width / 3) * 2 - 56}
             height={456}
             chartConfig={{
               backgroundColor: "#f0f0f0",
@@ -110,11 +104,30 @@ export function ReportView({
           />
         </View>
         {/* Total earnings */}
-        <View style={styles.numberUnit}>
-          <Text style={styles.numberUnitHeader}>{t("reportText1")}</Text>
-          <Text style={styles.numberUnitNumber}>
-            {totalSales} {t("checkoutTotalSumValue")}
-          </Text>
+        <View style={styles.sidePanel}>
+          <View style={styles.numberUnit}>
+            <Text style={styles.numberUnitHeader}>{t("reportText1")}</Text>
+            <Text style={styles.numberUnitNumber}>
+              {totalSales} {t("checkoutTotalSumValue")}
+            </Text>
+          </View>
+          {/* <View style={styles.numberUnit}>
+            <Text style={styles.numberUnitHeader}>{t("reportText3")}</Text>
+            <Text style={styles.numberUnitNumber}>
+              {totalItemsSold} {t("checkoutAmountText")}
+            </Text>
+          </View> */}
+          <View style={styles.numberUnit}>
+            <Text style={styles.numberUnitHeader}>
+              <MaterialCommunityIcons
+                name="cart-heart"
+                size={28}
+                color="#457F24"
+              />
+              {t("mostSoldItemText")}
+            </Text>
+            <Text style={styles.numberUnitNumber}>{bestProduct.name}!</Text>
+          </View>
         </View>
       </View>
 
@@ -126,9 +139,21 @@ export function ReportView({
           style={styles.toggleButton}
           onPress={() => setSortOrder(!sortOrder)}
         >
-          <Text style={styles.toggleButtonText}>
-            {sortOrder ? t("newestToOldest") : t("oldestToNewest")}
-          </Text>
+          {sortOrder ? (
+            // Newest to oldest
+            <MaterialCommunityIcons
+              name="sort-calendar-descending"
+              size={24}
+              color="#457F24"
+            />
+          ) : (
+            // Oldest to newest
+            <MaterialCommunityIcons
+              name="sort-calendar-ascending"
+              size={24}
+              color="#457F24"
+            />
+          )}
         </TouchableOpacity>
       </View>
       <View style={styles.listContainer}>
@@ -137,55 +162,48 @@ export function ReportView({
           <Text style={styles.smallCellHeader}>{t("sheetColumnAmount")}</Text>
           <Text style={styles.smallCellHeader}>{t("sheetColumnPrice")}</Text>
           <Text style={styles.mediumCellHeader}>{t("sheetColumnDate")}</Text>
-          <Text style={styles.smallCellHeader}>
-            {t("reportCustomerColumn")}
-          </Text>
         </View>
-        <FlatList
-          data={sortedSalesData}
-          nestedScrollEnabled={true}
-          renderItem={({ item }) => (
-            <View style={styles.row}>
-              <Text style={styles.bigCell}>
-                {/* Product name (amount x price) */}
-                {item.cart.map((product) => (
-                  <Text style={styles.cell} key={product.id}>
-                    {product.name} ({product.amount} x {product.price}{" "}
-                    {t("checkoutAmountCost")}),{" "}
-                  </Text>
-                ))}
-              </Text>
-              <Text style={styles.smallCell}>
-                {/* How many products were purchases in total */}
-                {item.cart.reduce(
-                  (total, product) => total + product.amount,
-                  0
-                )}{" "}
-                {t("checkoutAmountText")}
-              </Text>
-              <Text style={styles.smallCell}>
-                {item.totalSum} {t("checkoutAmountCost")}
-              </Text>
-              <Text style={styles.mediumCell}>{item.date}</Text>
-              <Text style={styles.smallCell}>{item.swishNumber}</Text>
-            </View>
-          )}
-          ListFooterComponent={() => (
-            // Bottom row
-            <View style={styles.tableBottom}>
-              <Text style={styles.bigCellHeader}>
-                {t("checkoutTotalSumText")}
-              </Text>
-              <Text style={styles.smallCellHeader}>{"-"}</Text>
-              {/* Total earnings */}
-              <Text style={styles.smallCellHeader}>
-                {totalSales} {t("checkoutAmountCost")}
-              </Text>
-              <Text style={styles.mediumCellHeader}>{"-"}</Text>
-              <Text style={styles.smallCellHeader}>{"-"}</Text>
-            </View>
-          )}
-        />
+        <ScrollView style={styles.listScrollView}>
+          <FlatList
+            data={sortedSalesData}
+            nestedScrollEnabled={true}
+            renderItem={({ item }) => (
+              <View style={styles.row}>
+                <Text style={styles.bigCell}>
+                  {/* Product name (amount x price) */}
+                  {item.cart.map((product) => (
+                    <Text style={styles.cell} key={product.id}>
+                      {product.name} ({product.amount} x {product.price}{" "}
+                      {t("checkoutAmountCost")}),{" "}
+                    </Text>
+                  ))}
+                </Text>
+                <Text style={styles.smallCell}>
+                  {/* How many products were purchases in total */}
+                  {item.cart.reduce(
+                    (total, product) => total + product.amount,
+                    0
+                  )}{" "}
+                  {t("checkoutAmountText")}
+                </Text>
+                <Text style={styles.smallCell}>
+                  {item.totalSum} {t("checkoutAmountCost")}
+                </Text>
+                <Text style={styles.mediumCell}>{item.date}</Text>
+              </View>
+            )}
+          />
+        </ScrollView>
+        {/* Bottom row */}
+        <View style={styles.tableBottom}>
+          <Text style={styles.bigCellHeader}>{t("checkoutTotalSumText")}</Text>
+          <Text style={styles.smallCellHeader}>{"-"}</Text>
+          {/* Total earnings */}
+          <Text style={styles.smallCellHeader}>
+            {totalSales} {t("checkoutAmountCost")}
+          </Text>
+          <Text style={styles.mediumCellHeader}>{"-"}</Text>
+        </View>
       </View>
 
       {/* Reset button */}
