@@ -23,7 +23,8 @@ import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName, checkSh
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { filterEmojis } from "../../../services/filterEmojis";
 import { ToastKatjing } from "../../../services/Toast";
-import * as RNIap from 'react-native-iap';
+import Purchases from 'react-native-purchases';
+
 
 const subscriptionIds = ['com.katjing.googleSheetAccess∂'];
 
@@ -40,29 +41,38 @@ export function ItemsView() {
   const [InputErrorPrice, setInputErrorPrice] = useState();
   const { login, accessToken, refreshAccessToken, logout } = useGoogleLogin();
   const [spreadsheetId, setSpreadsheetId] = useState(null);
+  const [inAppProducts, setInAppProducts] = useState([]);
 
   useEffect(() => {
-    const fetchSubscriptions = async () => {
-      try {
-        // Initialize the IAP connection
-        await RNIap.initConnection();
+    const setupRevenueCat = async () => {
+      Purchases.configure({
+        apiKey: Platform.select({
+          ios: 'appl_YOUR_REVENUECAT_API_KEY_FOR_IOS',
+          android: 'goog_YOUR_REVENUECAT_API_KEY_FOR_ANDROID',
+        }),
+      });
 
-        // Fetch subscriptions
-        const subscriptions = await RNIap.getSubscriptions(subscriptionIds);
-        console.log('Subscriptions:', subscriptions);
-      } catch (err) {
-        console.error('Error fetching subscriptions:', err);
-        Alert.alert('Error', `Error fetching subscriptions: ${err.message}`);
+      try {
+        const offerings = await Purchases.getOfferings();
+        if (offerings.current) {
+          setInAppProducts(offerings.current.availablePackages);
+        }
+      } catch (e) {
+        console.error('Error fetching products:', e);
       }
     };
 
-    fetchSubscriptions();
-
-    return () => {
-      // End the IAP connection when the component unmounts
-      RNIap.endConnection();
-    };
+    setupRevenueCat();
   }, []);
+
+  const handlePurchase = async (product) => {
+    try {
+      const purchase = await Purchases.purchasePackage(product);
+      Alert.alert('Purchase Successful!', JSON.stringify(purchase));
+    } catch (e) {
+      Alert.alert('Purchase Failed', e.message);
+    }
+  };
 
   const handleLogin = async () => {
     console.log["accessToken", accessToken];
