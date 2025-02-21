@@ -1,10 +1,19 @@
-import { ScrollView, StatusBar, Text, View, Alert } from "react-native";
+import {
+  ScrollView,
+  StatusBar,
+  Text,
+  View,
+  Alert,
+  StyleSheet,
+} from "react-native";
 import { Header } from "../../../components/Header";
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback } from "react";
 import { ReportView } from "./ReportView";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useTranslation } from "react-i18next";
 import { useFocusEffect } from "@react-navigation/native";
+import { ChildLock } from "../settings/childLock";
+import { AntDesign } from "@expo/vector-icons";
 
 // Report page displaying data from the current paymentlog
 export function Report(props) {
@@ -13,12 +22,33 @@ export function Report(props) {
   const [items, setItems] = useState([]);
   const { t } = useTranslation();
 
+  const [childLock, setChildLock] = useState(false);
+  const [childLockData, setChildLockData] = useState(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      checkChildLock();
+    }, [])
+  );
+
+  const checkChildLock = async () => {
+    const lockData = JSON.parse(await AsyncStorage.getItem("childLock"));
+    setChildLockData(lockData);
+    if (lockData?.status === "active") {
+      setChildLock(true);
+      console.log("child lock true");
+    } else {
+      setChildLock(false);
+      console.log("child lock fasle");
+    }
+  };
+
   // Function to fetch paymentlog from asyncStorage
   const getPaymentLog = async () => {
     const storedLog = await AsyncStorage.getItem("PaymentLog");
     const parsedLog = storedLog ? JSON.parse(storedLog) : [];
     setPaymentLog(parsedLog);
-    console.log("new paymentlog:", parsedLog);
+    console.log("new paymentlog:", parsedLog.length);
   };
 
   // Fetch data when screen is focused
@@ -96,24 +126,57 @@ export function Report(props) {
     return productSales;
   };
   const amountOfEachItem = getItemCounts(paymentLog);
-  console.log("amountOfEachItem:", amountOfEachItem);
 
-  return (
-    <ScrollView>
-      <StatusBar hidden={true} />
-      <Header
-        navigation={props.navigation}
-        showModal={showModal}
-        setShowModal={setShowModal}
-      ></Header>
-      <ReportView
-        salesData={paymentLog}
-        totalSales={totalSales}
-        totalItemsSold={totalProductsSold}
-        amountOfEachItem={amountOfEachItem}
-        resetPaymentLog={resetPaymentLog}
-        items={items}
+  if (childLock) {
+    return (
+      <ChildLock
+        childLockData={childLockData}
+        setChildLock={setChildLock}
+        setChildLockData={setChildLockData}
       />
-    </ScrollView>
-  );
+    );
+  } else {
+    return (
+      <ScrollView>
+        <StatusBar hidden={true} />
+        <Header
+          navigation={props.navigation}
+          showModal={showModal}
+          setShowModal={setShowModal}
+        ></Header>
+        {childLockData?.status === "active" ? (
+          <View style={styles.alertContainer}>
+            <Text
+              style={{
+                textAlign: "center",
+                padding: 2,
+                fontSize: 20,
+                color: "white",
+                backgroundColor: "#333",
+              }}
+            >
+              <AntDesign name="warning" size={20} color={"white"} />{" "}
+              {t("activeChildLockWarning")}
+            </Text>
+          </View>
+        ) : null}
+        <ReportView
+          salesData={paymentLog}
+          totalSales={totalSales}
+          totalItemsSold={totalProductsSold}
+          amountOfEachItem={amountOfEachItem}
+          resetPaymentLog={resetPaymentLog}
+          items={items}
+        />
+      </ScrollView>
+    );
+  }
 }
+
+const styles = StyleSheet.create({
+  alertContainer: {
+    backgrundcolor: "#000000",
+    height: 30,
+    flex: 1,
+  },
+});

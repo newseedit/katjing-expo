@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 import React, { useState } from "react";
 import { BarChart } from "react-native-chart-kit";
 import { styles } from "./ReportViewStyle";
-import { MaterialCommunityIcons, Fontisto } from "@expo/vector-icons";
+import { MaterialCommunityIcons, } from "@expo/vector-icons";
 
 export function ReportView({
   salesData,

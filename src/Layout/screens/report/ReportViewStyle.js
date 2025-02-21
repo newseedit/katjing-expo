@@ -169,4 +169,10 @@ export const styles = StyleSheet.create({
     borderRightWidth: 1,
     borderRightColor: "#eee",
   },
+  alertContainer: {
+    color: "black",
+    height: 30,
+    backgroundColor: "#333",
+    flex: 1,
+  },
 });
