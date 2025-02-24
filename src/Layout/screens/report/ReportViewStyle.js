@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
   numberUnit: {
     backgroundColor: "#f7f7f7",
     padding: 20,
-    flex: 1,
+    flex: 0.25,
     flexDirection: "column",
     justifyContent: "center",
     rowGap: 8,

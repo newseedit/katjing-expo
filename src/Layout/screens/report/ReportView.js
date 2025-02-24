@@ -100,7 +100,7 @@ export function ReportView({
               {totalItemsSold} {t("checkoutAmountText")}
             </Text>
           </View> */}
-          {bestProduct.count != 0 && (
+          {/* {bestProduct.count != 0 && (
             <View style={styles.numberUnit}>
               <Text style={styles.numberUnitHeader}>
                 <MaterialCommunityIcons
@@ -112,7 +112,7 @@ export function ReportView({
               </Text>
               <Text style={styles.numberUnitNumber}>{bestProduct.name}!</Text>
             </View>
-          )}
+          )} */}
         </View>
       </View>
 
