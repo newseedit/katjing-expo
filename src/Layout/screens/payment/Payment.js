@@ -39,11 +39,9 @@ export function Payment(props) {
   async function viewSwish() {
     const SwishSettings = await showSwishSettings();
 
-    if (SwishSettings.length != 0 && totalSum != 0 && SwishSettings != undefined) {
+    if (SwishSettings.length != 0 && SwishSettings != undefined) {
         setSwishSetting(SwishSettings);
-    } else {
-      ToastKatjing(t("errorRegister"));
-    }
+    } 
   }
 
   function onPressRemoveOneItemToAmount(id) {

@@ -55,6 +55,14 @@ export const styles = ({checkDimension}) => StyleSheet.create({
     button: {
       color: "#457F24",
     },
+    swishBtnView: {
+      display: "flex",
+      flexDirection: "row",
+      justifyContent: "space-between",
+      paddingTop: 0,
+      fontFamily: "Avenir",
+      marginLeft : "25%",
+    },
     addSwishBtn: {
       width:"auto",
       borderColor: "darkgrey",

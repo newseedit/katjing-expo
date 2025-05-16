@@ -28,13 +28,17 @@
         "UISupportedInterfaceOrientations": [
           "UIInterfaceOrientationPortrait",
           "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight",
+          "UIInterfaceOrientationPortrait",
+          "UIInterfaceOrientationLandscapeLeft",
           "UIInterfaceOrientationLandscapeRight"
         ],
         "UIDeviceFamily": [
           2
         ],
         "CFBundleAllowMixedLocalizations": true,
-        "CFBundleDevelopmentRegion": "sv"
+        "CFBundleDevelopmentRegion": "sv",
+        "ITSAppUsesNonExemptEncryption": false
       },
       "locales": {
         "en": "./locales/en.json",

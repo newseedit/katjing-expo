@@ -37,7 +37,8 @@ addSwishTextPlaceholder1;Endast siffror;Only numbers;Kun tal;Vain numerot
 addSwishTextMessage;Meddelande;Message;Besked;Viesti
 addSwishTextMessagePlaceholder;Meddelande till köparen, max 25 tecken;Message to the buyer, max 25 characters;Besked til køberen, maks. 25 tegn;Viesti ostajalle, enintään 25 merkkiä
 swishNameText;Mottagare;Recipient;Modtager;Vastaanottaja
-addSwishButtonText;Spara betalningsinformation;Save payment information;Gem betalingsinformation;Tallenna maksutiedot
+addSwishButtonText;Spara information;Save information;Gem information;Tallenna tiedot
+removeSwishButtonText;Radera information;Delete information;Slet information;Poista tiedot
 itemList;Varor;Items;Varer;Tuotteet
 deleteItemBtn;Radera varan;Delete item;Slet varen;Poista tuote
 deliteAllItemsBtn;Radera alla varor;Delete all items;Slet alle varer;Poista kaikki tuotteet
@@ -107,6 +108,7 @@ savedItem;Varan är sparad;The item is saved;Varen er gemt;Tuote tallennettu
 savedSwish;Betalingsinformation är sparad;Payment information is saved;Betalingsinformation er gemt;Maksutiedot tallennettu
 saveOneItem;Engångsbeloppet är sparat;The one-time amount is saved;Engangsbetalingen er gemt;Kertamaksu on tallennettu
 errorSaved;Ej sparad. Fyll i båda fälten;Not saved. Fill in both fields;Ikke gemt. Udfyld begge felter;Ei tallennettu. Täytä molemmat kentät
+swishRemove;Betalningsinformation är borttagen;Payment information is removed;Betalingsinformation er fjernet;Maksutiedot on poistettu
 inputMessagePrice;Fyll i pris. Endast siffor utan mellanslag eller tecken.;Enter the price. Numbers only without spaces or characters.;Indtast pris. Kun tal uden mellemrum eller tegn.;Syötä hinta. Vain numerot ilman välilyöntejä tai merkkejä.
 inputMessageName;Fyll i varans namn. Minst två tecken.;Enter the item name. At least two characters.;Indtast varenavn. Mindst to tegn.;Syötä tuotteen nimi. Vähintään kaksi merkkiä.
 inputMessageSwishNumber;Fyll i mobilnummer. Endast siffor.;Enter mobile number. Numbers only.;Indtast mobilnummer. Kun tal.;Syötä matkapuhelinnumero. Vain numerot.
@@ -119,6 +121,7 @@ googleSheetOpenError;Det finns ännu ingen uppladdad rapport.;There is no upload
 childlockChangeBtnText;Byt lösenkod till barnlås;Change password to child lock;Skift adgangskode til børnelås;Vaihda salasana lapsilukkoon
 googleSheetNotLoggedIn;Logga först in för att använda rapporter i Google Sheets.;Log in first to use reports in Google Sheets.;Log ind først for at bruge rapporter i Google Sheets.;Kirjaudu ensin sisään käyttääksesi raportteja Google Sheetsissä.
 sheetColumnId;Id;Id;Id;Id
+sheetColumnName;Namn;Name;Navn;Navn
 sheetColumnPrice;Pris;Price;Pris;Hinta
 sheetColumnAmount;Antal;Amount;Antal;Määrä
 sheetColumnPaid;Betalt;Paid;Betalt;Maksettu
@@ -131,3 +134,6 @@ addPaymentInformationTextHeader;Betalningsinformation;Payment information;Betali
 swishNameTextPlaceholder;Mottagarens namn;Recipient's name;Modtagerens navn;Vastaanottajan nimi
 showQRcodetext;Visa QR-kod;Show QR code;Vis QR-kode;Näytä QR-koodi
 errorRegister;Lägg till produkterna för att titta på QR-koden;Add the products to view the QR code;Tilføj produkterne for at se QR-koden;Lisää tuotteet nähdäksesi QR-koodin
+googleSettingsInfoTextProduct;Logga in på ditt Google-konto för att registrera produktlistan i Google Sheets.;Login to your google acccount to register product list in Google Sheets.;Logga in på ditt google konto för att registrera produktlistan i Google Sheets.;Log ind på din google konto for at registrere produktlisten i Google Sheets.;Kirjaudu Google-tilillesi rekisteröidäksesi tuoteluettelon Google Sheetsiin. 
+openSpreadsheet;Öppna sheets;Open sheets;Åbn sheets;Avaa sheets
+fetchspreadsheetData;Hämta senaste;Fetch latest;Hent seneste;Hae viimeisin
