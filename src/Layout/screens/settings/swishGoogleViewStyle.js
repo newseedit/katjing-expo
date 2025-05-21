@@ -1,4 +1,6 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, PixelRatio } from 'react-native';
+
+const scaleFont = (size) => size * PixelRatio.getFontScale();
 
 export const styles = ({checkDimension}) => StyleSheet.create({
     settingsContainer: {
@@ -10,7 +12,7 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       marginTop: 10,
     },
     header: {
-      fontSize: checkDimension? 20 : 20,
+      fontSize: checkDimension? scaleFont(20) : scaleFont(20),
       color: "#457F24",
       fontFamily: "Avenir"
     },
@@ -24,7 +26,7 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       flexDirection: "row",
     },
     text: {
-      fontSize: checkDimension? 18 : 16,
+      fontSize: checkDimension? scaleFont(18) : scaleFont(16),
       marginTop: 5,
       marginBottom: 0,
       fontFamily: "Avenir"
@@ -38,7 +40,7 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       marginBottom: 5,
       padding: 5,
       marginTop: 8,
-      fontSize: checkDimension? 18 : 16,
+      fontSize: checkDimension? scaleFont(18) : scaleFont(16),
       fontFamily: "Avenir"
     },
     textInputMessage: {
@@ -49,35 +51,31 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       marginBottom: 5,
       padding: 5,
       marginTop: 8,
-      fontSize: checkDimension? 18 : 16,
+      fontSize: checkDimension? scaleFont(18) : scaleFont(16),
       fontFamily: "Avenir"
     },
     button: {
       color: "#457F24",
     },
     swishBtnView: {
+      paddingTop: 20,
+      paddingBottom: 20,
       display: "flex",
       flexDirection: "row",
-      justifyContent: "space-between",
-      paddingTop: 0,
-      fontFamily: "Avenir",
-      marginLeft : "25%",
     },
     addSwishBtn: {
-      width:"auto",
-      borderColor: "darkgrey",
       borderWidth: 1,
+      borderColor: "#457F24",
       borderRadius: 10,
-      padding:8,
-      alignSelf: "flex-end",
-      marginTop: 15,
-      marginBottom: 20,
+      flex: 1,
+      marginRight: 5,
+      marginLeft: 5, 
     },
     addSwishBtnText: {
-      justifyContent:'center',
       color: "#457F24",
       fontSize: checkDimension? 18 : 15,
       fontWeight: "bold",
+      padding: checkDimension? 10 : 5,
       textAlign: "center",
       fontFamily: "Avenir"
     },
@@ -208,7 +206,11 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       marginBottom: 15,
     },
     header: {
-      fontSize: 20,
+      fontSize: checkDimension? scaleFont(20) : scaleFont(20),
       marginBottom: 10,
     },
+    swishViewContainer: {
+    paddingTop: 20,
+    paddingBottom: 20,
+  },
   });

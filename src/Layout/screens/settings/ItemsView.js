@@ -7,7 +7,8 @@ import {
   Modal,
   useWindowDimensions,
   Keyboard,
-  Linking
+  Linking,
+  Platform,
 } from "react-native";
 import { onPressAddCart } from "../../../services/handleItems";
 import { useState, useCallback, use } from "react";
@@ -23,14 +24,13 @@ import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName, checkSh
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { filterEmojis } from "../../../services/filterEmojis";
 import { ToastKatjing } from "../../../services/Toast";
-import Purchases from 'react-native-purchases';
 
 
 const subscriptionIds = ['com.katjing.googleSheetAccess∂'];
 
 export function ItemsView() {
   const { height, width } = useWindowDimensions();
-  const checkDimension = height / width > 0.65;
+  const checkDimension = Platform.isPad || width > 768
 
   const [showModal, setShowModal] = useState(false);
   const { t } = useTranslation();
@@ -300,7 +300,7 @@ export function ItemsView() {
   return (
 
     <View style={styles({ checkDimension: checkDimension }).addItemsContainer}>
-      <View style={styles({ checkDimension: checkDimension }).googleViewContainer}>
+    {/* <View style={styles({ checkDimension: checkDimension }).googleViewContainer}>
         <Text>{t('googleSettingsInfoTextProduct')}</Text>
         {accessToken ? (
           <View style={styles({ checkDimension: checkDimension }).googleButtonContainer}>
@@ -333,6 +333,7 @@ export function ItemsView() {
           </TouchableOpacity>
         )}
       </View>
+      ' */}
       <View>
         <View style={styles({ checkDimension: checkDimension }).addItemContainerInner}>
           <Text style={styles({ checkDimension: checkDimension }).header}>{t("addItemTextHeader")}</Text>

@@ -1,4 +1,9 @@
-import { StyleSheet } from 'react-native';
+
+
+import { StyleSheet, PixelRatio } from 'react-native';
+
+const scaleFont = (size) => size * PixelRatio.getFontScale();
+
 
 export const styles = ({ checkDimension }) => StyleSheet.create({
   addItemsContainer: {
@@ -15,17 +20,18 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     marginTop: 10,
   },
   header: {
-    fontSize: checkDimension ? 20 : 20,
+    fontSize: checkDimension ? scaleFont(20) : scaleFont(20),
     color: "#457F24",
     textShadowColor: "white",
     textShadowRadius: 2,
     fontFamily: "Avenir"
   },
   text: {
-    fontSize: checkDimension ? 18 : 15,
+    fontSize: checkDimension ? scaleFont(18) : scaleFont(15),
     marginTop: 5,
     marginBottom: 10,
-    fontFamily: "Avenir"
+    fontFamily: "Avenir",
+    allowFontScaling: false,
   },
   textInputAddItemName: {
     height: 40,
@@ -34,9 +40,10 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     borderWidth: 1,
     padding: 5,
     borderRadius: 10,
-    fontSize: checkDimension ? 18 : 16,
+    fontSize: checkDimension ? scaleFont(18) : scaleFont(16),
     fontFamily: "Avenir",
     marginRight: 10,
+    allowFontScaling: false,
   },
   textInputAddItemPrice: {
     height: 40,
@@ -45,8 +52,9 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     borderWidth: 1,
     padding: 10,
     borderRadius: 10,
-    fontSize: checkDimension ? 18 : 16,
-    fontFamily: "Avenir"
+    fontSize: checkDimension ? scaleFont(18) : scaleFont(16),
+    fontFamily: "Avenir",
+    allowFontScaling: false,
   },
   deliteAllItemBtnView: {
     paddingTop: 20,
@@ -78,16 +86,18 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
   itemText: {
     paddingTop: 8,
     paddingBottom: 8,
-    fontSize: checkDimension ? 18 : 16,
-    fontFamily: "Avenir"
+    fontSize: checkDimension ? scaleFont(18) : scaleFont(16),
+    fontFamily: "Avenir",
+    allowFontScaling: false,
   },
   itemNameText: {
     paddingTop: 8,
     paddingBottom: 8,
-    fontSize: checkDimension ? 18 : 16,
+    fontSize: checkDimension ? scaleFont(18) : scaleFont(16),
     fontFamily: "Avenir",
     width: 230,
-    marginRight: 20
+    marginRight: 20,
+    allowFontScaling: false,
   },
   saveAreaContainer: {
     display: "flex",
@@ -115,10 +125,11 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
   googlesheetBtnStyleText: {
     justifyContent: 'center',
     color: "#457F24",
-    fontSize: checkDimension ? 18 : 15,
+    fontSize: checkDimension ? scaleFont(18) : scaleFont(15),
     fontWeight: "bold",
     textAlign: "center",
-    fontFamily: "Avenir"
+    fontFamily: "Avenir",
+    allowFontScaling: false,
   },
   deliteBtnStyle: {
     display: "flex",
@@ -131,10 +142,12 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
   },
   deliteBtnStyleText: {
     color: "#D60000",
-    fontSize: checkDimension ? 16 : 14,
+    fontSize: 15,
     width: 130,
     fontFamily: "Avenir",
     marginTop: checkDimension ? 0 : -5,
+    allowFontScaling: false,
+
   },
   InputErrorName: {
     width: 300,
@@ -155,11 +168,12 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
   },
   loggInBtnText: {
     color: "#457F24",
-    fontSize: checkDimension? 18 : 15,
+    fontSize: checkDimension? scaleFont(18) : scaleFont(15),
     fontWeight: "bold",
     padding: checkDimension? 10 : 5,
     textAlign: "center",
-    fontFamily: "Avenir"
+    fontFamily: "Avenir",
+    allowFontScaling: false,
   },
   addBtnStyle: {
     width: "auto",
@@ -168,16 +182,18 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     borderWidth: 1,
     borderRadius: 10,
     position: "relative",
-    top: checkDimension ? 39 : 35,
+    top: checkDimension ? 45 : 35,
   },
   addBtnStyleText: {
     color: "#457F24",
-    fontSize: checkDimension ? 18 : 15,
+    fontSize: 15,
     fontWeight: "bold",
-    paddingLeft: 10,
+    paddingLeft: 8,
     paddingRight: 10,
     paddingTop: 8,
-    fontFamily: "Avenir"
+    fontFamily: "Avenir",
+    allowFontScaling: false,
+
   },
   itemListView: {
     padding: 0,
@@ -195,7 +211,8 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
   placechangeBtnText: {
     width: 34,
     padding: 6,
-    fontFamily: "Avenir"
+    fontFamily: "Avenir",
+    allowFontScaling: false,
   },
   placechangeBtnInactive: {
     width: 34,
@@ -210,6 +227,7 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     padding: 6,
     fontFamily: "Avenir",
     color: "#BBB",
+    allowFontScaling: false,
   },
   deliteOneItemBtn: {
     width: 34,
@@ -240,7 +258,7 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     backgroundColor: 'white',
   },
   instruction: {
-    fontSize: 18,
+    fontSize: checkDimension ? scaleFont(18) : scaleFont(15),
     marginTop: 20,
     marginBottom: 30,
     fontFamily: "Avenir"
@@ -257,13 +275,14 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
   },
   lockBtnText: {
     color: '#457F24',
-    fontSize: 18,
+    fontSize: checkDimension ? scaleFont(18) : scaleFont(15),
     fontWeight: 'bold',
     padding: 8,
     paddingLeft: 10,
     paddingRight: 10,
     textAlign: 'center',
-    fontFamily: "Avenir"
+    fontFamily: "Avenir",
+    allowFontScaling: false,
   },
   googleButtonContainer: {
     flexDirection: "row",
@@ -279,11 +298,12 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
   },
   googleButtonText: {
     color: "#457F24",
-    fontSize: 17,
+    fontSize: checkDimension ? scaleFont(17) : scaleFont(15),
     fontWeight: "bold",
     padding: checkDimension? 10 : 5,
     textAlign: "center",
-    fontFamily: "Avenir"
+    fontFamily: "Avenir",
+    allowFontScaling: false,
   },
   googleButtonSpace: {
     width: 20

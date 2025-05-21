@@ -39,7 +39,7 @@ import { styles } from "./checkoutViewStyle";
 export default function CheckoutView(props) {
   const { viewSwish, showSwish, setShowSwish } = props;
   const { height, width } = useWindowDimensions();
-  const checkDimension = height / width > 0.65;
+  const checkDimension = Platform.isPad || width > 768;
 
   const [sound, setSound] = useState();
   const { t } = useTranslation();
@@ -152,7 +152,11 @@ export default function CheckoutView(props) {
         keyboardVerticalOffset={170}
         style={styles({ checkDimension: checkDimension }).CheckoutContainer}
       >
-        <View>
+        <ScrollView
+          contentContainerStyle={{ flexGrow: 1, paddingBottom: 20 }}
+          keyboardShouldPersistTaps="handled"
+        >
+        <View >
           <Text style={styles({ checkDimension: checkDimension }).header}>
             {t("checkoutHeaderText")}
           </Text>
@@ -245,7 +249,6 @@ export default function CheckoutView(props) {
             })}
           </ScrollView>
 
-          <View>
             <SafeAreaView>
               <View
                 style={
@@ -331,13 +334,6 @@ export default function CheckoutView(props) {
                   </Text>
                 </TouchableOpacity>
               </View>
-            </SafeAreaView>
-          </View>
-
-
-         
-            <View>
-              <SafeAreaView>
                 <View
                   style={
                     styles({ checkDimension: checkDimension }).newCustumerBtnView
@@ -377,9 +373,8 @@ export default function CheckoutView(props) {
                       styles({ checkDimension: checkDimension })
                         .newCustumerBtnViewBtn
                     }
-                    onPress={() => {
-                      registration();
-                    }}
+               
+                  
                   >
                     {showSwish ? (
                       <Text
@@ -426,7 +421,6 @@ export default function CheckoutView(props) {
                         }
                         }
                       >
-
                         {t("showQRcodetext")}
                       </Text>
                     </TouchableOpacity>
@@ -434,8 +428,7 @@ export default function CheckoutView(props) {
                 </View>
               </SafeAreaView>
             </View>
-          </View>
-      
+        </ScrollView>
       </KeyboardAvoidingView>
     </View>
   );
