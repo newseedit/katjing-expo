@@ -152,10 +152,6 @@ export default function CheckoutView(props) {
         keyboardVerticalOffset={170}
         style={styles({ checkDimension: checkDimension }).CheckoutContainer}
       >
-        <ScrollView
-          contentContainerStyle={{ flexGrow: 1, paddingBottom: 20 }}
-          keyboardShouldPersistTaps="handled"
-        >
         <View >
           <Text style={styles({ checkDimension: checkDimension }).header}>
             {t("checkoutHeaderText")}
@@ -268,6 +264,7 @@ export default function CheckoutView(props) {
                   >
                     {t("oneCostNameText")}
                   </Text>
+                
                   <TextInput
                     style={
                       styles({ checkDimension: checkDimension })
@@ -299,6 +296,7 @@ export default function CheckoutView(props) {
                   >
                     {t("oneCostPriceText")}
                   </Text>
+                  
                   <TextInput
                     style={
                       styles({ checkDimension: checkDimension }).textInputPrice
@@ -428,7 +426,6 @@ export default function CheckoutView(props) {
                 </View>
               </SafeAreaView>
             </View>
-        </ScrollView>
       </KeyboardAvoidingView>
     </View>
   );
