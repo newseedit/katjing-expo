@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { ToastKatjing } from "../../../services/Toast";
 import { useFocusEffect } from "@react-navigation/core";
 import { ScrollView } from "react-native-gesture-handler";
+import React, { useRef } from "react";
 
 export function Payment(props) {
   const { t } = useTranslation();
@@ -17,6 +18,8 @@ export function Payment(props) {
   const [swishSetting, setSwishSetting] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [showSwish, setShowSwish] = useState(false);
+
+  const scrollViewRef = useRef(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -104,7 +107,7 @@ export function Payment(props) {
     setTotalSum(totalSum);
   }
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView style={styles.container} ref={scrollViewRef}>
       <StatusBar hidden={true}/>
       <Header navigation={props.navigation} showModal={showModal} setShowModal={setShowModal}></Header>
       <View style={styles.partsContainer}>
@@ -120,6 +123,7 @@ export function Payment(props) {
           showSwish={showSwish}
           setShowSwish={setShowSwish}
           viewSwish={viewSwish}
+          scrollViewRef={scrollViewRef}
         />
         <PaymentView
           swishSetting={swishSetting}

@@ -37,7 +37,7 @@ import { styles } from "./checkoutViewStyle";
 // sdk.dir = /Users/subhojit.saha/Library/Android/sdk
 
 export default function CheckoutView(props) {
-  const { viewSwish, showSwish, setShowSwish } = props;
+  const { viewSwish, showSwish, setShowSwish, scrollViewRef } = props;
   const { height, width } = useWindowDimensions();
   const checkDimension = Platform.isPad || width > 768;
 
@@ -46,11 +46,17 @@ export default function CheckoutView(props) {
 
   const [oneName, setName] = useState("");
   const [onePrice, setPrice] = useState("");
-  const { totalSum, cart, swishSetting } = props;
+  const { totalSum, cart, swishNumber} = props;
   const plusNotes = [c4, d4, e4, f4, g4, a4, b4, c5];
   const minusNotes = [c5, b4, a4, g4, f4, e4, d4, c4];
   const [InputErrorName, setInputErrorName] = useState();
   const [InputErrorPrice, setInputErrorPrice] = useState();
+  const swishSetting = props.swishSetting;
+
+  console.log("swishNumber",swishNumber)
+  console.log(swishSetting)
+
+
 
 
   useFocusEffect(
@@ -245,187 +251,193 @@ export default function CheckoutView(props) {
             })}
           </ScrollView>
 
-            <SafeAreaView>
+          <SafeAreaView>
+            <View
+              style={
+                styles({ checkDimension: checkDimension }).onePriceContainer
+              }
+            >
               <View
                 style={
-                  styles({ checkDimension: checkDimension }).onePriceContainer
+                  styles({ checkDimension: checkDimension })
+                    .onePriceMassageview
                 }
               >
-                <View
+                <Text
+                  style={
+                    styles({ checkDimension: checkDimension }).textToInput
+                  }
+                >
+                  {t("oneCostNameText")}
+                </Text>
+
+                <TextInput
                   style={
                     styles({ checkDimension: checkDimension })
-                      .onePriceMassageview
+                      .textInputMessage
                   }
-                >
-                  <Text
-                    style={
-                      styles({ checkDimension: checkDimension }).textToInput
-                    }
-                  >
-                    {t("oneCostNameText")}
-                  </Text>
-                
-                  <TextInput
-                    style={
-                      styles({ checkDimension: checkDimension })
-                        .textInputMessage
-                    }
-                    value={oneName}
-                    placeholder={t("oneCostNamePlaceholder")}
-                    textInput="sentences"
-                    maxLength={50}
-                    onChangeText={setName}
-                  ></TextInput>
-                  <Text
-                    style={
-                      styles({ checkDimension: checkDimension }).inputErrorName
-                    }
-                  >
-                    {InputErrorName}
-                  </Text>
-                </View>
-                <View
+                  value={oneName}
+                  placeholder={t("oneCostNamePlaceholder")}
+                  textInput="sentences"
+                  maxLength={50}
+                  onChangeText={setName}
+                ></TextInput>
+                <Text
                   style={
-                    styles({ checkDimension: checkDimension }).onePricePriceview
+                    styles({ checkDimension: checkDimension }).inputErrorName
                   }
                 >
-                  <Text
-                    style={
-                      styles({ checkDimension: checkDimension }).textToInput
-                    }
-                  >
-                    {t("oneCostPriceText")}
-                  </Text>
-                  
-                  <TextInput
-                    style={
-                      styles({ checkDimension: checkDimension }).textInputPrice
-                    }
-                    value={onePrice}
-                    keyboardType="numeric"
-                    maxLength={4}
-                    placeholder={t("oneCostPricePlaceholder")}
-                    onChangeText={setPrice}
-                  ></TextInput>
-                  <Text
-                    style={
-                      styles({ checkDimension: checkDimension }).inputErrorPrice
-                    }
-                  >
-                    {InputErrorPrice}
-                  </Text>
-                </View>
-                <TouchableOpacity
-                  style={styles({ checkDimension: checkDimension }).addBtnStyle}
-                  onPress={() => {
-                    Keyboard.dismiss();
-                    validateItemOnce();
-                  }}
-                  disabled = {onePrice === ""}
-                >
-                  <Text
-                    style={
-                      styles({ checkDimension: checkDimension }).addBtnStyleText
-                    }
-                  >
-                    {t("oneCostButtonText")}
-                  </Text>
-                </TouchableOpacity>
+                  {InputErrorName}
+                </Text>
               </View>
-                <View
+              <View
+                style={
+                  styles({ checkDimension: checkDimension }).onePricePriceview
+                }
+              >
+                <Text
                   style={
-                    styles({ checkDimension: checkDimension }).newCustumerBtnView
+                    styles({ checkDimension: checkDimension }).textToInput
                   }
                 >
-                  <TouchableOpacity
-                    style={
-                      styles({ checkDimension: checkDimension })
-                        .newCustumerBtnViewBtn
-                    }
-                    onPress={() => {
-                      resetCart();
-                      setShowSwish(false);
-                    }}
-                  >
+                  {t("oneCostPriceText")}
+                </Text>
+
+                <TextInput
+                  style={
+                    styles({ checkDimension: checkDimension }).textInputPrice
+                  }
+                  value={onePrice}
+                  keyboardType="numeric"
+                  maxLength={4}
+                  placeholder={t("oneCostPricePlaceholder")}
+                  onChangeText={setPrice}
+                ></TextInput>
+                <Text
+                  style={
+                    styles({ checkDimension: checkDimension }).inputErrorPrice
+                  }
+                >
+                  {InputErrorPrice}
+                </Text>
+              </View>
+              <TouchableOpacity
+                style={styles({ checkDimension: checkDimension }).addBtnStyle}
+                onPress={() => {
+                  Keyboard.dismiss();
+                  validateItemOnce();
+                }}
+                disabled={onePrice === ""}
+              >
+                <Text
+                  style={
+                    styles({ checkDimension: checkDimension }).addBtnStyleText
+                  }
+                >
+                  {t("oneCostButtonText")}
+                </Text>
+              </TouchableOpacity>
+            </View>
+            <View
+              style={
+                styles({ checkDimension: checkDimension }).newCustumerBtnView
+              }
+            >
+              <TouchableOpacity
+                style={
+                  styles({ checkDimension: checkDimension })
+                    .newCustumerBtnViewBtn
+                }
+                onPress={() => {
+                  resetCart();
+                  setShowSwish(false);
+                }}
+              >
+                <Text
+                  style={
+                    styles({ checkDimension: checkDimension })
+                      .newCustumerBtnViewText
+                  }
+                >
+                  {t("swishViewNewCustumerText")}
+                </Text>
+              </TouchableOpacity>
+              <Text
+                style={
+                  styles({ checkDimension: checkDimension }).headerTotalSum
+                }
+              >
+                {totalSum} {t("checkoutTotalSumValue")}
+              </Text>
+
+              {cart?.some((item) => item.amount > 0) ? (
+
+                <TouchableOpacity
+                  style={
+                    styles({ checkDimension: checkDimension })
+                      .newCustumerBtnViewBtn
+                  }
+
+
+                >
+                  {showSwish ? (
                     <Text
-                      style={
-                        styles({ checkDimension: checkDimension })
-                          .newCustumerBtnViewText
-                      }
+                      style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
+                      onPress={() => {
+                        resetCart();
+                        setShowSwish(false);
+                        registration();
+                      }}
                     >
-                      {t("swishViewNewCustumerText")}
+                      {t("swishViewRegBuyText")}
                     </Text>
-                  </TouchableOpacity>
-                  <Text
-                    style={
-                      styles({ checkDimension: checkDimension }).headerTotalSum
-                    }
-                  >
-                    {totalSum} {t("checkoutTotalSumValue")}
-                  </Text>
-
-                  {cart?.some((item) => item.amount > 0) ?(
-                    
-                    <TouchableOpacity
-                    style={
-                      styles({ checkDimension: checkDimension })
-                        .newCustumerBtnViewBtn
-                    }
-               
-                  
-                  >
-                    {showSwish ? (
-                      <Text
-                        style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
-                        onPress={() => {
-                          resetCart();
-                          setShowSwish(false);
-                          registration();
-                        }}
-                      >
-                        {t("swishViewRegBuyText")}
-                      </Text>
-                    ) : (
-                      <Text
-                        style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
-                        onPress={() => {
-                            // If the total sum is greater than 0, show Swish view
-                            setShowSwish(true);
-                            viewSwish(); // Show Swish flow
-                          }
-                        }
-                      >
-                        {t("showQRcodetext")}
-                      </Text>
-                    )}
-
-                  </TouchableOpacity>
                   ) : (
-                    <TouchableOpacity
-                      style={
-                        styles({ checkDimension: checkDimension })
-                          .newCustumerBtnViewBtn
-                      }
-                    >
-                      <Text
-                        style={
-                          styles({ checkDimension: checkDimension })
-                            .newCustumerBtnViewText
-                        }
-                        onPress={() => {
-                          ToastKatjing(t("errorRegister"));
-                          setShowSwish(false);
+
+                    <Text
+                      style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
+                      onPress={() => {
+                        if (!swishSetting.swishNumber) {
+                          ToastKatjing(t("errorSaveQRcode"));
                           
                         }
+                        else{
+                        scrollViewRef.current?.scrollTo({ y: 0, animated: true });
+                        setShowSwish(true);
+                        viewSwish();
                         }
-                      >
-                        {t("showQRcodetext")}
-                      </Text>
-                    </TouchableOpacity>
+                      }}
+                    >
+                      {t("showQRcodetext")}
+                    </Text>
                   )}
-                </View>
-              </SafeAreaView>
+
+                </TouchableOpacity>
+              ) : (
+                <TouchableOpacity
+                  style={
+                    styles({ checkDimension: checkDimension })
+                      .newCustumerBtnViewBtn
+                  }
+                >
+                  <Text
+                    style={
+                      styles({ checkDimension: checkDimension })
+                        .newCustumerBtnViewText
+                    }
+                    onPress={() => {
+                      ToastKatjing(t("errorRegister"));
+                      setShowSwish(false);
+
+                    }
+                    }
+                  >
+                    {t("showQRcodetext")}
+                  </Text>
+                </TouchableOpacity>
+              )}
             </View>
+          </SafeAreaView>
+        </View>
       </KeyboardAvoidingView>
     </View>
   );

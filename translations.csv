@@ -137,3 +137,4 @@ errorRegister;Lägg till produkterna för att titta på QR-koden;Add the product
 googleSettingsInfoTextProduct;Logga in på ditt Google-konto för att registrera produktlistan i Google Sheets.;Login to your google acccount to register product list in Google Sheets.;Logga in på ditt google konto för att registrera produktlistan i Google Sheets.;Log ind på din google konto for at registrere produktlisten i Google Sheets.;Kirjaudu Google-tilillesi rekisteröidäksesi tuoteluettelon Google Sheetsiin. 
 openSpreadsheet;Öppna sheets;Open sheets;Åbn sheets;Avaa sheets
 fetchspreadsheetData;Hämta senaste;Fetch latest;Hent seneste;Hae viimeisin
+errorSaveQRcode;Du måste spara ett nummer i inställningarna för att se QR-koden här.;You need to save a number in the settings to see QR code here.;Du skal gemme et nummer i indstillingerne for at se QR-koden her.;Sinun on tallennettava numero asetuksiin nähdäksesi QR-koodin täällä.
