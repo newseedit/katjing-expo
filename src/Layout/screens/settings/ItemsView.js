@@ -23,7 +23,7 @@ import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName, checkSh
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { filterEmojis } from "../../../services/filterEmojis";
 import { ToastKatjing } from "../../../services/Toast";
-import Purchases from 'react-native-purchases';
+
 
 
 const subscriptionIds = ['com.katjing.googleSheetAccess∂'];
@@ -300,7 +300,7 @@ export function ItemsView() {
   return (
 
     <View style={styles({ checkDimension: checkDimension }).addItemsContainer}>
-      <View style={styles({ checkDimension: checkDimension }).googleViewContainer}>
+      {/* <View style={styles({ checkDimension: checkDimension }).googleViewContainer}>
         <Text>{t('googleSettingsInfoTextProduct')}</Text>
         {accessToken ? (
           <View style={styles({ checkDimension: checkDimension }).googleButtonContainer}>
@@ -332,7 +332,7 @@ export function ItemsView() {
             </Text>
           </TouchableOpacity>
         )}
-      </View>
+      </View> */}
       <View>
         <View style={styles({ checkDimension: checkDimension }).addItemContainerInner}>
           <Text style={styles({ checkDimension: checkDimension }).header}>{t("addItemTextHeader")}</Text>
