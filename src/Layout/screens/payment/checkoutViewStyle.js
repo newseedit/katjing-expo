@@ -29,8 +29,8 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       CheckoutContainer: {
       flex: 4,
       padding: 10,
-      minWidth: "55%",
-      maxHeight: "60%",
+     minWidth: "54%",
+      maxHeight: "85%",
       paddingBottom: 20,
       backgroundColor: "#FFFFFF",
     },

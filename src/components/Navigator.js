@@ -9,6 +9,12 @@ import { createMaterialTopTabNavigator } from "@react-navigation/material-top-ta
 import { useTranslation } from "react-i18next";
 import { Platform } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
+import React, { useEffect, useRef, useContext } from "react";
+import { useNavigation } from "@react-navigation/native";
+import { SwishProvider } from "../Layout/screens/settings/swishContext"; 
+import { SwishContext } from "../Layout/screens/settings/swishContext"; 
+import Toast from "react-native-root-toast";
+import { ToastKatjing } from "../services/Toast";
 
 const Stack = createStackNavigator();
 const Switch = createMaterialTopTabNavigator();
@@ -33,7 +39,9 @@ function StackNavigatorPayment() {
 
 function SwitchNavigator() {
   const { t } = useTranslation();
-  
+    const navigation = useNavigation();
+  const { isSwishSaved } = useContext(SwishContext);
+
   return (
     <SafeAreaView style={{ flex: 1 }}>
     <Switch.Navigator
@@ -66,11 +74,19 @@ function SwitchNavigator() {
         component={StackNavigatorSettings} 
         options={{ tabBarLabel: t('navigationSettings') }} 
       />
-      <Switch.Screen 
-        name="navigationPayment" 
-        component={StackNavigatorPayment} 
-        options={{ tabBarLabel: t('navigationPayment') }} 
-      />
+      <Switch.Screen
+          name="navigationPayment"
+          component={StackNavigatorPayment}
+          options={{ tabBarLabel: t('navigationPayment') }}
+          listeners={() => ({
+            tabPress: (e) => {
+              if (!isSwishSaved) {
+                e.preventDefault();
+                ToastKatjing(t('errorSaveQRcode'));
+              }
+            }
+          })}
+        />
     </Switch.Navigator>
   </SafeAreaView>
   );
@@ -78,9 +94,11 @@ function SwitchNavigator() {
 
 export default function Navigator() {
   return (
+    <SwishProvider>
     <NavigationContainer>
       <SwitchNavigator />
     </NavigationContainer>
+    </SwishProvider>
   );
 }
 

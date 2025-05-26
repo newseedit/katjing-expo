@@ -105,7 +105,9 @@ export function Payment(props) {
       initialValue
     );
     setTotalSum(totalSum);
-  }
+    }
+
+    console.log("Total Sum", swishSetting);
   return (
     <ScrollView style={styles.container} ref={scrollViewRef}>
       <StatusBar hidden={true}/>

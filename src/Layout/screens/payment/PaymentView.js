@@ -43,75 +43,81 @@ export function PaymentView(props) {
       setRotateSwish("0deg");
     }
   }
-
   return (
-    //If showSwish is true, then render the following:
-   showSwish ? (
-  <View style={styles({ checkDimension: checkDimension }).swishContainer}>
-    {swishSetting.swishNumber ? (
-      <>
+    showSwish ? (
+      <View style={
+        styles({ checkDimension: checkDimension })
+          .swishContainer
+      }>
         <TouchableOpacity
           style={styles({ checkDimension: checkDimension }).rotateBtnIconView}
-          onPress={rotateSwishView}
-        >
-          <MaterialCommunityIcons
-            style={styles({ checkDimension: checkDimension }).rotateBtnIcon}
-            name="rotate-3d-variant"
-          />
-        </TouchableOpacity>
-        <View style={styleSheet({ rotate: rotateSwish })}>
-          <View style={styles({ checkDimension: checkDimension }).rotateView}>
+          onPress={() => {
+          rotateSwishView();
+        }}
+      >
+        <MaterialCommunityIcons
+          style={styles({ checkDimension: checkDimension }).rotateBtnIcon}
+          name="rotate-3d-variant"
+        />
+      </TouchableOpacity>
+      <View style={styleSheet({ rotate: rotateSwish })}>     
+        <View style={styles({ checkDimension: checkDimension }).rotateView}>
+          {
+            swishSetting.swishNumber ?
             <View style={styles({ checkDimension: checkDimension }).swishView}>
               <View style={styles({ checkDimension: checkDimension }).qrArea}>
-                <View style={styles({ checkDimension: checkDimension }).qrImage}>
-                  {Payment === "Swish" ? <SwishQrCode number={number} amount={amount} message={message} /> : null}
-                  {Payment === "MoPDK" ? <MobilePayDkQrCode number={number} amount={amount} message={message} /> : null}
-                  {Payment === "MoPFI" ? <MobilePayFiQrCode number={number} amount={amount} message={message} /> : null}
-                </View>
+              <View style={styles({ checkDimension: checkDimension }).qrImage}>
+                {Payment === "Swish" ? <SwishQrCode number={number} amount={amount} message={message} /> : null}
+                {Payment === "MoPDK" ? <MobilePayDkQrCode number={number} amount={amount} message={message} /> : null}
+                {Payment === "MoPFI" ? <MobilePayFiQrCode number={number} amount={amount} message={message} /> : null}
               </View>
-              <Text style={styles({ checkDimension: checkDimension }).swishNumber}>
-                {swishSetting.swishNumber}
-              </Text>
-              <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>{showSwishName}</Text>
             </View>
-
-            <Text style={styles({ checkDimension: checkDimension }).totalSumText}>{t("swishSumText")}</Text>
-            <Text style={styles({ checkDimension: checkDimension }).totalSum}>
-              {totalSum} {t("checkoutTotalSumValue")}
+            <Text style={styles({ checkDimension: checkDimension }).swishNumber}>
+              {swishSetting.swishNumber}
             </Text>
-
-            {swishSetting.message && (
-              <View>
-                <Text style={styles({ checkDimension: checkDimension }).swishMessageText}>
-                  {t("swishMsgText")}
-                </Text>
-                <Text style={styles({ checkDimension: checkDimension }).SwishText}>{swishSetting.message}</Text>
-              </View>
-            )}
-
-            {swishSetting.swishNumber && Payment === "Swish" && (
-              <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>
-                {t("swishInfoTextAboutSwish")}
-              </Text>
-            )}
-
-            {(Payment === "MoPDK" || Payment === "MoPFI") && (
-              <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>
-                {t("swishInfoTextAboutMobilepay")}
-              </Text>
-            )}
+            <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>{showSwishName}</Text>
+            </View>
+            :
+            null
+          }
+          <Text style={styles({ checkDimension: checkDimension }).totalSumText}>{t("swishSumText")}</Text>
+          <Text style={styles({ checkDimension: checkDimension }).totalSum}>
+            {totalSum} {t("checkoutTotalSumValue")}
+          </Text>
+          {
+            swishSetting.message ?
+          <View>
+            <Text style={styles({ checkDimension: checkDimension }).swishMessageText}>
+              {t("swishMsgText")}
+            </Text>
+            <Text style={styles({ checkDimension: checkDimension }).SwishText}> {swishSetting.message} </Text>
           </View>
+          :
+          null
+          }
+          {
+            swishSetting.swishNumber && Payment === "Swish" ?
+            <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>
+              {t("swishInfoTextAboutSwish")}
+            </Text>
+            :
+            null
+          }
+          {
+            swishSetting.swishNumber && Payment === "MoPDK" || Payment === "MoPFI" ?
+            <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>
+              {t("swishInfoTextAboutMobilepay")}
+            </Text>
+            :
+            null
+          }
         </View>
-      </>
-    ) : (
-      <Text style={styles({ checkDimension: checkDimension }).errorText}>
-        {t("errorSaveQRcode")}
-      </Text>
-    )}
-  </View>
-) : null
-)
+      </View>
+    </View>) : <>
+    </>
+  );
 }
+
 
 const styles = ({checkDimension}) => StyleSheet.create({
   swishContainer: {

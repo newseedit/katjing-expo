@@ -37,7 +37,7 @@ import { styles } from "./checkoutViewStyle";
 // sdk.dir = /Users/subhojit.saha/Library/Android/sdk
 
 export default function CheckoutView(props) {
-  const { viewSwish, showSwish, setShowSwish, scrollViewRef } = props;
+  const { viewSwish, showSwish, setShowSwish, scrollViewRef, swishSetting } = props;
   const { height, width } = useWindowDimensions();
   const checkDimension = Platform.isPad || width > 768;
 
@@ -46,15 +46,14 @@ export default function CheckoutView(props) {
 
   const [oneName, setName] = useState("");
   const [onePrice, setPrice] = useState("");
-  const { totalSum, cart, swishNumber} = props;
+  const { totalSum, cart, swishNumber } = props;
   const plusNotes = [c4, d4, e4, f4, g4, a4, b4, c5];
   const minusNotes = [c5, b4, a4, g4, f4, e4, d4, c4];
   const [InputErrorName, setInputErrorName] = useState();
   const [InputErrorPrice, setInputErrorPrice] = useState();
-  const swishSetting = props.swishSetting;
 
-  console.log("swishNumber",swishNumber)
-  console.log(swishSetting)
+  console.log("CheckoutView props", swishSetting.swishNumber);
+
 
 
 
@@ -396,15 +395,10 @@ export default function CheckoutView(props) {
                     <Text
                       style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
                       onPress={() => {
-                        if (!swishSetting.swishNumber) {
-                          ToastKatjing(t("errorSaveQRcode"));
-                          
-                        }
-                        else{
-                        scrollViewRef.current?.scrollTo({ y: 0, animated: true });
-                        setShowSwish(true);
-                        viewSwish();
-                        }
+                          scrollViewRef.current?.scrollTo({ y: 0, animated: true });
+                          setShowSwish(true);
+                          viewSwish();
+                        
                       }}
                     >
                       {t("showQRcodetext")}
@@ -427,7 +421,6 @@ export default function CheckoutView(props) {
                     onPress={() => {
                       ToastKatjing(t("errorRegister"));
                       setShowSwish(false);
-
                     }
                     }
                   >

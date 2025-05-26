@@ -9,8 +9,9 @@ import {
   useWindowDimensions,
   TouchableHighlight,
   Image,
+  
 } from "react-native";
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useContext } from "react";
 import { onPressAddPayment } from "../../../services/handleSwish";
 import { onPressDeleteSwish } from "../../../services/handleSwish";
 import { useTranslation } from "react-i18next";
@@ -23,6 +24,8 @@ import { FontAwesome5 } from "@expo/vector-icons";
 import { styles } from "./swishGoogleViewStyle";
 import CustomRadioButton from "../../../components/CustomRadioButton";
 import i18n from "../../../services/i18n";
+import { SwishContext } from "./swishContext";
+
 
 export function SettingsView(props) {
   const { height, width } = useWindowDimensions();
@@ -34,6 +37,7 @@ export function SettingsView(props) {
   const [message, setMessage] = useState("");
   const [InputErrorSwishnumber, setInputErrorSwishnumber] = useState();
   const navigation = useNavigation();
+  const { setIsSwishSaved } = useContext(SwishContext);
 
   // Select payment method
   const paymentOptions = [
@@ -68,6 +72,7 @@ export function SettingsView(props) {
   }
 
   function savePaymentMethod() {
+    setIsSwishSaved(true);
     onPressAddPayment(
       selectedOption,
       swishNumber,
@@ -79,6 +84,7 @@ export function SettingsView(props) {
   }
 
   function clearSwishInput() {
+    setIsSwishSaved(false);
     onPressDeleteSwish(t("swishRemove"));
     setSwishNumber("");
     setSwishName("");
