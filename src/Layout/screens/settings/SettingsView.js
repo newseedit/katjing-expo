@@ -54,6 +54,9 @@ export function SettingsView(props) {
           setMessage(swishData.message);
           setSwishName(swishData.swishName);
           setSwishNumber(swishData.swishNumber);
+          setIsSwishSaved(true);
+        }else {
+          setIsSwishSaved(false); 
         }
       };
       getSwish();

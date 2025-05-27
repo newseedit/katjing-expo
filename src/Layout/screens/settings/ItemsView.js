@@ -30,7 +30,7 @@ const subscriptionIds = ['com.katjing.googleSheetAccess∂'];
 
 export function ItemsView() {
   const { height, width } = useWindowDimensions();
-  const checkDimension = Platform.isPad || width > 768
+  const checkDimension = height / width > 0.65;
 
   const [showModal, setShowModal] = useState(false);
   const { t } = useTranslation();
@@ -389,6 +389,7 @@ export function ItemsView() {
       <View style={styles({ checkDimension: checkDimension }).itemListView}>
         <Text style={styles({ checkDimension: checkDimension }).header}>{t("itemList")}</Text>
         {cart.map((itemInCart, index) => {
+          console.log("Item in cart:", itemInCart, "Index:", index);
           return (
             <View style={styles({ checkDimension: checkDimension }).itemContainer} key={itemInCart.id}>
               <View style={styles({ checkDimension: checkDimension }).itemInnerContainerLeft}>

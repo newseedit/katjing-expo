@@ -37,22 +37,21 @@ import { styles } from "./checkoutViewStyle";
 // sdk.dir = /Users/subhojit.saha/Library/Android/sdk
 
 export default function CheckoutView(props) {
-  const { viewSwish, showSwish, setShowSwish, scrollViewRef, swishSetting } = props;
+  const { viewSwish, showSwish, setShowSwish, scrollViewRef } = props;
   const { height, width } = useWindowDimensions();
-  const checkDimension = Platform.isPad || width > 768;
+  const checkDimension = height / width > 0.65
 
   const [sound, setSound] = useState();
   const { t } = useTranslation();
 
   const [oneName, setName] = useState("");
   const [onePrice, setPrice] = useState("");
-  const { totalSum, cart, swishNumber } = props;
+  const { totalSum, cart, swishSetting } = props;
   const plusNotes = [c4, d4, e4, f4, g4, a4, b4, c5];
   const minusNotes = [c5, b4, a4, g4, f4, e4, d4, c4];
   const [InputErrorName, setInputErrorName] = useState();
   const [InputErrorPrice, setInputErrorPrice] = useState();
 
-  console.log("CheckoutView props", swishSetting.swishNumber);
 
 
 
@@ -156,6 +155,7 @@ export default function CheckoutView(props) {
         enable={true}
         keyboardVerticalOffset={170}
         style={styles({ checkDimension: checkDimension }).CheckoutContainer}
+
       >
         <View >
           <Text style={styles({ checkDimension: checkDimension }).header}>
@@ -164,6 +164,7 @@ export default function CheckoutView(props) {
           {/* TODO: Add visual hint for scrolling */}
           <ScrollView
             style={styles({ checkDimension: checkDimension }).itemScrollView}
+            contentContainerStyle={{ paddingBottom: 20 }}
           >
             {cart?.map((cartItem, index, arr) => {
               console.log("cartItem", cartItem);
@@ -398,7 +399,6 @@ export default function CheckoutView(props) {
                           scrollViewRef.current?.scrollTo({ y: 0, animated: true });
                           setShowSwish(true);
                           viewSwish();
-                        
                       }}
                     >
                       {t("showQRcodetext")}
