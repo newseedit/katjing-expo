@@ -7,79 +7,76 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { useTranslation } from "react-i18next";
-import { Modal } from "react-native";
+import { Modal, TouchableOpacity } from "react-native";
 import { Home } from "../Layout/screens/home/Home";
-import { TouchableOpacity } from "react-native-gesture-handler";
+import { FontAwesome5 } from '@expo/vector-icons';
+import { useNavigation, DrawerActions } from '@react-navigation/native';
+import { useState } from 'react';
+
 import i18n from "../services/i18n";
 
 export function Header(props) {
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65;
   const { t } = useTranslation();
+  const navigation = useNavigation();
+  const [showModal, setShowModal] = useState(false);
 
 
   return (
-    <View style= {styles({ checkDimension: checkDimension }).headerContainer}> 
-      <View style= {styles({ checkDimension: checkDimension }).headerTextContainer}>
-        <Text style={styles({ checkDimension: checkDimension }).headertext1}>{t("appNamePart1")}</Text>
-        <Text style={styles({ checkDimension: checkDimension }).headertext2}>{t("appNamePart2")}</Text>
-        <Text style={styles({ checkDimension: checkDimension }).headerInfoText}>{t("appInfo")}</Text>
-      </View>    
-      <TouchableHighlight
-        onPress={() => {
-          props.setShowModal(true);
-        }}
+    <View style={styles({ checkDimension }).headerContainer}>
+      {/* Hamburger Icon */}
+      <TouchableOpacity
+        onPress={() => navigation.dispatch(DrawerActions.toggleDrawer())}
+        style={{ marginLeft: 20, marginTop: 30 }}
       >
-        <Image
-          style={styles({ checkDimension: checkDimension }).icon}
-          source={require("../assets/newseedLogo.png")}
-        />
-      </TouchableHighlight>
-      <Modal
-        animationType="slide"
-        visible={props.showModal}
-        onRequestClose={() => {
-          console.log("close home from header");
-          props.setShowModal(false);
-        }
-        }
-        supportedOrientations={["portrait", "landscape"]}
-        transparent={true}
-      >
-        
-            <Home setShowModal={props.setShowModal} />
-          
-        
-      </Modal>
+        <FontAwesome5 name="bars" size={30} color="white" />
+      </TouchableOpacity>
+
+      {/* Text Info */}
+      <View style={styles({ checkDimension }).headerTextContainer}>
+        <Text style={styles({ checkDimension }).headertext1}>
+          {t("appNamePart1")}
+        </Text>
+        <Text style={styles({ checkDimension }).headertext2}>
+          {t("appNamePart2")}
+        </Text>
+        <Text style={styles({ checkDimension }).headerInfoText}>
+          {t("appInfo")}
+        </Text>
+      </View>
+
     </View>
+
   );
 }
 
 const styles =  ({checkDimension}) => StyleSheet.create({
   headerContainer: {
-    flexDirection: "row",
-    lexWrap: "wrap",
-    justifyContent: "space-between",
+    flexDirection: 'row',
     backgroundColor: "#457F24",
-    zIndex:3,
+    paddingVertical: 10, 
+    height: 80,
+
   },
   headerTextContainer: {
     flexDirection:'row',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   headertext1: {
-    fontSize: 45,
-    paddingLeft: 10,
+    fontSize: 28,
+    paddingLeft: "10%",
     paddingTop: checkDimension? 30 : 10,
-    
     paddingBottom: 5,
     color: "white",
     fontFamily: "Helvetica",
     fontWeight:"bold"
   },
   headertext2: {
-    fontSize: 28,
+    fontSize: 18,
     paddingLeft: 0,
-    paddingTop: checkDimension? 45 : 28,
+    paddingTop: checkDimension? 40 : 28,
     paddingBottom: 5,
     color: "white",
     fontFamily: "Helvetica",
@@ -87,8 +84,8 @@ const styles =  ({checkDimension}) => StyleSheet.create({
   },
   headerInfoText: {
     fontSize: 15,
-    paddingLeft: 20,
-    paddingTop: checkDimension? 56 : 40,
+    paddingLeft: 6,
+    paddingTop: checkDimension? 40 : 40,
     paddingBottom: 5,
     color: "white",
     fontFamily: "Avenir",

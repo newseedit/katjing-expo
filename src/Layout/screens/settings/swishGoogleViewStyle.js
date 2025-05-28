@@ -79,6 +79,23 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       textAlign: "center",
       fontFamily: "Avenir"
     },
+    selectSwishBtn: {
+      borderWidth: 1,
+      borderColor: "#457F24",
+      backgroundColor: "#457F24",
+      borderRadius: 10,
+      flex: 1,
+      marginRight: 5,
+      marginLeft: 5, 
+    },
+    selectSwishBtnText: {
+      color: "white",
+      fontSize: checkDimension? 18 : 15,
+      fontWeight: "bold",
+      padding: checkDimension? 10 : 5,
+      textAlign: "center",
+      fontFamily: "Avenir"
+    },
     googleHeaderView: {
       marginTop: checkDimension? 25 : 22,
       display: "flex",

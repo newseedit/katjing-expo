@@ -9,7 +9,7 @@ import {
   useWindowDimensions,
   TouchableHighlight,
   Image,
-  
+
 } from "react-native";
 import React, { useState, useCallback, useContext } from "react";
 import { onPressAddPayment } from "../../../services/handleSwish";
@@ -39,6 +39,8 @@ export function SettingsView(props) {
   const navigation = useNavigation();
   const { setIsSwishSaved } = useContext(SwishContext);
 
+  const [useUnifiedButton, setUseUnifiedButton] = useState(false);
+
   // Select payment method
   const paymentOptions = [
     { id: "Swish", label: "Swish" },
@@ -54,10 +56,10 @@ export function SettingsView(props) {
           setMessage(swishData.message);
           setSwishName(swishData.swishName);
           setSwishNumber(swishData.swishNumber);
-          setIsSwishSaved(true);
-        }else {
-          setIsSwishSaved(false); 
         }
+         if (unifiedButtonState !== null) {
+        setUseUnifiedButton(JSON.parse(unifiedButtonState));
+      }
       };
       getSwish();
     }, [])
@@ -69,6 +71,8 @@ export function SettingsView(props) {
     if (expPrice.test(swishNumber.valueOf())) {
       setInputErrorSwishnumber("");
       savePaymentMethod();
+      setUseUnifiedButton(true);
+      AsyncStorage.setItem("useUnifiedButton", JSON.stringify(true));
     } else {
       setInputErrorSwishnumber(t("inputMessageSwishNumber"));
     }
@@ -92,6 +96,7 @@ export function SettingsView(props) {
     setSwishNumber("");
     setSwishName("");
     setMessage("");
+    AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
   }
 
   /*Devcode:
@@ -192,19 +197,36 @@ export function SettingsView(props) {
               {t("removeSwishButtonText")}
             </Text>
           </TouchableOpacity>
-          <TouchableOpacity
-            style={styles({ checkDimension: checkDimension }).addSwishBtn}
-            onPress={() => {
-              validatePaymentInfo();
-            }}
-          >
-            <Text
-              style={styles({ checkDimension: checkDimension }).addSwishBtnText}
+          {useUnifiedButton ? (
+            <TouchableOpacity
+              style={styles({ checkDimension }).addSwishBtn}
+              onPress={validatePaymentInfo}
             >
-              {t("addSwishButtonText")}
-            </Text>
-          </TouchableOpacity>
-
+              <Text style={styles({ checkDimension }).addSwishBtnText}>
+                {t("addSwishButtonText")}
+              </Text>
+            </TouchableOpacity>
+          ) : (
+            swishNumber ? (
+              <TouchableOpacity
+                style={styles({ checkDimension }).selectSwishBtn}
+                onPress={validatePaymentInfo}
+              >
+                <Text style={styles({ checkDimension }).selectSwishBtnText}>
+                  {t("addSwishButtonText")}
+                </Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity
+                style={styles({ checkDimension }).addSwishBtn}
+                onPress={validatePaymentInfo}
+              >
+                <Text style={styles({ checkDimension }).addSwishBtnText}>
+                  {t("addSwishButtonText")}
+                </Text>
+              </TouchableOpacity>
+            )
+          )}
         </View>
         {/* Google settings */}
         <View>

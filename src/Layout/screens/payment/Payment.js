@@ -111,7 +111,7 @@ export function Payment(props) {
   return (
     <ScrollView style={styles.container} ref={scrollViewRef}>
       <StatusBar hidden={true}/>
-      <Header navigation={props.navigation} showModal={showModal} setShowModal={setShowModal}></Header>
+      {/* <Header navigation={props.navigation} showModal={showModal} setShowModal={setShowModal}></Header> */}
       <View style={styles.partsContainer}>
         <CheckoutView
           totalSum={totalSum}
