@@ -139,11 +139,11 @@ export function Report(props) {
     return (
       <ScrollView>
         <StatusBar hidden={true} />
-        <Header
+        {/* <Header
           navigation={props.navigation}
           showModal={showModal}
           setShowModal={setShowModal}
-        ></Header>
+        ></Header> */}
         {childLockData?.status === "active" ? (
           <View style={styles.alertContainer}>
             <Text

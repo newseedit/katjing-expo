@@ -8,6 +8,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { SwishProvider, SwishContext } from "../Layout/screens/settings/swishContext";
 import CustomDrawerContent from "../components/CustomDrawerContent";
+import { Report } from "../Layout/screens/report/Report";
 
 // Screens
 import { Home } from "../Layout/screens/home/Home";
@@ -65,6 +66,8 @@ function DrawerNavigator() {
               return <AntDesign name="setting" size={size} color={color} />;
             case 'Payment':
               return <AntDesign name="creditcard" size={size} color={color} />;
+            case 'Report':
+              return <AntDesign name="filetext1" size={size} color={color} />
             default:
               return null;
           }
@@ -91,6 +94,12 @@ function DrawerNavigator() {
         })}
 
       />
+      <Drawer.Screen
+        name="Report"
+        component={Report}
+        
+        />
+
       <Drawer.Screen
         name="Home"
         component={Home}

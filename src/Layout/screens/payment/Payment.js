@@ -109,9 +109,9 @@ export function Payment(props) {
 
     console.log("Total Sum", swishSetting);
   return (
+    <View style={{ flex: 1, height: "100%"}}>
     <ScrollView style={styles.container} ref={scrollViewRef}>
       <StatusBar hidden={true}/>
-      {/* <Header navigation={props.navigation} showModal={showModal} setShowModal={setShowModal}></Header> */}
       <View style={styles.partsContainer}>
         <CheckoutView
           totalSum={totalSum}
@@ -134,14 +134,18 @@ export function Payment(props) {
           setCart={setCart}
           showSwish={showSwish}
         />
+    
       </View>
     </ScrollView>
+      <View style={styles.footerContainer}>
+
+    </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     backgroundColor:'white'
   },
   partsContainer: {
@@ -157,4 +161,11 @@ const styles = StyleSheet.create({
     padding: 30,
     paddingBottom: 0,
   },
+  footerContainer: {
+    flexDirection: 'row',
+    backgroundColor: "#457F24",
+    paddingVertical: 10, 
+    height: 80,
+    marginTop: "5%"
+  }
 });
