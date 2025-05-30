@@ -56,9 +56,11 @@ export function SettingsView(props) {
           setMessage(swishData.message);
           setSwishName(swishData.swishName);
           setSwishNumber(swishData.swishNumber);
+          setIsSwishSaved(true);
         }
          if (unifiedButtonState !== null) {
         setUseUnifiedButton(JSON.parse(unifiedButtonState));
+
       }
       };
       getSwish();

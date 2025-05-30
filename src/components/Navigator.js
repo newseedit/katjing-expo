@@ -16,6 +16,7 @@ import { Payment } from "../Layout/screens/payment/Payment";
 
 // Custom Header
 import { Header } from "../components/Header";
+import { ToastKatjing } from "../services/Toast";
 
 const Drawer = createDrawerNavigator();
 const Switch = createMaterialTopTabNavigator();
@@ -41,11 +42,11 @@ function StackNavigatorPayment() {
 
 function DrawerNavigator() {
   const { t } = useTranslation();
-
+  const { isSwishSaved } = useContext(SwishContext);
   return (
     <Drawer.Navigator
       screenOptions={({ route }) => ({
-       
+
         header: (props) => <Header {...props} />,
         drawerLabelStyle: {
 
@@ -80,6 +81,15 @@ function DrawerNavigator() {
         name="Payment"
         component={Payment}
         options={{ drawerLabel: t("navigationPayment") }}
+        listeners={({ navigation }) => ({
+          drawerItemPress: (e) => {
+            if (!isSwishSaved) {
+              // e.preventDefault(); // Stops navigation
+              // ToastKatjing(t("errorSaveQRcode")); // Show error
+            }
+          },
+        })}
+
       />
       <Drawer.Screen
         name="Home"
