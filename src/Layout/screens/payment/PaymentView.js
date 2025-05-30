@@ -43,17 +43,15 @@ export function PaymentView(props) {
       setRotateSwish("0deg");
     }
   }
-
   return (
-    //If showSwish is true, then render the following:
     showSwish ? (
-    <View style={
-      styles({ checkDimension: checkDimension })
-        .swishContainer
+      <View style={
+        styles({ checkDimension: checkDimension })
+          .swishContainer
       }>
-      <TouchableOpacity
-        style={styles({ checkDimension: checkDimension }).rotateBtnIconView}
-        onPress={() => {
+        <TouchableOpacity
+          style={styles({ checkDimension: checkDimension }).rotateBtnIconView}
+          onPress={() => {
           rotateSwishView();
         }}
       >
@@ -119,6 +117,7 @@ export function PaymentView(props) {
     </>
   );
 }
+
 
 const styles = ({checkDimension}) => StyleSheet.create({
   swishContainer: {

@@ -29,3 +29,15 @@ export function showSwishSettings () {
   }
   return getSwish();
 }
+
+export function onPressDeleteSwish (errorSaved) {
+  const deleteSwish = async () => {
+    try {
+      await AsyncStorage.removeItem('Swish');
+      ToastKatjing(errorSaved)
+    } catch (e) {
+      console.log(e);
+    }
+  }
+  return deleteSwish();
+}

@@ -50,7 +50,7 @@ export function Settings(props) {
     return (
       <>
       <ScrollView style={styles({ checkDimension: checkDimension }).container} keyboardShouldPersistTaps='always'>
-        <Header navigation={props.navigation} showModal={showModal} setShowModal={setShowModal}></Header>
+        {/* <Header navigation={props.navigation} showModal={showModal} setShowModal={setShowModal}></Header> */}
         {
           childLockData?.status === 'active' ?
             <View style={styles({ checkDimension: checkDimension }).alertContainer}>

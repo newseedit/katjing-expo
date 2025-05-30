@@ -9,9 +9,11 @@ import {
   useWindowDimensions,
   TouchableHighlight,
   Image,
+
 } from "react-native";
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useContext } from "react";
 import { onPressAddPayment } from "../../../services/handleSwish";
+import { onPressDeleteSwish } from "../../../services/handleSwish";
 import { useTranslation } from "react-i18next";
 import { filterEmojis } from "../../../services/filterEmojis";
 import { GoogleSignInComponent } from "./GoogleSettingsView";
@@ -22,6 +24,8 @@ import { FontAwesome5 } from "@expo/vector-icons";
 import { styles } from "./swishGoogleViewStyle";
 import CustomRadioButton from "../../../components/CustomRadioButton";
 import i18n from "../../../services/i18n";
+import { SwishContext } from "./swishContext";
+
 
 export function SettingsView(props) {
   const { height, width } = useWindowDimensions();
@@ -33,6 +37,9 @@ export function SettingsView(props) {
   const [message, setMessage] = useState("");
   const [InputErrorSwishnumber, setInputErrorSwishnumber] = useState();
   const navigation = useNavigation();
+  const { setIsSwishSaved } = useContext(SwishContext);
+
+  const [useUnifiedButton, setUseUnifiedButton] = useState(false);
 
   // Select payment method
   const paymentOptions = [
@@ -49,7 +56,12 @@ export function SettingsView(props) {
           setMessage(swishData.message);
           setSwishName(swishData.swishName);
           setSwishNumber(swishData.swishNumber);
+          setIsSwishSaved(true);
         }
+         if (unifiedButtonState !== null) {
+        setUseUnifiedButton(JSON.parse(unifiedButtonState));
+
+      }
       };
       getSwish();
     }, [])
@@ -58,15 +70,18 @@ export function SettingsView(props) {
   function validatePaymentInfo() {
     const expPrice = /^[0-9]{1,}$/;
 
-    if (expPrice.test(swishNumber.valueOf()) ) {
+    if (expPrice.test(swishNumber.valueOf())) {
       setInputErrorSwishnumber("");
       savePaymentMethod();
+      setUseUnifiedButton(true);
+      AsyncStorage.setItem("useUnifiedButton", JSON.stringify(true));
     } else {
       setInputErrorSwishnumber(t("inputMessageSwishNumber"));
     }
   }
 
   function savePaymentMethod() {
+    setIsSwishSaved(true);
     onPressAddPayment(
       selectedOption,
       swishNumber,
@@ -78,7 +93,12 @@ export function SettingsView(props) {
   }
 
   function clearSwishInput() {
-    setSwishNumber(""), setMessage("");
+    setIsSwishSaved(false);
+    onPressDeleteSwish(t("swishRemove"));
+    setSwishNumber("");
+    setSwishName("");
+    setMessage("");
+    AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
   }
 
   /*Devcode:
@@ -164,27 +184,60 @@ export function SettingsView(props) {
             placeholder={t("addSwishTextMessagePlaceholder")}
             onChangeText={setMessage}
           ></TextInput>
+        </View>
+        <View
+          style={styles({ checkDimension: checkDimension }).swishBtnView}>
           <TouchableOpacity
             style={styles({ checkDimension: checkDimension }).addSwishBtn}
             onPress={() => {
-              validatePaymentInfo();
+              clearSwishInput();
             }}
           >
             <Text
               style={styles({ checkDimension: checkDimension }).addSwishBtnText}
             >
-              {t("addSwishButtonText")}
+              {t("removeSwishButtonText")}
             </Text>
           </TouchableOpacity>
+          {useUnifiedButton ? (
+            <TouchableOpacity
+              style={styles({ checkDimension }).addSwishBtn}
+              onPress={validatePaymentInfo}
+            >
+              <Text style={styles({ checkDimension }).addSwishBtnText}>
+                {t("addSwishButtonText")}
+              </Text>
+            </TouchableOpacity>
+          ) : (
+            swishNumber ? (
+              <TouchableOpacity
+                style={styles({ checkDimension }).selectSwishBtn}
+                onPress={validatePaymentInfo}
+              >
+                <Text style={styles({ checkDimension }).selectSwishBtnText}>
+                  {t("addSwishButtonText")}
+                </Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity
+                style={styles({ checkDimension }).addSwishBtn}
+                onPress={validatePaymentInfo}
+              >
+                <Text style={styles({ checkDimension }).addSwishBtnText}>
+                  {t("addSwishButtonText")}
+                </Text>
+              </TouchableOpacity>
+            )
+          )}
         </View>
         {/* Google settings */}
         <View>
           <View
-            style={ styles.googleHeaderView }>
+            style={styles.googleHeaderView}>
             <View
-              style={ styles.googleHeaderTextView}>
+              style={styles.googleHeaderTextView}>
               <Text style={styles({ checkDimension: checkDimension }).header}>{t("settingHeaderGoogleInfo")}</Text>
-          </View>
+            </View>
           </View>
           <GoogleSignInComponent />
         </View>
