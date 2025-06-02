@@ -1,4 +1,4 @@
-import { StatusBar, StyleSheet, View,} from "react-native";
+import { StatusBar, StyleSheet, View, TouchableOpacity, useWindowDimensions} from "react-native";
 import { Header } from "../../../components/Header";
 import { PaymentView } from "./PaymentView";
 import CheckoutView from "./CheckoutView";
@@ -10,6 +10,7 @@ import { ToastKatjing } from "../../../services/Toast";
 import { useFocusEffect } from "@react-navigation/core";
 import { ScrollView } from "react-native-gesture-handler";
 import React, { useRef } from "react";
+import { CheckoutFooter } from "./CheckoutFooter";
 
 export function Payment(props) {
   const { t } = useTranslation();
@@ -18,6 +19,8 @@ export function Payment(props) {
   const [swishSetting, setSwishSetting] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [showSwish, setShowSwish] = useState(false);
+    const { height, width } = useWindowDimensions();
+    const checkDimension = height / width > 0.65
 
   const scrollViewRef = useRef(null);
 
@@ -107,9 +110,49 @@ export function Payment(props) {
     setTotalSum(totalSum);
     }
 
-    console.log("Total Sum", swishSetting);
+    async function resetCart() {
+    const Items = await showItems();
+    const newCart = Items.map((Item) => ({ ...Item, amount: 0 }));
+    setCart(newCart);
+    calculationTotalSum(newCart);
+  }
+
+  function registration() {
+    const saveAllInfo = async () => {
+      const localData =
+        JSON.parse(await AsyncStorage.getItem("PaymentLog")) || [];
+      const date = new Date().toLocaleString();
+      let buyCart = [];
+      cart.map((item) => {
+        if (item.amount > 0) buyCart.push(item);
+      });
+      try {
+        if (buyCart.length === 0) {
+          console.log("Nothing to be registered");
+        } else {
+          localData.push({
+            cart: buyCart,
+            totalSum: totalSum,
+            swishNumber: swishSetting.swishNumber,
+            date: date,
+          });
+          const jsonValue = JSON.stringify(localData);
+          await AsyncStorage.setItem("PaymentLog", jsonValue);
+          resetCart();
+          playSound(); // you can pass playSound to Payment or handle differently
+          ToastKatjing(t("checkoutSaveSuccess"));
+        }
+      } catch (e) {
+        ToastKatjing(t("checkoutSaveFailed"));
+        console.log("PaymentLog Failed:", e);
+      }
+    };
+    saveAllInfo();
+  }
+
+    
   return (
-    <View style={{ flex: 1, height: "100%"}}>
+    <View style={{ flex: 1, backgroundColor: "white" }}>
     <ScrollView style={styles.container} ref={scrollViewRef}>
       <StatusBar hidden={true}/>
       <View style={styles.partsContainer}>
@@ -138,7 +181,19 @@ export function Payment(props) {
       </View>
     </ScrollView>
       <View style={styles.footerContainer}>
-
+        
+       <CheckoutFooter
+          totalSum={totalSum}
+          cart={cart}
+          showSwish={showSwish}
+          setShowSwish={setShowSwish}
+          resetCart={resetCart}
+          registration={registration}
+          scrollViewRef={scrollViewRef}
+          t={t}
+          checkDimension={checkDimension}
+        />
+       
     </View>
     </View>
   );
@@ -147,11 +202,12 @@ export function Payment(props) {
 const styles = StyleSheet.create({
   container: {
     backgroundColor:'white'
+    , flex: 1,
   },
   partsContainer: {
     flex: 1,
     flexDirection: "row",
-    padding: 5,
+    padding: 1,
   },
   headerPageText: {
     justifyContent: "center",
@@ -166,6 +222,5 @@ const styles = StyleSheet.create({
     backgroundColor: "#457F24",
     paddingVertical: 10, 
     height: 80,
-    marginTop: "5%"
   }
 });

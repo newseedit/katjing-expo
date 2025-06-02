@@ -58,10 +58,14 @@ export function SettingsView(props) {
           setSwishNumber(swishData.swishNumber);
           setIsSwishSaved(true);
         }
-         if (unifiedButtonState !== null) {
-        setUseUnifiedButton(JSON.parse(unifiedButtonState));
-
-      }
+        try {
+          const unifiedButtonState = await AsyncStorage.getItem("useUnifiedButton");
+          if (unifiedButtonState !== null) {
+            setUseUnifiedButton(JSON.parse(unifiedButtonState));
+          }
+        } catch (e) {
+          console.error("Failed to load unified button state", e);
+        }
       };
       getSwish();
     }, [])

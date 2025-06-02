@@ -5,12 +5,17 @@ import {
   useWindowDimensions,
   TouchableOpacity,
   ScrollView,
+  Alert,
 } from "react-native";
 import { useTranslation } from "react-i18next";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { BarChart } from "react-native-chart-kit";
 import { styles } from "./ReportViewStyle";
 import { MaterialCommunityIcons, } from "@expo/vector-icons";
+import Ionicons from "react-native-vector-icons/Ionicons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
+
 
 export function ReportView({
   salesData,
@@ -19,40 +24,56 @@ export function ReportView({
   amountOfEachItem,
   resetPaymentLog,
   items,
+  setSalesData,
 }) {
+
+  // Assign unique IDs to the salesData
   const [sortOrder, setSortOrder] = useState(true);
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
 
-  // Table order toggle (new to old, old to new)
+  // Sort salesData based on date
   const sortedSalesData = [...salesData].sort((a, b) => {
-    // Format the date to replace the comma with a T for valid ISO format
     const formattedDateA = a.date.replace(",", "T").replace(" ", "");
     const formattedDateB = b.date.replace(",", "T").replace(" ", "");
-
-    // Convert the formatted date strings into timestamps
     const timestampA = Date.parse(formattedDateA);
     const timestampB = Date.parse(formattedDateB);
-
-    // Sort descending (newest first)
     return sortOrder ? timestampB - timestampA : timestampA - timestampB;
   });
 
-  // Calculates the most sold product
-  const bestProduct = Object.entries(amountOfEachItem).reduce(
-    (max, [name, count]) => (count > max.count ? { name, count } : max),
-    { name: "-", count: 0 }
-  );
+  // Handle deletion of a sale entry
+  const handleDelete = (id) => {
+    Alert.alert(
+      t("deleteConfirmationTitle"),
+      t("deleteConfirmationMessage"),
+      [
+        { text: t("cancel"), style: "cancel" },
+        {
+          text: t("delete"),
+          style: "destructive",
+          onPress: async () => {
+          const updatedData = salesData.filter((item, index) => index !== id);
 
-  // Changes the order of the report table (ascending/descending)
+          // Update state (via prop)
+          setSalesData(updatedData);
+
+          try {
+            await AsyncStorage.setItem("PaymentLog", JSON.stringify(updatedData));
+            console.log("Deleted item and updated AsyncStorage.");
+          } catch (error) {
+            console.error("Failed to update AsyncStorage:", error);
+          }
+        },
+      },
+    ]
+  );
+};
+
   const handleToggle = () => {
-    setSortOrder(!sortOrder);
-    if (sortOrder === true) {
-      console.log("Descending order");
-    } else {
-      console.log("Ascending order");
-    }
+    setSortOrder((prev) => !prev);
   };
+
+
 
   return (
     <View style={styles.container} nestedScrollEnabled={true}>
@@ -94,13 +115,14 @@ export function ReportView({
               {totalSales} {t("checkoutTotalSumValue")}
             </Text>
           </View>
-          {/* <View style={styles.numberUnit}>
+          <View style={styles.numberUnit}>
             <Text style={styles.numberUnitHeader}>{t("reportText3")}</Text>
             <Text style={styles.numberUnitNumber}>
               {totalItemsSold} {t("checkoutAmountText")}
             </Text>
-          </View> */}
-          {/* {bestProduct.count != 0 && (
+          </View>
+          {/*
+          {bestProduct.count != 0 && (
             <View style={styles.numberUnit}>
               <Text style={styles.numberUnitHeader}>
                 <MaterialCommunityIcons
@@ -112,7 +134,8 @@ export function ReportView({
               </Text>
               <Text style={styles.numberUnitNumber}>{bestProduct.name}!</Text>
             </View>
-          )} */}
+          )}
+*/}
         </View>
       </View>
 
@@ -148,34 +171,34 @@ export function ReportView({
         <ScrollView style={styles.listScrollView}>
           <FlatList
             data={sortedSalesData}
-            nestedScrollEnabled={true}
-            renderItem={({ item }) => (
+            keyExtractor={(_, index) => index.toString()}
+            nestedScrollEnabled
+            renderItem={({ item, index }) => (
               <View style={styles.row}>
                 <Text style={styles.bigCell}>
-                  {/* Product name (amount x price) */}
-                  {item.cart.map((product) => (
-                    <Text style={styles.cell} key={product.id}>
-                      {product.name} ({product.amount} x {product.price}{" "}
-                      {t("checkoutAmountCost")}),{" "}
+                  {item.cart.map((product, idx) => (
+                    <Text style={styles.cell} key={idx}>
+                      {product.name} ({product.amount} x {product.price}),{" "}
                     </Text>
                   ))}
                 </Text>
                 <Text style={styles.smallCell}>
-                  {/* How many products were purchases in total */}
-                  {item.cart.reduce(
-                    (total, product) => total + product.amount,
-                    0
-                  )}{" "}
-                  {t("checkoutAmountText")}
+                  {item.cart.reduce((sum, product) => sum + product.amount, 0)}
                 </Text>
-                <Text style={styles.smallCell}>
-                  {item.totalSum} {t("checkoutAmountCost")}
-                </Text>
+                <Text style={styles.smallCell}>{item.totalSum}</Text>
                 <Text style={styles.mediumCell}>{item.date}</Text>
+
+                <TouchableOpacity
+                  style={styles.deleteButton}
+                  onPress={() => handleDelete(index)} 
+                >
+                  <Ionicons name="trash" size={20} color="red" />
+                </TouchableOpacity>
               </View>
             )}
           />
         </ScrollView>
+
         {/* Bottom row */}
         <View style={styles.tableBottom}>
           <Text style={styles.bigCellHeader}>{t("checkoutTotalSumText")}</Text>
