@@ -52,11 +52,6 @@ export default function CheckoutView(props) {
   const [InputErrorName, setInputErrorName] = useState();
   const [InputErrorPrice, setInputErrorPrice] = useState();
 
-
-
-
-
-
   useFocusEffect(
     useCallback(() => {
       async function clearview() {
@@ -112,41 +107,6 @@ export default function CheckoutView(props) {
     });
     props.setCart(newCart);
     props.calculationTotalSum(newCart);
-  }
-
-  function registration() {
-    const saveAllInfo = async () => {
-      const localData =
-        JSON.parse(await AsyncStorage.getItem("PaymentLog")) || [];
-      const date = new Date().toLocaleString();
-      let buyCart = [];
-      cart.map((item) => {
-        if (item.amount > 0) {
-          buyCart.push(item);
-        }
-      });
-      try {
-        if (buyCart.length === 0) {
-          console.log("Nothing to be registered");
-        } else {
-          localData.push({
-            cart: buyCart,
-            totalSum: totalSum,
-            swishNumber: swishSetting.swishNumber,
-            date: date,
-          });
-          const jsonValue = JSON.stringify(localData);
-          await AsyncStorage.setItem("PaymentLog", jsonValue);
-          resetCart();
-          playSound();
-          ToastKatjing(t("checkoutSaveSuccess"));
-        }
-      } catch (e) {
-        ToastKatjing(t("checkoutSaveFailed"));
-        console.log("PaymentLog Failed:", e);
-      }
-    };
-    saveAllInfo();
   }
   return (
     <View>
@@ -337,97 +297,6 @@ export default function CheckoutView(props) {
                   {t("oneCostButtonText")}
                 </Text>
               </TouchableOpacity>
-            </View>
-            <View
-              style={
-                styles({ checkDimension: checkDimension }).newCustumerBtnView
-              }
-            >
-              <TouchableOpacity
-                style={
-                  styles({ checkDimension: checkDimension })
-                    .newCustumerBtnViewBtn
-                }
-                onPress={() => {
-                  resetCart();
-                  setShowSwish(false);
-                }}
-              >
-                <Text
-                  style={
-                    styles({ checkDimension: checkDimension })
-                      .newCustumerBtnViewText
-                  }
-                >
-                  {t("swishViewNewCustumerText")}
-                </Text>
-              </TouchableOpacity>
-              <Text
-                style={
-                  styles({ checkDimension: checkDimension }).headerTotalSum
-                }
-              >
-                {totalSum} {t("checkoutTotalSumValue")}
-              </Text>
-
-              {cart?.some((item) => item.amount > 0) ? (
-
-                <TouchableOpacity
-                  style={
-                    styles({ checkDimension: checkDimension })
-                      .newCustumerBtnViewBtn
-                  }
-
-
-                >
-                  {showSwish ? (
-                    <Text
-                      style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
-                      onPress={() => {
-                        resetCart();
-                        setShowSwish(false);
-                        registration();
-                      }}
-                    >
-                      {t("swishViewRegBuyText")}
-                    </Text>
-                  ) : (
-
-                    <Text
-                      style={styles({ checkDimension: checkDimension }).newCustumerBtnViewText}
-                      onPress={() => {
-                          scrollViewRef.current?.scrollTo({ y: 0, animated: true });
-                          setShowSwish(true);
-                          viewSwish();
-                      }}
-                    >
-                      {t("showQRcodetext")}
-                    </Text>
-                  )}
-
-                </TouchableOpacity>
-              ) : (
-                <TouchableOpacity
-                  style={
-                    styles({ checkDimension: checkDimension })
-                      .newCustumerBtnViewBtn
-                  }
-                >
-                  <Text
-                    style={
-                      styles({ checkDimension: checkDimension })
-                        .newCustumerBtnViewText
-                    }
-                    onPress={() => {
-                      ToastKatjing(t("errorRegister"));
-                      setShowSwish(false);
-                    }
-                    }
-                  >
-                    {t("showQRcodetext")}
-                  </Text>
-                </TouchableOpacity>
-              )}
             </View>
           </SafeAreaView>
         </View>

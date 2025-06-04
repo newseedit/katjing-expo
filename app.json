@@ -2,7 +2,7 @@
   "expo": {
     "name": "Katjing",
     "slug": "Katjing",
-    "version": "1.5.3",
+    "version": "1.7.0",
     "notification": false,
     "orientation": "landscape",
     "icon": "./assets/icon.png",
@@ -19,7 +19,7 @@
       "bundleIdentifier": "katjing.newseed.se",
       "requireFullScreen": true,
       "isTabletOnly": true,
-      "buildNumber": "20",
+      "buildNumber": "21",
       "entitlements": {
         "aps-environment": "development"
       },

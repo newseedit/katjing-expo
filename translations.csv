@@ -103,7 +103,7 @@ swishMsgText;Meddelande:;Message:;Besked:;Viesti:
 swishInfoTextAboutSwish;Katjing har inget samarbete med Swish men vi älskar deras tjänst!;Katjing has no collaboration with Swish but we love their service!;Katjing har intet samarbejde med Swish, men vi elsker deres tjeneste!;Katjing ei tee yhteistyötä Swishin kanssa, mutta rakastamme heidän palveluaan!
 swishInfoTextAboutSwish;Katjing har inget samarbete med Swish men vi älskar deras tjänst!;Katjing has no collaboration with Swish but we love their service!;Katjing har intet samarbejde med Swish, men vi elsker deres tjeneste!;Katjing ei tee yhteistyötä Swishin kanssa, mutta rakastamme heidän palveluaan!
 swishViewNewCustumerText;Nollställ;Reset;Nulstil;Nollaa
-swishViewRegBuyText;Registrera/Ny kund;Register/New customer;Registrer/Ny kunde;Rekisteröi/Uusi asiakas
+swishViewRegBuyText;Registrera;Register;Registrer;Rekisteröi
 oneItemNoName;Eget belopp;Own amount;Egen pris;Oma summa
 savedItem;Varan är sparad;The item is saved;Varen er gemt;Tuote tallennettu
 savedSwish;Betalingsinformation är sparad;Payment information is saved;Betalingsinformation er gemt;Maksutiedot tallennettu
@@ -156,3 +156,7 @@ resetButtonText;Nollställ rapport;Reset report;Nulstil rapport;Nollaa raportti
 newestToOldest;Nyaste till äldsta;Newest to oldest;Nyeste til ældste;Uusimmasta vanhimpaan
 oldestToNewest;Äldsta till nyaste;Oldest to newest;Ældste til nyeste;Vanhimmasta uusimpaan
 mostSoldItemText;Folket älskar just nu;The people are currently loving;Folk elsker i øjeblikket;Ihmiset rakastavat tällä hetkellä
+deletePurchaseConfirmationTitle;Radera köp;Delete purchase;Slet køb;Poista osto
+deletePurchaseConfirmationText;Är du säker på att du vill radera köpet?;Are you sure you want to delete the purchase?;Er du sikker på, at du vil slette købet?;Oletko varma, että haluat poistaa ostoksen?
+deletePurchaseConfirmationCancelButton;Avbryt;Cancel;Annuller;Peruuta
+deletePurchaseConfirmationDeleteButton;Radera;Delete;Slet;Poista

@@ -44,12 +44,12 @@ export function ReportView({
   // Handle deletion of a sale entry
   const handleDelete = (id) => {
     Alert.alert(
-      t("deleteConfirmationTitle"),
-      t("deleteConfirmationMessage"),
+      t("deletePurchaseConfirmationTitle"),
+      t("deletePurchaseConfirmationText"),
       [
-        { text: t("cancel"), style: "cancel" },
+        { text: t("deletePurchaseConfirmationCancelButton"), style: "cancel" },
         {
-          text: t("delete"),
+          text: t("deletePurchaseConfirmationDeleteButton"),
           style: "destructive",
           onPress: async () => {
           const updatedData = salesData.filter((item, index) => index !== id);

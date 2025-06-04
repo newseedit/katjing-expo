@@ -8,8 +8,8 @@ const scaleFont = (size) => size * PixelRatio.getFontScale();
 export const styles = ({ checkDimension }) => StyleSheet.create({
   addItemsContainer: {
     flex: 4,
-    padding: 23,
-    paddingTop: 10,
+    padding: 5,
+    paddingTop: 3,
     borderRightWidth: 2,
     borderColor: "#FAFAFA",
   },

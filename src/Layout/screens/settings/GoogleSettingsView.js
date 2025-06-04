@@ -32,6 +32,7 @@ export const GoogleSignInComponent = (props) => {
   const handleUploadSpreadSheet = async () => {
     try {
       if (accessToken) {
+        console.log("Access Token", accessToken);
 
         const paymentLog = await getPaymentLog();
         if (!paymentLog) {
@@ -70,6 +71,7 @@ export const GoogleSignInComponent = (props) => {
 
   const getPaymentLog = async () => {
     const paymentLog = JSON.parse(await AsyncStorage.getItem('PaymentLog'));
+    console.log("PaymentLog", paymentLog);
     if (paymentLog) {
       // set headers in first row
       let jsonData = [];

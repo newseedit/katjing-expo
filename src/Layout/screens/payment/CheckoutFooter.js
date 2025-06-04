@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, TouchableOpacity, Text, useWindowDimensions } from 'react-native';
-import { styles } from './checkoutViewStyle';
 import { ToastKatjing } from '../../../services/Toast';
 import { useTranslation } from 'react-i18next';
+
 
 
 export function CheckoutFooter({
@@ -14,19 +14,21 @@ export function CheckoutFooter({
   registration,
   scrollViewRef,
   t,
-  checkDimension,
+  viewSwish
 }) {
-  
+  const { height, width } = useWindowDimensions();
+  const checkDimension = height / width > 0.65;
+
   return (
-    <View style={styles({ checkDimension }).newCustumerBtnView}>
+    <View style={styles({ checkDimension }).FooterContainer}>
       <TouchableOpacity
-        style={styles({ checkDimension }).newCustumerBtnViewBtn}
+        style={styles({ checkDimension }).ButtonFooter}
         onPress={() => {
           resetCart();
           setShowSwish(false);
         }}
       >
-        <Text style={styles({ checkDimension }).newCustumerBtnViewText}>
+        <Text style={styles({ checkDimension }).ButtonFooterText}>
           {t("swishViewNewCustumerText")}
         </Text>
       </TouchableOpacity>
@@ -36,39 +38,33 @@ export function CheckoutFooter({
       </Text>
 
       {cart?.some((item) => item.amount > 0) ? (
-        <TouchableOpacity style={styles({ checkDimension }).newCustumerBtnViewBtn}>
-          {showSwish ? (
-            <Text
-              style={styles({ checkDimension }).newCustumerBtnViewText}
-              onPress={() => {
-                resetCart();
-                setShowSwish(false);
-                registration();
-              }}
-            >
-              {t("swishViewRegBuyText")}
-            </Text>
-          ) : (
-            <Text
-              style={styles({ checkDimension }).newCustumerBtnViewText}
-              onPress={() => {
-                scrollViewRef.current?.scrollTo({ y: 0, animated: true });
-                setShowSwish(true);
-                // You can call viewSwish if needed here, or pass it down as prop
-              }}
-            >
-              {t("showQRcodetext")}
-            </Text>
-          )}
+        <TouchableOpacity
+          style={styles({ checkDimension }).ButtonFooter}
+          onPress={() => {
+            if (showSwish) {
+              resetCart();
+              setShowSwish(false);
+              registration();
+            } else {
+              scrollViewRef.current?.scrollTo({ y: 0, animated: true });
+              setShowSwish(true);
+              viewSwish();
+            }
+          }}
+        >
+          <Text style={styles({ checkDimension }).ButtonFooterText}>
+            {showSwish ? t("swishViewRegBuyText") : t("showQRcodetext")}
+          </Text>
         </TouchableOpacity>
       ) : (
-        <TouchableOpacity style={styles({ checkDimension }).newCustumerBtnViewBtn}>
+        <TouchableOpacity style={styles({ checkDimension }).ButtonFooter}
+          onPress={() => {
+            ToastKatjing(t("errorRegister"));
+            setShowSwish(false);
+          }}>
+
           <Text
-            style={styles({ checkDimension }).newCustumerBtnViewText}
-            onPress={() => {
-              ToastKatjing(t("errorRegister"));
-              setShowSwish(false);
-            }}
+            style={styles({ checkDimension }).ButtonFooterText}
           >
             {t("showQRcodetext")}
           </Text>
@@ -77,3 +73,38 @@ export function CheckoutFooter({
     </View>
   );
 }
+
+const styles = ({ checkDimension }) => ({
+  FooterContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 10,
+  },
+  ButtonFooter: {
+    width: '20%',
+    height: checkDimension ? 50 : 40,
+    backgroundColor: '#FAFAFA',
+    borderWidth: 1,
+    borderRadius: 10,
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: 5,
+    marginRight: 100,
+    marginLeft: 100,
+
+  },
+  ButtonFooterText: {
+    color: 'black',
+    fontSize: checkDimension ? 18 : 14,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  headerTotalSum: {
+    fontSize: checkDimension ? 30 : 28,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
+});

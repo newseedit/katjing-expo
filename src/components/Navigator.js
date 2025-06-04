@@ -10,6 +10,7 @@ import { SwishProvider, SwishContext } from "../Layout/screens/settings/swishCon
 import CustomDrawerContent from "../components/CustomDrawerContent";
 import { Report } from "../Layout/screens/report/Report";
 
+
 // Screens
 import { Home } from "../Layout/screens/home/Home";
 import { Settings } from "../Layout/screens/settings/Settings";
@@ -88,7 +89,7 @@ function DrawerNavigator() {
           drawerItemPress: (e) => {
             if (!isSwishSaved) {
               // e.preventDefault(); // Stops navigation
-              // ToastKatjing(t("errorSaveQRcode")); // Show error
+              ToastKatjing(t("errorSaveQRcode")); // Show error
             }
           },
         })}

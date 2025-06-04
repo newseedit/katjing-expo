@@ -11,6 +11,8 @@ import { useFocusEffect } from "@react-navigation/core";
 import { ScrollView } from "react-native-gesture-handler";
 import React, { useRef } from "react";
 import { CheckoutFooter } from "./CheckoutFooter";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Audio } from "expo-av";
 
 export function Payment(props) {
   const { t } = useTranslation();
@@ -19,8 +21,7 @@ export function Payment(props) {
   const [swishSetting, setSwishSetting] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [showSwish, setShowSwish] = useState(false);
-    const { height, width } = useWindowDimensions();
-    const checkDimension = height / width > 0.65
+  const [sound, setSound] = useState();
 
   const scrollViewRef = useRef(null);
 
@@ -116,39 +117,48 @@ export function Payment(props) {
     setCart(newCart);
     calculationTotalSum(newCart);
   }
-
+  async function playSound() {
+      const { sound } = await Audio.Sound.createAsync(
+        require("../../../../assets/katjingSound.mp3")
+      );
+      setSound(sound);
+      await sound.playAsync();
+    }
+  
   function registration() {
-    const saveAllInfo = async () => {
-      const localData =
-        JSON.parse(await AsyncStorage.getItem("PaymentLog")) || [];
-      const date = new Date().toLocaleString();
-      let buyCart = [];
-      cart.map((item) => {
-        if (item.amount > 0) buyCart.push(item);
-      });
-      try {
-        if (buyCart.length === 0) {
-          console.log("Nothing to be registered");
-        } else {
-          localData.push({
-            cart: buyCart,
-            totalSum: totalSum,
-            swishNumber: swishSetting.swishNumber,
-            date: date,
-          });
-          const jsonValue = JSON.stringify(localData);
-          await AsyncStorage.setItem("PaymentLog", jsonValue);
-          resetCart();
-          playSound(); // you can pass playSound to Payment or handle differently
-          ToastKatjing(t("checkoutSaveSuccess"));
+      const saveAllInfo = async () => {
+        const localData =
+          JSON.parse(await AsyncStorage.getItem("PaymentLog")) || [];
+        const date = new Date().toLocaleString();
+        let buyCart = [];
+        cart.map((item) => {
+          if (item.amount > 0) {
+            buyCart.push(item);
+          }
+        });
+        try {
+          if (buyCart.length === 0) {
+            console.log("Nothing to be registered");
+          } else {
+            localData.push({
+              cart: buyCart,
+              totalSum: totalSum,
+              swishNumber: swishSetting.swishNumber,
+              date: date,
+            });
+            const jsonValue = JSON.stringify(localData);
+            await AsyncStorage.setItem("PaymentLog", jsonValue);
+            resetCart();
+            playSound();
+            ToastKatjing(t("checkoutSaveSuccess"));
+          }
+        } catch (e) {
+          ToastKatjing(t("checkoutSaveFailed"));
+          console.log("PaymentLog Failed:", e);
         }
-      } catch (e) {
-        ToastKatjing(t("checkoutSaveFailed"));
-        console.log("PaymentLog Failed:", e);
-      }
-    };
-    saveAllInfo();
-  }
+      };
+      saveAllInfo();
+    }
 
     
   return (
@@ -191,7 +201,8 @@ export function Payment(props) {
           registration={registration}
           scrollViewRef={scrollViewRef}
           t={t}
-          checkDimension={checkDimension}
+          viewSwish={viewSwish}
+         
         />
        
     </View>
