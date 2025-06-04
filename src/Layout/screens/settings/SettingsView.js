@@ -71,6 +71,8 @@ export function SettingsView(props) {
     }, [])
   );
 
+  
+
   function validatePaymentInfo() {
     const expPrice = /^[0-9]{1,}$/;
 

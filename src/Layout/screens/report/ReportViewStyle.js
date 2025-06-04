@@ -110,7 +110,7 @@ export const styles = StyleSheet.create({
     color: "#457F24",
   },
   listScrollView: {
-    maxHeight: 480,
+    
   },
   listContainer: {
     backgroundColor: "#fafafa",

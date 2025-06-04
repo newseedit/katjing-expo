@@ -168,7 +168,7 @@ export function ReportView({
           <Text style={styles.smallCellHeader}>{t("sheetColumnPrice")}</Text>
           <Text style={styles.mediumCellHeader}>{t("sheetColumnDate")}</Text>
         </View>
-        <ScrollView style={styles.listScrollView}>
+        <View >
           <FlatList
             data={sortedSalesData}
             keyExtractor={(_, index) => index.toString()}
@@ -197,7 +197,7 @@ export function ReportView({
               </View>
             )}
           />
-        </ScrollView>
+        </View>
 
         {/* Bottom row */}
         <View style={styles.tableBottom}>
