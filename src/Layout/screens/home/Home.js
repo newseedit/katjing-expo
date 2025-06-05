@@ -18,7 +18,7 @@ export function Home(props) {
         >
       {Platform.OS === "android" && (
         <View style={styles.partsContainer}>
-        <TouchableOpacity
+        {/* <TouchableOpacity
             style={styles.closeHomeViewIcon}
             onPressIn={() => {
               props.setShowModal(false);
@@ -30,10 +30,10 @@ export function Home(props) {
               color="#457F24" 
 
             />
-          </TouchableOpacity>
+          </TouchableOpacity> */}
           <AppInfoView></AppInfoView>
           <CompanyInfoView></CompanyInfoView>
-          <TouchableOpacity
+          {/* <TouchableOpacity
             style={styles.closeHomeBtnView} 
             onPress={() => {
               props.setShowModal(false);
@@ -44,12 +44,12 @@ export function Home(props) {
             >
               {t("closeHomebtn")}
             </Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
       )}
       {Platform.OS === "ios" && (
         <View style={styles.partsContainer}>
-          <Pressable
+          {/* <Pressable
             style={styles.closeHomeViewIcon}
             onPress={() => {
               props.setShowModal(false);
@@ -60,12 +60,12 @@ export function Home(props) {
               size={24} 
               color="#457F24" 
             />
-          </Pressable>
+          </Pressable> */}
           <View>
           <AppInfoView></AppInfoView>
           <CompanyInfoView></CompanyInfoView>
           </View>
-          <Pressable
+          {/* <Pressable
             style={styles.closeHomeBtnView}
             onPress={() => {
               props.setShowModal(false);
@@ -76,7 +76,7 @@ export function Home(props) {
             >
               {t("closeHomebtn")}
             </Text>
-          </Pressable>
+          </Pressable> */}
         </View>
       )}
         </ScrollView>

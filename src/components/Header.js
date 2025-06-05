@@ -55,14 +55,16 @@ const styles =  ({checkDimension}) => StyleSheet.create({
   headerContainer: {
     flexDirection: 'row',
     backgroundColor: "#457F24",
-    paddingVertical: 10, 
-    height: 80,
+    paddingVertical: 0, 
+    height: 65,
+    justifyContent: 'space-between',
 
   },
   headerTextContainer: {
     flexDirection:'row',
-    alignItems: 'center',
+    flex: 1,
     justifyContent: 'center',
+    marginRight: "10%",
   },
   headertext1: {
     fontSize: 28,
@@ -100,11 +102,11 @@ const styles =  ({checkDimension}) => StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.9)',
     borderRadius:20,
   },
-  iconflags: {
+  iconFlags: {
     width: 45,
     height: 30,
     marginRight: 10,
-    marginTop: checkDimension? 45: 30,
+    marginTop: checkDimension? 2: 30,
     marginBottom: 10,
     backgroundColor: 'rgba(255, 255, 255, 0.9)',
     borderRadius:10,

@@ -127,7 +127,6 @@ export default function CheckoutView(props) {
             contentContainerStyle={{ paddingBottom: 20 }}
           >
             {cart?.map((cartItem, index, arr) => {
-              console.log("cartItem", cartItem);
               if (cartItem) {
                 return (
                   <View

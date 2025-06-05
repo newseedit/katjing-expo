@@ -175,13 +175,13 @@ export const GoogleSignInComponent = (props) => {
       <View style={styles({ checkDimension: checkDimension }).googleViewContainer}>
         <Text>{t('settingGoogleInfoText')}</Text>
         <View style={styles({ checkDimension: checkDimension }).googleButtonContainer}>
-          <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButtonDisabled} onPress={() => { handleNotLoggedIn(); }}>
+          {/* <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButtonDisabled} onPress={() => { handleNotLoggedIn(); }}>
             <Text style={styles({ checkDimension: checkDimension }).googleButtonTextDisabled}>{t("googleUploadBtn")}</Text>
           </TouchableOpacity>
           <View style={styles({ checkDimension: checkDimension }).googleButtonSpace}></View>
           <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButtonDisabled} onPress={() => { handleNotLoggedIn(); }}>
             <Text style={styles({ checkDimension: checkDimension }).googleButtonTextDisabled}>{t("googleBtnText")}</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
           <View style={styles({ checkDimension: checkDimension }).googleButtonSpace}></View>
           <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButton} onPress={() => { handleLogin(); }}>
             <Text style={styles({ checkDimension: checkDimension }).googleButtonText}>{t("googleSignInBtn")}</Text>
@@ -219,7 +219,7 @@ const styles = ({checkDimension}) => StyleSheet.create({
     paddingBottom: 20,
   },
   googleButtonSpace: {
-    width: 20
+    width: 15
   },
   googleButtonContainer: {
     flexDirection: "row",

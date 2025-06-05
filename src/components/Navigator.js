@@ -24,23 +24,23 @@ const Drawer = createDrawerNavigator();
 const Switch = createMaterialTopTabNavigator();
 const Stack = createStackNavigator();
 
-function StackNavigatorSettings() {
-  return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Settings" component={Settings} />
-      <Stack.Screen name="Home" component={Home} />
-    </Stack.Navigator>
-  );
-}
+// function StackNavigatorSettings() {
+//   return (
+//     <Stack.Navigator screenOptions={{ headerShown: false }}>
+//       <Stack.Screen name="Settings" component={Settings} />
+//       <Stack.Screen name="Home" component={Home} />
+//     </Stack.Navigator>
+//   );
+// }
 
-function StackNavigatorPayment() {
-  return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Payment" component={Payment} />
-      <Stack.Screen name="Home" component={Home} />
-    </Stack.Navigator>
-  );
-}
+// function StackNavigatorPayment() {
+//   return (
+//     <Stack.Navigator screenOptions={{ headerShown: false }}>
+//       <Stack.Screen name="Payment" component={Payment} />
+//       <Stack.Screen name="Home" component={Home} />
+//     </Stack.Navigator>
+//   );
+// }
 
 function DrawerNavigator() {
   const { t } = useTranslation();
@@ -51,7 +51,6 @@ function DrawerNavigator() {
 
         header: (props) => <Header {...props} />,
         drawerLabelStyle: {
-
           fontSize: 16,
           fontWeight: 'bold',
         },
@@ -88,7 +87,7 @@ function DrawerNavigator() {
         listeners={({ navigation }) => ({
           drawerItemPress: (e) => {
             if (!isSwishSaved) {
-              // e.preventDefault(); // Stops navigation
+            //  e.preventDefault(); // Prevent navigation
               ToastKatjing(t("errorSaveQRcode")); // Show error
             }
           },
@@ -98,9 +97,7 @@ function DrawerNavigator() {
       <Drawer.Screen
         name="Report"
         component={Report}
-        
         />
-
       <Drawer.Screen
         name="Home"
         component={Home}
@@ -114,62 +111,62 @@ function DrawerNavigator() {
 
 
 
-function SwitchNavigator() {
-  const { t } = useTranslation();
-  const { isSwishSaved } = useContext(SwishContext);
+// function SwitchNavigator() {
+//   const { t } = useTranslation();
+//   const { isSwishSaved } = useContext(SwishContext);
 
-  return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <Switch.Navigator
-        screenOptions={({ route, navigation }) => ({
-          headerShown: false,
-          tabBarIcon: ({ color }) => {
-            if (route.name === "navigationSettings") {
-              return <AntDesign name="setting" size={24} color={color} />;
-            } else if (route.name === "navigationPayment") {
-              return <AntDesign name="shoppingcart" size={24} color={color} />;
-            }
-          },
-          tabBarInactiveTintColor: "#DDD",
-          tabBarActiveTintColor: "#FFF",
-          tabBarStyle: {
-            backgroundColor: "#457F24",
-            borderTopWidth: 0,
-          },
-          tabBarIndicatorStyle: {
-            backgroundColor: "#ffffff",
-          },
-        })}
-        tabBarPosition="bottom"
-      >
-        <Switch.Screen
-          name="navigationSettings"
-          component={StackNavigatorSettings}
-          options={{ tabBarLabel: t("navigationSettings") }}
-        />
-        <Switch.Screen
-          name="navigationPayment"
-          component={StackNavigatorPayment}
-          options={{ tabBarLabel: t("navigationPayment") }}
-          listeners={({ navigation }) => ({
-            tabPress: (e) => {
-              if (!isSwishSaved) {
-                navigation.navigate("navigationSettings", {
-                  screen: "Settings",
-                  params: {
-                    message: t("errorSaveQRcode"),
-                    title: t("errorSaveQRcodeTitle"),
-                    buttonText: t("addSwishNow"),
-                  },
-                });
-              }
-            },
-          })}
-        />
-      </Switch.Navigator>
-    </SafeAreaView>
-  );
-}
+//   return (
+//     <SafeAreaView style={{ flex: 1 }}>
+//       <Switch.Navigator
+//         screenOptions={({ route, navigation }) => ({
+//           headerShown: false,
+//           tabBarIcon: ({ color }) => {
+//             if (route.name === "navigationSettings") {
+//               return <AntDesign name="setting" size={24} color={color} />;
+//             } else if (route.name === "navigationPayment") {
+//               return <AntDesign name="shoppingcart" size={24} color={color} />;
+//             }
+//           },
+//           tabBarInactiveTintColor: "#DDD",
+//           tabBarActiveTintColor: "#FFF",
+//           tabBarStyle: {
+//             backgroundColor: "#457F24",
+//             borderTopWidth: 0,
+//           },
+//           tabBarIndicatorStyle: {
+//             backgroundColor: "#ffffff",
+//           },
+//         })}
+//         tabBarPosition="bottom"
+//       >
+//         <Switch.Screen
+//           name="navigationSettings"
+//           component={StackNavigatorSettings}
+//           options={{ tabBarLabel: t("navigationSettings") }}
+//         />
+//         <Switch.Screen
+//           name="navigationPayment"
+//           component={StackNavigatorPayment}
+//           options={{ tabBarLabel: t("navigationPayment") }}
+//           listeners={({ navigation }) => ({
+//             tabPress: (e) => {
+//               if (!isSwishSaved) {
+//                 navigation.navigate("navigationSettings", {
+//                   screen: "Settings",
+//                   params: {
+//                     message: t("errorSaveQRcode"),
+//                     title: t("errorSaveQRcodeTitle"),
+//                     buttonText: t("addSwishNow"),
+//                   },
+//                 });
+//               }
+//             },
+//           })}
+//         />
+//       </Switch.Navigator>
+//     </SafeAreaView>
+//   );
+// }
 
 export default function SideBarNavigator() {
   return (

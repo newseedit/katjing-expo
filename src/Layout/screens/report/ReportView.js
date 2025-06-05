@@ -14,6 +14,7 @@ import { styles } from "./ReportViewStyle";
 import { MaterialCommunityIcons, } from "@expo/vector-icons";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import {GoogleSignInComponent}from "../settings/GoogleSettingsView";
 
 
 
@@ -135,38 +136,49 @@ export function ReportView({
               <Text style={styles.numberUnitNumber}>{bestProduct.name}!</Text>
             </View>
           )}
+
 */}
+        <View>
+            <View>
+              <Text style={styles.salesHeader}>{t("settingHeaderGoogleInfo")}</Text>
+            </View>
+          <GoogleSignInComponent />
+        </View>
+        
+
         </View>
       </View>
 
       {/* Sales details table */}
       <View style={styles.detailHeaderSection}>
         <Text style={styles.header}>{t("reportDetailHeader")}</Text>
-        {/* Toggle sort order button */}
-        <TouchableOpacity style={styles.toggleButton} onPress={handleToggle}>
-          {sortOrder ? (
-            // Newest to oldest
-            <MaterialCommunityIcons
-              name="sort-calendar-descending"
-              size={24}
-              color="#457F24"
-            />
-          ) : (
-            // Oldest to newest
-            <MaterialCommunityIcons
-              name="sort-calendar-ascending"
-              size={24}
-              color="#457F24"
-            />
-          )}
-        </TouchableOpacity>
+        
       </View>
       <View style={styles.listContainer}>
+        
         <View style={styles.tableHeader}>
           <Text style={styles.bigCellHeader}>{t("itemList")}</Text>
           <Text style={styles.smallCellHeader}>{t("sheetColumnAmount")}</Text>
           <Text style={styles.smallCellHeader}>{t("sheetColumnPrice")}</Text>
           <Text style={styles.mediumCellHeader}>{t("sheetColumnDate")}</Text>
+          {/* <View style={styles.toggleButton}>
+          <TouchableOpacity onPress={handleToggle}>
+            {sortOrder ? (
+              <MaterialCommunityIcons
+                name="sort-calendar-descending"
+                size={24}
+                color="#457F24"
+              />
+            ) : (
+              <MaterialCommunityIcons
+                name="sort-calendar-ascending"
+                size={24}
+                color="#457F24"
+              />
+            )}
+          </TouchableOpacity>
+        </View> */}
+
         </View>
         <View >
           <FlatList

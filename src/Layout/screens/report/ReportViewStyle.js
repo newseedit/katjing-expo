@@ -36,17 +36,18 @@ export const styles = StyleSheet.create({
   },
   numberUnit: {
     backgroundColor: "#f7f7f7",
-    padding: 20,
-    flex: 0.25,
+    padding: 16,
+    flex: 0.01,
     flexDirection: "column",
     justifyContent: "center",
     rowGap: 8,
     borderRadius: 8,
   },
   numberUnitHeader: {
-    fontSize: 28,
+    fontSize: 20,
     color: "#000",
     fontFamily: "Avenir",
+    textAlign: "center",
   },
   numberLayout: {
     flexDirection: "row",
@@ -54,10 +55,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   },
   numberUnitNumber: {
-    fontSize: 56,
+    fontSize: 30,
     fontWeight: "bold",
     color: "#457F24",
     fontFamily: "Avenir",
+    textAlign: "center",
   },
   chartBorder: {
     borderRadius: 8,
@@ -174,5 +176,13 @@ export const styles = StyleSheet.create({
     height: 30,
     backgroundColor: "#333",
     flex: 1,
+  },
+  salesHeader: {
+    marginTop: 18,
+    fontSize: 20,
+    color: "#457F24",
+    fontFamily: "Avenir",
+    textAlign: "center",
+    marginBottom: 16,
   },
 });

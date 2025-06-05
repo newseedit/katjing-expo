@@ -121,7 +121,7 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
   },
   onePricePriceview: {
     flex: 1,
-    marginRight: 10,
+    marginRight: 20,
   },
   inputErrorPrice: {
     width: 190,
@@ -144,6 +144,9 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     borderWidth: 1,
     borderRadius: 10,
     fontFamily: "Avenir",
+
+    padding: 1,
+    justifyContent: "center",
   },
   addBtnStyle: {
     width: 100,

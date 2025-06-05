@@ -192,6 +192,7 @@ const styles = ({checkDimension}) => StyleSheet.create({
     fontSize: 14,
     paddingBottom: checkDimension? 5 : 0,
     paddingTop: checkDimension? 5 : 0,
+    paddingLeft: checkDimension? 12 : 0,
     fontFamily: "Avenir",
   },
   totalSumText: {

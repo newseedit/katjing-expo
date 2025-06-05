@@ -11,7 +11,7 @@ import {
   Image,
 
 } from "react-native";
-import React, { useState, useCallback, useContext } from "react";
+import React, { useState, useCallback, useContext, useEffect } from "react";
 import { onPressAddPayment } from "../../../services/handleSwish";
 import { onPressDeleteSwish } from "../../../services/handleSwish";
 import { useTranslation } from "react-i18next";
@@ -89,7 +89,7 @@ export function SettingsView(props) {
   function savePaymentMethod() {
     setIsSwishSaved(true);
     onPressAddPayment(
-      selectedOption,
+      selectedOption, 
       swishNumber,
       swishName,
       filterEmojis(message),
@@ -104,6 +104,7 @@ export function SettingsView(props) {
     setSwishNumber("");
     setSwishName("");
     setMessage("");
+    setUseUnifiedButton(false);
     AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
   }
 
@@ -164,7 +165,13 @@ export function SettingsView(props) {
                 value={swishNumber}
                 placeholder={t("addSwishTextPlaceholder1")}
                 keyboardType="numeric"
-                onChangeText={setSwishNumber}
+                onChangeText={(text) => {
+                  // Filter out non-numeric characters
+                  const filteredText = text.replace(/[^0-9]/g, "");
+                  setSwishNumber(filteredText);
+                  setUseUnifiedButton(false);
+                  AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
+                }}
               ></TextInput>
             </View>
             <View style={{ width: 20 }}></View>
@@ -237,7 +244,7 @@ export function SettingsView(props) {
           )}
         </View>
         {/* Google settings */}
-        <View>
+        {/* <View>
           <View
             style={styles.googleHeaderView}>
             <View
@@ -246,7 +253,7 @@ export function SettingsView(props) {
             </View>
           </View>
           <GoogleSignInComponent />
-        </View>
+        </View> */}
         {/* Child lock */}
         <View>
           <View style={styles({ checkDimension: checkDimension }).headerView}>

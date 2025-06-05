@@ -15,6 +15,8 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       fontSize: checkDimension? scaleFont(20) : scaleFont(20),
       color: "#457F24",
       fontFamily: "Avenir"
+      
+  
     },
     swishInnerContainer: {
       padding: 0, 
@@ -59,7 +61,7 @@ export const styles = ({checkDimension}) => StyleSheet.create({
     },
     swishBtnView: {
       paddingTop: 20,
-      paddingBottom: 20,
+      paddingBottom: 40,
       display: "flex",
       flexDirection: "row",
     },
@@ -168,6 +170,7 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       justifyContent: "space-between",
       paddingTop: 0,
       fontFamily: "Avenir",
+      paddingBottom: 20,
     },
     textGoggleLock: {
       fontSize: 18,
