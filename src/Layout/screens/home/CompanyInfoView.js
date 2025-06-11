@@ -4,6 +4,7 @@ import {
   Text,
   View,
   TouchableOpacity,
+  Image,
 } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Entypo } from "@expo/vector-icons";
@@ -12,9 +13,12 @@ export function CompanyInfoView() {
   const { t } = useTranslation();
   return (
     <View style={styles.infoCompanyContainer}>
-      <Text style={styles.header}>{t("companyHeaderText")} {t("companyHeaderTextPart2")}</Text>
-      <Text style={styles.text}>{t("companyText1")}</Text>
-      <Text style={styles.text}>{t("companyText2")}</Text>
+      {/* Add the newseed logo here*/}
+      <Image 
+        source={require("../../../../assets/newseedLogo.png")}
+        style={{ width: "207", height: "95", alignSelf: "center", marginRight: 30 }}
+      />
+      <Text style={styles.text}>{t("companyText")}</Text>
       <View style={styles.linkView}>
         <TouchableOpacity
           style={styles.linkViewInner} 
@@ -39,11 +43,17 @@ export function CompanyInfoView() {
 }
 
 const styles = StyleSheet.create({
-  infoCompanyContainer: {
+  infoAppContainer: {
     flex: 1,
-    padding: 30,
+    padding: 15,
+    borderRadius: 15,
+  },
+  infoCompanyContainer: {
+   flex: 1,
+    padding: 40,
     paddingTop: 10,
-    margin: 10,
+    margin: 1,
+    borderRadius: 15,
   },
   header: {
     fontSize: 24,
@@ -57,7 +67,9 @@ const styles = StyleSheet.create({
     fontFamily: "Avenir",
   },
   linkView: {
-    alignSelf: "flex-end", 
+    alignContent: "center",
+    alignItems: "center",
+    marginTop: 20,
     paddingTop: 10
   },
   linkViewInner: {
@@ -65,12 +77,14 @@ const styles = StyleSheet.create({
     borderColor: "darkgrey",
     borderWidth: 1,
     borderRadius: 10,
-    padding: 8,
+    padding: 10,
+
   },
   linkInnerTextView: {
     display: "flex",
     flexDirection: "row",
-    justifyContent: "space-around",
+    marginRight: 10,
+  
   },
   linkText: {
     color: "black",

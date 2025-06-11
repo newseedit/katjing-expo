@@ -14,32 +14,18 @@ export function AppInfoView() {
 
   return (
     <View style={styles.infoAppContainer}>
-      <Text style={styles.topheader}>{t("aboutHeaderText")}</Text>
-      <Text style={styles.topHeadertext}>{t("aboutText")}</Text>
+    
       <View>
-        <Text style={styles.header}>{t("settingsHeader")}</Text>
+         <Image 
+        source={require("../../../../assets/appLogo.png")}
+        style={{ width: "230", height: "60", alignSelf: "center",marginTop: 30, marginRight: 30}}
+      />
         <View style={styles.settingsTextView}>
           <View style={styles.InfoView}>
-            <Text style={styles.text}>{t("settingsText1")}</Text>
-            <Text style={styles.text}>{t("settingsText2")}</Text>
-            <Text style={styles.text}>{t("settingsText3")}</Text>
+            <Text style={styles.text}>{t("katjingText")}</Text>
           </View>
-          <Image
-            source={require("../../../../src/assets/settingView.png")}
-            style={styles.imageStyleSettings}
-          />
-        </View>
-        <Text style={styles.text}>{t("settingsText4")}</Text>
-        <Text style={styles.text}>{t("settingsText5")}</Text>
-        <Text style={styles.text}>{t("settingsText6")}</Text>
+        </View> 
       </View>
-      <Text style={styles.header}>{t("paymentHeader")}</Text>
-      <View style={styles.paymentView}>
-        <View style={styles.InfoView}>
-          <Text style={styles.text}>{t("paymentText1")}</Text>
-          <Text style={styles.text}>{t("paymentText2")}</Text>
-          <Text style={styles.text}>{t("paymentText3")}</Text>
-          <Text style={styles.text}>{t("paymentText4")}</Text>
           <View style={styles.linkView}>
             <TouchableOpacity
               style={styles.linkViewInner}
@@ -52,29 +38,18 @@ export function AppInfoView() {
                 <Text style={styles.linkText}>{t("appLink")}</Text>
               </View>
             </TouchableOpacity>
-          </View>
         </View>
-        <View style={{ display: "flex", flexDirection: "column" }}>
-          <Image
-            source={require("../../../../src/assets/paymentView1.png")}
-            style={styles.imageStylePayment}
-          />
-          <Image
-            source={require("../../../../src/assets/paymentView2.png")}
-            style={styles.imageStylePayment}
-          />
-        </View>
-      </View>
+      
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   infoAppContainer: {
-    flex: 3,
+    flex: 1,
     padding: 30,
     paddingTop: 10,
-    margin: 10,
+    margin: 1,
     borderRadius: 15,
   },
   topheader: {
@@ -82,12 +57,14 @@ const styles = StyleSheet.create({
     color: "#457F24",
     marginTop: 15,
     fontFamily: "Avenir",
+    textAlign: "center",
   },
   topHeadertext: {
     fontSize: 20,
     marginTop: 5,
     marginBottom: 15,
     fontFamily: "Avenir",
+    textAlign: "center",
   },
   header: {
     fontSize: 24,
@@ -99,6 +76,8 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
+    marginBottom: 0,
+    marginTop: 0,
   },
   text: {
     fontSize: 18,
@@ -127,10 +106,13 @@ const styles = StyleSheet.create({
   InfoView: {
     flex: 1,
     marginRight: 25,
+    marginTop: 30,
   },
   linkView: {
-    alignSelf: "flex-end",
+    alignContent: "center",
+    alignItems: "center",
     paddingTop: 10,
+    paddingBottom: 15,
   },
   linkViewInner: {
     height: "auto",

@@ -9,81 +9,29 @@ import React, { useRef, useEffect } from "react";
 
 export function Home(props) {
   const { t } = useTranslation();
- 
+
 
   return (
-    
-     <ScrollView
-     style={styles.container}
-        >
-      {Platform.OS === "android" && (
-        <View style={styles.partsContainer}>
-        {/* <TouchableOpacity
-            style={styles.closeHomeViewIcon}
-            onPressIn={() => {
-              props.setShowModal(false);
-            }}
-          >
-            <AntDesign
-              name="close" 
-              size={24} 
-              color="#457F24" 
 
-            />
-          </TouchableOpacity> */}
-          <AppInfoView></AppInfoView>
-          <CompanyInfoView></CompanyInfoView>
-          {/* <TouchableOpacity
-            style={styles.closeHomeBtnView} 
-            onPress={() => {
-              props.setShowModal(false);
-            }}
-          >
-            <Text
-              style={styles.closeHomeBtnText}
-            >
-              {t("closeHomebtn")}
-            </Text>
-          </TouchableOpacity> */}
-        </View>
-      )}
-      {Platform.OS === "ios" && (
-        <View style={styles.partsContainer}>
-          {/* <Pressable
-            style={styles.closeHomeViewIcon}
-            onPress={() => {
-              props.setShowModal(false);
-            }}
-          >
-            <AntDesign
-              name="close" 
-              size={24} 
-              color="#457F24" 
-            />
-          </Pressable> */}
-          <View>
-          <AppInfoView></AppInfoView>
-          <CompanyInfoView></CompanyInfoView>
+    <ScrollView
+      style={styles.container}>
+      <>
+        <View style={styles.infoAppContainer}>
+          <Text style={styles.topheader}>{t("aboutHeaderText")}</Text>
+          <Text style={styles.topHeadertext}>{t("aboutText")}</Text>
+          <View style={styles.partsContainer}>
+            <AppInfoView></AppInfoView>
+            <CompanyInfoView></CompanyInfoView>
           </View>
-          {/* <Pressable
-            style={styles.closeHomeBtnView}
-            onPress={() => {
-              props.setShowModal(false);
-            }}
-          >
-            <Text
-              style={styles.closeHomeBtnText}
-            >
-              {t("closeHomebtn")}
-            </Text>
-          </Pressable> */}
         </View>
-      )}
-        </ScrollView>
+
+      </>
+
+    </ScrollView>
 
 
 
-    
+
   );
 }
 
@@ -92,27 +40,47 @@ const styles = StyleSheet.create({
     height: "100%",
     width: "100%",
     backgroundColor: "white",
-    position: "relative",
+    position: "absolute",
+  },
+  infoAppContainer: {
+    flex: 1,
+    padding: 30,
+    paddingTop: 10,
+    margin: 1,
+    borderRadius: 15,
+  },
+  topheader: {
+    fontSize: 28,
+    color: "#457F24",
+    marginTop: 15,
+    fontFamily: "Avenir",
+    textAlign: "center",
+  },
+  topHeadertext: {
+    fontSize: 20,
+    marginTop: 5,
+    marginBottom: 15,
+    fontFamily: "Avenir",
+    textAlign: "center",
   },
   partsContainer: {
     flex: 1,
-    flexDirection: "column",
+    flexDirection: "row",
+    alignItems: "center",
     backgroundColor: "white",
-    padding: 20,
-    marginBottom: 100,
   },
   closeHomeViewIcon: {
     alignSelf: "flex-center",
     width: 75,
     height: 75,
-    display:"flex",
-    position:"absolute",
+    display: "flex",
+    position: "absolute",
     top: 60,
     right: 5,
     backgroundColor: 'transparent',
     zIndex: 10,
-  }, 
-    closeHomeBtnView: {
+  },
+  closeHomeBtnView: {
     alignSelf: "center",
     width: 110,
     borderColor: "darkgrey",
