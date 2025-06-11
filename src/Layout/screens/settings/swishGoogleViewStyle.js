@@ -238,4 +238,9 @@ errorInput: {
   borderWidth: 1,
   borderStyle: 'dotted',
 },
+errorRadio: {
+  borderColor: "red",
+  borderWidth: 2,
+  borderStyle: "dotted",
+},
   });

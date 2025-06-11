@@ -1,11 +1,14 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
-const CustomRadioButton = ({ label, selected, onPress }) => {
+const CustomRadioButton = ({ label, selected, onPress, error }) => {
   return (
-    <TouchableOpacity onPress={onPress} style={styles.radioButtonContainer}>
-      <View style={[styles.radioButton, selected && styles.radioButtonSelected]}>
-        {selected && <View style={styles.radioButtonInner} />}
+    <TouchableOpacity onPress={onPress} style={[
+      styles.radioButtonContainer,
+     
+    ]}>
+      <View style={[styles.radioButton, selected && styles.radioButtonSelected, error && styles.errorBorder]}>
+        {selected && <View style={[styles.radioButtonInner]} />}
       </View>
       <Text style={styles.radioButtonLabel}>{label}</Text>
     </TouchableOpacity>
@@ -40,6 +43,12 @@ const styles = StyleSheet.create({
     marginLeft: 10,
     fontSize: 16,
   },
+  errorBorder: {
+  borderWidth: 2,
+  borderColor: 'red',
+  borderStyle: 'dotted',
+  borderRadius: 8,
+}
 });
 
 export default CustomRadioButton;

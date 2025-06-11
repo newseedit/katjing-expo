@@ -78,6 +78,7 @@ export function SettingsView(props) {
 
 
   function validatePaymentInfo() {
+    setHasTriedToNavigate(true); 
     const expPrice = /^[0-9]{1,}$/;
 
     if (expPrice.test(swishNumber.valueOf())) {
@@ -128,13 +129,14 @@ export function SettingsView(props) {
           <Text style={styles({ checkDimension: checkDimension }).text}>
             {t("PaymentAlternativeText")}
           </Text>
-          <View style={styles({ checkDimension: checkDimension }).container}>
+          <View style={[styles({ checkDimension: checkDimension }).container]}>
             {paymentOptions.map((option) => (
               <CustomRadioButton
                 key={option.id}
                 label={option.label}
                 selected={selectedOption === option.id}
                 onPress={() => setSelectedOption(option.id)}
+                error={!isSwishSaved && hasTriedToNavigate }
               />
             ))}
           </View>
@@ -154,7 +156,7 @@ export function SettingsView(props) {
               <TextInput
                 style={[
                   styles({ checkDimension }).textInput,
-                  (!isSwishSaved && hasTriedToNavigate ) && styles({ checkDimension }).errorInput,
+                  (!isSwishSaved && hasTriedToNavigate) && styles({ checkDimension }).errorInput,
                 ]}
                 value={swishNumber}
                 placeholder={t("addSwishTextPlaceholder1")}
@@ -177,7 +179,7 @@ export function SettingsView(props) {
               <TextInput
                 style={[
                   styles({ checkDimension }).textInput,
-                  (!isSwishSaved && hasTriedToNavigate ) && styles({ checkDimension }).errorInput,
+                  (!isSwishSaved && hasTriedToNavigate) && styles({ checkDimension }).errorInput,
                 ]}
                 value={swishName}
                 placeholder={t("swishNameTextPlaceholder")}
@@ -197,10 +199,19 @@ export function SettingsView(props) {
             {t("addSwishTextMessage")}
           </Text>
           <TextInput
-            style={styles({ checkDimension: checkDimension }).textInputMessage}
+            style={[
+              styles({ checkDimension }).textInputMessage,
+              (!isSwishSaved && hasTriedToNavigate) && styles({ checkDimension }).errorInput
+            ]}
             value={message}
             placeholder={t("addSwishTextMessagePlaceholder")}
-            onChangeText={setMessage}
+            onChangeText={(text) => {
+              setMessage(text);
+              setUseUnifiedButton(false);
+              setIsSwishSaved(false);
+              setHasTriedToNavigate(false);
+              AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
+            }}
           ></TextInput>
         </View>
         <View
