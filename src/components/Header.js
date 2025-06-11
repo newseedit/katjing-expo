@@ -5,13 +5,16 @@ import {
   Image,
   TouchableHighlight,
   useWindowDimensions,
+  Alert,
 } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Modal, TouchableOpacity } from "react-native";
 import { Home } from "../Layout/screens/home/Home";
 import { FontAwesome5 } from '@expo/vector-icons';
-import { useNavigation, DrawerActions } from '@react-navigation/native';
-import { useState } from 'react';
+import { useNavigation, DrawerActions, useRoute } from '@react-navigation/native';
+import { useState, useContext } from 'react';
+import { SwishContext } from "../Layout/screens/settings/swishContext";
+
 
 import i18n from "../services/i18n";
 
@@ -21,13 +24,37 @@ export function Header(props) {
   const { t } = useTranslation();
   const navigation = useNavigation();
   const [showModal, setShowModal] = useState(false);
+  const { isSwishSaved, hasTriedToNavigate, setHasTriedToNavigate } = useContext(SwishContext);
+  const route = useRoute();
+
 
 
   return (
     <View style={styles({ checkDimension }).headerContainer}>
       {/* Hamburger Icon */}
       <TouchableOpacity
-        onPress={() => navigation.dispatch(DrawerActions.toggleDrawer())}
+        onPress={() => {
+          if (route.name === "Settings" && !isSwishSaved) {
+             setHasTriedToNavigate(true); 
+            Alert.alert(
+              t("swishNotSavedTitle"),
+              t("swishNotSavedMessage"),
+              [
+                {
+                  text: t("swishNotSavedContinueButton"),
+                  style: "cancel",
+                  onPress: () => navigation.dispatch(DrawerActions.toggleDrawer()),
+                },
+                {
+                  text: t("swishNotSavedCancelButton"),
+                  onPress: () => navigation.navigate("Settings"),
+                },
+              ]
+            );
+          } else {
+            navigation.dispatch(DrawerActions.toggleDrawer());
+          }
+        }}
         style={{ marginLeft: 20, marginTop: 30 }}
       >
         <FontAwesome5 name="bars" size={30} color="white" />

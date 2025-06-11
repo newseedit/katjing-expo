@@ -9,6 +9,7 @@ import {
   Keyboard,
   Linking,
   Platform,
+  Alert,
 } from "react-native";
 import { onPressAddCart } from "../../../services/handleItems";
 import { useState, useCallback, use } from "react";
@@ -446,7 +447,22 @@ export function ItemsView() {
                 <TouchableOpacity
                   style={styles({ checkDimension: checkDimension }).deleteItemBtn}
                   onPress={() => {
-                    deleteItemId(itemInCart.id);
+                    Alert.alert(
+                      t('settingDeliteItemHeader'),
+                      t('settingDeliteItemText'),
+                      [
+                        {
+                          text: t('settingGoogleDataDeleteCancelBtn'),
+                          style: "cancel",
+                        },
+                        {
+                          text: t('settingDeliteAllItemBtnDelete'),
+                          onPress: () => {
+                            deleteItemId(itemInCart.id);
+                          },
+                        },
+                      ]
+                    );
                   }}
                 >
                   <AntDesign

@@ -163,3 +163,9 @@ deletePurchaseConfirmationTitle;Radera köp;Delete purchase;Slet køb;Poista ost
 deletePurchaseConfirmationText;Är du säker på att du vill radera köpet?;Are you sure you want to delete the purchase?;Er du sikker på, at du vil slette købet?;Oletko varma, että haluat poistaa ostoksen?
 deletePurchaseConfirmationCancelButton;Avbryt;Cancel;Annuller;Peruuta
 deletePurchaseConfirmationDeleteButton;Radera;Delete;Slet;Poista
+swishNotSavedTitle;Swish-informationen är inte sparad;Swish information is not saved;Swish-informationen er ikke gemt;Swish-tietoja ei ole tallennettu
+swishNotSavedMessage;Vill du fortsätta utan att spara mottagarnumret och Mottagare;Do you want to continue without saving the recipient number and Recipient;Vil du fortsætte uden at gemme modtagerens nummer og Modtager;Haluatko jatkaa tallentamatta vastaanottajan numeroa ja Vastaanottajaa
+swishNotSavedCancelButton;Avbryt;Cancel;Annuller;Peruuta
+swishNotSavedContinueButton;Fortsätt;Continue;Fortsæt;Jatka
+settingDeliteItemHeader;Vill du verkligen radera varan?;Do you really want to delete the item?;Vil du virkelig slette varen?;Haluatko todella poistaa tuotteen?
+settingDeliteItemText;Om du går vidare kommer varan att raderas från listan.;If you proceed, the item will be deleted from the list.;Hvis du fortsætter, slettes varen fra listen.;Jos jatkat, tuote poistetaan luettelosta.

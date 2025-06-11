@@ -233,4 +233,9 @@ export const styles = ({checkDimension}) => StyleSheet.create({
     paddingTop: 20,
     paddingBottom: 20,
   },
+errorInput: {
+  borderColor: 'red',
+  borderWidth: 1,
+  borderStyle: 'dotted',
+},
   });

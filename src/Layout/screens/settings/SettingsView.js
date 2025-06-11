@@ -27,6 +27,9 @@ import i18n from "../../../services/i18n";
 import { SwishContext } from "./swishContext";
 
 
+
+
+
 export function SettingsView(props) {
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65;
@@ -37,9 +40,10 @@ export function SettingsView(props) {
   const [message, setMessage] = useState("");
   const [InputErrorSwishnumber, setInputErrorSwishnumber] = useState();
   const navigation = useNavigation();
-  const { setIsSwishSaved } = useContext(SwishContext);
+  const { isSwishSaved, setIsSwishSaved, hasTriedToNavigate, setHasTriedToNavigate } = useContext(SwishContext);
 
   const [useUnifiedButton, setUseUnifiedButton] = useState(false);
+  const [] = useState(false);
 
   // Select payment method
   const paymentOptions = [
@@ -71,7 +75,7 @@ export function SettingsView(props) {
     }, [])
   );
 
-  
+
 
   function validatePaymentInfo() {
     const expPrice = /^[0-9]{1,}$/;
@@ -88,8 +92,9 @@ export function SettingsView(props) {
 
   function savePaymentMethod() {
     setIsSwishSaved(true);
+    setHasTriedToNavigate(false);
     onPressAddPayment(
-      selectedOption, 
+      selectedOption,
       swishNumber,
       swishName,
       filterEmojis(message),
@@ -108,22 +113,8 @@ export function SettingsView(props) {
     AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
   }
 
-  /*Devcode:
-    <Button 
-      title='Delete local storage'
-      onPress={() => {
-        AsyncStorage.clear();
-      }}
-    />
-      <Button
-        title='Delete Child Lock'
-        color='red'
-        onPress={()=> {
-        AsyncStorage.removeItem('childLock')
-      }}
-    />*/
-
   return (
+
     <View style={styles({ checkDimension: checkDimension }).settingsContainer}>
       <View
         style={styles({ checkDimension: checkDimension }).swishHeaderContainer}
@@ -161,18 +152,22 @@ export function SettingsView(props) {
                 {t("addSwishText1")}
               </Text>
               <TextInput
-                style={styles({ checkDimension: checkDimension }).textInput}
+                style={[
+                  styles({ checkDimension }).textInput,
+                  (!isSwishSaved && hasTriedToNavigate ) && styles({ checkDimension }).errorInput,
+                ]}
                 value={swishNumber}
                 placeholder={t("addSwishTextPlaceholder1")}
                 keyboardType="numeric"
                 onChangeText={(text) => {
-                  // Filter out non-numeric characters
                   const filteredText = text.replace(/[^0-9]/g, "");
                   setSwishNumber(filteredText);
                   setUseUnifiedButton(false);
+                  setIsSwishSaved(false);
+                  setHasTriedToNavigate(false);
                   AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
                 }}
-              ></TextInput>
+              />
             </View>
             <View style={{ width: 20 }}></View>
             <View style={{ flex: 1 }}>
@@ -180,11 +175,21 @@ export function SettingsView(props) {
                 {t("swishNameText")}
               </Text>
               <TextInput
-                style={styles({ checkDimension: checkDimension }).textInput}
+                style={[
+                  styles({ checkDimension }).textInput,
+                  (!isSwishSaved && hasTriedToNavigate ) && styles({ checkDimension }).errorInput,
+                ]}
                 value={swishName}
                 placeholder={t("swishNameTextPlaceholder")}
-                onChangeText={setSwishName}
-              ></TextInput>
+                onChangeText={(text) => {
+                  const filteredText = text.replace(/[^a-zA-Z0-9\s]/g, "");
+                  setSwishName(filteredText);
+                  setUseUnifiedButton(false);
+                  setIsSwishSaved(false);
+                  setHasTriedToNavigate(false);
+                  AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
+                }}
+              />
             </View>
           </View>
           <Text>{InputErrorSwishnumber}</Text>

@@ -41,13 +41,15 @@ const styles = StyleSheet.create({
     width: "100%",
     backgroundColor: "white",
     position: "absolute",
+  
   },
   infoAppContainer: {
-    flex: 1,
-    padding: 30,
+    flex: 2,
+    padding: 10,
     paddingTop: 10,
     margin: 1,
     borderRadius: 15,
+    marginBottom: 10,
   },
   topheader: {
     fontSize: 28,
@@ -64,7 +66,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   partsContainer: {
-    flex: 1,
+    flex: 2,
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: "white",
