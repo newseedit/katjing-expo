@@ -52,15 +52,15 @@ export default function CheckoutView(props) {
   const [InputErrorName, setInputErrorName] = useState();
   const [InputErrorPrice, setInputErrorPrice] = useState();
 
-  useFocusEffect(
-    useCallback(() => {
-      async function clearview() {
-        setInputErrorName("");
-        setInputErrorPrice("");
-      }
-      clearview();
-    }, [])
-  );
+  // useFocusEffect(
+  //   useCallback(() => {
+  //     async function clearview() {
+  //       setInputErrorName("");
+  //       setInputErrorPrice("");
+  //     }
+  //    // clearview();
+  //   }, [])
+  // );
 
   function validateItemOnce() {
     const expPrice = /^[0-9]{1,}$/;

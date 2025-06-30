@@ -2,7 +2,7 @@ import { StatusBar, StyleSheet, View, TouchableOpacity, useWindowDimensions} fro
 import { Header } from "../../../components/Header";
 import { PaymentView } from "./PaymentView";
 import CheckoutView from "./CheckoutView";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { showItems } from "../../../services/handleItems";
 import { showSwishSettings } from "../../../services/handleSwish";
 import { useTranslation } from "react-i18next";
@@ -25,11 +25,26 @@ export function Payment(props) {
 
   const scrollViewRef = useRef(null);
 
-  useFocusEffect(
-    useCallback(() => {
-      //SwishQrCode (number, amount, message)
+  // useFocusEffect(
+  //   useCallback(() => {
+  //     //SwishQrCode (number, amount, message)
 
-      async function viewItems() {
+  //     async function viewItems() {
+  //       const Items = await showItems();
+  //       setCart(
+  //         Items.map((Item, index) => {
+  //           return { ...Item, amount: 0 };
+  //         })
+  //       );
+  //     }
+  //     //viewItems();
+  //    // setTotalSum(0);
+  //   }, [])
+  // );
+
+  
+    useEffect(() => {
+       async function viewItems() {
         const Items = await showItems();
         setCart(
           Items.map((Item, index) => {
@@ -38,9 +53,8 @@ export function Payment(props) {
         );
       }
       viewItems();
-      setTotalSum(0);
-    }, [])
-  );
+    }, []);
+    
 
   console.log ("show Modal", showModal);
   // Called from Checkoutview

@@ -42,11 +42,11 @@ export function Header(props) {
               [
                 {
                   text: t("swishNotSavedContinueButton"),
-                  style: "cancel",
                   onPress: () => navigation.dispatch(DrawerActions.toggleDrawer()),
                 },
                 {
                   text: t("swishNotSavedCancelButton"),
+                  style: "cancel",
                   onPress: () => navigation.navigate("Settings"),
                 },
               ]
@@ -96,7 +96,7 @@ const styles =  ({checkDimension}) => StyleSheet.create({
   headertext1: {
     fontSize: 28,
     paddingLeft: "10%",
-    paddingTop: checkDimension? 30 : 10,
+    paddingTop: 30,
     paddingBottom: 5,
     color: "white",
     fontFamily: "Helvetica",
@@ -105,7 +105,7 @@ const styles =  ({checkDimension}) => StyleSheet.create({
   headertext2: {
     fontSize: 18,
     paddingLeft: 0,
-    paddingTop: checkDimension? 40 : 28,
+    paddingTop: 40,
     paddingBottom: 5,
     color: "white",
     fontFamily: "Helvetica",
@@ -114,7 +114,7 @@ const styles =  ({checkDimension}) => StyleSheet.create({
   headerInfoText: {
     fontSize: 15,
     paddingLeft: 6,
-    paddingTop: checkDimension? 40 : 40,
+    paddingTop: 40,
     paddingBottom: 5,
     color: "white",
     fontFamily: "Avenir",

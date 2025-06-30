@@ -164,9 +164,9 @@ export function SettingsView(props) {
                 onChangeText={(text) => {
                   const filteredText = text.replace(/[^0-9]/g, "");
                   setSwishNumber(filteredText);
-                  setUseUnifiedButton(false);
+                  setUseUnifiedButton();
                   setIsSwishSaved(false);
-                  setHasTriedToNavigate(false);
+                  setHasTriedToNavigate(true);
                   AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
                 }}
               />
@@ -188,7 +188,7 @@ export function SettingsView(props) {
                   setSwishName(filteredText);
                   setUseUnifiedButton(false);
                   setIsSwishSaved(false);
-                  setHasTriedToNavigate(false);
+                  setHasTriedToNavigate(true);
                   AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
                 }}
               />
@@ -209,7 +209,7 @@ export function SettingsView(props) {
               setMessage(text);
               setUseUnifiedButton(false);
               setIsSwishSaved(false);
-              setHasTriedToNavigate(false);
+              setHasTriedToNavigate(true);
               AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
             }}
           ></TextInput>

@@ -7,7 +7,8 @@ import {
   StyleSheet,
   Linking,
   Dimensions,
-  useWindowDimensions
+  useWindowDimensions,
+  Alert
 } from "react-native";
 import * as Google from "expo-auth-session/providers/google";
 import * as AuthSession from "expo-auth-session";
@@ -55,8 +56,29 @@ export const GoogleSignInComponent = (props) => {
           setSpreadsheetId(newSpreadSheet);
           setLastSynced(new Date().toLocaleString());
           // clear the log for next upload
-          AsyncStorage.removeItem('PaymentLog');
+          
           ToastKatjing(t('googleSheetToastSuccess'));
+          // show the Alert DO you want to delete the payment log or not
+        
+          Alert.alert(
+            t('googleSheetDeleteLogTitle'),
+            t('googleSheetDeleteLogMessage'),
+            [
+              {
+                text: t('googleSheetDeleteLogNo'),
+                style: 'cancel',
+              },
+              {
+                text: t('googleSheetDeleteLogYes'),
+                onPress: () => {
+                  console.log("Payment Log deleted");
+                  AsyncStorage.removeItem('PaymentLog');
+                },
+              },
+            ],
+            { cancelable: true }
+          );
+
         }
         else {
           ToastKatjing(t('googleSheetAddError'));

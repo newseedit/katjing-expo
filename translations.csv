@@ -164,8 +164,12 @@ deletePurchaseConfirmationText;Är du säker på att du vill radera köpet?;Are 
 deletePurchaseConfirmationCancelButton;Avbryt;Cancel;Annuller;Peruuta
 deletePurchaseConfirmationDeleteButton;Radera;Delete;Slet;Poista
 swishNotSavedTitle;Swish-informationen är inte sparad;Swish information is not saved;Swish-informationen er ikke gemt;Swish-tietoja ei ole tallennettu
-swishNotSavedMessage;Vill du fortsätta utan att spara mottagarnumret och Mottagare;Do you want to continue without saving the recipient number and Recipient;Vil du fortsætte uden at gemme modtagerens nummer og Modtager;Haluatko jatkaa tallentamatta vastaanottajan numeroa ja Vastaanottajaa
-swishNotSavedCancelButton;Avbryt;Cancel;Annuller;Peruuta
-swishNotSavedContinueButton;Fortsätt;Continue;Fortsæt;Jatka
+swishNotSavedMessage;Vill du fortsätta utan att spara;Do you want to continue without saving;Vil du fortsætte uden at gemme;Haluatko jatkaa tallentamatta
+swishNotSavedCancelButton;Gå tillbaka och spara;Go back and save;Gå tilbage og gem;Palaa takaisin ja tallenna
+swishNotSavedContinueButton;Spara inte mina ändringar;Do not save my changes;Gem ikke mine ændringer;Älä tallenna muutoksia
 settingDeliteItemHeader;Vill du verkligen radera varan?;Do you really want to delete the item?;Vil du virkelig slette varen?;Haluatko todella poistaa tuotteen?
 settingDeliteItemText;Om du går vidare kommer varan att raderas från listan.;If you proceed, the item will be deleted from the list.;Hvis du fortsætter, slettes varen fra listen.;Jos jatkat, tuote poistetaan luettelosta.
+googleSheetDeleteLogTitle;Google sheet har uppdaterats.;Google sheet has been updated.;Google sheet er blevet opdateret.;Google sheet on päivitetty.
+googleSheetDeleteLogMessage;Vill du återställa försäljningsdata i appen?;Do you want to reset the sales data in the app?;Vil du gendanne salgsdataene i appen?;Haluatko palauttaa myyntitiedot sovelluksessa?
+googleSheetDeleteLogNo;Nej;No;Nej;Ei
+googleSheetDeleteLogYes;Ja;Yes;Ja;Kyllä
