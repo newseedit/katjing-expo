@@ -34,7 +34,8 @@ export function Header(props) {
       {/* Hamburger Icon */}
       <TouchableOpacity
         onPress={() => {
-          if (route.name === "Settings" && !isSwishSaved) {
+          console.log("Hamburger icon pressed", !hasTriedToNavigate);
+          if (route.name === "Settings" && !isSwishSaved && hasTriedToNavigate) {
              setHasTriedToNavigate(true); 
             Alert.alert(
               t("swishNotSavedTitle"),

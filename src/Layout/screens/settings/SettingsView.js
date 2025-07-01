@@ -41,6 +41,10 @@ export function SettingsView(props) {
   const [InputErrorSwishnumber, setInputErrorSwishnumber] = useState();
   const navigation = useNavigation();
   const { isSwishSaved, setIsSwishSaved, hasTriedToNavigate, setHasTriedToNavigate } = useContext(SwishContext);
+  const [hasInteractedSwishNumber, setHasInteractedSwishNumber] = useState(false);
+  const [hasInteractedSwishName, setHasInteractedSwishName] = useState(false);
+  const [hasInteractedMessage, setHasInteractedMessage] = useState(false);
+  const [hasInteractedRadioButton, setHasInteractedRadioButton] = useState(false);
 
   const [useUnifiedButton, setUseUnifiedButton] = useState(false);
   const [] = useState(false);
@@ -78,8 +82,12 @@ export function SettingsView(props) {
 
 
   function validatePaymentInfo() {
-    setHasTriedToNavigate(true); 
+    setHasTriedToNavigate(true);
     const expPrice = /^[0-9]{1,}$/;
+    if (!selectedOption) {
+      setHasInteractedRadioButton(true); // So error can be shown
+      isValid = false;
+    }
 
     if (expPrice.test(swishNumber.valueOf())) {
       setInputErrorSwishnumber("");
@@ -112,6 +120,10 @@ export function SettingsView(props) {
     setMessage("");
     setUseUnifiedButton(false);
     AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
+    setHasInteractedMessage(false);
+    setHasInteractedSwishName(false);
+    setHasInteractedSwishNumber(false);
+    setHasInteractedRadioButton(false);
   }
 
   return (
@@ -129,17 +141,29 @@ export function SettingsView(props) {
           <Text style={styles({ checkDimension: checkDimension }).text}>
             {t("PaymentAlternativeText")}
           </Text>
-          <View style={[styles({ checkDimension: checkDimension }).container]}>
+          <View style={[
+            styles({ checkDimension }).container,
+            hasTriedToNavigate &&
+            hasInteractedRadioButton &&
+            !selectedOption && // no option selected
+            styles({ checkDimension }).errorBorder, // your red dotted style
+          ]}>
             {paymentOptions.map((option) => (
               <CustomRadioButton
                 key={option.id}
                 label={option.label}
                 selected={selectedOption === option.id}
-                onPress={() => setSelectedOption(option.id)}
-                error={!isSwishSaved && hasTriedToNavigate }
+                onPress={() => {
+                  setSelectedOption(option.id);
+                  setHasInteractedRadioButton(true);
+                  setUseUnifiedButton(true); 
+                  setIsSwishSaved(false);
+                  AsyncStorage.setItem("useUnifiedButton", JSON.stringify(true));
+                }}
               />
             ))}
           </View>
+
         </View>
         <View
           style={styles({ checkDimension: checkDimension }).swishInnerContainer}
@@ -156,7 +180,7 @@ export function SettingsView(props) {
               <TextInput
                 style={[
                   styles({ checkDimension }).textInput,
-                  (!isSwishSaved && hasTriedToNavigate) && styles({ checkDimension }).errorInput,
+                  (!isSwishSaved && hasTriedToNavigate && hasInteractedSwishNumber) && styles({ checkDimension }).errorInput,
                 ]}
                 value={swishNumber}
                 placeholder={t("addSwishTextPlaceholder1")}
@@ -166,6 +190,7 @@ export function SettingsView(props) {
                   setSwishNumber(filteredText);
                   setUseUnifiedButton();
                   setIsSwishSaved(false);
+                  setHasInteractedSwishNumber(true);
                   setHasTriedToNavigate(true);
                   AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
                 }}
@@ -179,7 +204,7 @@ export function SettingsView(props) {
               <TextInput
                 style={[
                   styles({ checkDimension }).textInput,
-                  (!isSwishSaved && hasTriedToNavigate) && styles({ checkDimension }).errorInput,
+                  (!isSwishSaved && hasTriedToNavigate && hasInteractedSwishName) && styles({ checkDimension }).errorInput,
                 ]}
                 value={swishName}
                 placeholder={t("swishNameTextPlaceholder")}
@@ -188,6 +213,7 @@ export function SettingsView(props) {
                   setSwishName(filteredText);
                   setUseUnifiedButton(false);
                   setIsSwishSaved(false);
+                  setHasInteractedSwishName(true);
                   setHasTriedToNavigate(true);
                   AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
                 }}
@@ -201,7 +227,7 @@ export function SettingsView(props) {
           <TextInput
             style={[
               styles({ checkDimension }).textInputMessage,
-              (!isSwishSaved && hasTriedToNavigate) && styles({ checkDimension }).errorInput
+              (!isSwishSaved && hasTriedToNavigate && hasInteractedMessage) && styles({ checkDimension }).errorInput
             ]}
             value={message}
             placeholder={t("addSwishTextMessagePlaceholder")}
@@ -209,6 +235,7 @@ export function SettingsView(props) {
               setMessage(text);
               setUseUnifiedButton(false);
               setIsSwishSaved(false);
+              setHasInteractedMessage(true);
               setHasTriedToNavigate(true);
               AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
             }}

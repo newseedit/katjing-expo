@@ -25,26 +25,13 @@ export function Payment(props) {
 
   const scrollViewRef = useRef(null);
 
-  // useFocusEffect(
-  //   useCallback(() => {
-  //     //SwishQrCode (number, amount, message)
 
-  //     async function viewItems() {
-  //       const Items = await showItems();
-  //       setCart(
-  //         Items.map((Item, index) => {
-  //           return { ...Item, amount: 0 };
-  //         })
-  //       );
-  //     }
-  //     //viewItems();
-  //    // setTotalSum(0);
-  //   }, [])
-  // );
 
-  
-    useEffect(() => {
-       async function viewItems() {
+  useFocusEffect(
+    useCallback(() => {
+      //SwishQrCode (number, amount, message)
+
+      async function viewItems() {
         const Items = await showItems();
         setCart(
           Items.map((Item, index) => {
@@ -53,10 +40,24 @@ export function Payment(props) {
         );
       }
       viewItems();
-    }, []);
+     // setTotalSum(0);
+    }, [])
+  );
+
+  // useEffect(() => {
+    //    async function viewItems() {
+    //     const Items = await showItems();
+    //     setCart(
+    //       Items.map((Item, index) => {
+    //         return { ...Item, amount: 0 };
+    //       })
+    //     );
+    //   }
+    //   viewItems();
+    // }, []);
     
 
-  console.log ("show Modal", showModal);
+
   // Called from Checkoutview
   async function viewSwish() {
     const SwishSettings = await showSwishSettings();
