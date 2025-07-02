@@ -20,7 +20,7 @@ import { ToastKatjing } from "../../../services/Toast";
 import useGoogleLogin from "./useGoogleLogin";
 
 
-export const GoogleSignInComponent = (props) => {
+export const GoogleSignInComponent = ({ handleDeletePaymentLog }) => {
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65;
   const [spreadsheetId, setSpreadsheetId] = useState(null);
@@ -73,6 +73,7 @@ export const GoogleSignInComponent = (props) => {
                 onPress: () => {
                   console.log("Payment Log deleted");
                   AsyncStorage.removeItem('PaymentLog');
+                  handleDeletePaymentLog();
                 },
               },
             ],

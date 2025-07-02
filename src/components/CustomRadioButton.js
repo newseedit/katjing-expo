@@ -1,13 +1,13 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
-const CustomRadioButton = ({ label, selected, onPress,  }) => {
+const CustomRadioButton = ({ label, selected, onPress, showRedDotted  }) => {
   return (
     <TouchableOpacity onPress={onPress} style={[
       styles.radioButtonContainer,
      
     ]}>
-      <View style={[styles.radioButton, selected && styles.radioButtonSelected]}>
+      <View style={[styles.radioButton, selected && styles.radioButtonSelected,  showRedDotted && styles.errorBorder ]}>
         {selected && <View style={[styles.radioButtonInner]} />}
       </View>
       <Text style={styles.radioButtonLabel}>{label}</Text>

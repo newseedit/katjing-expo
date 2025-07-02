@@ -19,43 +19,33 @@ export function Payment(props) {
   const [cart, setCart] = useState([]);
   const [totalSum, setTotalSum] = useState([]);
   const [swishSetting, setSwishSetting] = useState([]);
-  const [showModal, setShowModal] = useState(false);
   const [showSwish, setShowSwish] = useState(false);
   const [sound, setSound] = useState();
 
   const scrollViewRef = useRef(null);
 
+ useFocusEffect(
+  useCallback(() => {
+    async function viewItems() {
+      const Items = await showItems(); // fresh item list without amounts
 
+      // Load saved cart data from AsyncStorage
+      const savedCartJSON = await AsyncStorage.getItem("CartData");
+      const savedCart = savedCartJSON ? JSON.parse(savedCartJSON) : [];
 
-  useFocusEffect(
-    useCallback(() => {
-      //SwishQrCode (number, amount, message)
+      // Merge amounts from saved cart into fresh Items
+      const mergedCart = Items.map((item) => {
+        const savedItem = savedCart.find((i) => i.id === item.id);
+        return savedItem ? { ...item, amount: savedItem.amount } : { ...item, amount: 0 };
+      });
 
-      async function viewItems() {
-        const Items = await showItems();
-        setCart(
-          Items.map((Item, index) => {
-            return { ...Item, amount: 0 };
-          })
-        );
-      }
-      viewItems();
-     // setTotalSum(0);
-    }, [])
-  );
+      setCart(mergedCart);
+      calculationTotalSum(mergedCart);
+    }
+    viewItems();
+  }, [])
+);
 
-  // useEffect(() => {
-    //    async function viewItems() {
-    //     const Items = await showItems();
-    //     setCart(
-    //       Items.map((Item, index) => {
-    //         return { ...Item, amount: 0 };
-    //       })
-    //     );
-    //   }
-    //   viewItems();
-    // }, []);
-    
 
 
   // Called from Checkoutview
@@ -67,29 +57,40 @@ export function Payment(props) {
     } 
   }
 
-  function onPressRemoveOneItemToAmount(id) {
-    const newRemovedCart = cart.map((Item) => {
-      if (Item.id === id && Item.amount > 0) {
-        return { ...Item, amount: Item.amount - 1 };
-      } else {
-        return Item;
-      }
-    });
-    setCart(newRemovedCart);
-    calculationTotalSum(newRemovedCart);
+  async function saveCartToStorage(cartToSave) {
+  try {
+    await AsyncStorage.setItem("CartData", JSON.stringify(cartToSave));
+  } catch (e) {
+    console.error("Failed to save cart", e);
   }
+}
 
-  function onPressAddOneItemToAmount(id) {
-    const newAddedCart = cart.map((Item) => {
-      if (Item.id === id) {
-        return { ...Item, amount: Item.amount + 1 };
-      } else {
-        return Item;
-      }
-    });
-    setCart(newAddedCart);
-    calculationTotalSum(newAddedCart);
-  }
+function onPressAddOneItemToAmount(id) {
+  const newAddedCart = cart.map((Item) => {
+    if (Item.id === id) {
+      return { ...Item, amount: Item.amount + 1 };
+    } else {
+      return Item;
+    }
+  });
+  setCart(newAddedCart);
+  calculationTotalSum(newAddedCart);
+  saveCartToStorage(newAddedCart);  // save updated cart
+}
+
+function onPressRemoveOneItemToAmount(id) {
+  const newRemovedCart = cart.map((Item) => {
+    if (Item.id === id && Item.amount > 0) {
+      return { ...Item, amount: Item.amount - 1 };
+    } else {
+      return Item;
+    }
+  });
+  setCart(newRemovedCart);
+  calculationTotalSum(newRemovedCart);
+  saveCartToStorage(newRemovedCart);  // save updated cart
+}
+
 
   function onPressAddItemOnce(oneName, onePrice) {
     if (!oneName.length) {
@@ -126,12 +127,13 @@ export function Payment(props) {
     setTotalSum(totalSum);
     }
 
-    async function resetCart() {
-    const Items = await showItems();
-    const newCart = Items.map((Item) => ({ ...Item, amount: 0 }));
-    setCart(newCart);
-    calculationTotalSum(newCart);
-  }
+  async function resetCart() {
+  const Items = await showItems();
+  const newCart = Items.map((Item) => ({ ...Item, amount: 0 }));
+  setCart(newCart);
+  calculationTotalSum(newCart);
+  await AsyncStorage.removeItem("CartData"); // clear saved amounts too
+}
   async function playSound() {
       const { sound } = await Audio.Sound.createAsync(
         require("../../../../assets/katjingSound.mp3")

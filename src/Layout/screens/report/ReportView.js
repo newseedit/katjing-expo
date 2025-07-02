@@ -70,6 +70,12 @@ export function ReportView({
   );
 };
 
+const resetdataPaymentLog = async () => {
+    setSalesData([]);
+    await AsyncStorage.removeItem("PaymentLog");
+  };
+
+
   const handleToggle = () => {
     setSortOrder((prev) => !prev);
   };
@@ -142,7 +148,7 @@ export function ReportView({
             <View>
               <Text style={styles.salesHeader}>{t("settingHeaderGoogleInfo")}</Text>
             </View>
-          <GoogleSignInComponent />
+          <GoogleSignInComponent handleDeletePaymentLog={resetdataPaymentLog} />
         </View>
         
 

@@ -105,6 +105,7 @@ swishSumText;Summa att betala:;Amount to pay:;Beløb at betale:;Maksettava summa
 swishMsgText;Meddelande:;Message:;Besked:;Viesti:
 swishInfoTextAboutSwish;Katjing har inget samarbete med Swish men vi älskar deras tjänst!;Katjing has no collaboration with Swish but we love their service!;Katjing har intet samarbejde med Swish, men vi elsker deres tjeneste!;Katjing ei tee yhteistyötä Swishin kanssa, mutta rakastamme heidän palveluaan!
 swishInfoTextAboutSwish;Katjing har inget samarbete med Swish men vi älskar deras tjänst!;Katjing has no collaboration with Swish but we love their service!;Katjing har intet samarbejde med Swish, men vi elsker deres tjeneste!;Katjing ei tee yhteistyötä Swishin kanssa, mutta rakastamme heidän palveluaan!
+swishInfoTextAboutMobilepay;Katjing har inget samarbete med Mobile pay men vi älskar deras tjänst!;Katjing has no collaboration with Mobile pay but we love their service!;Katjing har intet samarbejde med Mobile pay, men vi elsker deres tjeneste!;Katjing ei tee yhteistyötä Mobile payn kanssa, mutta rakastamme heidän palveluaan!
 swishViewNewCustumerText;Nollställ;Reset;Nulstil;Nollaa
 swishViewRegBuyText;Registrera;Register;Registrer;Rekisteröi
 oneItemNoName;Eget belopp;Own amount;Egen pris;Oma summa
@@ -173,3 +174,7 @@ googleSheetDeleteLogTitle;Google sheet har uppdaterats.;Google sheet has been up
 googleSheetDeleteLogMessage;Vill du återställa försäljningsdata i appen?;Do you want to reset the sales data in the app?;Vil du gendanne salgsdataene i appen?;Haluatko palauttaa myyntitiedot sovelluksessa?
 googleSheetDeleteLogNo;Nej;No;Nej;Ei
 googleSheetDeleteLogYes;Ja;Yes;Ja;Kyllä
+removeSwishAlertTitle;Ta bort betala-information;Remove payment information;Fjern betalingsinformation;Poista maksutiedot
+removeSwishAlertMessage;Är du säker på att du vill ta bort betalningsinformationen?;Are you sure you want to remove the payment information?;Er du sikker på, at du vil fjerne betalingsinformationen?;Oletko varma, että haluat poistaa maksutiedot?
+removeSwishAlertCancel;Avbryt;Cancel;Annuller;Peruuta
+removeSwishAlertConfirm;Ta bort;Remove;Fjern;Poista
