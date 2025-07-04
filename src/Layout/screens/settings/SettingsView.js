@@ -203,20 +203,17 @@ export function SettingsView(props) {
               <TextInput
                 style={[
                   styles({ checkDimension }).textInput,
-                  (!isSwishSaved && hasTriedToNavigate && hasInteractedSwishNumber) && styles({ checkDimension }).errorInput,
+                  (!isSwishSaved && hasInteractedSwishNumber) && styles({ checkDimension }).errorInput,
                 ]}
                 value={swishNumber}
                 placeholder={t("addSwishTextPlaceholder1")}
                 keyboardType="numeric"
                 onChangeText={(text) => {
-                  const filteredText = text.replace(/[^0-9]/g, "");
-                  setSwishNumber(filteredText);
+                  const filteredTextNumber = text.replace(/[^0-9]/g, "");
+                  setSwishNumber(filteredTextNumber);
 
-                  if (filteredText.length === 0) {
-                    setUseUnifiedButton(true);
-                    setIsSwishSaved(true);
+                  if (filteredTextNumber.length === 0) {             
                     setHasInteractedSwishNumber(false);
-                    setHasTriedToNavigate(false);
                   } else {
                     setUseUnifiedButton(false);
                     setIsSwishSaved(false);
@@ -236,22 +233,20 @@ export function SettingsView(props) {
               <TextInput
                 style={[
                   styles({ checkDimension }).textInput,
-                  (!isSwishSaved && hasTriedToNavigate && hasInteractedSwishName) && styles({ checkDimension }).errorInput,
+                  (!isSwishSaved && hasInteractedSwishName) && styles({ checkDimension }).errorInput,
                 ]}
                 value={swishName}
                 placeholder={t("swishNameTextPlaceholder")}
                 onChangeText={(text) => {
-                  const filteredText = text.replace(/[^a-zA-Z0-9\s]/g, "");
+                  const filteredTextName = text.replace(/[^a-zA-Z0-9\s]/g, "");
 
-                  setSwishName(filteredText);
+                  setSwishName(filteredTextName);
 
-                  if (filteredText.length === 0) {
-                    // Optional: reset related flags
-                    setUseUnifiedButton(true);
-                    setIsSwishSaved(true);
+                  if (filteredTextName.length === 0) {
+                  
                     setHasInteractedSwishName(false);
-                    setHasTriedToNavigate(false);
                   } else {
+                  
                     setUseUnifiedButton(false);
                     setIsSwishSaved(false);
                     setHasInteractedSwishName(true);
@@ -270,7 +265,7 @@ export function SettingsView(props) {
           <TextInput
             style={[
               styles({ checkDimension }).textInputMessage,
-              (!isSwishSaved && hasTriedToNavigate && hasInteractedMessage) && styles({ checkDimension }).errorInput
+              (!isSwishSaved && hasInteractedMessage) && styles({ checkDimension }).errorInput
             ]}
             value={message}
             placeholder={t("addSwishTextMessagePlaceholder")}
@@ -280,10 +275,7 @@ export function SettingsView(props) {
               setMessage(filteredText);  // FIXED: was mistakenly calling setSwishNumber!
 
               if (filteredText.length === 0) {
-                setUseUnifiedButton(true);
-                setIsSwishSaved(true);
                 setHasInteractedMessage(false);
-                setHasTriedToNavigate(false);
               } else {
                 setUseUnifiedButton(false);
                 setIsSwishSaved(false);
@@ -315,7 +307,7 @@ export function SettingsView(props) {
               <Text style={styles({ checkDimension }).addSwishBtnText}>{t("addSwishButtonText")}</Text>
             </TouchableOpacity>
           ) : (
-            (swishNumber || swishName || message || hasInteractedRadioButton) ? (
+            (hasInteractedSwishNumber || hasInteractedSwishName || hasInteractedMessage|| hasInteractedRadioButton) ? (
               <TouchableOpacity style={styles({ checkDimension }).selectSwishBtn} onPress={validatePaymentInfo}>
                 <Text style={styles({ checkDimension }).selectSwishBtnText}>{t("addSwishButtonText")}</Text>
               </TouchableOpacity>
