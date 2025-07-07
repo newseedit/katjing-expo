@@ -36,18 +36,23 @@ export function SettingsView(props) {
   const checkDimension = height / width > 0.65;
   const { t } = useTranslation();
   const [selectedOption, setSelectedOption] = useState("Swish");
-  const [swishNumber, setSwishNumber] = useState("");
-  const [swishName, setSwishName] = useState("");
-  const [message, setMessage] = useState("");
   const [InputErrorSwishnumber, setInputErrorSwishnumber] = useState();
   const navigation = useNavigation();
-  const { isSwishSaved, setIsSwishSaved, hasTriedToNavigate, setHasTriedToNavigate } = useContext(SwishContext);
-  const [hasInteractedSwishNumber, setHasInteractedSwishNumber] = useState(false);
-  const [hasInteractedSwishName, setHasInteractedSwishName] = useState(false);
-  const [hasInteractedMessage, setHasInteractedMessage] = useState(false);
-  const [hasInteractedRadioButton, setHasInteractedRadioButton] = useState(false);
+  const { isSwishSaved, setIsSwishSaved, hasTriedToNavigate, setHasTriedToNavigate, 
+    swishNumber, setSwishNumber, swishName, setSwishName, message, setMessage,
+    hasInteractedSwishNumber, setHasInteractedSwishNumber,
+    hasInteractedSwishName, setHasInteractedSwishName,
+    hasInteractedMessage, setHasInteractedMessage,
+    hasInteractedRadioButton, setHasInteractedRadioButton
+    , useUnifiedButton, setUseUnifiedButton,
+    savedSwishNumber, setSavedSwishNumber,
+    savedSwishName, setSavedSwishName,
+    savedMessage, setSavedMessage
+  } = useContext(SwishContext);
 
-  const [useUnifiedButton, setUseUnifiedButton] = useState(false);
+  
+
+
   const [] = useState(false);
 
   // Select payment method
@@ -60,24 +65,33 @@ export function SettingsView(props) {
   useFocusEffect(
     useCallback(() => {
       const getSwish = async () => {
-        const swishData = JSON.parse(await AsyncStorage.getItem("Swish"));
-        if (swishData) {
-          setMessage(swishData.message);
-          setSwishName(swishData.swishName);
-          setSwishNumber(swishData.swishNumber);
-          setIsSwishSaved(true);
+        if (swishNumber || swishName || message) {
+          // Local state already has user data — don't overwrite
+          return;
         }
-        try {
-          const unifiedButtonState = await AsyncStorage.getItem("useUnifiedButton");
-          if (unifiedButtonState !== null) {
-            setUseUnifiedButton(JSON.parse(unifiedButtonState));
-          }
-        } catch (e) {
-          console.error("Failed to load unified button state", e);
+
+        const swishDataRaw = await AsyncStorage.getItem("Swish");
+        const swishData = swishDataRaw ? JSON.parse(swishDataRaw) : null;
+
+        if (swishData) {
+          setSwishNumber(swishData.swishNumber || "");
+          setSwishName(swishData.swishName || "");
+          setMessage(swishData.message || "");
+          setIsSwishSaved(true);
+          setUseUnifiedButton(true);
+          setSavedSwishNumber(swishData.swishNumber);
+          setSavedSwishName(swishData.swishName);
+          setSavedMessage(swishData.message);
+        }
+
+        const unifiedButtonState = await AsyncStorage.getItem("useUnifiedButton");
+        if (unifiedButtonState !== null) {
+          setUseUnifiedButton(JSON.parse(unifiedButtonState));
         }
       };
+
       getSwish();
-    }, [])
+    }, [swishNumber, swishName, message]) // <-- dependencies ensure logic runs correctly
   );
 
 
@@ -86,7 +100,7 @@ export function SettingsView(props) {
     setHasTriedToNavigate(true);
     const expPrice = /^[0-9]{1,}$/;
     if (!selectedOption) {
-      setHasInteractedRadioButton(true); // So error can be shown
+      setHasInteractedRadioButton(true);
       isValid = false;
     }
 
@@ -115,6 +129,9 @@ export function SettingsView(props) {
     setHasInteractedSwishName(false);
     setHasInteractedSwishNumber(false);
     setHasInteractedRadioButton(false);
+    setSavedSwishNumber(swishNumber);
+    setSavedSwishName(swishName);
+    setSavedMessage(message);
   }
 
   function clearSwishInput() {
@@ -133,6 +150,7 @@ export function SettingsView(props) {
           onPress: () => {
             // User confirmed, clear the input
             setIsSwishSaved(false);
+            setHasTriedToNavigate(false);
             onPressDeleteSwish(t("swishRemove"));
             setSwishNumber("");
             setSwishName("");
@@ -212,16 +230,25 @@ export function SettingsView(props) {
                   const filteredTextNumber = text.replace(/[^0-9]/g, "");
                   setSwishNumber(filteredTextNumber);
 
-                  if (filteredTextNumber.length === 0) {             
+                  const isSameAsSaved = filteredTextNumber === savedSwishNumber;
+
+                  if (filteredTextNumber.length === 0) {
+                    // Empty input resets validation
                     setHasInteractedSwishNumber(false);
+                    setHasTriedToNavigate(false);
+                  } else if (isSameAsSaved) {
+                    // Reverted to saved value — consider valid
+                    setHasInteractedSwishNumber(false);
+                    setHasTriedToNavigate(false);
                   } else {
+                    // Modified from saved — show error
+                    setHasInteractedSwishNumber(true);
                     setUseUnifiedButton(false);
                     setIsSwishSaved(false);
-                    setHasInteractedSwishNumber(true);
                     setHasTriedToNavigate(true);
                   }
 
-                  AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
+                  AsyncStorage.setItem("useUnifiedButton", JSON.stringify(!isSameAsSaved));
                 }}
               />
             </View>
@@ -242,17 +269,23 @@ export function SettingsView(props) {
 
                   setSwishName(filteredTextName);
 
+                  const isSameAsSaved = filteredTextName === savedSwishName;
+
                   if (filteredTextName.length === 0) {
-                  
+                    // Empty input resets validation
                     setHasInteractedSwishName(false);
+                    setHasTriedToNavigate(false);
+                  } else if (isSameAsSaved) {
+                    // Reverted to saved value — consider valid
+                    setHasInteractedSwishName(false);
+                    setHasTriedToNavigate(false);
                   } else {
-                  
+                    // Modified from saved — show error
+                    setHasInteractedSwishName(true);
                     setUseUnifiedButton(false);
                     setIsSwishSaved(false);
-                    setHasInteractedSwishName(true);
                     setHasTriedToNavigate(true);
                   }
-
                   AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
                 }}
               />
@@ -270,16 +303,25 @@ export function SettingsView(props) {
             value={message}
             placeholder={t("addSwishTextMessagePlaceholder")}
             onChangeText={(text) => {
-              const filteredText = text.replace(/[^a-zA-Z0-9\s]/g, "");
+              
 
-              setMessage(filteredText);  // FIXED: was mistakenly calling setSwishNumber!
+              setMessage(text);  // FIXED: was mistakenly calling setSwishNumber!
 
-              if (filteredText.length === 0) {
+              const isSameAsSaved = text === savedMessage;
+
+              if (text.length === 0) {
+                // Empty input resets validation
                 setHasInteractedMessage(false);
+                setHasTriedToNavigate(false);
+              } else if (isSameAsSaved) {
+                // Reverted to saved value — consider valid
+                setHasInteractedMessage(false);
+                setHasTriedToNavigate(false);
               } else {
+                // Modified from saved — show error
+                setHasInteractedMessage(true);
                 setUseUnifiedButton(false);
                 setIsSwishSaved(false);
-                setHasInteractedMessage(true);
                 setHasTriedToNavigate(true);
               }
 
@@ -307,7 +349,7 @@ export function SettingsView(props) {
               <Text style={styles({ checkDimension }).addSwishBtnText}>{t("addSwishButtonText")}</Text>
             </TouchableOpacity>
           ) : (
-            (hasInteractedSwishNumber || hasInteractedSwishName || hasInteractedMessage|| hasInteractedRadioButton) ? (
+            (hasInteractedSwishNumber || hasInteractedSwishName || hasInteractedMessage || hasInteractedRadioButton) ? (
               <TouchableOpacity style={styles({ checkDimension }).selectSwishBtn} onPress={validatePaymentInfo}>
                 <Text style={styles({ checkDimension }).selectSwishBtnText}>{t("addSwishButtonText")}</Text>
               </TouchableOpacity>

@@ -24,7 +24,18 @@ export function Header(props) {
   const { t } = useTranslation();
   const navigation = useNavigation();
   const [showModal, setShowModal] = useState(false);
-  const { isSwishSaved, hasTriedToNavigate, setHasTriedToNavigate } = useContext(SwishContext);
+  const { isSwishSaved, hasTriedToNavigate, setHasTriedToNavigate,
+    setSwishNumber, setSwishName, setMessage,
+    swishName, swishNumber, message,
+    setUseUnifiedButton,
+    setHasInteractedSwishName,
+    setHasInteractedMessage,
+    setHasInteractedSwishNumber,
+    setHasInteractedRadioButton,
+    setSavedSwishNumber,
+    setSavedSwishName,
+    setSavedMessage,
+  } = useContext(SwishContext);
   const route = useRoute();
 
 
@@ -36,14 +47,28 @@ export function Header(props) {
         onPress={() => {
           console.log("Hamburger icon pressed", !hasTriedToNavigate);
           if (route.name === "Settings" && !isSwishSaved && hasTriedToNavigate) {
-             setHasTriedToNavigate(true); 
+            setHasTriedToNavigate(true);
             Alert.alert(
               t("swishNotSavedTitle"),
               t("swishNotSavedMessage"),
               [
                 {
                   text: t("swishNotSavedContinueButton"),
-                  onPress: () => navigation.dispatch(DrawerActions.toggleDrawer()),
+                  onPress: () => {
+                    navigation.dispatch(DrawerActions.toggleDrawer()),
+                    setHasTriedToNavigate(false);
+                    setHasInteractedMessage(false);
+                    setHasInteractedSwishName(false);
+                    setHasInteractedSwishNumber(false);
+                    setUseUnifiedButton(false);
+                    setHasInteractedRadioButton(false);
+                    setSavedSwishNumber(swishNumber);
+                    setSavedSwishName(swishName);
+                    setSavedMessage(message);
+                    setSwishNumber("");
+                    setSwishName("");
+                    setMessage("");
+                  }
                 },
                 {
                   text: t("swishNotSavedCancelButton"),
@@ -79,17 +104,17 @@ export function Header(props) {
   );
 }
 
-const styles =  ({checkDimension}) => StyleSheet.create({
+const styles = ({ checkDimension }) => StyleSheet.create({
   headerContainer: {
     flexDirection: 'row',
     backgroundColor: "#457F24",
-    paddingVertical: 0, 
+    paddingVertical: 0,
     height: 65,
     justifyContent: 'space-between',
 
   },
   headerTextContainer: {
-    flexDirection:'row',
+    flexDirection: 'row',
     flex: 1,
     justifyContent: 'center',
     marginRight: "10%",
@@ -101,7 +126,7 @@ const styles =  ({checkDimension}) => StyleSheet.create({
     paddingBottom: 5,
     color: "white",
     fontFamily: "Helvetica",
-    fontWeight:"bold"
+    fontWeight: "bold"
   },
   headertext2: {
     fontSize: 18,
@@ -110,7 +135,7 @@ const styles =  ({checkDimension}) => StyleSheet.create({
     paddingBottom: 5,
     color: "white",
     fontFamily: "Helvetica",
-    fontWeight:"bold"
+    fontWeight: "bold"
   },
   headerInfoText: {
     fontSize: 15,
@@ -124,19 +149,19 @@ const styles =  ({checkDimension}) => StyleSheet.create({
     width: 45,
     height: 45,
     marginRight: 10,
-    marginTop: checkDimension? 30: 15,
+    marginTop: checkDimension ? 30 : 15,
     marginBottom: 10,
     marginLeft: 30,
     backgroundColor: 'rgba(255, 255, 255, 0.9)',
-    borderRadius:20,
+    borderRadius: 20,
   },
   iconFlags: {
     width: 45,
     height: 30,
     marginRight: 10,
-    marginTop: checkDimension? 2: 30,
+    marginTop: checkDimension ? 2 : 30,
     marginBottom: 10,
     backgroundColor: 'rgba(255, 255, 255, 0.9)',
-    borderRadius:10,
+    borderRadius: 10,
   },
 });

@@ -8,11 +8,34 @@ export const SwishContext = createContext();
 export const SwishProvider = ({ children }) => {
   const [isSwishSaved, setIsSwishSaved] = useState(false);
   const [hasTriedToNavigate, setHasTriedToNavigate] = useState(false);
+  const [swishNumber, setSwishNumber] = useState("");
+  const [swishName, setSwishName] = useState("");
+  const [message, setMessage] = useState("");
+  const [hasInteractedSwishNumber, setHasInteractedSwishNumber] = useState(false);
+  const [hasInteractedSwishName, setHasInteractedSwishName] = useState(false);
+  const [hasInteractedMessage, setHasInteractedMessage] = useState(false);
+  const [hasInteractedRadioButton, setHasInteractedRadioButton] = useState(false);
+  const [useUnifiedButton, setUseUnifiedButton] = useState(false);
+  const [savedSwishNumber, setSavedSwishNumber] = useState("");
+  const [savedSwishName, setSavedSwishName] = useState("");
+  const [savedMessage, setSavedMessage] = useState("");
 
   return (
-    <SwishContext.Provider value={{ 
-      isSwishSaved, setIsSwishSaved, 
-      hasTriedToNavigate, setHasTriedToNavigate }}>
+    <SwishContext.Provider value={{
+      isSwishSaved, setIsSwishSaved,
+      hasTriedToNavigate, setHasTriedToNavigate,
+      swishNumber, setSwishNumber,
+      swishName, setSwishName,
+      message, setMessage,
+      hasInteractedSwishNumber, setHasInteractedSwishNumber,
+      hasInteractedSwishName, setHasInteractedSwishName,
+      hasInteractedMessage, setHasInteractedMessage,
+      hasInteractedRadioButton, setHasInteractedRadioButton,
+      useUnifiedButton, setUseUnifiedButton,
+      savedSwishNumber, setSavedSwishNumber,
+      savedSwishName, setSavedSwishName,
+      savedMessage, setSavedMessage
+    }}>
       {children}
     </SwishContext.Provider>
   );
