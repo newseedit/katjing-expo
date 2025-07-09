@@ -35,17 +35,20 @@ export function Header(props) {
     setSavedSwishNumber,
     setSavedSwishName,
     setSavedMessage,
+    setSavedRadioOption,
+    selectedOption, setSelectedOption,
+    savedRadioOption,
+    savedSwishNumber, savedSwishName, savedMessage,
   } = useContext(SwishContext);
   const route = useRoute();
 
-
+  console.log("Header rendered with route name:", savedRadioOption, savedMessage, savedSwishName, savedSwishNumber);
 
   return (
     <View style={styles({ checkDimension }).headerContainer}>
       {/* Hamburger Icon */}
       <TouchableOpacity
         onPress={() => {
-          console.log("Hamburger icon pressed", !hasTriedToNavigate);
           if (route.name === "Settings" && !isSwishSaved && hasTriedToNavigate) {
             setHasTriedToNavigate(true);
             Alert.alert(
@@ -65,9 +68,11 @@ export function Header(props) {
                     setSavedSwishNumber(swishNumber);
                     setSavedSwishName(swishName);
                     setSavedMessage(message);
-                    setSwishNumber("");
-                    setSwishName("");
-                    setMessage("");
+                    setSelectedOption(savedRadioOption);
+                    setMessage(savedMessage);
+                    setSwishName(savedSwishName);
+                    setSwishNumber(savedSwishNumber);
+               
                   }
                 },
                 {

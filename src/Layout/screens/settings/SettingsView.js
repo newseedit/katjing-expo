@@ -35,10 +35,10 @@ export function SettingsView(props) {
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65;
   const { t } = useTranslation();
-  const [selectedOption, setSelectedOption] = useState("Swish");
+
   const [InputErrorSwishnumber, setInputErrorSwishnumber] = useState();
   const navigation = useNavigation();
-  const { isSwishSaved, setIsSwishSaved, hasTriedToNavigate, setHasTriedToNavigate, 
+  const { isSwishSaved, setIsSwishSaved, hasTriedToNavigate, setHasTriedToNavigate,
     swishNumber, setSwishNumber, swishName, setSwishName, message, setMessage,
     hasInteractedSwishNumber, setHasInteractedSwishNumber,
     hasInteractedSwishName, setHasInteractedSwishName,
@@ -47,10 +47,12 @@ export function SettingsView(props) {
     , useUnifiedButton, setUseUnifiedButton,
     savedSwishNumber, setSavedSwishNumber,
     savedSwishName, setSavedSwishName,
-    savedMessage, setSavedMessage
+    savedMessage, setSavedMessage,
+    savedRadioOption, setSavedRadioOption,
+    selectedOption, setSelectedOption
   } = useContext(SwishContext);
 
-  
+
 
 
   const [] = useState(false);
@@ -65,7 +67,7 @@ export function SettingsView(props) {
   useFocusEffect(
     useCallback(() => {
       const getSwish = async () => {
-        if (swishNumber || swishName || message) {
+        if (swishNumber || swishName || message || selectedOption) {
           // Local state already has user data — don't overwrite
           return;
         }
@@ -82,6 +84,8 @@ export function SettingsView(props) {
           setSavedSwishNumber(swishData.swishNumber);
           setSavedSwishName(swishData.swishName);
           setSavedMessage(swishData.message);
+          setSelectedOption(swishData.selectedOption);
+          setSavedRadioOption(swishData.selectedOption);
         }
 
         const unifiedButtonState = await AsyncStorage.getItem("useUnifiedButton");
@@ -91,7 +95,7 @@ export function SettingsView(props) {
       };
 
       getSwish();
-    }, [swishNumber, swishName, message]) // <-- dependencies ensure logic runs correctly
+    }, [swishNumber, swishName, message, selectedOption]) // <-- dependencies ensure logic runs correctly
   );
 
 
@@ -111,6 +115,7 @@ export function SettingsView(props) {
       AsyncStorage.setItem("useUnifiedButton", JSON.stringify(true));
     } else {
       setInputErrorSwishnumber(t("inputMessageSwishNumber"));
+      setHasInteractedSwishNumber(true);
     }
   }
 
@@ -132,6 +137,7 @@ export function SettingsView(props) {
     setSavedSwishNumber(swishNumber);
     setSavedSwishName(swishName);
     setSavedMessage(message);
+    setSavedRadioOption(selectedOption);
   }
 
   function clearSwishInput() {
@@ -155,12 +161,17 @@ export function SettingsView(props) {
             setSwishNumber("");
             setSwishName("");
             setMessage("");
+            setSavedSwishNumber("");
+            setSavedSwishName("");
+            setSavedMessage("");
             setUseUnifiedButton(false);
             AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
             setHasInteractedMessage(false);
             setHasInteractedSwishName(false);
             setHasInteractedSwishNumber(false);
             setHasInteractedRadioButton(false);
+            setSelectedOption("Swish");
+            setSavedRadioOption("Swish");
           }
         }
       ]
@@ -191,16 +202,27 @@ export function SettingsView(props) {
               <CustomRadioButton
                 key={option.id}
                 label={option.label}
-                selected={selectedOption === option.id}
+                selected={selectedOption === option.id} 
                 onPress={() => {
+                  if (savedRadioOption === option.id) {
+                    setHasInteractedRadioButton(false);
+                    setHasTriedToNavigate(false);
+                    setSelectedOption(savedRadioOption);
+                  } else {
                   setSelectedOption(option.id);
                   setUseUnifiedButton(false);
                   setIsSwishSaved(false);
                   setHasInteractedRadioButton(true);
                   setHasTriedToNavigate(true);
                   AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
+                  }
                 }}
-                showRedDotted={hasTriedToNavigate && hasInteractedRadioButton && selectedOption === option.id}
+                showRedDotted={
+                  hasTriedToNavigate &&
+                  hasInteractedRadioButton &&
+                  selectedOption !== savedRadioOption &&
+                  selectedOption === option.id // ✅ only the active one shows the dot
+                }
               />
             ))}
           </View>
@@ -291,7 +313,11 @@ export function SettingsView(props) {
               />
             </View>
           </View>
-          <Text>{InputErrorSwishnumber}</Text>
+          {InputErrorSwishnumber  && (
+            <Text style={styles({ checkDimension }).errorText}>
+              {InputErrorSwishnumber}
+            </Text>
+          )}
           <Text style={styles({ checkDimension: checkDimension }).text}>
             {t("addSwishTextMessage")}
           </Text>
@@ -303,7 +329,7 @@ export function SettingsView(props) {
             value={message}
             placeholder={t("addSwishTextMessagePlaceholder")}
             onChangeText={(text) => {
-              
+
 
               setMessage(text);  // FIXED: was mistakenly calling setSwishNumber!
 

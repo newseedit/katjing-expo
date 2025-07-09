@@ -19,6 +19,8 @@ export const SwishProvider = ({ children }) => {
   const [savedSwishNumber, setSavedSwishNumber] = useState("");
   const [savedSwishName, setSavedSwishName] = useState("");
   const [savedMessage, setSavedMessage] = useState("");
+  const [savedRadioOption, setSavedRadioOption] = useState("Swish");
+  const [selectedOption, setSelectedOption] = useState("Swish");
 
   return (
     <SwishContext.Provider value={{
@@ -34,7 +36,9 @@ export const SwishProvider = ({ children }) => {
       useUnifiedButton, setUseUnifiedButton,
       savedSwishNumber, setSavedSwishNumber,
       savedSwishName, setSavedSwishName,
-      savedMessage, setSavedMessage
+      savedMessage, setSavedMessage,
+      savedRadioOption, setSavedRadioOption,
+      selectedOption, setSelectedOption
     }}>
       {children}
     </SwishContext.Provider>

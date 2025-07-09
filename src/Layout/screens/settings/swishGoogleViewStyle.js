@@ -243,5 +243,9 @@ errorInput: {
   borderColor: 'red',
   borderStyle: 'dotted',
   borderRadius: 8,
-}
+},
+errorText: {
+  color: 'red',
+  fontSize: 12,
+},
   });

@@ -8,11 +8,13 @@ import { I18nextProvider } from 'react-i18next'; // Import I18nextProvider
 import "setimmediate"
 import React, { useEffect } from 'react';
 import * as ScreenOrientation from 'expo-screen-orientation';
+import * as NavigationBar from 'expo-navigation-bar';
 
 export default function App() { 
   useEffect(() => {
     // Lock the screen orientation to landscape
     ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE);
+    NavigationBar.setVisibilityAsync('hidden'); 
   }, []);
  
   console.log("App.js")

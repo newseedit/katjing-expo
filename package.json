@@ -51,6 +51,7 @@
     "react-native-gesture-handler": "~2.24.0",
     "react-native-material-menu": "^2.0.0",
     "react-native-modal": "^13.0.1",
+    "react-native-navigation-bar-color": "^2.0.2",
     "react-native-pager-view": "6.7.1",
     "react-native-qrcode-svg": "^6.2.0",
     "react-native-reanimated": "~3.17.4",
@@ -59,11 +60,13 @@
     "react-native-safe-area-context": "5.4.0",
     "react-native-screens": "~4.10.0",
     "react-native-svg": "15.11.2",
+    "react-native-system-navigation-bar": "^2.6.4",
     "react-native-tab-view": "^3.5.2",
     "react-native-uuid": "^2.0.3",
     "react-native-vector-icons": "^10.0.0",
     "react-native-web": "^0.20.0",
-    "setimmediate": "^1.0.5"
+    "setimmediate": "^1.0.5",
+    "expo-navigation-bar": "~4.2.7"
   },
   "devDependencies": {
     "@babel/core": "^7.26.0",

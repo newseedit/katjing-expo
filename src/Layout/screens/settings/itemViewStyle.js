@@ -110,7 +110,8 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     width: '90%',
   },
   innerItemContainerLeft: {
-    width: '67%'
+    width: '65%',
+
   },
   googlesheetBtnStyle: {
     width: "auto",
@@ -154,7 +155,7 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     color: "red"
   },
   InputErrorPrice: {
-    width: 90,
+    width: 100,
     color: "red"
   },
   loggInBtn: {
@@ -181,8 +182,8 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     borderColor: "darkgrey",
     borderWidth: 1,
     borderRadius: 10,
-    position: "relative",
-    top: checkDimension ? 45 : 35,
+   position: "relative",
+  top: checkDimension ? 45 : 35,
   },
   addBtnStyleText: {
     color: "#457F24",
@@ -308,6 +309,11 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
   googleButtonSpace: {
     width: 20
   },
+  rowContainer: {
+  flexDirection: 'row',
+  alignItems: 'center', // vertical alignment
+  marginTop: 30,
+},
 
 });
 

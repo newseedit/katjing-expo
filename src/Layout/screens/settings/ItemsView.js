@@ -21,7 +21,7 @@ import { AntDesign } from "@expo/vector-icons";
 import { styles } from "./itemViewStyle";
 import useGoogleLogin from "./useGoogleLogin";
 import { useEffect } from "react";
-import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName, checkSheetExists, uploadSpreadsheetData, createNewSheet} from "../../../services/GoogleDrive";
+import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName, checkSheetExists, uploadSpreadsheetData, createNewSheet } from "../../../services/GoogleDrive";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { filterEmojis } from "../../../services/filterEmojis";
 import { ToastKatjing } from "../../../services/Toast";
@@ -55,7 +55,7 @@ export function ItemsView() {
       handleOpenSpreadSheet(spreadsheetId);
     }
   };
-  
+
 
   useEffect(() => {
     const loadSpreadsheet = async () => {
@@ -117,7 +117,7 @@ export function ItemsView() {
     }
   };
 
-  
+
 
 
   const handleUploadSpreadSheet = async () => {
@@ -149,13 +149,13 @@ export function ItemsView() {
           ToastKatjing(t('googleSheetAddError'));
         }
       }
-      
+
     } catch (error) {
       console.log(error);
       ToastKatjing(t('googleSheetNoAccess'));
     }
   };
-  
+
   const getPaymentLog = async () => {
     const paymentLog = JSON.parse(await AsyncStorage.getItem('PaymentLog'));
     console.log("Payment Log:", paymentLog);
@@ -170,7 +170,7 @@ export function ItemsView() {
         t('sheetColumnPaid'),
         t('sheetColumnDate'),
       ]);
-  
+
       // Insert the payment data into the array
       paymentLog.forEach(entry => {
         entry.cart.forEach((item, itemIndex, arr) => {
@@ -301,7 +301,7 @@ export function ItemsView() {
   return (
 
     <View style={styles({ checkDimension: checkDimension }).addItemsContainer}>
-    {/* <View style={styles({ checkDimension: checkDimension }).googleViewContainer}>
+      {/* <View style={styles({ checkDimension: checkDimension }).googleViewContainer}>
         <Text>{t('googleSettingsInfoTextProduct')}</Text>
         {accessToken ? (
           <View style={styles({ checkDimension: checkDimension }).googleButtonContainer}>
@@ -374,16 +374,19 @@ export function ItemsView() {
               ></TextInput>
               <Text style={styles({ checkDimension: checkDimension }).InputErrorPrice}>{InputErrorPrice}</Text>
             </View>
-            <TouchableOpacity
-              style={styles({ checkDimension: checkDimension }).addBtnStyle}
-              onPress={() => {
-                Keyboard.dismiss();
-                validateAddItem();
-              }}
-            >
-              <Text style={styles({ checkDimension: checkDimension }).addBtnStyleText}>{t("addItemButtonText")}</Text>
-            </TouchableOpacity>
-          </View>
+
+              <TouchableOpacity
+                style={styles({ checkDimension }).addBtnStyle}
+                onPress={() => {
+                  Keyboard.dismiss();
+                  validateAddItem();
+                }}
+              >
+                <Text style={styles({ checkDimension }).addBtnStyleText}>
+                  {t("addItemButtonText")}
+                </Text>
+              </TouchableOpacity>
+            </View>
         </SafeAreaView>
       </View>
 

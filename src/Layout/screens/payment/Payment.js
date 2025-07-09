@@ -1,4 +1,4 @@
-import { StatusBar, StyleSheet, View, TouchableOpacity, useWindowDimensions} from "react-native";
+import { StatusBar, StyleSheet, View, TouchableOpacity, useWindowDimensions, Platform} from "react-native";
 import { Header } from "../../../components/Header";
 import { PaymentView } from "./PaymentView";
 import CheckoutView from "./CheckoutView";
@@ -13,6 +13,7 @@ import React, { useRef } from "react";
 import { CheckoutFooter } from "./CheckoutFooter";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Audio } from "expo-av";
+
 
 export function Payment(props) {
   const { t } = useTranslation();
@@ -46,9 +47,10 @@ export function Payment(props) {
   }, [])
 );
 
+  
 
 
-  // Called from Checkoutview
+  // Called from Checkoutviews
   async function viewSwish() {
     const SwishSettings = await showSwishSettings();
 
