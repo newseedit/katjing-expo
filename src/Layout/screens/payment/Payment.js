@@ -1,4 +1,4 @@
-import { StatusBar, StyleSheet, View, TouchableOpacity, useWindowDimensions, Platform} from "react-native";
+import { StatusBar, StyleSheet, TouchableOpacity, useWindowDimensions, Platform, View, Text } from "react-native";
 import { Header } from "../../../components/Header";
 import { PaymentView } from "./PaymentView";
 import CheckoutView from "./CheckoutView";
@@ -25,29 +25,29 @@ export function Payment(props) {
 
   const scrollViewRef = useRef(null);
 
- useFocusEffect(
-  useCallback(() => {
-    async function viewItems() {
-      const Items = await showItems(); // fresh item list without amounts
+  useFocusEffect(
+    useCallback(() => {
+      async function viewItems() {
+        const Items = await showItems(); // fresh item list without amounts
 
-      // Load saved cart data from AsyncStorage
-      const savedCartJSON = await AsyncStorage.getItem("CartData");
-      const savedCart = savedCartJSON ? JSON.parse(savedCartJSON) : [];
+        // Load saved cart data from AsyncStorage
+        const savedCartJSON = await AsyncStorage.getItem("CartData");
+        const savedCart = savedCartJSON ? JSON.parse(savedCartJSON) : [];
 
-      // Merge amounts from saved cart into fresh Items
-      const mergedCart = Items.map((item) => {
-        const savedItem = savedCart.find((i) => i.id === item.id);
-        return savedItem ? { ...item, amount: savedItem.amount } : { ...item, amount: 0 };
-      });
+        // Merge amounts from saved cart into fresh Items
+        const mergedCart = Items.map((item) => {
+          const savedItem = savedCart.find((i) => i.id === item.id);
+          return savedItem ? { ...item, amount: savedItem.amount } : { ...item, amount: 0 };
+        });
 
-      setCart(mergedCart);
-      calculationTotalSum(mergedCart);
-    }
-    viewItems();
-  }, [])
-);
+        setCart(mergedCart);
+        calculationTotalSum(mergedCart);
+      }
+      viewItems();
+    }, [])
+  );
 
-  
+
 
 
   // Called from Checkoutviews
@@ -55,43 +55,43 @@ export function Payment(props) {
     const SwishSettings = await showSwishSettings();
 
     if (SwishSettings.length != 0 && SwishSettings != undefined) {
-        setSwishSetting(SwishSettings);
-    } 
+      setSwishSetting(SwishSettings);
+    }
   }
 
   async function saveCartToStorage(cartToSave) {
-  try {
-    await AsyncStorage.setItem("CartData", JSON.stringify(cartToSave));
-  } catch (e) {
-    console.error("Failed to save cart", e);
+    try {
+      await AsyncStorage.setItem("CartData", JSON.stringify(cartToSave));
+    } catch (e) {
+      console.error("Failed to save cart", e);
+    }
   }
-}
 
-function onPressAddOneItemToAmount(id) {
-  const newAddedCart = cart.map((Item) => {
-    if (Item.id === id) {
-      return { ...Item, amount: Item.amount + 1 };
-    } else {
-      return Item;
-    }
-  });
-  setCart(newAddedCart);
-  calculationTotalSum(newAddedCart);
-  saveCartToStorage(newAddedCart);  // save updated cart
-}
+  function onPressAddOneItemToAmount(id) {
+    const newAddedCart = cart.map((Item) => {
+      if (Item.id === id) {
+        return { ...Item, amount: Item.amount + 1 };
+      } else {
+        return Item;
+      }
+    });
+    setCart(newAddedCart);
+    calculationTotalSum(newAddedCart);
+    saveCartToStorage(newAddedCart);  // save updated cart
+  }
 
-function onPressRemoveOneItemToAmount(id) {
-  const newRemovedCart = cart.map((Item) => {
-    if (Item.id === id && Item.amount > 0) {
-      return { ...Item, amount: Item.amount - 1 };
-    } else {
-      return Item;
-    }
-  });
-  setCart(newRemovedCart);
-  calculationTotalSum(newRemovedCart);
-  saveCartToStorage(newRemovedCart);  // save updated cart
-}
+  function onPressRemoveOneItemToAmount(id) {
+    const newRemovedCart = cart.map((Item) => {
+      if (Item.id === id && Item.amount > 0) {
+        return { ...Item, amount: Item.amount - 1 };
+      } else {
+        return Item;
+      }
+    });
+    setCart(newRemovedCart);
+    calculationTotalSum(newRemovedCart);
+    saveCartToStorage(newRemovedCart);  // save updated cart
+  }
 
 
   function onPressAddItemOnce(oneName, onePrice) {
@@ -127,111 +127,126 @@ function onPressRemoveOneItemToAmount(id) {
       initialValue
     );
     setTotalSum(totalSum);
-    }
+  }
 
   async function resetCart() {
-  const Items = await showItems();
-  const newCart = Items.map((Item) => ({ ...Item, amount: 0 }));
-  setCart(newCart);
-  calculationTotalSum(newCart);
-  await AsyncStorage.removeItem("CartData"); // clear saved amounts too
-}
+    const Items = await showItems();
+    const newCart = Items.map((Item) => ({ ...Item, amount: 0 }));
+    setCart(newCart);
+    calculationTotalSum(newCart);
+    await AsyncStorage.removeItem("CartData"); // clear saved amounts too
+  }
   async function playSound() {
-      const { sound } = await Audio.Sound.createAsync(
-        require("../../../../assets/katjingSound.mp3")
-      );
-      setSound(sound);
-      await sound.playAsync();
-    }
-  
-  function registration() {
-      const saveAllInfo = async () => {
-        const localData =
-          JSON.parse(await AsyncStorage.getItem("PaymentLog")) || [];
-        const date = new Date().toLocaleString();
-        let buyCart = [];
-        cart.map((item) => {
-          if (item.amount > 0) {
-            buyCart.push(item);
-          }
-        });
-        try {
-          if (buyCart.length === 0) {
-            console.log("Nothing to be registered");
-          } else {
-            localData.push({
-              cart: buyCart,
-              totalSum: totalSum,
-              swishNumber: swishSetting.swishNumber,
-              date: date,
-            });
-            const jsonValue = JSON.stringify(localData);
-            await AsyncStorage.setItem("PaymentLog", jsonValue);
-            resetCart();
-            playSound();
-            ToastKatjing(t("checkoutSaveSuccess"));
-          }
-        } catch (e) {
-          ToastKatjing(t("checkoutSaveFailed"));
-          console.log("PaymentLog Failed:", e);
-        }
-      };
-      saveAllInfo();
-    }
+    const { sound } = await Audio.Sound.createAsync(
+      require("../../../../assets/katjingSound.mp3")
+    );
+    setSound(sound);
+    await sound.playAsync();
+  }
 
-    
-  return (
-    <View style={{ flex: 1, backgroundColor: "white" }}>
-    <ScrollView style={styles.container} ref={scrollViewRef}>
-      <StatusBar hidden={true}/>
-      <View style={styles.partsContainer}>
-        <CheckoutView
-          totalSum={totalSum}
-          cart={cart}
-          onPressRemoveOneItemToAmount={onPressRemoveOneItemToAmount}
-          onPressAddOneItemToAmount={onPressAddOneItemToAmount}
-          onPressAddItemOnce={onPressAddItemOnce}
-          setCart={setCart}
-          swishSetting={swishSetting}
-          calculationTotalSum={calculationTotalSum}
-          showSwish={showSwish}
-          setShowSwish={setShowSwish}
-          viewSwish={viewSwish}
-          scrollViewRef={scrollViewRef}
-        />
-        <PaymentView
-          swishSetting={swishSetting}
-          totalSum={totalSum}
-          cart={cart}
-          setCart={setCart}
-          showSwish={showSwish}
-        />
-    
+  function registration() {
+    const saveAllInfo = async () => {
+      const localData =
+        JSON.parse(await AsyncStorage.getItem("PaymentLog")) || [];
+      const date = new Date().toLocaleString();
+      let buyCart = [];
+      cart.map((item) => {
+        if (item.amount > 0) {
+          buyCart.push(item);
+        }
+      });
+      try {
+        if (buyCart.length === 0) {
+          console.log("Nothing to be registered");
+        } else {
+          localData.push({
+            cart: buyCart,
+            totalSum: totalSum,
+            swishNumber: swishSetting.swishNumber,
+            date: date,
+          });
+          const jsonValue = JSON.stringify(localData);
+          await AsyncStorage.setItem("PaymentLog", jsonValue);
+          resetCart();
+          playSound();
+          ToastKatjing(t("checkoutSaveSuccess"));
+        }
+      } catch (e) {
+        ToastKatjing(t("checkoutSaveFailed"));
+        console.log("PaymentLog Failed:", e);
+      }
+    };
+    saveAllInfo();
+  }
+
+
+return (
+  <>
+    {cart.length === 0 ?
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "white" }}>
+        <Text style={{ fontSize: 18, color: "gray" }}>{t("NoItemsAvailable")}</Text>
+        <TouchableOpacity
+          onPress={() => {
+            props.navigation.navigate("Settings");
+          }}
+          style={{ marginTop: 20, padding: 10, backgroundColor: "#457F24", borderRadius: 5 }}
+        >
+          <Text style={{ color: "white", fontSize: 16 }}>{t("settingsHeader")}</Text>
+        </TouchableOpacity>
+        <StatusBar hidden={true} />
       </View>
-    </ScrollView>
-      <View style={styles.footerContainer}>
-        
-       <CheckoutFooter
-          totalSum={totalSum}
-          cart={cart}
-          showSwish={showSwish}
-          setShowSwish={setShowSwish}
-          resetCart={resetCart}
-          registration={registration}
-          scrollViewRef={scrollViewRef}
-          t={t}
-          viewSwish={viewSwish}
-         
-        />
-       
-    </View>
-    </View>
-  );
+      :
+      <View style={{ flex: 1, backgroundColor: "white" }}>
+        <ScrollView style={styles.container} ref={scrollViewRef}>
+          <StatusBar hidden={true} />
+          <View style={styles.partsContainer}>
+            <CheckoutView
+              totalSum={totalSum}
+              cart={cart}
+              onPressRemoveOneItemToAmount={onPressRemoveOneItemToAmount}
+              onPressAddOneItemToAmount={onPressAddOneItemToAmount}
+              onPressAddItemOnce={onPressAddItemOnce}
+              setCart={setCart}
+              swishSetting={swishSetting}
+              calculationTotalSum={calculationTotalSum}
+              showSwish={showSwish}
+              setShowSwish={setShowSwish}
+              viewSwish={viewSwish}
+              scrollViewRef={scrollViewRef}
+            />
+            <PaymentView
+              swishSetting={swishSetting}
+              totalSum={totalSum}
+              cart={cart}
+              setCart={setCart}
+              showSwish={showSwish}
+            />
+          </View>
+        </ScrollView>
+        <View style={styles.footerContainer}>
+          <CheckoutFooter
+            totalSum={totalSum}
+            cart={cart}
+            showSwish={showSwish}
+            setShowSwish={setShowSwish}
+            resetCart={resetCart}
+            registration={registration}
+            scrollViewRef={scrollViewRef}
+            t={t}
+            viewSwish={viewSwish}
+          />
+        </View>
+      </View>
+    }
+  </>
+);
+
 }
+
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor:'white'
+    backgroundColor: 'white'
     , flex: 1,
   },
   partsContainer: {
@@ -250,7 +265,7 @@ const styles = StyleSheet.create({
   footerContainer: {
     flexDirection: 'row',
     backgroundColor: "#457F24",
-    paddingVertical: 10, 
+    paddingVertical: 10,
     height: 80,
   }
 });

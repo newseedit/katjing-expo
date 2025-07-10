@@ -1,8 +1,8 @@
-import React from 'react';
 import { View, TouchableOpacity, Text, useWindowDimensions } from 'react-native';
 import { ToastKatjing } from '../../../services/Toast';
 import { useTranslation } from 'react-i18next';
-
+import React, { useState, useCallback, useContext, useEffect } from "react";
+import { SwishContext } from '../settings/swishContext';
 
 
 export function CheckoutFooter({
@@ -18,6 +18,8 @@ export function CheckoutFooter({
 }) {
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65;
+  const { swishNumber, swishName } = useContext(SwishContext);
+
 
   return (
     <View style={styles({ checkDimension }).FooterContainer}>
@@ -41,11 +43,22 @@ export function CheckoutFooter({
         <TouchableOpacity
           style={styles({ checkDimension }).ButtonFooter}
           onPress={() => {
+            const swishNumberMissing = swishNumber === '' || !swishNumber;
+            const swishNameMissing = swishName === '' || !swishName;
+                          // Final registration phase
+              if (swishNumberMissing || swishNameMissing) {
+                ToastKatjing(t("swishMissingInfo")); // 
+                return;
+              }
+
             if (showSwish) {
+
+
               resetCart();
               setShowSwish(false);
               registration();
             } else {
+              // Show QR and swish info
               scrollViewRef.current?.scrollTo({ y: 0, animated: true });
               setShowSwish(true);
               viewSwish();
@@ -57,19 +70,19 @@ export function CheckoutFooter({
           </Text>
         </TouchableOpacity>
       ) : (
-        <TouchableOpacity style={styles({ checkDimension }).ButtonFooter}
+        <TouchableOpacity
+          style={styles({ checkDimension }).ButtonFooter}
           onPress={() => {
             ToastKatjing(t("errorRegister"));
             setShowSwish(false);
-          }}>
-
-          <Text
-            style={styles({ checkDimension }).ButtonFooterText}
-          >
+          }}
+        >
+          <Text style={styles({ checkDimension }).ButtonFooterText}>
             {t("showQRcodetext")}
           </Text>
         </TouchableOpacity>
       )}
+
     </View>
   );
 }

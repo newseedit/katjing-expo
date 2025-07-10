@@ -178,3 +178,5 @@ removeSwishAlertTitle;Ta bort betala-information;Remove payment information;Fjer
 removeSwishAlertMessage;Är du säker på att du vill ta bort betalningsinformationen?;Are you sure you want to remove the payment information?;Er du sikker på, at du vil fjerne betalingsinformationen?;Oletko varma, että haluat poistaa maksutiedot?
 removeSwishAlertCancel;Avbryt;Cancel;Annuller;Peruuta
 removeSwishAlertConfirm;Ta bort;Remove;Fjern;Poista
+NoItemsAvailable;Gå till sidan Inställningar för att lägga till produkter och betalningsinformation.;Go to the Settings page to add products and payment information.;Gå til siden Indstillinger for at tilføje produkter og betalingsinformation.;Siirry Asetukset-sivulle lisätäksesi tuotteita ja maksutietoja.
+swishMissingInfo;Du måste fylla i betalningsinformation innan du kan visa QR-koden.;You need to fill in payment information before you can view the QR code.;Du skal udfylde betalingsinformation, før du kan se QR-koden.;Sinun on täytettävä maksutiedot ennen kuin voit nähdä QR-koodin.

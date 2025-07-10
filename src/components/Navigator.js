@@ -57,18 +57,19 @@ function DrawerNavigator() {
       })}
       drawerContent={(props) => <CustomDrawerContent {...props} />}
     >
-      <Drawer.Screen
-        name="Settings"
-        component={Settings}
-        options={{ drawerLabel: t("navigationSettings") }}
-      />
-      <Drawer.Screen
+        <Drawer.Screen
         name="Payment"
         component={Payment}
         options={{ drawerLabel: t("navigationPayment") }}
         
 
       />
+      <Drawer.Screen
+        name="Settings"
+        component={Settings}
+        options={{ drawerLabel: t("navigationSettings") }}
+      />
+   
       <Drawer.Screen
         name="Report"
         component={Report}
