@@ -14,7 +14,7 @@ import { styles } from "./ReportViewStyle";
 import { MaterialCommunityIcons, } from "@expo/vector-icons";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import {GoogleSignInComponent}from "../settings/GoogleSettingsView";
+import { GoogleSignInComponent } from "../settings/GoogleSettingsView";
 
 
 
@@ -26,12 +26,28 @@ export function ReportView({
   resetPaymentLog,
   items,
   setSalesData,
+  setEgetBeloppLog,
 }) {
 
   // Assign unique IDs to the salesData
   const [sortOrder, setSortOrder] = useState(true);
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
+
+  const [chartData, setChartData] = useState({
+  labels: ['Start'],
+  datasets: [{ data: [0] }],
+});
+
+useEffect(() => {
+  // Add rest of data after short delay
+  setTimeout(() => {
+    setChartData({
+      labels: ['Start', ...items.map((item) => item)],
+      datasets: [{ data: [0, ...Object.values(amountOfEachItem)] }],
+    });
+  }, 1000);
+}, []);
 
   // Sort salesData based on date
   const sortedSalesData = [...salesData].sort((a, b) => {
@@ -53,24 +69,24 @@ export function ReportView({
           text: t("deletePurchaseConfirmationDeleteButton"),
           style: "destructive",
           onPress: async () => {
-          const updatedData = salesData.filter((item, index) => index !== id);
+            const updatedData = salesData.filter((item, index) => index !== id);
 
-          // Update state (via prop)
-          setSalesData(updatedData);
+            // Update state (via prop)
+            setSalesData(updatedData);
 
-          try {
-            await AsyncStorage.setItem("PaymentLog", JSON.stringify(updatedData));
-            console.log("Deleted item and updated AsyncStorage.");
-          } catch (error) {
-            console.error("Failed to update AsyncStorage:", error);
-          }
+            try {
+              await AsyncStorage.setItem("PaymentLog", JSON.stringify(updatedData));
+              console.log("Deleted item and updated AsyncStorage.");
+            } catch (error) {
+              console.error("Failed to update AsyncStorage:", error);
+            }
+          },
         },
-      },
-    ]
-  );
-};
+      ]
+    );
+  };
 
-const resetdataPaymentLog = async () => {
+  const resetdataPaymentLog = async () => {
     setSalesData([]);
     await AsyncStorage.removeItem("PaymentLog");
   };
@@ -95,8 +111,12 @@ const resetdataPaymentLog = async () => {
         <View style={styles.chart}>
           <BarChart
             data={{
-              labels: items.map((item) => item),
-              datasets: [{ data: Object.values(amountOfEachItem) }],
+              labels: ['Start', ...items.map((item) => item)],
+              datasets: [
+                {
+                  data: [0, ...Object.values(amountOfEachItem)],
+                },
+              ],
             }}
             width={(width / 3) * 2 - 56}
             height={456}
@@ -144,13 +164,13 @@ const resetdataPaymentLog = async () => {
           )}
 
 */}
-        <View>
+          <View>
             <View>
               <Text style={styles.salesHeader}>{t("settingHeaderGoogleInfo")}</Text>
             </View>
-          <GoogleSignInComponent handleDeletePaymentLog={resetdataPaymentLog} />
-        </View>
-        
+            <GoogleSignInComponent handleDeletePaymentLog={resetdataPaymentLog} />
+          </View>
+
 
         </View>
       </View>
@@ -158,10 +178,10 @@ const resetdataPaymentLog = async () => {
       {/* Sales details table */}
       <View style={styles.detailHeaderSection}>
         <Text style={styles.header}>{t("reportDetailHeader")}</Text>
-        
+
       </View>
       <View style={styles.listContainer}>
-        
+
         <View style={styles.tableHeader}>
           <Text style={styles.bigCellHeader}>{t("itemList")}</Text>
           <Text style={styles.smallCellHeader}>{t("sheetColumnAmount")}</Text>
@@ -208,7 +228,7 @@ const resetdataPaymentLog = async () => {
 
                 <TouchableOpacity
                   style={styles.deleteButton}
-                  onPress={() => handleDelete(index)} 
+                  onPress={() => handleDelete(index)}
                 >
                   <Ionicons name="trash" size={20} color="red" />
                 </TouchableOpacity>

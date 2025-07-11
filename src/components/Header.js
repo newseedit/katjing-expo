@@ -35,8 +35,7 @@ export function Header(props) {
     setSavedSwishNumber,
     setSavedSwishName,
     setSavedMessage,
-    setSavedRadioOption,
-    selectedOption, setSelectedOption,
+    setSelectedOption,
     savedRadioOption,
     savedSwishNumber, savedSwishName, savedMessage,
   } = useContext(SwishContext);

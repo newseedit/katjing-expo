@@ -25,6 +25,9 @@ export function Report(props) {
   const [childLock, setChildLock] = useState(false);
   const [childLockData, setChildLockData] = useState(null);
 
+   const [egetBeloppLog, setEgetBeloppLog] = useState([]);
+  const [regularPaymentLog, setRegularPaymentLog] = useState([]);
+
   useFocusEffect(
     useCallback(() => {
       checkChildLock();
@@ -34,13 +37,27 @@ export function Report(props) {
   const checkChildLock = async () => {
     const lockData = JSON.parse(await AsyncStorage.getItem("childLock"));
     setChildLockData(lockData);
+ 
     setChildLock(lockData?.status === "active");
   };
 
   const getPaymentLog = async () => {
-    const storedLog = await AsyncStorage.getItem("PaymentLog");
-    const parsedLog = storedLog ? JSON.parse(storedLog) : [];
-    setPaymentLog(parsedLog);
+   const storedLog = await AsyncStorage.getItem("PaymentLog");
+     
+        const parsedLog = storedLog ? JSON.parse(storedLog) : [];
+
+        // Separate logs
+        const egetBeloppLogs = parsedLog.filter(entry =>
+          entry.cart.some(item => item.name === "Eget belopp")
+        );
+
+        const regularLogs = parsedLog.filter(entry =>
+          !entry.cart.some(item => item.name === "Eget belopp")
+        );
+
+        setEgetBeloppLog(egetBeloppLogs);
+        setRegularPaymentLog(regularLogs);
+        setPaymentLog(regularLogs); // Set the regular payment log for display
   };
 
   useFocusEffect(
@@ -136,6 +153,7 @@ export function Report(props) {
           items={items}
           onDeleteSale={handleDeleteSale}
           setSalesData={setPaymentLog} 
+          setEgetBeloppLog={setEgetBeloppLog}
         />
       </ScrollView>
     );

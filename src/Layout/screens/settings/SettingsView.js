@@ -10,6 +10,7 @@ import {
   TouchableHighlight,
   Image,
   Alert,
+  
 
 } from "react-native";
 import React, { useState, useCallback, useContext, useEffect } from "react";
@@ -67,18 +68,14 @@ export function SettingsView(props) {
   useFocusEffect(
     useCallback(() => {
       const getSwish = async () => {
-        if (swishNumber || swishName || message || selectedOption) {
-          // Local state already has user data — don't overwrite
-          return;
-        }
-
         const swishDataRaw = await AsyncStorage.getItem("Swish");
+        console.log("Swish Data Raw:", swishDataRaw);
         const swishData = swishDataRaw ? JSON.parse(swishDataRaw) : null;
 
         if (swishData) {
-          setSwishNumber(swishData.swishNumber || "");
-          setSwishName(swishData.swishName || "");
-          setMessage(swishData.message || "");
+          setSwishNumber(swishData.swishNumber );
+          setSwishName(swishData.swishName );
+          setMessage(swishData.message );
           setIsSwishSaved(true);
           setUseUnifiedButton(true);
           setSavedSwishNumber(swishData.swishNumber);
@@ -95,7 +92,7 @@ export function SettingsView(props) {
       };
 
       getSwish();
-    }, [swishNumber, swishName, message, selectedOption]) // <-- dependencies ensure logic runs correctly
+    }, [])
   );
 
 
@@ -289,11 +286,11 @@ export function SettingsView(props) {
                 onChangeText={(text) => {
                   const filteredTextName = text.replace(/[^a-zA-Z0-9\s]/g, "");
 
-                  setSwishName(filteredTextName);
+                  setSwishName(text);
 
-                  const isSameAsSaved = filteredTextName === savedSwishName;
+                  const isSameAsSaved = text === savedSwishName;
 
-                  if (filteredTextName.length === 0) {
+                  if (text.length === 0) {
                     // Empty input resets validation
                     setHasInteractedSwishName(false);
                     setHasTriedToNavigate(false);

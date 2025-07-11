@@ -11,7 +11,8 @@ import {
   keyboard,
   Keyboard,
   Platform,
-  ToastAndroid
+  ToastAndroid,
+  InteractionManager
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/core";
 import { useState, useCallback } from "react";
@@ -63,6 +64,7 @@ export default function CheckoutView(props) {
   // );
 
   function validateItemOnce() {
+    Keyboard.dismiss();
     const expPrice = /^[0-9]{1,}$/;
 
     if (expPrice.test(onePrice.valueOf())) {
@@ -110,10 +112,7 @@ export default function CheckoutView(props) {
   }
   return (
     <View>
-      <KeyboardAvoidingView
-        behavior={"position"}
-        enable={true}
-        keyboardVerticalOffset={170}
+      <View
         style={styles({ checkDimension: checkDimension }).CheckoutContainer}
 
       >
@@ -282,9 +281,13 @@ export default function CheckoutView(props) {
               </View>
               <TouchableOpacity
                 style={styles({ checkDimension: checkDimension }).addBtnStyle}
+  
                 onPress={() => {
-                  Keyboard.dismiss();
-                  validateItemOnce();
+                 
+                   InteractionManager.runAfterInteractions(() => {
+                   validateItemOnce(); 
+               });
+            
                 }}
                 disabled={onePrice === ""}
               >
@@ -299,7 +302,7 @@ export default function CheckoutView(props) {
             </View>
           </SafeAreaView>
         </View>
-      </KeyboardAvoidingView>
+      </View>
     </View>
   );
 }
