@@ -99,7 +99,7 @@ export function SettingsView(props) {
 
   function validatePaymentInfo() {
     setHasTriedToNavigate(true);
-    const expPrice = /^[0-9]{1,}$/;
+    const expPrice = /^[0-9]*$/;
     if (!selectedOption) {
       setHasInteractedRadioButton(true);
       isValid = false;
@@ -251,11 +251,7 @@ export function SettingsView(props) {
 
                   const isSameAsSaved = filteredTextNumber === savedSwishNumber;
 
-                  if (filteredTextNumber.length === 0) {
-                    // Empty input resets validation
-                    setHasInteractedSwishNumber(false);
-                    setHasTriedToNavigate(false);
-                  } else if (isSameAsSaved) {
+                  if (isSameAsSaved) {
                     // Reverted to saved value — consider valid
                     setHasInteractedSwishNumber(false);
                     setHasTriedToNavigate(false);
