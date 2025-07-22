@@ -73,6 +73,7 @@ function DrawerNavigator() {
       <Drawer.Screen
         name="Report"
         component={Report}
+        options={{ drawerLabel: t("navigationReport") }}
         />
       <Drawer.Screen
         name="Home"
