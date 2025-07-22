@@ -33,13 +33,12 @@ export function Report(props) {
   const checkChildLock = async () => {
     const lockData = JSON.parse(await AsyncStorage.getItem("childLock"));
     setChildLockData(lockData);
- 
     setChildLock(lockData?.status === "active");
   };
 
   const getPaymentLog = async () => {
-    const storedLog = await AsyncStorage.getItem("PaymentLog");
-    const parsedLog = storedLog ? JSON.parse(storedLog) : [];
+    let storedLog = await AsyncStorage.getItem("PaymentLog");
+    let parsedLog = storedLog ? JSON.parse(storedLog) : [];
     setPaymentLog(parsedLog); // Set the regular payment log for display
   };
 

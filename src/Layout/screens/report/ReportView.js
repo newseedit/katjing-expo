@@ -40,17 +40,21 @@ export function ReportView({
   useFocusEffect(
     useCallback(() => {
       parsePaymentLogToChartData();
-    }, [])
+    }, [paymentLog, chartIncludePrice]) // Add dependencies to ensure the latest values are used
   );
 
-  const changBarChartValue = () => {
-    setChartIncludePrice(!chartIncludePrice);
+  const changBarChartValue = (setBarChartValue) => {
+    if (setBarChartValue === undefined) {
+      setChartIncludePrice(!chartIncludePrice);
+    }
+    else {
+      setChartIncludePrice(setBarChartValue);
+    }
     parsePaymentLogToChartData();
   }
 
   const parsePaymentLogToChartData = () => {
-    const chartdata = [];
-    console.log("Payment Log:", paymentLog);
+    let chartdata = [];
     if (!paymentLog || paymentLog.length === 0) {
       console.log("No payment log data available.");
       return;
@@ -67,23 +71,20 @@ export function ReportView({
     // iterate through the paymentLog
     paymentLog.forEach((item) => {
       item.cart.forEach((product) => {
-        console.log("Product:", product);
-          // check if the product already exists in the chartdata
-          const existingProduct = chartdata.find((p) => p.name === product.name);
-          let barValue = product.amount; // calculate the bar value
-          if (chartIncludePrice) {
-            barValue *= product.price; // multiply by price if chartIncludePrice is true
-          }
-          if (existingProduct) {
-            existingProduct.amount += barValue; // increment the amount
-          }
-          else {
-            chartdata.push({ name: product.name, amount: barValue }); // add new product with amount
-          }
+        // check if the product already exists in the chartdata
+        const existingProduct = chartdata.find((p) => p.name === product.name);
+        let barValue = product.amount; // calculate the bar value
+        if (chartIncludePrice) {
+          barValue *= product.price; // multiply by price if chartIncludePrice is true
+        }
+        if (existingProduct) {
+          existingProduct.amount += barValue; // increment the amount
+        }
+        else {
+          chartdata.push({ name: product.name, amount: barValue }); // add new product with amount
+        }
       })
     });
-    console.log("Chart Data:", chartdata);
-
 
     // Iterate through the chartdata sorted by amount
     let sortedData = chartdata.sort((a, b) => a.amount - b.amount);
@@ -183,18 +184,30 @@ export function ReportView({
         </View>
         {/* Total earnings */}
         <View style={styles.sidePanel}>
+          <TouchableOpacity
+              onPress={() => {
+                changBarChartValue(true);
+              }}
+          >
           <View style={styles.numberUnit}>
             <Text style={styles.numberUnitHeader}>{t("reportText1")}</Text>
             <Text style={styles.numberUnitNumber}>
               {totalSales} {t("checkoutTotalSumValue")}
             </Text>
           </View>
+          </TouchableOpacity>
+          <TouchableOpacity
+              onPress={() => {
+                changBarChartValue(false);
+              }}
+          >
           <View style={styles.numberUnit}>
             <Text style={styles.numberUnitHeader}>{t("reportText3")}</Text>
             <Text style={styles.numberUnitNumber}>
               {totalItemsSold} {t("checkoutAmountText")}
             </Text>
           </View>
+          </TouchableOpacity>
           {/*
           {bestProduct.count != 0 && (
             <View style={styles.numberUnit}>
