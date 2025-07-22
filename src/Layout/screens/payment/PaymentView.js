@@ -96,20 +96,29 @@ export function PaymentView(props) {
           null
           }
           {
-            swishSetting.swishNumber && Payment === "Swish" ?
-            <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>
-              {t("swishInfoTextAboutSwish")}
-            </Text>
-            :
-            null
-          }
-          {
-            swishSetting.swishNumber && Payment === "MoPDK" || Payment === "MoPFI" ?
-            <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>
-              {t("swishInfoTextAboutMobilepay")}
-            </Text>
-            :
-            null
+            swishSetting.swishNumber ?
+              <View>
+              {
+                swishSetting.swishNumber && Payment === "Swish" ?
+                <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>
+                  {t("swishInfoTextAboutSwish")}
+                </Text>
+                :
+                null
+              }
+              {
+                swishSetting.swishNumber && Payment === "MoPDK" || Payment === "MoPFI" ?
+                <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>
+                  {t("swishInfoTextAboutMobilepay")}
+                </Text>
+                :
+                null
+              }
+              </View>
+              :
+              <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>
+                {t("swishInfoTextMissingPaymentInfo")}
+              </Text>
           }
         </View>
       </View>

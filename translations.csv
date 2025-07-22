@@ -137,7 +137,7 @@ ChangeLanguageHeader;Byt språk;Change language;Skift sprog;Vaihda kieli
 PaymentAlternativeText;Välj betalningsmetod;Choose payment method;Vælg betalingsmetode;Valitse maksutapa
 addPaymentInformationTextHeader;Betalningsinformation;Payment information;Betalingsinformation;Maksutiedot
 swishNameTextPlaceholder;Mottagarens namn;Recipient's name;Modtagerens navn;Vastaanottajan nimi
-showQRcodetext;Visa QR-kod;Show QR code;Vis QR-kode;Näytä QR-koodi
+showQRcodetext;Visa beställning;Show order;Vis rækkefølge;Näytä järjestys
 errorRegister;Lägg till produkterna för att titta på QR-koden;Add the products to view the QR code;Tilføj produkterne for at se QR-koden;Lisää tuotteet nähdäksesi QR-koodin
 googleSettingsInfoTextProduct;Logga in på ditt Google-konto för att registrera produktlistan i Google Sheets.;Login to your google acccount to register product list in Google Sheets.;Logga in på ditt google konto för att registrera produktlistan i Google Sheets.;Log ind på din google konto for at registrere produktlisten i Google Sheets.;Kirjaudu Google-tilillesi rekisteröidäksesi tuoteluettelon Google Sheetsiin. 
 openSpreadsheet;Öppna sheets;Open sheets;Åbn sheets;Avaa sheets
@@ -179,4 +179,4 @@ removeSwishAlertMessage;Är du säker på att du vill ta bort betalningsinformat
 removeSwishAlertCancel;Avbryt;Cancel;Annuller;Peruuta
 removeSwishAlertConfirm;Ta bort;Remove;Fjern;Poista
 NoItemsAvailable;Gå till sidan Inställningar för att lägga till produkter och betalningsinformation.;Go to the Settings page to add products and payment information.;Gå til siden Indstillinger for at tilføje produkter og betalingsinformation.;Siirry Asetukset-sivulle lisätäksesi tuotteita ja maksutietoja.
-swishMissingInfo;Du måste fylla i betalningsinformation innan du kan visa QR-koden.;You need to fill in payment information before you can view the QR code.;Du skal udfylde betalingsinformation, før du kan se QR-koden.;Sinun on täytettävä maksutiedot ennen kuin voit nähdä QR-koodin.
+swishInfoTextMissingPaymentInfo;Inget betalningssätt konfigurerat. Lägg till i inställningar för att visa betalningskod.;No payment method configured. Add to settings to show payment code.;Ingen betalingsmetode konfigureret. Tilføj til indstillinger for at vise betalingskoden.;Maksutapaa ei ole määritetty. Lisää asetuksiin maksukoodin näyttämiseksi.

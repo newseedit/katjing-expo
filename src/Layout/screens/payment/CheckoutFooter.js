@@ -43,17 +43,7 @@ export function CheckoutFooter({
         <TouchableOpacity
           style={styles({ checkDimension }).ButtonFooter}
           onPress={() => {
-            const swishNumberMissing = swishNumber === '' || !swishNumber;
-            const swishNameMissing = swishName === '' || !swishName;
-                          // Final registration phase
-              if (swishNumberMissing || swishNameMissing) {
-                ToastKatjing(t("swishMissingInfo")); // 
-                return;
-              }
-
             if (showSwish) {
-
-
               resetCart();
               setShowSwish(false);
               registration();
