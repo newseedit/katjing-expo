@@ -8,7 +8,8 @@ import {
   Alert,
 } from "react-native";
 import { useTranslation } from "react-i18next";
-import React, { useState, useEffect } from "react";
+import React, { useState, useCallback } from "react";
+import { useFocusEffect } from "@react-navigation/native";
 import { BarChart } from "react-native-chart-kit";
 import { styles } from "./ReportViewStyle";
 import { MaterialCommunityIcons, } from "@expo/vector-icons";
@@ -20,8 +21,6 @@ import { GoogleSignInComponent } from "../settings/GoogleSettingsView";
 
 export function ReportView({
   paymentLog,
-  totalSales,
-  totalItemsSold,
   resetPaymentLog,
   setPaymentLog,
 }) {
@@ -30,23 +29,40 @@ export function ReportView({
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
 
+  const [totalItemsSold, setTotalItemsSold] = useState(0);
+  const [totalSales, setTotalSales] = useState(0);
+  const [chartIncludePrice, setChartIncludePrice] = useState(false);
   const [chartData, setChartData] = useState({
     labels: [''],
     datasets: [{ data: [0] }],
   });
 
-  useEffect(() => {
-
-    parsePaymentLogToChartData();
-
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      parsePaymentLogToChartData();
+    }, [])
+  );
 
   const changBarChartValue = () => {
-    console.log("Changing bar chart values");
+    setChartIncludePrice(!chartIncludePrice);
+    parsePaymentLogToChartData();
   }
 
   const parsePaymentLogToChartData = () => {
     const chartdata = [];
+    console.log("Payment Log:", paymentLog);
+    if (!paymentLog || paymentLog.length === 0) {
+      console.log("No payment log data available.");
+      return;
+    }
+
+    // calulate total sales and items sold
+    const totalSales = paymentLog.reduce((sum, sale) => sum + sale.totalSum, 0);
+    setTotalSales(totalSales);
+    const totalProductsSold = paymentLog.reduce((total, transaction) => {
+      return total + transaction.cart.reduce((sum, product) => sum + product.amount, 0);
+    }, 0);
+    setTotalItemsSold(totalProductsSold);
 
     // iterate through the paymentLog
     paymentLog.forEach((item) => {
@@ -54,7 +70,10 @@ export function ReportView({
         console.log("Product:", product);
           // check if the product already exists in the chartdata
           const existingProduct = chartdata.find((p) => p.name === product.name);
-          const barValue = product.amount;
+          let barValue = product.amount; // calculate the bar value
+          if (chartIncludePrice) {
+            barValue *= product.price; // multiply by price if chartIncludePrice is true
+          }
           if (existingProduct) {
             existingProduct.amount += barValue; // increment the amount
           }
@@ -64,27 +83,33 @@ export function ReportView({
       })
     });
     console.log("Chart Data:", chartdata);
+
+
+    // Iterate through the chartdata sorted by amount
+    let sortedData = chartdata.sort((a, b) => a.amount - b.amount);
+    let otherSum = 0;
+    // remove items more than 14 and sum them up
+    const limitBarChartItems = 14;
+    if (sortedData.length > limitBarChartItems) {
+      otherItems = sortedData.slice(0, sortedData.length - limitBarChartItems);
+      otherSum = otherItems.reduce((sum, item) => sum + item.amount, 0);
+      sortedData = sortedData.slice(sortedData.length - limitBarChartItems);
+    }
+    // add other items as last item of sorted data
+    if (otherSum) {
+      sortedData.unshift({ name: t("reportOtherItems"), amount: otherSum });
+    }
+    // Set highest first
+    sortedData.reverse(); // reverse the order to have the highest value first
+
     setChartData({
-      labels: chartdata.map((item) => item.name),
+      labels: sortedData.map((item) => item.name),
       datasets: [
         {
-          data: chartdata.map((item) => item.amount),
+          data: sortedData.map((item) => item.amount),
         },
       ],
     });
-
-
-
-    /*
-    setChartData({
-      labels: [items.map((item) => item)],
-      datasets: [
-        {
-          data: [Object.values(amountOfEachItem)],
-        },
-      ],
-    });
-    */
 
   }
 
@@ -139,7 +164,7 @@ export function ReportView({
           >
           <BarChart
             data={chartData}
-            width={(width / 3) * 2 - 56}
+            width={((width / 3) * 2) - 56}
             height={456}
             chartConfig={{
               backgroundColor: "#f0f0f0",
@@ -147,12 +172,12 @@ export function ReportView({
               backgroundGradientTo: "#f7f7f7",
               color: (opacity = 1) => `rgba(69, 127, 36, ${opacity})`,
               decimalPlaces: 0,
+              barPercentage: 0.8, // Adjust bar spacing
             }}
-            verticalLabelRotation={45}
+            verticalLabelRotation={90}
             showValuesOnTopOfBars={true}
             fromZero={true}
             style={styles.chartBorder}
-            yAxisInterval={1}
           />
           </TouchableOpacity>
         </View>

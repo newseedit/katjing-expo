@@ -181,4 +181,5 @@ removeSwishAlertConfirm;Ta bort;Remove;Fjern;Poista
 NoItemsAvailable;Gå till sidan Inställningar för att lägga till produkter och betalningsinformation.;Go to the Settings page to add products and payment information.;Gå til siden Indstillinger for at tilføje produkter og betalingsinformation.;Siirry Asetukset-sivulle lisätäksesi tuotteita ja maksutietoja.
 swishInfoTextMissingPaymentInfo;Inget betalningssätt konfigurerat. Lägg till i inställningar för att visa betalningskod.;No payment method configured. Add to settings to show payment code.;Ingen betalingsmetode konfigureret. Tilføj til indstillinger for at vise betalingskoden.;Maksutapaa ei ole määritetty. Lisää asetuksiin maksukoodin näyttämiseksi.
 resetPaymentCancel;Avbryt;Cancel;Annuller;Peruuta
-
+reportOtherItems;Övriga;Other;Andre;Muu
+reportLoadingPaymentLog;Laddar in försäljningsstatistik, vänligen vänta!;Loading sales statistics, please wait!;Indlæser salgsstatistik, vent venligst!;Myyntitilastoja ladataan, odota hetki!

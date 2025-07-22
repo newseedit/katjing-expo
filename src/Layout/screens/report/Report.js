@@ -6,7 +6,6 @@ import {
   Alert,
   StyleSheet,
 } from "react-native";
-import { Header } from "../../../components/Header";
 import { useState, useCallback } from "react";
 import { ReportView } from "./ReportView";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -14,10 +13,11 @@ import { useTranslation } from "react-i18next";
 import { useFocusEffect } from "@react-navigation/native";
 import { ChildLock } from "../settings/childLock";
 import { AntDesign } from "@expo/vector-icons";
+import { ActivityIndicator } from "react-native";
 
 // Report page displaying data from the current paymentlog
 export function Report(props) {
-  const [paymentLog, setPaymentLog] = useState([]);
+  const [paymentLog, setPaymentLog] = useState(null);
   const { t } = useTranslation();
 
   const [childLock, setChildLock] = useState(false);
@@ -57,13 +57,6 @@ export function Report(props) {
     ]);
   };
 
-  const totalSales = paymentLog.reduce((sum, sale) => sum + sale.totalSum, 0);
-
-  const totalProductsSold = paymentLog.reduce((total, transaction) => {
-    return total + transaction.cart.reduce((sum, product) => sum + product.amount, 0);
-  }, 0);
-
-
   if (childLock) {
     return (
       <ChildLock
@@ -71,6 +64,15 @@ export function Report(props) {
         setChildLock={setChildLock}
         setChildLockData={setChildLockData}
       />
+    );
+
+  }
+  else if (!paymentLog) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <ActivityIndicator size="large" color="#0f0f0f" />
+      <Text>{t('reportLoadingPaymentLog')}</Text>
+      </View>
     );
   } else {
     return (
@@ -85,8 +87,6 @@ export function Report(props) {
         )}
         <ReportView
           paymentLog={paymentLog}
-          totalSales={totalSales}
-          totalItemsSold={totalProductsSold}
           resetPaymentLog={resetPaymentLog}
           setPaymentLog={setPaymentLog} 
         />
