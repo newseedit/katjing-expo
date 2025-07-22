@@ -17,20 +17,16 @@ import { AntDesign } from "@expo/vector-icons";
 
 // Report page displaying data from the current paymentlog
 export function Report(props) {
-  const [showModal, setShowModal] = useState(false);
   const [paymentLog, setPaymentLog] = useState([]);
-  const [items, setItems] = useState([]);
   const { t } = useTranslation();
 
   const [childLock, setChildLock] = useState(false);
   const [childLockData, setChildLockData] = useState(null);
 
-   const [egetBeloppLog, setEgetBeloppLog] = useState([]);
-  const [regularPaymentLog, setRegularPaymentLog] = useState([]);
-
   useFocusEffect(
     useCallback(() => {
       checkChildLock();
+      getPaymentLog();
     }, [])
   );
 
@@ -42,34 +38,14 @@ export function Report(props) {
   };
 
   const getPaymentLog = async () => {
-   const storedLog = await AsyncStorage.getItem("PaymentLog");
-     
-        const parsedLog = storedLog ? JSON.parse(storedLog) : [];
-
-        // Separate logs
-        const egetBeloppLogs = parsedLog.filter(entry =>
-          entry.cart.some(item => item.name === "Eget belopp")
-        );
-
-        const regularLogs = parsedLog.filter(entry =>
-          !entry.cart.some(item => item.name === "Eget belopp")
-        );
-
-        setEgetBeloppLog(egetBeloppLogs);
-        setRegularPaymentLog(regularLogs);
-        setPaymentLog(regularLogs); // Set the regular payment log for display
+    const storedLog = await AsyncStorage.getItem("PaymentLog");
+    const parsedLog = storedLog ? JSON.parse(storedLog) : [];
+    setPaymentLog(parsedLog); // Set the regular payment log for display
   };
-
-  useFocusEffect(
-    useCallback(() => {
-      getPaymentLog();
-      getItems();
-    }, [])
-  );
 
   const resetPaymentLog = async () => {
     Alert.alert(t("resetReportWarningHeader"), t("resetReportWarningMessage"), [
-      { text: "Avbryt", style: "cancel" },
+      { text: t("resetPaymentCancel"), style: "cancel" },
       {
         text: t("settingDeliteAllItemBtnDelete"),
         style: "destructive",
@@ -81,49 +57,12 @@ export function Report(props) {
     ]);
   };
 
-  const handleDeleteSale = async (index) => {
-    const newLog = [...paymentLog];
-    newLog.splice(index, 1);
-    setPaymentLog(newLog);
-    await AsyncStorage.setItem("PaymentLog", JSON.stringify(newLog));
-  };
-
-  const getItems = async () => {
-    try {
-      const items = await AsyncStorage.getItem("Items");
-      const parsedItems = items ? JSON.parse(items) : [];
-      const names = parsedItems.map((item) => item.name);
-      setItems(names);
-    } catch (error) {
-      console.log("Error fetching items:", error);
-    }
-  };
-
   const totalSales = paymentLog.reduce((sum, sale) => sum + sale.totalSum, 0);
 
   const totalProductsSold = paymentLog.reduce((total, transaction) => {
     return total + transaction.cart.reduce((sum, product) => sum + product.amount, 0);
   }, 0);
 
-  const getItemCounts = (paymentLog) => {
-    const productSales = {};
-    if (items.length) {
-      items.forEach((item) => {
-        productSales[item] = 0;
-      });
-    }
-    paymentLog.forEach((transaction) => {
-      transaction.cart.forEach((product) => {
-        if (!productSales[product.name]) {
-          productSales[product.name] = 0;
-        }
-        productSales[product.name] += product.amount;
-      });
-    });
-    return productSales;
-  };
-
-  const amountOfEachItem = getItemCounts(paymentLog);
 
   if (childLock) {
     return (
@@ -145,15 +84,11 @@ export function Report(props) {
           </View>
         )}
         <ReportView
-          salesData={paymentLog}
+          paymentLog={paymentLog}
           totalSales={totalSales}
           totalItemsSold={totalProductsSold}
-          amountOfEachItem={amountOfEachItem}
           resetPaymentLog={resetPaymentLog}
-          items={items}
-          onDeleteSale={handleDeleteSale}
-          setSalesData={setPaymentLog} 
-          setEgetBeloppLog={setEgetBeloppLog}
+          setPaymentLog={setPaymentLog} 
         />
       </ScrollView>
     );

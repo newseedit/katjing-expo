@@ -19,44 +19,74 @@ import { GoogleSignInComponent } from "../settings/GoogleSettingsView";
 
 
 export function ReportView({
-  salesData,
+  paymentLog,
   totalSales,
   totalItemsSold,
-  amountOfEachItem,
   resetPaymentLog,
-  items,
-  setSalesData,
-  setEgetBeloppLog,
+  setPaymentLog,
 }) {
 
   // Assign unique IDs to the salesData
-  const [sortOrder, setSortOrder] = useState(true);
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
 
   const [chartData, setChartData] = useState({
-  labels: ['Start'],
-  datasets: [{ data: [0] }],
-});
-
-useEffect(() => {
-  // Add rest of data after short delay
-  setTimeout(() => {
-    setChartData({
-      labels: ['Start', ...items.map((item) => item)],
-      datasets: [{ data: [0, ...Object.values(amountOfEachItem)] }],
-    });
-  }, 1000);
-}, []);
-
-  // Sort salesData based on date
-  const sortedSalesData = [...salesData].sort((a, b) => {
-    const formattedDateA = a.date.replace(",", "T").replace(" ", "");
-    const formattedDateB = b.date.replace(",", "T").replace(" ", "");
-    const timestampA = Date.parse(formattedDateA);
-    const timestampB = Date.parse(formattedDateB);
-    return sortOrder ? timestampB - timestampA : timestampA - timestampB;
+    labels: [''],
+    datasets: [{ data: [0] }],
   });
+
+  useEffect(() => {
+
+    parsePaymentLogToChartData();
+
+  }, []);
+
+  const changBarChartValue = () => {
+    console.log("Changing bar chart values");
+  }
+
+  const parsePaymentLogToChartData = () => {
+    const chartdata = [];
+
+    // iterate through the paymentLog
+    paymentLog.forEach((item) => {
+      item.cart.forEach((product) => {
+        console.log("Product:", product);
+          // check if the product already exists in the chartdata
+          const existingProduct = chartdata.find((p) => p.name === product.name);
+          const barValue = product.amount;
+          if (existingProduct) {
+            existingProduct.amount += barValue; // increment the amount
+          }
+          else {
+            chartdata.push({ name: product.name, amount: barValue }); // add new product with amount
+          }
+      })
+    });
+    console.log("Chart Data:", chartdata);
+    setChartData({
+      labels: chartdata.map((item) => item.name),
+      datasets: [
+        {
+          data: chartdata.map((item) => item.amount),
+        },
+      ],
+    });
+
+
+
+    /*
+    setChartData({
+      labels: [items.map((item) => item)],
+      datasets: [
+        {
+          data: [Object.values(amountOfEachItem)],
+        },
+      ],
+    });
+    */
+
+  }
 
   // Handle deletion of a sale entry
   const handleDelete = (id) => {
@@ -69,10 +99,10 @@ useEffect(() => {
           text: t("deletePurchaseConfirmationDeleteButton"),
           style: "destructive",
           onPress: async () => {
-            const updatedData = salesData.filter((item, index) => index !== id);
+            const updatedData = paymentLog.filter((item, index) => index !== id);
 
             // Update state (via prop)
-            setSalesData(updatedData);
+            setPaymentLog(updatedData);
 
             try {
               await AsyncStorage.setItem("PaymentLog", JSON.stringify(updatedData));
@@ -87,20 +117,13 @@ useEffect(() => {
   };
 
   const resetdataPaymentLog = async () => {
-    setSalesData([]);
+    setPaymentLog([]);
     await AsyncStorage.removeItem("PaymentLog");
   };
 
-
-  const handleToggle = () => {
-    setSortOrder((prev) => !prev);
-  };
-
-
-
   return (
     <View style={styles.container} nestedScrollEnabled={true}>
-      {/* Header and sync button */}
+      {/* Header */}
       <View style={styles.headerSection}>
         <Text style={styles.header}>{t("reportHeader")}</Text>
       </View>
@@ -109,15 +132,13 @@ useEffect(() => {
       <View style={styles.numberSection}>
         {/* Bar Chart */}
         <View style={styles.chart}>
-          <BarChart
-            data={{
-              labels: ['Start', ...items.map((item) => item)],
-              datasets: [
-                {
-                  data: [0, ...Object.values(amountOfEachItem)],
-                },
-              ],
+          <TouchableOpacity
+            onPress={() => {
+              changBarChartValue();
             }}
+          >
+          <BarChart
+            data={chartData}
             width={(width / 3) * 2 - 56}
             height={456}
             chartConfig={{
@@ -133,6 +154,7 @@ useEffect(() => {
             style={styles.chartBorder}
             yAxisInterval={1}
           />
+          </TouchableOpacity>
         </View>
         {/* Total earnings */}
         <View style={styles.sidePanel}>
@@ -187,28 +209,10 @@ useEffect(() => {
           <Text style={styles.smallCellHeader}>{t("sheetColumnAmount")}</Text>
           <Text style={styles.smallCellHeader}>{t("sheetColumnPrice")}</Text>
           <Text style={styles.mediumCellHeader}>{t("sheetColumnDate")}</Text>
-          {/* <View style={styles.toggleButton}>
-          <TouchableOpacity onPress={handleToggle}>
-            {sortOrder ? (
-              <MaterialCommunityIcons
-                name="sort-calendar-descending"
-                size={24}
-                color="#457F24"
-              />
-            ) : (
-              <MaterialCommunityIcons
-                name="sort-calendar-ascending"
-                size={24}
-                color="#457F24"
-              />
-            )}
-          </TouchableOpacity>
-        </View> */}
-
         </View>
         <View >
           <FlatList
-            data={sortedSalesData}
+            data={paymentLog}
             keyExtractor={(_, index) => index.toString()}
             nestedScrollEnabled
             renderItem={({ item, index }) => (
@@ -216,7 +220,7 @@ useEffect(() => {
                 <Text style={styles.bigCell}>
                   {item.cart.map((product, idx) => (
                     <Text style={styles.cell} key={idx}>
-                      {product.name} ({product.amount} x {product.price}),{" "}
+                      {product.name} ({product.amount} x {product.price}) {" "}
                     </Text>
                   ))}
                 </Text>
@@ -240,7 +244,7 @@ useEffect(() => {
         {/* Bottom row */}
         <View style={styles.tableBottom}>
           <Text style={styles.bigCellHeader}>{t("checkoutTotalSumText")}</Text>
-          <Text style={styles.smallCellHeader}>{"-"}</Text>
+          <Text style={styles.smallCellHeader}>{totalItemsSold}</Text>
           {/* Total earnings */}
           <Text style={styles.smallCellHeader}>
             {totalSales} {t("checkoutAmountCost")}
