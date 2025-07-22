@@ -30,7 +30,6 @@ function DrawerNavigator() {
   return (
     <Drawer.Navigator
       screenOptions={({ route }) => ({
-
         header: (props) => <Header {...props} />,
         drawerLabelStyle: {
           fontSize: 16,
@@ -57,24 +56,21 @@ function DrawerNavigator() {
       })}
       drawerContent={(props) => <CustomDrawerContent {...props} />}
     >
-        <Drawer.Screen
+      <Drawer.Screen
         name="Payment"
         component={Payment}
         options={{ drawerLabel: t("navigationPayment") }}
-        
-
       />
       <Drawer.Screen
         name="Settings"
         component={Settings}
         options={{ drawerLabel: t("navigationSettings") }}
       />
-   
       <Drawer.Screen
         name="Report"
         component={Report}
         options={{ drawerLabel: t("navigationReport") }}
-        />
+      />
       <Drawer.Screen
         name="Home"
         component={Home}
