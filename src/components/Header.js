@@ -23,7 +23,6 @@ export function Header(props) {
   const checkDimension = height / width > 0.65;
   const { t } = useTranslation();
   const navigation = useNavigation();
-  const [showModal, setShowModal] = useState(false);
   const { isSwishSaved, hasTriedToNavigate, setHasTriedToNavigate,
     setSwishNumber, setSwishName, setMessage,
     swishName, swishNumber, message,
@@ -40,8 +39,6 @@ export function Header(props) {
     savedSwishNumber, savedSwishName, savedMessage,
   } = useContext(SwishContext);
   const route = useRoute();
-
-  console.log("Header rendered with route name:", savedRadioOption, savedMessage, savedSwishName, savedSwishNumber);
 
   return (
     <View style={styles({ checkDimension }).headerContainer}>
