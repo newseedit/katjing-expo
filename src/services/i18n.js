@@ -18,6 +18,7 @@ const resources = {
 i18n
   .use(initReactI18next) // Pass the i18n instance to react-i18next
   .init({
+    compatibilityJSON: 'v3',
     resources,
     lng: Localization.locale, // Set initial language from device locale
     fallbackLng: 'en', // Fallback language if the detected language is not available
