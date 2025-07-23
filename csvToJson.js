@@ -15,7 +15,7 @@ for (let i = 1; i < array.length; i++) {
 }
 console.log('translation result: ', result);
 for (let i = 0; i < headers.length - 1; i++) {
-  let json = JSON.stringify(result[i]);
+  let json = JSON.stringify(result[i], null, 2);
   if (headers[i + 1] === 'SV') {
     fs.writeFileSync('./src/services/lang/sv.json', json);
   } else if (headers[i + 1] === 'EN') {
