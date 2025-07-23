@@ -30,7 +30,7 @@ import b4 from "../../../../assets/tunes/b4.mp3";
 import c5 from "../../../../assets/tunes/c5.mp3";
 import { AntDesign } from "@expo/vector-icons";
 import { ScrollView } from "react-native-gesture-handler";
-import { showItems } from "../../../services/handleItems";
+import { getItems } from "../../../services/handleItems";
 import { styles } from "./checkoutViewStyle";
 
 
@@ -103,7 +103,7 @@ export default function CheckoutView(props) {
   }
 
   async function resetCart() {
-    const Items = await showItems();
+    const Items = await getItems();
     const newCart = Items.map((Item, index) => {
       return { ...Item, amount: 0 };
     });

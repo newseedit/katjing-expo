@@ -3,7 +3,7 @@ import { Header } from "../../../components/Header";
 import { PaymentView } from "./PaymentView";
 import CheckoutView from "./CheckoutView";
 import { useState, useCallback, useEffect } from "react";
-import { showItems } from "../../../services/handleItems";
+import { getItems } from "../../../services/handleItems";
 import { showSwishSettings } from "../../../services/handleSwish";
 import { useTranslation } from "react-i18next";
 import { ToastKatjing } from "../../../services/Toast";
@@ -28,7 +28,7 @@ export function Payment(props) {
   useFocusEffect(
     useCallback(() => {
       async function viewItems() {
-        const Items = await showItems(); // fresh item list without amounts
+        const Items = await getItems(); // fresh item list without amounts
 
         // Load saved cart data from AsyncStorage
         const savedCartJSON = await AsyncStorage.getItem("CartData");
@@ -130,7 +130,7 @@ export function Payment(props) {
   }
 
   async function resetCart() {
-    const Items = await showItems();
+    const Items = await getItems();
     const newCart = Items.map((Item) => ({ ...Item, amount: 0 }));
     setCart(newCart);
     calculationTotalSum(newCart);

@@ -11,12 +11,10 @@ import {
   Platform,
   Alert,
 } from "react-native";
-import { onPressAddCart } from "../../../services/handleItems";
+import { setItems, getItems, deleteAllItems } from "../../../services/handleItems";
 import { useState, useCallback, use } from "react";
 import { useTranslation } from "react-i18next";
-import { showItems } from "../../../services/handleItems";
 import { useFocusEffect } from "@react-navigation/core";
-import { deleteAllItems } from "../../../services/handleItems";
 import { AntDesign } from "@expo/vector-icons";
 import { styles } from "./itemViewStyle";
 import useGoogleLogin from "./useGoogleLogin";
@@ -249,7 +247,7 @@ export function ItemsView() {
   useFocusEffect(
     useCallback(() => {
       async function viewItems() {
-        const Items = await showItems();
+        const Items = await getItems();
         setCart(
           Items.map((Item) => {
             return { ...Item, amount: 0 };
@@ -263,7 +261,7 @@ export function ItemsView() {
   useFocusEffect(
     useCallback(() => {
       function saveListToLocal() {
-        onPressAddCart(cart)
+        setItems(cart)
       }
       saveListToLocal();
     }, [cart])
