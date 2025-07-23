@@ -16,8 +16,6 @@ import { useState, useContext } from 'react';
 import { SwishContext } from "../Layout/screens/settings/swishContext";
 
 
-import i18n from "../services/i18n";
-
 export function Header(props) {
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65;
