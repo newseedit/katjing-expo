@@ -29,6 +29,7 @@ function DrawerNavigator() {
   const { isSwishSaved } = useContext(SwishContext);
   return (
     <Drawer.Navigator
+      initialRouteName="Home"
       screenOptions={({ route }) => ({
         header: (props) => <Header {...props} />,
         drawerLabelStyle: {
