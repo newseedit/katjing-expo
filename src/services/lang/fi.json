@@ -186,5 +186,9 @@
   "ChildLockActivated": "Lapsilukko aktivoitu",
   "ChildLockDeactivated": "Lapsilukko deaktivoitu",
   "ChildLockResetSettings": "Kaikki asetukset nollataan ja lapsilukko deaktivoidaan.",
-  "ChildLockChanged": "Lapsilukon koodi on muutettu."
+  "ChildLockChanged": "Lapsilukon koodi on muutettu.",
+  "GetStartedText": "Pääset helposti alkuun Katjingin kanssa. Lue oppaamme verkkosivuillamme tai katso opetusvideoitamme YouTubessa!",
+  "GetStartedURL": "https://katjing.newseed.se/sa-fungerar-det/",
+  "GetStartedFirstTime": "Käytätkö Katjingia ensimmäistä kertaa? Mene suoraan asetuksiin ja aloita tuotteiden julkaiseminen myytäväksi!",
+  "GetStartedLinkText": "Lue lisää verkkosivuiltamme"
 }

@@ -1,11 +1,9 @@
 import { StyleSheet, View, TouchableOpacity, Text, TouchableHighlight, Button, Platform } from "react-native";
 import { AppInfoView } from "./AppInfoView";
 import { CompanyInfoView } from "./CompanyInfoView";
-import { Pressable, ScrollView } from "react-native-gesture-handler";
+import { GetStartedView } from "./GetStartedView";
+import { ScrollView } from "react-native-gesture-handler";
 import { useTranslation } from "react-i18next";
-import { AntDesign } from '@expo/vector-icons';
-import { P, Pre } from "@expo/html-elements";
-import React, { useRef, useEffect } from "react";
 
 export function Home(props) {
   const { t } = useTranslation();
@@ -19,6 +17,7 @@ export function Home(props) {
         <View style={styles.infoAppContainer}>
           <Text style={styles.topheader}>{t("aboutHeaderText")}</Text>
           <Text style={styles.topHeadertext}>{t("aboutText")}</Text>
+          <GetStartedView navigation={props.navigation}></GetStartedView>
           <View style={styles.partsContainer}>
             <AppInfoView></AppInfoView>
             <CompanyInfoView></CompanyInfoView>

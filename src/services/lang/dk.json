@@ -189,5 +189,9 @@
   "ChildLockActivated": "Børnesikring aktiveret",
   "ChildLockDeactivated": "Børnesikring deaktiveret",
   "ChildLockResetSettings": "Alle indstillinger nulstilles, og børnesikringen deaktiveres.",
-  "ChildLockChanged": "Børnesikringskoden er blevet ændret."
+  "ChildLockChanged": "Børnesikringskoden er blevet ændret.",
+  "GetStartedText": "Du kan nemt komme i gang med Katjing. Læs vores guide på vores hjemmeside eller se vores instruktionsvideoer på YouTube!",
+  "GetStartedURL": "https://katjing.newseed.se/sa-fungerar-det/",
+  "GetStartedFirstTime": "Bruger du Katjing for første gang? Gå direkte til indstillinger og begynd at poste produkter til salg!",
+  "GetStartedLinkText": "Læs mere på vores hjemmeside"
 }
