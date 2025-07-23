@@ -166,7 +166,7 @@ deletePurchaseConfirmationCancelButton;Avbryt;Cancel;Annuller;Peruuta
 deletePurchaseConfirmationDeleteButton;Radera;Delete;Slet;Poista
 swishNotSavedTitle;Swish-informationen är inte sparad;Swish information is not saved;Swish-informationen er ikke gemt;Swish-tietoja ei ole tallennettu
 swishNotSavedMessage;Vill du fortsätta utan att spara;Do you want to continue without saving;Vil du fortsætte uden at gemme;Haluatko jatkaa tallentamatta
-swishNotSavedCancelButton;Gå tillbaka och spara;Go back and save;Gå tilbage og gem;Palaa takaisin ja tallenna
+swishNotSavedCancelButton;Gå tillbaka;Go back;Gå tilbage;Palaa takaisin
 swishNotSavedContinueButton;Spara inte mina ändringar;Do not save my changes;Gem ikke mine ændringer;Älä tallenna muutoksia
 settingDeliteItemHeader;Vill du verkligen radera varan?;Do you really want to delete the item?;Vil du virkelig slette varen?;Haluatko todella poistaa tuotteen?
 settingDeliteItemText;Om du går vidare kommer varan att raderas från listan.;If you proceed, the item will be deleted from the list.;Hvis du fortsætter, slettes varen fra listen.;Jos jatkat, tuote poistetaan luettelosta.
