@@ -4,7 +4,6 @@ import {
   FlatList,
   useWindowDimensions,
   TouchableOpacity,
-  ScrollView,
   Alert,
 } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -12,7 +11,6 @@ import React, { useState, useCallback } from "react";
 import { useFocusEffect } from "@react-navigation/native";
 import { BarChart } from "react-native-chart-kit";
 import { styles } from "./ReportViewStyle";
-import { MaterialCommunityIcons, } from "@expo/vector-icons";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { GoogleSignInComponent } from "../settings/GoogleSettingsView";
