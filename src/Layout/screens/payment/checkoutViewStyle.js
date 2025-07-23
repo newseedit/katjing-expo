@@ -54,8 +54,8 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
   },
   itemScrollView: {
     flexGrow: 0,
-    borderTopWidth: 2,
-    borderBottomWidth: 2,
+    borderTopWidth: 0,
+    borderBottomWidth: 0,
     borderColor: "black",
     marginBottom: 10,
     minHeight: checkDimension ? 300 : 150,

@@ -123,7 +123,6 @@ export default function CheckoutView(props) {
           {/* TODO: Add visual hint for scrolling */}
           <ScrollView
             style={styles({ checkDimension: checkDimension }).itemScrollView}
-            contentContainerStyle={{ paddingBottom: 20 }}
           >
             {cart?.map((cartItem, index, arr) => {
               if (cartItem) {
