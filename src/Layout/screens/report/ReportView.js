@@ -25,8 +25,7 @@ export function ReportView({
 
   // Assign unique IDs to the salesData
   const { t } = useTranslation();
-  const { width } = useWindowDimensions();
-
+  const { height, width } = useWindowDimensions();
   const [totalItemsSold, setTotalItemsSold] = useState(0);
   const [totalSales, setTotalSales] = useState(0);
   const [chartIncludePrice, setChartIncludePrice] = useState(false);
@@ -38,7 +37,7 @@ export function ReportView({
   useFocusEffect(
     useCallback(() => {
       parsePaymentLogToChartData();
-    }, [paymentLog, chartIncludePrice]) // Add dependencies to ensure the latest values are used
+    }, [paymentLog, chartIncludePrice, width]) // Add dependencies to ensure the latest values are used
   );
 
   const changBarChartValue = (setBarChartValue) => {
@@ -145,6 +144,15 @@ export function ReportView({
     await AsyncStorage.removeItem("PaymentLog");
   };
 
+  const getBarChartWidth = () => {
+    let barChartWidth = Math.floor(((width / 3) * 2) - 56);
+    if (barChartWidth < 200) {
+      return 600; // Force a certain width (will compensate with scrolling)
+    } else {
+      return barChartWidth; 
+    }
+  };
+
   return (
     <View style={styles.container} nestedScrollEnabled={true}>
       {/* Header */}
@@ -163,7 +171,7 @@ export function ReportView({
           >
           <BarChart
             data={chartData}
-            width={((width / 3) * 2) - 56}
+            width={getBarChartWidth()}
             height={456}
             chartConfig={{
               backgroundColor: "#f0f0f0",
