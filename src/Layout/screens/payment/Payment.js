@@ -1,5 +1,4 @@
 import { StatusBar, StyleSheet, TouchableOpacity, useWindowDimensions, Platform, View, Text } from "react-native";
-import { Header } from "../../../components/Header";
 import { PaymentView } from "./PaymentView";
 import CheckoutView from "./CheckoutView";
 import { useState, useCallback, useEffect } from "react";
@@ -21,7 +20,7 @@ export function Payment(props) {
   const [totalSum, setTotalSum] = useState([]);
   const [swishSetting, setSwishSetting] = useState([]);
   const [showSwish, setShowSwish] = useState(false);
-  const [sound, setSound] = useState();
+  const [setSound] = useState();
 
   const scrollViewRef = useRef(null);
 
@@ -201,18 +200,11 @@ return (
           <StatusBar hidden={true} />
           <View style={styles.partsContainer}>
             <CheckoutView
-              totalSum={totalSum}
               cart={cart}
               onPressRemoveOneItemToAmount={onPressRemoveOneItemToAmount}
               onPressAddOneItemToAmount={onPressAddOneItemToAmount}
               onPressAddItemOnce={onPressAddItemOnce}
               setCart={setCart}
-              swishSetting={swishSetting}
-              calculationTotalSum={calculationTotalSum}
-              showSwish={showSwish}
-              setShowSwish={setShowSwish}
-              viewSwish={viewSwish}
-              scrollViewRef={scrollViewRef}
             />
             <PaymentView
               swishSetting={swishSetting}
@@ -232,7 +224,6 @@ return (
             resetCart={resetCart}
             registration={registration}
             scrollViewRef={scrollViewRef}
-            t={t}
             viewSwish={viewSwish}
           />
         </View>

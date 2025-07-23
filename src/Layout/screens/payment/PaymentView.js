@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useState, rotation } from "react";
+import { useState } from "react";
 import {
   View,
   Text,
@@ -8,7 +8,6 @@ import {
   Dimensions,
   useWindowDimensions
 } from "react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SwishQrCode, MobilePayDkQrCode, MobilePayFiQrCode } from "../../../services/qrCode";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as WebBrowser from "expo-web-browser";
@@ -22,7 +21,6 @@ export function PaymentView(props) {
   
   const { t } = useTranslation();
   const totalSum = props.totalSum;
-  const cart = props.cart;
   const swishSetting = props.swishSetting;
   // a Swish number must be in international format, fix it if its not
   const number = swishSetting.swishNumber?.startsWith("0") ? "46" + swishSetting.swishNumber.substring(1) : swishSetting.swishNumber;

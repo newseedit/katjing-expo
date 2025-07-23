@@ -2,24 +2,15 @@ import {
   View,
   Text,
   TouchableOpacity,
-  StyleSheet,
   TextInput,
   SafeAreaView,
-  KeyboardAvoidingView,
-  Dimensions,
   useWindowDimensions,
-  keyboard,
   Keyboard,
-  Platform,
-  ToastAndroid,
   InteractionManager
 } from "react-native";
-import { useFocusEffect } from "@react-navigation/core";
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ToastKatjing } from "../../../services/Toast";
 import { Audio } from "expo-av";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import c4 from "../../../../assets/tunes/c4.mp3";
 import d4 from "../../../../assets/tunes/d4.mp3";
 import e4 from "../../../../assets/tunes/e4.mp3";
@@ -30,38 +21,22 @@ import b4 from "../../../../assets/tunes/b4.mp3";
 import c5 from "../../../../assets/tunes/c5.mp3";
 import { AntDesign } from "@expo/vector-icons";
 import { ScrollView } from "react-native-gesture-handler";
-import { getItems } from "../../../services/handleItems";
 import { styles } from "./checkoutViewStyle";
 
-
-// Create a file "local.properties" and add the line below for a succesfull build in android
-// sdk.dir = /Users/subhojit.saha/Library/Android/sdk
-
 export default function CheckoutView(props) {
-  const { viewSwish, showSwish, setShowSwish, scrollViewRef } = props;
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65
 
-  const [sound, setSound] = useState();
+  const [setSound] = useState();
   const { t } = useTranslation();
 
   const [oneName, setName] = useState("");
   const [onePrice, setPrice] = useState("");
-  const { totalSum, cart, swishSetting } = props;
+  const { cart } = props;
   const plusNotes = [c4, d4, e4, f4, g4, a4, b4, c5];
   const minusNotes = [c5, b4, a4, g4, f4, e4, d4, c4];
-  const [InputErrorName, setInputErrorName] = useState();
   const [InputErrorPrice, setInputErrorPrice] = useState();
 
-  // useFocusEffect(
-  //   useCallback(() => {
-  //     async function clearview() {
-  //       setInputErrorName("");
-  //       setInputErrorPrice("");
-  //     }
-  //    // clearview();
-  //   }, [])
-  // );
 
   function validateItemOnce() {
     Keyboard.dismiss();
@@ -86,14 +61,6 @@ export default function CheckoutView(props) {
     props.onPressAddItemOnce(oneName, onePrice);
   }
 
-  async function playSound() {
-    const { sound } = await Audio.Sound.createAsync(
-      require("../../../../assets/katjingSound.mp3")
-    );
-    setSound(sound);
-    await sound.playAsync();
-  }
-
   async function playNote(file) {
     const { sound } = await Audio.Sound.createAsync(file);
     setSound(sound);
@@ -102,14 +69,6 @@ export default function CheckoutView(props) {
     await sound.playAsync();
   }
 
-  async function resetCart() {
-    const Items = await getItems();
-    const newCart = Items.map((Item, index) => {
-      return { ...Item, amount: 0 };
-    });
-    props.setCart(newCart);
-    props.calculationTotalSum(newCart);
-  }
   return (
     <View>
       <View
@@ -239,13 +198,6 @@ export default function CheckoutView(props) {
                   maxLength={50}
                   onChangeText={setName}
                 ></TextInput>
-                <Text
-                  style={
-                    styles({ checkDimension: checkDimension }).inputErrorName
-                  }
-                >
-                  {InputErrorName}
-                </Text>
               </View>
               <View
                 style={

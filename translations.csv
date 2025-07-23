@@ -138,7 +138,7 @@ PaymentAlternativeText;Välj betalningsmetod;Choose payment method;Vælg betalin
 addPaymentInformationTextHeader;Betalningsinformation;Payment information;Betalingsinformation;Maksutiedot
 swishNameTextPlaceholder;Mottagarens namn;Recipient's name;Modtagerens navn;Vastaanottajan nimi
 showQRcodetext;Visa beställning;Show order;Vis rækkefølge;Näytä järjestys
-errorRegister;Lägg till produkterna för att titta på QR-koden;Add the products to view the QR code;Tilføj produkterne for at se QR-koden;Lisää tuotteet nähdäksesi QR-koodin
+errorRegister;Lägg till produkterna för att visa beställningen;Add the products to view the order;Tilføj produkterne for at se QR-koden;Lisää tuotteet nähdäksesi QR-koodin
 googleSettingsInfoTextProduct;Logga in på ditt Google-konto för att registrera produktlistan i Google Sheets.;Login to your google acccount to register product list in Google Sheets.;Logga in på ditt google konto för att registrera produktlistan i Google Sheets.;Log ind på din google konto for at registrere produktlisten i Google Sheets.;Kirjaudu Google-tilillesi rekisteröidäksesi tuoteluettelon Google Sheetsiin. 
 openSpreadsheet;Öppna sheets;Open sheets;Åbn sheets;Avaa sheets
 fetchspreadsheetData;Hämta senaste;Fetch latest;Hent seneste;Hae viimeisin

@@ -1,12 +1,10 @@
 import { StyleSheet, PixelRatio, Platform, Dimensions } from 'react-native';
-import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
-const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+
+
+const { width: screenWidth } = Dimensions.get('window');
 const fontScale = PixelRatio.getFontScale();
-console.log("fontScale", fontScale, "screenWidth", screenWidth, "screenHeight", screenHeight);
-
 const scaleFont = (size) => size * PixelRatio.getFontScale();
-
 
 
 const getResponsiveWidth = (baseWidth = 400) => {

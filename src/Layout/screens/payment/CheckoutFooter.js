@@ -1,7 +1,7 @@
 import { View, TouchableOpacity, Text, useWindowDimensions } from 'react-native';
 import { ToastKatjing } from '../../../services/Toast';
 import { useTranslation } from 'react-i18next';
-import React, { useState, useCallback, useContext, useEffect } from "react";
+import React, { useContext } from "react";
 import { SwishContext } from '../settings/swishContext';
 
 
@@ -13,9 +13,9 @@ export function CheckoutFooter({
   resetCart,
   registration,
   scrollViewRef,
-  t,
   viewSwish
 }) {
+  const { t } = useTranslation();
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65;
   const { swishNumber, swishName } = useContext(SwishContext);
