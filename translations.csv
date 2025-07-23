@@ -183,3 +183,8 @@ swishInfoTextMissingPaymentInfo;Inget betalningssätt konfigurerat. Lägg till i
 resetPaymentCancel;Avbryt;Cancel;Annuller;Peruuta
 reportOtherItems;Övriga;Other;Andre;Muu
 reportLoadingPaymentLog;Laddar in försäljningsstatistik, vänligen vänta!;Loading sales statistics, please wait!;Indlæser salgsstatistik, vent venligst!;Myyntitilastoja ladataan, odota hetki!
+PasswordErrorMatch;Koden är inte samma i fälten;The code is not the same in the fields;Koden er ikke den samme i felterne;Koodi ei ole sama kentissä
+PasswordErrorLength;Koden är för kort;The code is too short;Koden er for kort;Koodi on liian lyhyt
+PasswordErrorNum;Koden är inte uteslutande siffror;The code is not exclusively numbers;Koden er ikke udelukkende tal;Koodi ei ole pelkästään numeroita
+LockedPasswordErrorMsg;Koden du angav var fel. Du har {{attempts}} försök kvar.;The code you entered was incorrect. You have {{attempts}} attempts left.;Koden du indtastede var forkert. Du har {{attempts}} tilbage.;Syöttämäsi koodi oli virheellinen. Sinulla on {{attempts}} jäljellä.
+

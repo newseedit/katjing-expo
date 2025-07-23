@@ -54,16 +54,16 @@ export const ChildLock = (props) => {
 
     const validate = () => {
         let error = false
-        if(!password || !repeatPassword) {
-            setInputErrorMessage(t("PasswordErrorMsg"))
+        if(password !== repeatPassword) {
+            setInputErrorMessage(t("PasswordErrorMatch"))
+            error = true
+        }
+        if(password.length !== 6) {
+            setInputErrorMessage(t("PasswordErrorLength"))
             error = true
         }
         if(isNaN(password) || isNaN(repeatPassword)) {
             setInputErrorMessage(t("PasswordErrorNum"))
-            error = true
-        }
-        if(password !== repeatPassword) {
-            setInputErrorMessage(t("PasswordMatchError"))
             error = true
         }
 
@@ -91,7 +91,7 @@ export const ChildLock = (props) => {
             setUnlockAttempts(prev => {
                 return prev - 1;
             });
-            setInputErrorMessage(`${t("LockedPasswordErrorMsgFirst")} ${unlockAttempts - 1} ${t("LockedPasswordErrorMsgSecond")}`)
+            setInputErrorMessage(t("LockedPasswordErrorMsg", {"attempts": (unlockAttempts - 1)}))
             return
         }
         setChildLock(false);
@@ -236,7 +236,7 @@ export const ChildLock = (props) => {
                                 style={styles({ checkDimension: checkDimension }).lockBtn}
                                 onPress={() => {
                                     if(childLockData?.status === 'changePassword') {
-                                        navigation.navigate(t('navigationPayment'))
+                                        navigation.navigate('Payment');
                                     } else {
                                         setChildLock(false)
                                     }
@@ -251,7 +251,7 @@ export const ChildLock = (props) => {
                                 onPress={() => {
                                     const activated = activateChildLock();
                                     if(activated) {
-                                        navigation.navigate(t('navigationPayment'));
+                                        navigation.navigate('Payment');
                                         if(childLockData?.status === 'changePassword') {
                                             ToastKatjing (t("PasswordChanged"))
                                         } else {
