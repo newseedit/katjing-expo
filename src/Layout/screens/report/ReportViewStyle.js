@@ -141,11 +141,15 @@ export const styles = StyleSheet.create({
     flex: 0.4,
     fontWeight: "bold",
     padding: 6,
+    paddingLeft: 0,
+    marginLeft: 0,
   },
   mediumCellHeader: {
     flex: 0.6,
     fontWeight: "bold",
     padding: 6,
+    paddingLeft: 0,
+    marginLeft: 0,
   },
   row: {
     flexDirection: "row",

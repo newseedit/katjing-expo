@@ -242,53 +242,52 @@ export function ReportView({
       </View>
       <View style={styles.listContainer}>
 
-        <View style={styles.tableHeader}>
-          <Text style={styles.bigCellHeader}>{t("itemList")}</Text>
-          <Text style={styles.smallCellHeader}>{t("sheetColumnAmount")}</Text>
-          <Text style={styles.smallCellHeader}>{t("sheetColumnPrice")}</Text>
-          <Text style={styles.mediumCellHeader}>{t("sheetColumnDate")}</Text>
-        </View>
-        <View >
-          <FlatList
-            data={paymentLog}
-            keyExtractor={(_, index) => index.toString()}
-            nestedScrollEnabled
-            renderItem={({ item, index }) => (
-              <View style={styles.row}>
-                <Text style={styles.bigCell}>
-                  {item.cart.map((product, idx) => (
-                    <Text style={styles.cell} key={idx}>
-                      {product.name} ({product.amount} x {product.price}) {" "}
-                    </Text>
-                  ))}
-                </Text>
-                <Text style={styles.smallCell}>
-                  {item.cart.reduce((sum, product) => sum + product.amount, 0)}
-                </Text>
-                <Text style={styles.smallCell}>{item.totalSum}</Text>
-                <Text style={styles.mediumCell}>{item.date}</Text>
+        <FlatList
+          data={paymentLog}
+          keyExtractor={(_, index) => index.toString()}
+          scrollEnabled={false}
+          renderItem={({ item, index }) => (
+            <View style={styles.row}>
+              <Text style={styles.bigCell}>
+                {item.cart.map((product, idx) => (
+                  <Text style={styles.cell} key={idx}>
+                    {product.name} ({product.amount} x {product.price}) {" "}
+                  </Text>
+                ))}
+              </Text>
+              <Text style={styles.smallCell}>
+                {item.cart.reduce((sum, product) => sum + product.amount, 0)}
+              </Text>
+              <Text style={styles.smallCell}>{item.totalSum}</Text>
+              <Text style={styles.mediumCell}>{item.date}</Text>
 
-                <TouchableOpacity
-                  style={styles.deleteButton}
-                  onPress={() => handleDelete(index)}
-                >
-                  <Ionicons name="trash" size={20} color="red" />
-                </TouchableOpacity>
-              </View>
-            )}
-          />
-        </View>
-
-        {/* Bottom row */}
-        <View style={styles.tableBottom}>
-          <Text style={styles.bigCellHeader}>{t("checkoutTotalSumText")}</Text>
-          <Text style={styles.smallCellHeader}>{totalItemsSold}</Text>
-          {/* Total earnings */}
-          <Text style={styles.smallCellHeader}>
-            {totalSales} {t("checkoutAmountCost")}
-          </Text>
-          <Text style={styles.mediumCellHeader}>{"-"}</Text>
-        </View>
+              <TouchableOpacity
+                style={styles.deleteButton}
+                onPress={() => handleDelete(index)}
+              >
+                <Ionicons name="trash" size={20} color="red" />
+              </TouchableOpacity>
+            </View>
+          )}
+          ListHeaderComponent={
+            <View style={styles.tableHeader}>
+              <Text style={styles.bigCellHeader}>{t("itemList")}</Text>
+              <Text style={styles.smallCellHeader}>{t("sheetColumnAmount")}</Text>
+              <Text style={styles.smallCellHeader}>{t("sheetColumnPrice")}</Text>
+              <Text style={styles.mediumCellHeader}>{t("sheetColumnDate")}</Text>
+            </View>
+          }
+          ListFooterComponent={
+            <View style={styles.tableBottom}>
+              <Text style={styles.bigCellHeader}>{t("checkoutTotalSumText")}</Text>
+              <Text style={styles.smallCellHeader}>{totalItemsSold}</Text>
+              <Text style={styles.smallCellHeader}>
+                {totalSales} {t("checkoutAmountCost")}
+              </Text>
+              <Text style={styles.mediumCellHeader}>{""}</Text>
+            </View>
+          }
+        />
       </View>
 
       {/* Reset button */}
