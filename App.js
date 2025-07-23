@@ -9,19 +9,20 @@ import "setimmediate"
 import React, { useEffect } from 'react';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import * as NavigationBar from 'expo-navigation-bar';
+import { Platform } from "react-native";
 
 export default function App() { 
   useEffect(() => {
     // Lock the screen orientation to landscape
     ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE);
-    NavigationBar.setVisibilityAsync('hidden'); 
+    if (Platform.OS === 'android') {
+      NavigationBar.setVisibilityAsync('hidden');
+    }
   }, []);
  
-  console.log("App.js")
-
   return (
     <>
-<I18nextProvider i18n={i18n}>
+      <I18nextProvider i18n={i18n}>
       <RootSiblingParent>
         <Navigator></Navigator>
       </RootSiblingParent>
