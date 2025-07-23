@@ -1,17 +1,17 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import * as Localization from 'expo-localization'; // Use expo-localization for detecting device language
-import sv from './lang/sv.json'; // Swedish translations
-import en from './lang/en.json'; // English translations
-import dk from './lang/dk.json'; // Danish translations
-import fi from './lang/fi.json'; // Finnish translations
+import svjson from './lang/sv.json'; // Swedish translations
+import enjson from './lang/en.json'; // English translations
+import dkjson from './lang/dk.json'; // Danish translations
+import fijson from './lang/fi.json'; // Finnish translations
 
 // Define your translations object
 const supportedLanguages = {
-  en: { translation: en },
-  sv: { translation: sv },
-  dk: { translation: dk },
-  fi: { translation: fi },
+  en: { translation: enjson },
+  sv: { translation: svjson },
+  dk: { translation: dkjson },
+  fi: { translation: fijson },
 };
 
 
@@ -45,7 +45,7 @@ if (!i18n.isInitialized) {
     .use(initReactI18next) // Pass the i18n instance to react-i18next
     .init({
       compatibilityJSON: 'v3',
-      supportedLanguages,
+      resources: supportedLanguages,
       lng: getDefaultLanguage(), // Get initial language from device locale
       fallbackLng: 'en', // Fallback language if the detected language is not available
       interpolation: {
