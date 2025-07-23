@@ -301,40 +301,6 @@ export function ItemsView() {
   return (
 
     <View style={styles({ checkDimension: checkDimension }).addItemsContainer}>
-      {/* <View style={styles({ checkDimension: checkDimension }).googleViewContainer}>
-        <Text>{t('googleSettingsInfoTextProduct')}</Text>
-        {accessToken ? (
-          <View style={styles({ checkDimension: checkDimension }).googleButtonContainer}>
-            <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButton} onPress={() => { handleOpenSpreadSheet(spreadsheetId); }}>
-              <Text style={styles({ checkDimension: checkDimension }).googleButtonText}>{t("openSpreadsheet")}</Text>
-            </TouchableOpacity>
-            <View style={styles({ checkDimension: checkDimension }).googleButtonSpace}></View>
-            <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButton} onPress={() => { handleFetchSpreadSheet(); }}>
-              <Text style={styles({ checkDimension: checkDimension }).googleButtonText}>{t("fetchspreadsheetData")}</Text>
-            </TouchableOpacity>
-            <View style={styles({ checkDimension: checkDimension }).googleButtonSpace}></View>
-            <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButton} onPress={() => { handleLogout(); }}>
-              <Text style={styles({ checkDimension: checkDimension }).googleButtonText}>{t("googleSignoutBtn")}</Text>
-            </TouchableOpacity>
-            <View style={styles({ checkDimension: checkDimension }).googleButtonSpace}></View>
-            <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButton} onPress={() => { handleUploadSpreadSheet();
-             }}>
-              <Text style={styles({ checkDimension: checkDimension }).googleButtonText}>{t("googleUploadBtn")}</Text>
-            </TouchableOpacity>
-
-          </View>
-        ) : (
-          <TouchableOpacity
-            style={styles({ checkDimension: checkDimension }).loggInBtn}
-            onPress={handleLogin}
-          >
-            <Text style={styles({ checkDimension: checkDimension }).loggInBtnText}>
-              {t("googleSignInBtn")}
-            </Text>
-          </TouchableOpacity>
-        )}
-      </View>
-      ' */}
       <View>
         <View style={styles({ checkDimension: checkDimension }).addItemContainerInner}>
           <Text style={styles({ checkDimension: checkDimension }).header}>{t("addItemTextHeader")}</Text>
@@ -357,7 +323,7 @@ export function ItemsView() {
               <TextInput
                 style={styles({ checkDimension: checkDimension }).textInputAddItemName}
                 value={name}
-                placeholder={"\uD83C\uDF6B" + t("addItemTextPlaceholder1")}
+                placeholder={"sadfdsf"+t("addItemTextPlaceholder1")}
                 onChangeText={setName}
               ></TextInput>
               <Text style={styles({ checkDimension: checkDimension }).InputErrorName}>{InputErrorName}</Text>
