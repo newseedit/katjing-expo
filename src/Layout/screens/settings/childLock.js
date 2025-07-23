@@ -253,7 +253,7 @@ export const ChildLock = (props) => {
                                     if(activated) {
                                         navigation.navigate('Payment');
                                         if(childLockData?.status === 'changePassword') {
-                                            ToastKatjing (t("PasswordChanged"))
+                                            ToastKatjing (t("ChildLockChanged"))
                                         } else {
                                             ToastKatjing (t("ChildLockActivated"))
                                         }
@@ -304,7 +304,7 @@ export const ChildLock = (props) => {
                                         AsyncStorage.removeItem('childLock');
                                         setShowModal(false);
                                         setChildLock(false);
-                                        ToastKatjing(t("ResetSettings"));
+                                        ToastKatjing(t("ChildLockResetSettings"));
                                         props.setChildLockData({
                                             status: 'inactive',
                                             password: ''

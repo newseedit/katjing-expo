@@ -181,5 +181,10 @@
   "reportLoadingPaymentLog": "Myyntitilastoja ladataan, odota hetki!",
   "PasswordErrorMatch": "Koodi ei ole sama kentissä",
   "PasswordErrorLength": "Koodi on liian lyhyt",
-  "PasswordErrorNum": "Koodi ei ole pelkästään numeroita"
+  "PasswordErrorNum": "Koodi ei ole pelkästään numeroita",
+  "LockedPasswordErrorMsg": "Syöttämäsi koodi oli virheellinen. Sinulla on {{attempts}} jäljellä.",
+  "ChildLockActivated": "Lapsilukko aktivoitu",
+  "ChildLockDeactivated": "Lapsilukko deaktivoitu",
+  "ChildLockResetSettings": "Kaikki asetukset nollataan ja lapsilukko deaktivoidaan.",
+  "ChildLockChanged": "Lapsilukon koodi on muutettu."
 }

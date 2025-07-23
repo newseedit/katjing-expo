@@ -185,5 +185,9 @@
   "PasswordErrorMatch": "Koden är inte samma i fälten",
   "PasswordErrorLength": "Koden är för kort",
   "PasswordErrorNum": "Koden är inte uteslutande siffror",
-  "LockedPasswordErrorMsg": "The code you entered was incorrect. You have {{attempts}} left."
+  "LockedPasswordErrorMsg": "Koden du angav var fel. Du har {{attempts}} försök kvar.",
+  "ChildLockActivated": "Barnlås aktiverat",
+  "ChildLockDeactivated": "Barnlås deaktiverat",
+  "ChildLockResetSettings": "Alla inställningar är nollställda och barnlåset är inaktiverat",
+  "ChildLockChanged": "Koden för barnlåset är ändrat"
 }

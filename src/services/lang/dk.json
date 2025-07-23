@@ -185,5 +185,9 @@
   "PasswordErrorMatch": "Koden er ikke den samme i felterne",
   "PasswordErrorLength": "Koden er for kort",
   "PasswordErrorNum": "Koden er ikke udelukkende tal",
-  "LockedPasswordErrorMsg": "Syöttämäsi koodi oli virheellinen. Sinulla on {{attempts}} jäljellä."
+  "LockedPasswordErrorMsg": "Koden du indtastede var forkert. Du har {{attempts}} tilbage.",
+  "ChildLockActivated": "Børnesikring aktiveret",
+  "ChildLockDeactivated": "Børnesikring deaktiveret",
+  "ChildLockResetSettings": "Alle indstillinger nulstilles, og børnesikringen deaktiveres.",
+  "ChildLockChanged": "Børnesikringskoden er blevet ændret."
 }

@@ -185,5 +185,9 @@
   "PasswordErrorMatch": "The code is not the same in the fields",
   "PasswordErrorLength": "The code is too short",
   "PasswordErrorNum": "The code is not exclusively numbers",
-  "LockedPasswordErrorMsg": "Koden du indtastede var forkert. Du har {{attempts}} tilbage."
+  "LockedPasswordErrorMsg": "The code you entered was incorrect. You have {{attempts}} attempts left.",
+  "ChildLockActivated": "Child lock activated",
+  "ChildLockDeactivated": "Child lock deactivated",
+  "ChildLockResetSettings": "All settings are reset and the child lock is deactivated.",
+  "ChildLockChanged": "The child lock code has been changed."
 }

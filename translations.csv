@@ -187,4 +187,8 @@ PasswordErrorMatch;Koden är inte samma i fälten;The code is not the same in th
 PasswordErrorLength;Koden är för kort;The code is too short;Koden er for kort;Koodi on liian lyhyt
 PasswordErrorNum;Koden är inte uteslutande siffror;The code is not exclusively numbers;Koden er ikke udelukkende tal;Koodi ei ole pelkästään numeroita
 LockedPasswordErrorMsg;Koden du angav var fel. Du har {{attempts}} försök kvar.;The code you entered was incorrect. You have {{attempts}} attempts left.;Koden du indtastede var forkert. Du har {{attempts}} tilbage.;Syöttämäsi koodi oli virheellinen. Sinulla on {{attempts}} jäljellä.
+ChildLockActivated;Barnlås aktiverat;Child lock activated;Børnesikring aktiveret;Lapsilukko aktivoitu
+ChildLockDeactivated;Barnlås deaktiverat;Child lock deactivated;Børnesikring deaktiveret;Lapsilukko deaktivoitu
+ChildLockResetSettings;Alla inställningar är nollställda och barnlåset är inaktiverat;All settings are reset and the child lock is deactivated.;Alle indstillinger nulstilles, og børnesikringen deaktiveres.;Kaikki asetukset nollataan ja lapsilukko deaktivoidaan.
+ChildLockChanged;Koden för barnlåset är ändrat;The child lock code has been changed.;Børnesikringskoden er blevet ændret.;Lapsilukon koodi on muutettu.
 
