@@ -7,8 +7,6 @@ import {
   Modal,
   useWindowDimensions,
   Keyboard,
-  Linking,
-  Platform,
   Alert,
 } from "react-native";
 import { setItems, getItems, deleteAllItems } from "../../../services/handleItems";
@@ -17,15 +15,6 @@ import { useTranslation } from "react-i18next";
 import { useFocusEffect } from "@react-navigation/core";
 import { AntDesign } from "@expo/vector-icons";
 import { styles } from "./itemViewStyle";
-import useGoogleLogin from "./useGoogleLogin";
-import { useEffect } from "react";
-import { createSpreadsheet, fetchSpreadsheetData, findSpreadsheetByName, checkSheetExists, uploadSpreadsheetData, createNewSheet } from "../../../services/GoogleDrive";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { filterEmojis } from "../../../services/filterEmojis";
-import { ToastKatjing } from "../../../services/Toast";
-
-
-const subscriptionIds = ['com.katjing.googleSheetAccess∂'];
 
 export function ItemsView() {
   const { height, width } = useWindowDimensions();
@@ -38,178 +27,7 @@ export function ItemsView() {
   const [cart, setCart] = useState([]);
   const [InputErrorName, setInputErrorName] = useState();
   const [InputErrorPrice, setInputErrorPrice] = useState();
-  const { login, accessToken, refreshAccessToken, logout } = useGoogleLogin();
-  const [spreadsheetId, setSpreadsheetId] = useState(null);
 
-
-
-  const handleLogin = async () => {
-    console.log["accessToken", accessToken];
-    // if user login is successful login save the accessToken to the local storage
-    if (!accessToken) {
-      await login();
-    }
-    else {
-      handleOpenSpreadSheet(spreadsheetId);
-    }
-  };
-
-
-  useEffect(() => {
-    const loadSpreadsheet = async () => {
-      if (!accessToken) return; // Wait for accessToken
-
-      try {
-        const storedSheetId = await AsyncStorage.getItem("spreadsheetId");
-
-        if (storedSheetId) {
-          setSpreadsheetId(storedSheetId); // Use existing sheet
-        } else {
-          // Check for an existing "katjing" spreadsheet
-          const existingSheet = await findSpreadsheetByName("Katjing", accessToken);
-          console.log("Existing Sheet:", existingSheet);
-
-          if (existingSheet) {
-            setSpreadsheetId(existingSheet.id);
-            await AsyncStorage.setItem("spreadsheetId", existingSheet.id); // Save existing sheet ID
-          } else {
-            // Create a new spreadsheet
-            const newSheetId = await createSpreadsheet(accessToken);
-            if (newSheetId) {
-              setSpreadsheetId(newSheetId);
-              await AsyncStorage.setItem("spreadsheetId", newSheetId); // Save new sheet ID
-            }
-          }
-        }
-      } catch (error) {
-        console.error("Error loading spreadsheet:", error);
-      }
-    };
-
-    loadSpreadsheet();
-  }, [accessToken]);
-
-
-  const handleOpenSpreadSheet = async (spreadsheetId) => {
-    if (spreadsheetId) {
-      Linking.openURL(`https://docs.google.com/spreadsheets/d/${spreadsheetId}/edit`);
-    }
-  };
-
-  const handleFetchSpreadSheet = async () => {
-    if (spreadsheetId) {
-      const data = await fetchSpreadsheetData(spreadsheetId, accessToken);
-
-      if (data && data.length > 1) {
-        const cartItems = data.slice(1).map((row, index) => ({
-          id: index + 1, // Unique ID for React rendering
-          name: row[0] || "Unknown Product", // Product Name
-          price: row[1] ? Number(row[1]) : 0, // Convert Price to Number
-        }));
-        setCart(cartItems);
-      }
-      else {
-        console.log("No data in the spreadsheet");
-      }
-
-    }
-  };
-
-
-
-
-  const handleUploadSpreadSheet = async () => {
-    const sheetName = "Försaljning Rapport";
-    try {
-      if (spreadsheetId) {
-        const sheetExists = await checkSheetExists(spreadsheetId, sheetName, accessToken);
-        if (!sheetExists) {
-          await createNewSheet(spreadsheetId, sheetName, accessToken);
-        }
-        const paymentLog = await getPaymentLog();
-        if (!paymentLog) {
-          ToastKatjing(t('googleSheetToastEmptyStorage'));
-          return;
-        }
-        console.log("Payment Log Item:", paymentLog);
-        const newSheet = await uploadSpreadsheetData(spreadsheetId, sheetName, paymentLog, accessToken);
-        console.log("New Sheet:", newSheet);
-        if (newSheet) {
-          const sheetData = {
-            accessToken: accessToken,
-            sheetId: newSheet,
-          };
-          // Save the sheet data to local storage for reference
-          await AsyncStorage.setItem("SheetData", JSON.stringify(sheetData));
-          ToastKatjing(t('googleSheetToastSuccess'));
-          await AsyncStorage.removeItem('PaymentLog');
-        } else {
-          ToastKatjing(t('googleSheetAddError'));
-        }
-      }
-
-    } catch (error) {
-      console.log(error);
-      ToastKatjing(t('googleSheetNoAccess'));
-    }
-  };
-
-  const getPaymentLog = async () => {
-    const paymentLog = JSON.parse(await AsyncStorage.getItem('PaymentLog'));
-    console.log("Payment Log:", paymentLog);
-    if (paymentLog) {
-      // Set headers in the first row
-      let jsonData = [];
-      jsonData.push([
-        t('sheetColumnId'),
-        t('sheetColumnName'),
-        t('sheetColumnPrice'),
-        t('sheetColumnAmount'),
-        t('sheetColumnPaid'),
-        t('sheetColumnDate'),
-      ]);
-
-      // Insert the payment data into the array
-      paymentLog.forEach(entry => {
-        entry.cart.forEach((item, itemIndex, arr) => {
-          let rowItem = [
-            item.id,
-            filterEmojis(item.name),
-            item.price,
-            item.amount,
-            '',
-            '',
-          ];
-          jsonData.push(rowItem);
-          if ((itemIndex + 1) === arr.length) {
-            // Last row is a sum row
-            let rowItem = [
-              '',
-              t('sheetColumnSum'),
-              '',
-              '',
-              entry.totalSum,
-              entry.date,
-            ];
-            jsonData.push(rowItem);
-          }
-        });
-      });
-      return jsonData;
-    } else {
-      return null;
-    }
-  };
-
-
-
-
-
-  const handleLogout = async () => {
-    await logout();
-    await AsyncStorage.removeItem("spreadsheetId");
-    setSpreadsheetId(null);
-  };
 
   function validateAddItem() {
     const expName = /^.{2,}$/;
