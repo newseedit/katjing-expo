@@ -162,7 +162,7 @@
   "deletePurchaseConfirmationDeleteButton": "Poista",
   "swishNotSavedTitle": "Swish-tietoja ei ole tallennettu",
   "swishNotSavedMessage": "Haluatko jatkaa tallentamatta",
-  "swishNotSavedCancelButton": "Palaa takaisin ja tallenna",
+  "swishNotSavedCancelButton": "Palaa takaisin",
   "swishNotSavedContinueButton": "Älä tallenna muutoksia",
   "settingDeliteItemHeader": "Haluatko todella poistaa tuotteen?",
   "settingDeliteItemText": "Jos jatkat, tuote poistetaan luettelosta.",

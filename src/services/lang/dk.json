@@ -165,7 +165,7 @@
   "deletePurchaseConfirmationDeleteButton": "Slet",
   "swishNotSavedTitle": "Swish-informationen er ikke gemt",
   "swishNotSavedMessage": "Vil du fortsætte uden at gemme",
-  "swishNotSavedCancelButton": "Gå tilbage og gem",
+  "swishNotSavedCancelButton": "Gå tilbage",
   "swishNotSavedContinueButton": "Gem ikke mine ændringer",
   "settingDeliteItemHeader": "Vil du virkelig slette varen?",
   "settingDeliteItemText": "Hvis du fortsætter, slettes varen fra listen.",
