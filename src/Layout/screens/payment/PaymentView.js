@@ -11,6 +11,7 @@ import {
 import { SwishQrCode, MobilePayDkQrCode, MobilePayFiQrCode } from "../../../services/qrCode";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as WebBrowser from "expo-web-browser";
+import { ToastKatjing } from '../../../services/Toast';
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -25,14 +26,18 @@ export function PaymentView(props) {
   // a Swish number must be in international format, fix it if its not
   const number = swishSetting.swishNumber?.startsWith("0") ? "46" + swishSetting.swishNumber.substring(1) : swishSetting.swishNumber;
   const amount = totalSum;
+  const potentialTip = amount % 10 === 0 ? 0 : 10 - (amount % 10);
   const message = swishSetting.message;
   const showSwishName = swishSetting.swishName;
   // Default to Swish for backwards compatibility
   const Payment = swishSetting.selectedOption || "Swish";
+  const roundUpActive = props.roundUpActive;
 
   const styleSheet = (props) =>
     StyleSheet.create({ transform: [{ rotate: props.rotate }] });
   const [rotateSwish, setRotateSwish] = useState("0deg");
+
+
 
   function rotateSwishView() {
     if (rotateSwish === "0deg") {
@@ -82,6 +87,27 @@ export function PaymentView(props) {
           <Text style={styles({ checkDimension: checkDimension }).totalSum}>
             {totalSum} {t("checkoutTotalSumValue")}
           </Text>
+          {
+            (roundUpActive && (potentialTip > 0)) ?
+          <View>
+            <Text style={styles({ checkDimension: checkDimension }).RoundUp}>
+              <TouchableOpacity
+                style={styles({ checkDimension }).roundUpButton}
+                onPress={() => {
+                  props.addTip(potentialTip);
+                  ToastKatjing(t("roundUpThankYou"));
+                }}
+              >
+                <Text style={styles({ checkDimension }).roundUpButtonText}>
+                  {t("roundUpPlease", { amount: potentialTip })}
+                </Text>
+              </TouchableOpacity>
+
+            </Text>
+          </View>
+          :
+          null
+          }
           {
             swishSetting.message ?
           <View>
@@ -190,6 +216,11 @@ const styles = ({checkDimension}) => StyleSheet.create({
     paddingTop: checkDimension? 10 : 0, 
     fontFamily: "Avenir",
   },
+  RoundUp: {
+    fontSize: checkDimension? 40 : 25,
+    textAlign: "center",
+    fontFamily: "Avenir",
+  },
   SwishText: {
     fontSize: checkDimension? 40 : 25,
     textAlign: "center",
@@ -217,5 +248,25 @@ const styles = ({checkDimension}) => StyleSheet.create({
     textAlign: "center", 
     marginTop: 15, 
     fontFamily: "Avenir", 
-  }
+  },
+  roundUpButton: {
+    width: '200',
+    height: checkDimension ? 50 : 40,
+    backgroundColor: '#FAFAFA',
+    borderWidth: 1,
+    borderRadius: 10,
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: 5,
+    marginRight: 100,
+    marginLeft: 100,
+
+  },
+  roundUpButtonText: {
+    color: 'black',
+    fontSize: checkDimension ? 18 : 14,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
 });

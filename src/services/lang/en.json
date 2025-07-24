@@ -195,5 +195,11 @@
   "GetStartedFirstTime": "First time using Katjing? Go straight to settings and start posting products to sell!",
   "GetStartedLinkText": "Read more on our website",
   "googleSheetNoAccess": "Login was successful but access to Google Sheet was not authorized!",
-  "googleSheetGenericError": "Google sign-in failed. Try signing out and then signing in again."
+  "googleSheetGenericError": "Google sign-in failed. Try signing out and then signing in again.",
+  "settingHeaderRoundUpInfo": "Round up / Tip",
+  "settingsRoundUpLabel": "Show \"round up\" button",
+  "settingsRoundUpExplained": "This offers the buyer the option to round up the purchase to the nearest 10. Purchases via this feature are recorded as \"{{tip}}\".",
+  "settingsRoundUpItem": "Tip",
+  "roundUpPlease": "Round up ({{amount}})!",
+  "roundUpThankYou": "Thanks for the tip!"
 }

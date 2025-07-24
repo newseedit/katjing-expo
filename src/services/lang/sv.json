@@ -195,5 +195,11 @@
   "GetStartedFirstTime": "Första gången du använder Katjing? Gå direkt till inställningar och börja lägga upp produkter att sälja!",
   "GetStartedLinkText": "Läs mer på vår hemsida",
   "googleSheetNoAccess": "Inloggning lyckades men tillgång till Google Sheet godkändes inte!",
-  "googleSheetGenericError": "Google-inloggning misslyckades. Testa och logga ut och sedan in igen."
+  "googleSheetGenericError": "Google-inloggning misslyckades. Testa och logga ut och sedan in igen.",
+  "settingHeaderRoundUpInfo": "Avrunda upp / Dricks",
+  "settingsRoundUpLabel": "Visa \"avrunda upp\"-knapp",
+  "settingsRoundUpExplained": "Detta erbjuder köparen att avrunda upp köpet till närmaste 10-tal. Köp via denna funktion registreras som \"{{tip}}\".",
+  "settingsRoundUpItem": "Dricks",
+  "roundUpPlease": "Avrunda upp ({{amount}})!",
+  "roundUpThankYou": "Tack för dricksen!"
 }

@@ -10,7 +10,6 @@ import {
   TouchableHighlight,
   Image,
   Alert,
-  
 
 } from "react-native";
 import React, { useState, useCallback, useContext, useEffect } from "react";
@@ -25,9 +24,9 @@ import { ToastKatjing } from "../../../services/Toast";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { styles } from "./swishGoogleViewStyle";
 import CustomRadioButton from "../../../components/CustomRadioButton";
+import CustomCheckboxButton from "../../../components/CustomCheckboxButton";
 import i18n from "../../../services/i18n";
 import { SwishContext } from "./swishContext";
-
 
 
 
@@ -52,6 +51,7 @@ export function SettingsView(props) {
     savedRadioOption, setSavedRadioOption,
     selectedOption, setSelectedOption
   } = useContext(SwishContext);
+  const [roundUpActive, setRoundUpActive] = useState(false);
 
 
 
@@ -90,8 +90,14 @@ export function SettingsView(props) {
           setUseUnifiedButton(JSON.parse(unifiedButtonState));
         }
       };
-
       getSwish();
+      const getRoundUpActive = async () => {
+        const roundUpActiveState = await AsyncStorage.getItem("roundUpActive");
+        if (roundUpActiveState !== null) {
+          setRoundUpActive(JSON.parse(roundUpActiveState));
+        }
+      };
+      getRoundUpActive();
     }, [])
   );
 
@@ -173,6 +179,12 @@ export function SettingsView(props) {
         }
       ]
     );
+  }
+
+  function updateRoundUpActive() {
+    setRoundUpActive(!roundUpActive);
+    AsyncStorage.setItem("roundUpActive", JSON.stringify(!roundUpActive));
+    ToastKatjing(t("settingHeaderRoundUpInfo"));
   }
 
 
@@ -379,6 +391,28 @@ export function SettingsView(props) {
             )
           )}
         </View>
+        {/* Round up */ }
+        <View style={styles({ checkDimension: checkDimension }).headerView}>
+          <Text style={styles({ checkDimension: checkDimension }).header}>
+            {t("settingHeaderRoundUpInfo")}
+          </Text>
+        </View>
+        <Text style={styles({ checkDimension: checkDimension }).text}>
+            {t("settingsRoundUpExplained", { tip: t("settingsRoundUpItem") })}
+          </Text>
+        <View style={styles({ checkDimension: checkDimension }).swishBtnView}>
+          <CustomCheckboxButton
+            key={'roundUp'}
+            label={t('settingsRoundUpLabel')}
+            selected={roundUpActive} 
+            onPress={() => {
+              updateRoundUpActive();
+            }}
+            showRedDotted={false}
+          />
+        </View>
+
+
         {/* Google settings */}
         {/* <View>
           <View

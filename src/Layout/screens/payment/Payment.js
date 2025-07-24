@@ -21,6 +21,7 @@ export function Payment(props) {
   const [swishSetting, setSwishSetting] = useState([]);
   const [showSwish, setShowSwish] = useState(false);
   const [setSound] = useState();
+  const [roundUpActive, setRoundUpActive] = useState(false);
 
   const scrollViewRef = useRef(null);
 
@@ -43,6 +44,13 @@ export function Payment(props) {
         calculationTotalSum(mergedCart);
       }
       viewItems();
+      const getRoundUpActive = async () => {
+        const roundUpActiveState = await AsyncStorage.getItem("roundUpActive");
+        if (roundUpActiveState !== null) {
+          setRoundUpActive(JSON.parse(roundUpActiveState));
+        }
+      };
+      getRoundUpActive();
     }, [])
   );
 
@@ -67,7 +75,7 @@ export function Payment(props) {
   }
 
   function onPressAddOneItemToAmount(id) {
-    const newAddedCart = cart.map((Item) => {
+    const newAddedCart = getCartWithoutTip().map((Item) => {
       if (Item.id === id) {
         return { ...Item, amount: Item.amount + 1 };
       } else {
@@ -80,7 +88,7 @@ export function Payment(props) {
   }
 
   function onPressRemoveOneItemToAmount(id) {
-    const newRemovedCart = cart.map((Item) => {
+    const newRemovedCart = getCartWithoutTip().map((Item) => {
       if (Item.id === id && Item.amount > 0) {
         return { ...Item, amount: Item.amount - 1 };
       } else {
@@ -100,16 +108,28 @@ export function Payment(props) {
     if (onePrice != "") {
       //Varan läggs till i varukorgen om den har värde på namn och pris.
       const addedOneSum = [
-        ...cart,
+        ...getCartWithoutTip(),
         { name: oneName, price: onePrice, amount: 1, id: cart.length + 1 },
       ];
       setCart(addedOneSum);
       calculationTotalSum(addedOneSum);
-      console.log("hey", cart);
       ToastKatjing(t("saveOneItem"));
     } else {
       ToastKatjing(t("errorSaved"));
     }
+  }
+
+  function addTip(tipAmount) {
+    const addedOneSum = [
+      ...cart,
+      { name: t('settingsRoundUpItem'), price: tipAmount, amount: 1, id: -1 }, // Use a negative ID for tips to differentiate them
+    ];
+    setCart(addedOneSum);
+    calculationTotalSum(addedOneSum);
+  }
+
+  function getCartWithoutTip() {
+    return cart.filter(item => item.id !== -1); // Remove the tip
   }
 
   function calculationTotalSum(newPayment) {
@@ -212,6 +232,8 @@ return (
               cart={cart}
               setCart={setCart}
               showSwish={showSwish}
+              addTip={addTip}
+              roundUpActive={roundUpActive}
             />
           </View>
         </ScrollView>

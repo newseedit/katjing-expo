@@ -195,5 +195,11 @@
   "GetStartedFirstTime": "Bruger du Katjing for første gang? Gå direkte til indstillinger og begynd at poste produkter til salg!",
   "GetStartedLinkText": "Læs mere på vores hjemmeside",
   "googleSheetNoAccess": "Login lykkedes, men adgang til Google Sheet var ikke autoriseret!",
-  "googleSheetGenericError": "Google-login mislykkedes. Prøv at logge ud og derefter logge ind igen."
+  "googleSheetGenericError": "Google-login mislykkedes. Prøv at logge ud og derefter logge ind igen.",
+  "settingHeaderRoundUpInfo": "Rund op / Tip",
+  "settingsRoundUpLabel": "Vis knappen \"rund op\"",
+  "settingsRoundUpExplained": "Dette giver køberen mulighed for at runde købet op til nærmeste 10. Køb via denne funktion registreres som \"{{tip}}\".",
+  "settingsRoundUpItem": "Tip",
+  "roundUpPlease": "Rund op ({{amount}})!",
+  "roundUpThankYou": "Tak for tippet!"
 }
