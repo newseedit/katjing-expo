@@ -193,5 +193,7 @@
   "GetStartedText": "Du kan enkelt komma igång med Katjing. Läs vår guide på vår hemsida eller se våra instruktionsfilmer på YouTube!",
   "GetStartedURL": "https://katjing.newseed.se/sa-fungerar-det/",
   "GetStartedFirstTime": "Första gången du använder Katjing? Gå direkt till inställningar och börja lägga upp produkter att sälja!",
-  "GetStartedLinkText": "Läs mer på vår hemsida"
+  "GetStartedLinkText": "Läs mer på vår hemsida",
+  "googleSheetNoAccess": "Inloggning lyckades men tillgång till Google Sheet godkändes inte!",
+  "googleSheetGenericError": "Google-inloggning misslyckades. Testa och logga ut och sedan in igen."
 }

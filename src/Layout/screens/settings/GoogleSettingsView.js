@@ -86,8 +86,7 @@ export const GoogleSignInComponent = ({ handleDeletePaymentLog }) => {
         }
       }
     } catch (error) {
-      console.log(error);
-      ToastKatjing(t('googSheeetNoAccess'));
+      ToastKatjing(t('googleSheetGenericError'));
     }
 
   };
