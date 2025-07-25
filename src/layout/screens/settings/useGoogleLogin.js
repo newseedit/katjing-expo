@@ -83,7 +83,7 @@ const useGoogleLogin = () => {
         try {
             if (response?.type === "success") {
                 const grantedAccess = await checkGrantedScopes(response.authentication.accessToken);
-                if (grantedAccess===true) {
+                if (grantedAccess===false) {
                     ToastKatjing(t('googleSheetNoAccess'));
                     return;
                 }
