@@ -6,15 +6,15 @@ import { createStackNavigator } from "@react-navigation/stack";
 import { AntDesign } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
-import { SwishProvider, SwishContext } from "../Layout/screens/settings/swishContext";
+import { SwishProvider, SwishContext } from "../layout/screens/settings/swishContext";
 import CustomDrawerContent from "../components/CustomDrawerContent";
-import { Report } from "../Layout/screens/report/Report";
+import { Report } from "../layout/screens/report/Report";
 
 
 // Screens
-import { Home } from "../Layout/screens/home/Home";
-import { Settings } from "../Layout/screens/settings/Settings";
-import { Payment } from "../Layout/screens/payment/Payment";
+import { Home } from "../layout/screens/home/Home";
+import { Settings } from "../layout/screens/settings/Settings";
+import { Payment } from "../layout/screens/payment/Payment";
 
 // Custom Header
 import { Header } from "../components/Header";

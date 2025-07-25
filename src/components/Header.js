@@ -9,11 +9,11 @@ import {
 } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Modal, TouchableOpacity } from "react-native";
-import { Home } from "../Layout/screens/home/Home";
+import { Home } from "../layout/screens/home/Home";
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useNavigation, DrawerActions, useRoute } from '@react-navigation/native';
 import { useState, useContext } from 'react';
-import { SwishContext } from "../Layout/screens/settings/swishContext";
+import { SwishContext } from "../layout/screens/settings/swishContext";
 
 
 export function Header(props) {
