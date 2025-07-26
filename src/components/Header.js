@@ -23,7 +23,7 @@ export function Header(props) {
   const navigation = useNavigation();
   const { isSwishSaved, hasTriedToNavigate, setHasTriedToNavigate,
     setSwishNumber, setSwishName, setMessage,
-    swishName, swishNumber, message,
+    recipientName, recipientNumber, message,
     setUseUnifiedButton,
     setHasInteractedSwishName,
     setHasInteractedMessage,
@@ -59,8 +59,8 @@ export function Header(props) {
                     setHasInteractedSwishNumber(false);
                     setUseUnifiedButton(false);
                     setHasInteractedRadioButton(false);
-                    setSavedSwishNumber(swishNumber);
-                    setSavedSwishName(swishName);
+                    setSavedSwishNumber(recipientNumber);
+                    setSavedSwishName(recipientName);
                     setSavedMessage(message);
                     setSelectedOption(savedRadioOption);
                     setMessage(savedMessage);

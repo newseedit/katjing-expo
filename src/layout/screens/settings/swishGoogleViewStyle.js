@@ -22,7 +22,7 @@ export const styles = ({checkDimension}) => StyleSheet.create({
       padding: 0, 
       paddingTop: 0, 
     },
-    swishNumberNameView: {
+    recipientNumberNameView: {
       justifyContent: "space-between",
       display: "flex",
       flexDirection: "row",

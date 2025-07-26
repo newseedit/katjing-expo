@@ -181,7 +181,7 @@ export function Payment(props) {
           localData.push({
             cart: buyCart,
             totalSum: totalSum,
-            swishNumber: swishSetting.swishNumber,
+            recipientNumber: swishSetting.recipientNumber,
             date: date,
           });
           const jsonValue = JSON.stringify(localData);

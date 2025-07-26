@@ -10,6 +10,7 @@ import React, { useEffect } from 'react';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import * as NavigationBar from 'expo-navigation-bar';
 import { Platform } from "react-native";
+import { AppProviders } from './AppProviders'; // Import AppProviders
 
 export default function App() { 
   useEffect(() => {
@@ -24,7 +25,9 @@ export default function App() {
     <>
       <I18nextProvider i18n={i18n}>
       <RootSiblingParent>
-        <Navigator></Navigator>
+        <AppProviders>
+          <Navigator />
+        </AppProviders>
       </RootSiblingParent>
       </I18nextProvider>
     </>

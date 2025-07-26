@@ -18,7 +18,7 @@ export function CheckoutFooter({
   const { t } = useTranslation();
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65;
-  const { swishNumber, swishName } = useContext(SwishContext);
+  const { recipientNumber, recipientName } = useContext(SwishContext);
 
 
   return (

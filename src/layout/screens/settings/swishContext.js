@@ -8,8 +8,8 @@ export const SwishContext = createContext();
 export const SwishProvider = ({ children }) => {
   const [isSwishSaved, setIsSwishSaved] = useState(false);
   const [hasTriedToNavigate, setHasTriedToNavigate] = useState(false);
-  const [swishNumber, setSwishNumber] = useState("");
-  const [swishName, setSwishName] = useState("");
+  const [recipientNumber, setSwishNumber] = useState("");
+  const [recipientName, setSwishName] = useState("");
   const [message, setMessage] = useState("");
   const [hasInteractedSwishNumber, setHasInteractedSwishNumber] = useState(false);
   const [hasInteractedSwishName, setHasInteractedSwishName] = useState(false);
@@ -26,8 +26,8 @@ export const SwishProvider = ({ children }) => {
     <SwishContext.Provider value={{
       isSwishSaved, setIsSwishSaved,
       hasTriedToNavigate, setHasTriedToNavigate,
-      swishNumber, setSwishNumber,
-      swishName, setSwishName,
+      recipientNumber, setSwishNumber,
+      recipientName, setSwishName,
       message, setMessage,
       hasInteractedSwishNumber, setHasInteractedSwishNumber,
       hasInteractedSwishName, setHasInteractedSwishName,

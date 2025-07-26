@@ -27,6 +27,7 @@ import CustomRadioButton from "../../../components/CustomRadioButton";
 import CustomCheckboxButton from "../../../components/CustomCheckboxButton";
 import i18n from "../../../services/i18n";
 import { SwishContext } from "./swishContext";
+import { SettingsContext } from "../../../context/SettingsContext";
 
 
 
@@ -39,7 +40,7 @@ export function SettingsView(props) {
   const [InputErrorSwishnumber, setInputErrorSwishnumber] = useState();
   const navigation = useNavigation();
   const { isSwishSaved, setIsSwishSaved, hasTriedToNavigate, setHasTriedToNavigate,
-    swishNumber, setSwishNumber, swishName, setSwishName, message, setMessage,
+    recipientNumber, setSwishNumber, recipientName, setSwishName, message, setMessage,
     hasInteractedSwishNumber, setHasInteractedSwishNumber,
     hasInteractedSwishName, setHasInteractedSwishName,
     hasInteractedMessage, setHasInteractedMessage,
@@ -51,12 +52,11 @@ export function SettingsView(props) {
     savedRadioOption, setSavedRadioOption,
     selectedOption, setSelectedOption
   } = useContext(SwishContext);
-  const [roundUpActive, setRoundUpActive] = useState(false);
+  const { helloWorld, roundUp, setLanguage, setRoundUp, saveSettings } = useContext(SettingsContext);
 
 
 
 
-  const [] = useState(false);
 
   // Select payment method
   const paymentOptions = [
@@ -73,13 +73,13 @@ export function SettingsView(props) {
         const swishData = swishDataRaw ? JSON.parse(swishDataRaw) : null;
 
         if (swishData) {
-          setSwishNumber(swishData.swishNumber );
-          setSwishName(swishData.swishName );
-          setMessage(swishData.message );
+          setSwishNumber(swishData.recipientNumber);
+          setSwishName(swishData.recipientName);
+          setMessage(swishData.message);
           setIsSwishSaved(true);
           setUseUnifiedButton(true);
-          setSavedSwishNumber(swishData.swishNumber);
-          setSavedSwishName(swishData.swishName);
+          setSavedSwishNumber(swishData.recipientNumber);
+          setSavedSwishName(swishData.recipientName);
           setSavedMessage(swishData.message);
           setSelectedOption(swishData.selectedOption);
           setSavedRadioOption(swishData.selectedOption);
@@ -91,15 +91,15 @@ export function SettingsView(props) {
         }
       };
       getSwish();
-      const getRoundUpActive = async () => {
-        const roundUpActiveState = await AsyncStorage.getItem("roundUpActive");
-        if (roundUpActiveState !== null) {
-          setRoundUpActive(JSON.parse(roundUpActiveState));
-        }
-      };
-      getRoundUpActive();
     }, [])
   );
+
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('blur', () => {
+      saveSettings();
+    });
+    return unsubscribe;
+  }, [navigation]);
 
 
 
@@ -111,7 +111,7 @@ export function SettingsView(props) {
       isValid = false;
     }
 
-    if (expPrice.test(swishNumber.valueOf())) {
+    if (expPrice.test(recipientNumber.valueOf())) {
       setInputErrorSwishnumber("");
       savePaymentMethod();
       setUseUnifiedButton(true);
@@ -127,8 +127,8 @@ export function SettingsView(props) {
     setHasTriedToNavigate(false);
     onPressAddPayment(
       selectedOption,
-      swishNumber,
-      swishName,
+      recipientNumber,
+      recipientName,
       filterEmojis(message),
       t("savedSwish"),
       t("errorSaved")
@@ -137,8 +137,8 @@ export function SettingsView(props) {
     setHasInteractedSwishName(false);
     setHasInteractedSwishNumber(false);
     setHasInteractedRadioButton(false);
-    setSavedSwishNumber(swishNumber);
-    setSavedSwishName(swishName);
+    setSavedSwishNumber(recipientNumber);
+    setSavedSwishName(recipientName);
     setSavedMessage(message);
     setSavedRadioOption(selectedOption);
   }
@@ -182,9 +182,18 @@ export function SettingsView(props) {
   }
 
   function updateRoundUpActive() {
-    setRoundUpActive(!roundUpActive);
-    AsyncStorage.setItem("roundUpActive", JSON.stringify(!roundUpActive));
+    console.log("Updating roundUp to:", !roundUp);
+    setRoundUp(!roundUp);
+    saveSettings(true);
     ToastKatjing(t("settingHeaderRoundUpInfo"));
+  }
+
+  async function updateLanguage(language) {
+    console.log("Updating language to:", language);
+    setLanguage(language);
+    saveSettings(true);
+    i18n.changeLanguage(language);
+    ToastKatjing(t("languageChanged", { language: t(`language.${language}`) }));
   }
 
 
@@ -211,19 +220,19 @@ export function SettingsView(props) {
               <CustomRadioButton
                 key={option.id}
                 label={option.label}
-                selected={selectedOption === option.id} 
+                selected={selectedOption === option.id}
                 onPress={() => {
                   if (savedRadioOption === option.id) {
                     setHasInteractedRadioButton(false);
                     setHasTriedToNavigate(false);
                     setSelectedOption(savedRadioOption);
                   } else {
-                  setSelectedOption(option.id);
-                  setUseUnifiedButton(false);
-                  setIsSwishSaved(false);
-                  setHasInteractedRadioButton(true);
-                  setHasTriedToNavigate(true);
-                  AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
+                    setSelectedOption(option.id);
+                    setUseUnifiedButton(false);
+                    setIsSwishSaved(false);
+                    setHasInteractedRadioButton(true);
+                    setHasTriedToNavigate(true);
+                    AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
                   }
                 }}
                 showRedDotted={
@@ -242,7 +251,7 @@ export function SettingsView(props) {
         >
           <View
             style={
-              styles({ checkDimension: checkDimension }).swishNumberNameView
+              styles({ checkDimension: checkDimension }).recipientNumberNameView
             }
           >
             <View style={{ flex: 1 }}>
@@ -254,7 +263,7 @@ export function SettingsView(props) {
                   styles({ checkDimension }).textInput,
                   (!isSwishSaved && hasInteractedSwishNumber) && styles({ checkDimension }).errorInput,
                 ]}
-                value={swishNumber}
+                value={recipientNumber}
                 placeholder={t("addSwishTextPlaceholder1")}
                 keyboardType="numeric"
                 onChangeText={(text) => {
@@ -282,15 +291,15 @@ export function SettingsView(props) {
             <View style={{ width: 20 }}></View>
             <View style={{ flex: 1 }}>
               <Text style={styles({ checkDimension: checkDimension }).text}>
-                {t("swishNameText")}
+                {t("recipientNameText")}
               </Text>
               <TextInput
                 style={[
                   styles({ checkDimension }).textInput,
                   (!isSwishSaved && hasInteractedSwishName) && styles({ checkDimension }).errorInput,
                 ]}
-                value={swishName}
-                placeholder={t("swishNameTextPlaceholder")}
+                value={recipientName}
+                placeholder={t("recipientNameTextPlaceholder")}
                 onChangeText={(text) => {
                   const filteredTextName = text.replace(/[^a-zA-Z0-9\s]/g, "");
 
@@ -318,7 +327,7 @@ export function SettingsView(props) {
               />
             </View>
           </View>
-          {InputErrorSwishnumber  && (
+          {InputErrorSwishnumber && (
             <Text style={styles({ checkDimension }).errorText}>
               {InputErrorSwishnumber}
             </Text>
@@ -391,20 +400,21 @@ export function SettingsView(props) {
             )
           )}
         </View>
-        {/* Round up */ }
+        {/* Round up */}
         <View style={styles({ checkDimension: checkDimension }).headerView}>
           <Text style={styles({ checkDimension: checkDimension }).header}>
             {t("settingHeaderRoundUpInfo")}
           </Text>
         </View>
         <Text style={styles({ checkDimension: checkDimension }).text}>
-            {t("settingsRoundUpExplained", { tip: t("settingsRoundUpItem") })}
-          </Text>
+          {t("settingsRoundUpExplained", { tip: t("settingsRoundUpItem") })}
+          {helloWorld}
+        </Text>
         <View style={styles({ checkDimension: checkDimension }).swishBtnView}>
           <CustomCheckboxButton
-            key={'roundUp'}
+            key={'roundUpActive'}
             label={t('settingsRoundUpLabel')}
-            selected={roundUpActive} 
+            selected={roundUp}
             onPress={() => {
               updateRoundUpActive();
             }}
@@ -497,7 +507,7 @@ export function SettingsView(props) {
           <View style={{ flexDirection: "row", height: 20, marginBottom: 20 }}>
             <TouchableHighlight
               onPress={() => {
-                i18n.changeLanguage("sv");
+                updateLanguage("sv");
               }}
             >
               <Image
@@ -507,7 +517,7 @@ export function SettingsView(props) {
             </TouchableHighlight>
             <TouchableHighlight
               onPress={() => {
-                i18n.changeLanguage("en");
+                updateLanguage("en");
               }}
             >
               <Image
@@ -517,7 +527,7 @@ export function SettingsView(props) {
             </TouchableHighlight>
             <TouchableHighlight
               onPress={() => {
-                i18n.changeLanguage("dk");
+                updateLanguage("dk");
               }}
             >
               <Image
@@ -527,7 +537,7 @@ export function SettingsView(props) {
             </TouchableHighlight>
             <TouchableHighlight
               onPress={() => {
-                i18n.changeLanguage("fi");
+                updateLanguage("fi");
               }}
             >
               <Image

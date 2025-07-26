@@ -24,11 +24,11 @@ export function PaymentView(props) {
   const totalSum = props.totalSum;
   const swishSetting = props.swishSetting;
   // a Swish number must be in international format, fix it if its not
-  const number = swishSetting.swishNumber?.startsWith("0") ? "46" + swishSetting.swishNumber.substring(1) : swishSetting.swishNumber;
+  const number = swishSetting.recipientNumber?.startsWith("0") ? "46" + swishSetting.recipientNumber.substring(1) : swishSetting.recipientNumber;
   const amount = totalSum;
   const potentialTip = amount % 10 === 0 ? 0 : 10 - (amount % 10);
   const message = swishSetting.message;
-  const showSwishName = swishSetting.swishName;
+  const showSwishName = swishSetting.recipientName;
   // Default to Swish for backwards compatibility
   const Payment = swishSetting.selectedOption || "Swish";
   const roundUpActive = props.roundUpActive;
@@ -66,7 +66,7 @@ export function PaymentView(props) {
       <View style={styleSheet({ rotate: rotateSwish })}>     
         <View style={styles({ checkDimension: checkDimension }).rotateView}>
           {
-            swishSetting.swishNumber ?
+            swishSetting.recipientNumber ?
             <View style={styles({ checkDimension: checkDimension }).swishView}>
               <View style={styles({ checkDimension: checkDimension }).qrArea}>
               <View style={styles({ checkDimension: checkDimension }).qrImage}>
@@ -75,8 +75,8 @@ export function PaymentView(props) {
                 {Payment === "MoPFI" ? <MobilePayFiQrCode number={number} amount={amount} message={message} /> : null}
               </View>
             </View>
-            <Text style={styles({ checkDimension: checkDimension }).swishNumber}>
-              {swishSetting.swishNumber}
+            <Text style={styles({ checkDimension: checkDimension }).recipientNumber}>
+              {swishSetting.recipientNumber}
             </Text>
             <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>{showSwishName}</Text>
             </View>
@@ -120,10 +120,10 @@ export function PaymentView(props) {
           null
           }
           {
-            swishSetting.swishNumber ?
+            swishSetting.recipientNumber ?
               <View>
               {
-                swishSetting.swishNumber && Payment === "Swish" ?
+                swishSetting.recipientNumber && Payment === "Swish" ?
                 <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>
                   {t("swishInfoTextAboutSwish")}
                 </Text>
@@ -131,7 +131,7 @@ export function PaymentView(props) {
                 null
               }
               {
-                swishSetting.swishNumber && Payment === "MoPDK" || Payment === "MoPFI" ?
+                swishSetting.recipientNumber && Payment === "MoPDK" || Payment === "MoPFI" ?
                 <Text style={styles({ checkDimension: checkDimension }).InfoSwishText}>
                   {t("swishInfoTextAboutMobilepay")}
                 </Text>
@@ -211,7 +211,7 @@ const styles = ({checkDimension}) => StyleSheet.create({
     height: 220,
     justifyContent: "center",
   },
-  swishNumber: {
+  recipientNumber: {
     fontSize: checkDimension? 40 : 25, 
     paddingTop: checkDimension? 10 : 0, 
     fontFamily: "Avenir",
