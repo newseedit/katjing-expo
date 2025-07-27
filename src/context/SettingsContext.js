@@ -25,7 +25,8 @@ export const SettingsProvider = ({ children }) => {
     }, []);
 
     useEffect(() => {
-        // Whenever settings change, save them to storage
+        // Whenever settings change, keep a reference to the current settings
+        // This is used mainly for saving settings and making sure it is up-to-date
         settingsRef.current = settings;
     }, [settings]);
 
