@@ -1,58 +1,49 @@
 import {
-  StyleSheet,
   View,
   Text,
   TouchableOpacity,
   TextInput,
   SafeAreaView,
-  Linking,
   useWindowDimensions,
   TouchableHighlight,
   Image,
-  Alert,
-
 } from "react-native";
 import React, { useState, useCallback, useContext, useEffect } from "react";
-import { onPressAddPayment } from "../../../services/handleSwish";
-import { onPressDeleteSwish } from "../../../services/handleSwish";
 import { useTranslation } from "react-i18next";
-import { filterEmojis } from "../../../services/filterEmojis";
-import { GoogleSignInComponent } from "./GoogleSettingsView";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ToastKatjing } from "../../../services/Toast";
-import { FontAwesome5 } from "@expo/vector-icons";
-import { styles } from "./swishGoogleViewStyle";
+import { styles as googleStyles } from "./swishGoogleViewStyle";
+import { styles } from "./SettingsStyle";
 import CustomRadioButton from "../../../components/CustomRadioButton";
 import CustomCheckboxButton from "../../../components/CustomCheckboxButton";
 import i18n from "../../../services/i18n";
-import { SwishContext } from "./swishContext";
 import { SettingsContext } from "../../../context/SettingsContext";
-
-
-
 
 export function SettingsView(props) {
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65;
   const { t } = useTranslation();
 
-  const [InputErrorSwishnumber, setInputErrorSwishnumber] = useState();
+  // keep a separate variable for state values since they are used for updating state
+  const [roundUpState, setRoundUpState] = useState(false);
+  const [paymentMethodState, setPaymentMethodState] = useState("Swish");
+  const [recipientNumberState, setRecipientNumberState] = useState("");
+  const [recipientNameState, setRecipientNameState] = useState("");
+  const [recipientMessageState, setRecipientMessageState] = useState("");
+  const [childLockDataState, setChildLockDataState] = useState(null);
+
   const navigation = useNavigation();
-  const { isSwishSaved, setIsSwishSaved, hasTriedToNavigate, setHasTriedToNavigate,
-    recipientNumber, setSwishNumber, recipientName, setSwishName, message, setMessage,
-    hasInteractedSwishNumber, setHasInteractedSwishNumber,
-    hasInteractedSwishName, setHasInteractedSwishName,
-    hasInteractedMessage, setHasInteractedMessage,
-    hasInteractedRadioButton, setHasInteractedRadioButton
-    , useUnifiedButton, setUseUnifiedButton,
-    savedSwishNumber, setSavedSwishNumber,
-    savedSwishName, setSavedSwishName,
-    savedMessage, setSavedMessage,
-    savedRadioOption, setSavedRadioOption,
-    selectedOption, setSelectedOption
-  } = useContext(SwishContext);
-  const { helloWorld, roundUp, setLanguage, setRoundUp, saveSettings } = useContext(SettingsContext);
+  // context values are the global (outside this component) values
+  const {
+    helloWorld,
+    recipientNumber, setRecipientNumber,
+    recipientName, setRecipientName,
+    recipientMessage, setRecipientMessage,
+    paymentMethod, setPaymentMethod,
+    language, setLanguage,
+    roundUp, setRoundUp,
+    saveSettings
+  } = useContext(SettingsContext);
 
 
 
@@ -67,451 +58,294 @@ export function SettingsView(props) {
 
   useFocusEffect(
     useCallback(() => {
-      const getSwish = async () => {
-        const swishDataRaw = await AsyncStorage.getItem("Swish");
-        console.log("Swish Data Raw:", swishDataRaw);
-        const swishData = swishDataRaw ? JSON.parse(swishDataRaw) : null;
-
-        if (swishData) {
-          setSwishNumber(swishData.recipientNumber);
-          setSwishName(swishData.recipientName);
-          setMessage(swishData.message);
-          setIsSwishSaved(true);
-          setUseUnifiedButton(true);
-          setSavedSwishNumber(swishData.recipientNumber);
-          setSavedSwishName(swishData.recipientName);
-          setSavedMessage(swishData.message);
-          setSelectedOption(swishData.selectedOption);
-          setSavedRadioOption(swishData.selectedOption);
-        }
-
-        const unifiedButtonState = await AsyncStorage.getItem("useUnifiedButton");
-        if (unifiedButtonState !== null) {
-          setUseUnifiedButton(JSON.parse(unifiedButtonState));
-        }
-      };
-      getSwish();
     }, [])
   );
 
   useEffect(() => {
+    // on load update state settings from context
+    setRoundUpState(roundUp);
+    setPaymentMethodState(paymentMethod);
+    setRecipientNumberState(recipientNumber);
+    setRecipientNameState(recipientName);
+    setRecipientMessageState(recipientMessage);
+    setChildLockDataState(props.childLockData);
     const unsubscribe = navigation.addListener('blur', () => {
-      saveSettings();
+      saveRecipientSettings(true);
     });
     return unsubscribe;
-  }, [navigation]);
+  }, [navigation, roundUp, paymentMethod]);
 
+  function validateSettings() {
+    return validateRecipientNumber() && validatePaymentInfo() && validateRecipientName();
+  }
 
+  function validateRecipientNumber() {
+    if (!recipientNumberState.length) {
+      // If no recipient number is set, consider it valid
+      return true;
+    }
+    // Validate recipient number using a regex
+    const expNumber = /^[0-9]{6,}$/; // Swedish phone numbers are typically at least 6 digits
+    return expNumber.test(recipientNumberState);
+  }
+
+  function validateRecipientName() {
+    if (!recipientName.length) {
+      // If no recipient name is set, consider it valid
+      return true;
+    }
+    // Validate recipient name using a regex
+    const expName = /^[a-zåäöA-ZÅÄÖ0-9\s]+$/; // Allow alphanumeric characters and spaces
+    return expName.test(recipientName);
+  }
+
+  function validateRecipientMessage() {
+    if (!recipientMessageState.length) {
+      // If no recipient message is set, consider it valid
+      return true;
+    }
+    // Validate recipient message using a regex
+    const expMessage = /^[a-zåäöA-ZÅÄÖ0-9\s]+$/; // Allow alphanumeric characters and spaces
+    return expMessage.test(recipientMessageState);
+  }
 
   function validatePaymentInfo() {
-    setHasTriedToNavigate(true);
     const expPrice = /^[0-9]*$/;
+    //if (!expPrice.test(recipientNumber.valueOf())) {
+    //  return false;
+    //}
     if (!selectedOption) {
-      setHasInteractedRadioButton(true);
-      isValid = false;
+      // TODO: Show error for no payment method selected
+      return false;
     }
-
-    if (expPrice.test(recipientNumber.valueOf())) {
-      setInputErrorSwishnumber("");
-      savePaymentMethod();
-      setUseUnifiedButton(true);
-      AsyncStorage.setItem("useUnifiedButton", JSON.stringify(true));
-    } else {
-      setInputErrorSwishnumber(t("inputMessageSwishNumber"));
-      setHasInteractedSwishNumber(true);
-    }
+    return true;
   }
 
-  function savePaymentMethod() {
-    setIsSwishSaved(true);
-    setHasTriedToNavigate(false);
-    onPressAddPayment(
-      selectedOption,
-      recipientNumber,
-      recipientName,
-      filterEmojis(message),
-      t("savedSwish"),
-      t("errorSaved")
-    );
-    setHasInteractedMessage(false);
-    setHasInteractedSwishName(false);
-    setHasInteractedSwishNumber(false);
-    setHasInteractedRadioButton(false);
-    setSavedSwishNumber(recipientNumber);
-    setSavedSwishName(recipientName);
-    setSavedMessage(message);
-    setSavedRadioOption(selectedOption);
+  function updatePaymentMethod(method) {
+    console.log("Updating payment method to:", method);
+    setPaymentMethodState(method);
+    setPaymentMethod(method);
+    saveSettings(true);
+    ToastKatjing(t("paymentMethodChanged", { method: t(`payment.${method}`) }));
   }
 
-  function clearSwishInput() {
+  function updateRecipientNumber(number) {
+    console.log("Updating recipient number to:", number);
+    const filteredTextNumber = number.replace(/[^0-9]/g, "");
+    setRecipientNumberState(filteredTextNumber);
+  }
 
-    // SHOW ALERT
-    Alert.alert(
-      t("removeSwishAlertTitle"),
-      t("removeSwishAlertMessage"),
-      [
-        {
-          text: t("removeSwishAlertCancel"),
-          style: "cancel",
-        },
-        {
-          text: t("removeSwishAlertConfirm"),
-          onPress: () => {
-            // User confirmed, clear the input
-            setIsSwishSaved(false);
-            setHasTriedToNavigate(false);
-            onPressDeleteSwish(t("swishRemove"));
-            setSwishNumber("");
-            setSwishName("");
-            setMessage("");
-            setSavedSwishNumber("");
-            setSavedSwishName("");
-            setSavedMessage("");
-            setUseUnifiedButton(false);
-            AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
-            setHasInteractedMessage(false);
-            setHasInteractedSwishName(false);
-            setHasInteractedSwishNumber(false);
-            setHasInteractedRadioButton(false);
-            setSelectedOption("Swish");
-            setSavedRadioOption("Swish");
-          }
-        }
-      ]
-    );
+  function updateRecipientName(name) {
+    console.log("Updating recipient name to:", name);
+    setRecipientNameState(name);
+  }
+
+  function updateRecipientMessage(message) {
+    console.log("Updating recipient message to:", message);
+    setRecipientMessageState(message);
   }
 
   function updateRoundUpActive() {
-    console.log("Updating roundUp to:", !roundUp);
-    setRoundUp(!roundUp);
-    saveSettings(true);
+    console.log("Updating roundUp to:", !roundUpState);
+    setRoundUp(!roundUpState); // save the setting context
+    setRoundUpState(!roundUpState); // update the local state
+    saveSettings();
     ToastKatjing(t("settingHeaderRoundUpInfo"));
   }
 
-  async function updateLanguage(language) {
-    console.log("Updating language to:", language);
-    setLanguage(language);
-    saveSettings(true);
-    i18n.changeLanguage(language);
-    ToastKatjing(t("languageChanged", { language: t(`language.${language}`) }));
+  function updateLanguage(languageState) {
+    console.log("Updating language to:", languageState);
+    setLanguage(languageState);
+    saveSettings();
+    i18n.changeLanguage(languageState);
+    ToastKatjing(t("languageChanged", { language: t(`language.${languageState}`) }));
+  }
+
+  function saveRecipientSettings(force = false) {
+    if (validateRecipientNumber()) {
+      setRecipientNumber(recipientNumberState);
+    }
+    if (validateRecipientName()) {
+      setRecipientName(recipientNameState);
+    }
+    if (validateRecipientMessage()) {
+      setRecipientMessage(recipientMessageState);
+    }
+    if (validateSettings()) {
+      saveSettings(force);
+      ToastKatjing(t("settingsSaved"));
+    }
+  }
+
+  function isChildLockActive() {
+    return props.childLockData?.status === 'active';
   }
 
 
   return (
 
-    <View style={styles({ checkDimension: checkDimension }).settingsContainer}>
-      <View
-        style={styles({ checkDimension: checkDimension }).swishHeaderContainer}
-      >
-        <Text style={styles({ checkDimension: checkDimension }).header}>
-          {t("addPaymentInformationTextHeader")}
-        </Text>
-      </View>
+    <View style={styles.settingsContainer}>
+      <Text style={styles.settingsPaymentHeader}>
+        {t("SettingsPaymentHeader")}
+      </Text>
       <SafeAreaView>
-        <View>
-          <Text style={styles({ checkDimension: checkDimension }).text}>
-            {t("PaymentAlternativeText")}
+        <View style={styles.paymentOptionsContainer}>
+          <Text style={styles.inputLabel}>
+            {t("SettingsPaymentMethodAlternative")}
           </Text>
-          <View style={[
-            styles({ checkDimension }).container,
-
-          ]}>
+          <View style={styles.paymentOptionsRadioButtons}>
             {paymentOptions.map((option) => (
               <CustomRadioButton
                 key={option.id}
                 label={option.label}
-                selected={selectedOption === option.id}
+                selected={paymentMethodState === option.id}
                 onPress={() => {
-                  if (savedRadioOption === option.id) {
-                    setHasInteractedRadioButton(false);
-                    setHasTriedToNavigate(false);
-                    setSelectedOption(savedRadioOption);
-                  } else {
-                    setSelectedOption(option.id);
-                    setUseUnifiedButton(false);
-                    setIsSwishSaved(false);
-                    setHasInteractedRadioButton(true);
-                    setHasTriedToNavigate(true);
-                    AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
+                  if (paymentMethodState !== option.id) {
+                    updatePaymentMethod(option.id);
                   }
                 }}
-                showRedDotted={
-                  hasTriedToNavigate &&
-                  hasInteractedRadioButton &&
-                  selectedOption !== savedRadioOption &&
-                  selectedOption === option.id // ✅ only the active one shows the dot
-                }
+                showRedDotted={false}
               />
             ))}
           </View>
 
         </View>
-        <View
-          style={styles({ checkDimension: checkDimension }).swishInnerContainer}
-        >
-          <View
-            style={
-              styles({ checkDimension: checkDimension }).recipientNumberNameView
-            }
-          >
-            <View style={{ flex: 1 }}>
-              <Text style={styles({ checkDimension: checkDimension }).text}>
-                {t("addSwishText1")}
-              </Text>
-              <TextInput
-                style={[
-                  styles({ checkDimension }).textInput,
-                  (!isSwishSaved && hasInteractedSwishNumber) && styles({ checkDimension }).errorInput,
-                ]}
-                value={recipientNumber}
-                placeholder={t("addSwishTextPlaceholder1")}
-                keyboardType="numeric"
-                onChangeText={(text) => {
-                  const filteredTextNumber = text.replace(/[^0-9]/g, "");
-                  setSwishNumber(filteredTextNumber);
-
-                  const isSameAsSaved = filteredTextNumber === savedSwishNumber;
-
-                  if (isSameAsSaved) {
-                    // Reverted to saved value — consider valid
-                    setHasInteractedSwishNumber(false);
-                    setHasTriedToNavigate(false);
-                  } else {
-                    // Modified from saved — show error
-                    setHasInteractedSwishNumber(true);
-                    setUseUnifiedButton(false);
-                    setIsSwishSaved(false);
-                    setHasTriedToNavigate(true);
-                  }
-
-                  AsyncStorage.setItem("useUnifiedButton", JSON.stringify(!isSameAsSaved));
-                }}
-              />
-            </View>
-            <View style={{ width: 20 }}></View>
-            <View style={{ flex: 1 }}>
-              <Text style={styles({ checkDimension: checkDimension }).text}>
-                {t("recipientNameText")}
-              </Text>
-              <TextInput
-                style={[
-                  styles({ checkDimension }).textInput,
-                  (!isSwishSaved && hasInteractedSwishName) && styles({ checkDimension }).errorInput,
-                ]}
-                value={recipientName}
-                placeholder={t("recipientNameTextPlaceholder")}
-                onChangeText={(text) => {
-                  const filteredTextName = text.replace(/[^a-zA-Z0-9\s]/g, "");
-
-                  setSwishName(text);
-
-                  const isSameAsSaved = text === savedSwishName;
-
-                  if (text.length === 0) {
-                    // Empty input resets validation
-                    setHasInteractedSwishName(false);
-                    setHasTriedToNavigate(false);
-                  } else if (isSameAsSaved) {
-                    // Reverted to saved value — consider valid
-                    setHasInteractedSwishName(false);
-                    setHasTriedToNavigate(false);
-                  } else {
-                    // Modified from saved — show error
-                    setHasInteractedSwishName(true);
-                    setUseUnifiedButton(false);
-                    setIsSwishSaved(false);
-                    setHasTriedToNavigate(true);
-                  }
-                  AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
-                }}
-              />
-            </View>
-          </View>
-          {InputErrorSwishnumber && (
-            <Text style={styles({ checkDimension }).errorText}>
-              {InputErrorSwishnumber}
+        <View style={styles.paymentNumberAndNameContainer}>
+          <View style={{ flex: 20 }}>
+            <Text style={styles.inputLabel}>
+              {t("addSwishText1")}
             </Text>
-          )}
-          <Text style={styles({ checkDimension: checkDimension }).text}>
+            <TextInput
+              style={[
+                styles.inputText,
+                (!validateRecipientNumber()) && styles.inputTextError,
+              ]}
+              value={recipientNumberState}
+              placeholder={t("addSwishTextPlaceholder1")}
+              keyboardType="numeric"
+              onChangeText={(text) => {
+                updateRecipientNumber(text);
+              }}
+            />
+          </View>
+          <View style={{ flex: 1 }}></View>
+          <View style={{ flex: 20 }}>
+            <Text style={styles.inputLabel}>
+              {t("recipientNameText")}
+            </Text>
+            <TextInput
+              style={[
+                styles.inputText,
+                (!validateRecipientName()) && styles.inputTextError,
+              ]}
+              value={recipientNameState}
+              placeholder={t("recipientNameTextPlaceholder")}
+              onChangeText={(text) => {
+                updateRecipientName(text);
+              }}
+            />
+          </View>
+        </View>
+        <View style={styles.paymentMessageContainer}>
+          <Text style={styles.inputLabel}>
             {t("addSwishTextMessage")}
           </Text>
           <TextInput
             style={[
-              styles({ checkDimension }).textInputMessage,
-              (!isSwishSaved && hasInteractedMessage) && styles({ checkDimension }).errorInput
+              styles.inputText,
+              (!validateRecipientMessage() && styles.inputTextError),
             ]}
-            value={message}
+            value={recipientMessageState}
             placeholder={t("addSwishTextMessagePlaceholder")}
             onChangeText={(text) => {
-
-
-              setMessage(text);  // FIXED: was mistakenly calling setSwishNumber!
-
-              const isSameAsSaved = text === savedMessage;
-
-              if (text.length === 0) {
-                // Empty input resets validation
-                setHasInteractedMessage(false);
-                setHasTriedToNavigate(false);
-              } else if (isSameAsSaved) {
-                // Reverted to saved value — consider valid
-                setHasInteractedMessage(false);
-                setHasTriedToNavigate(false);
-              } else {
-                // Modified from saved — show error
-                setHasInteractedMessage(true);
-                setUseUnifiedButton(false);
-                setIsSwishSaved(false);
-                setHasTriedToNavigate(true);
-              }
-
-              AsyncStorage.setItem("useUnifiedButton", JSON.stringify(false));
+              updateRecipientMessage(text);
             }}
           />
-        </View>
-        <View
-          style={styles({ checkDimension: checkDimension }).swishBtnView}>
-          <TouchableOpacity
-            style={styles({ checkDimension: checkDimension }).addSwishBtn}
-            onPress={() => {
-              clearSwishInput();
-
-            }}
-          >
-            <Text
-              style={styles({ checkDimension: checkDimension }).addSwishBtnText}
-            >
-              {t("removeSwishButtonText")}
-            </Text>
-          </TouchableOpacity>
-          {useUnifiedButton ? (
-            <TouchableOpacity style={styles({ checkDimension }).addSwishBtn} onPress={validatePaymentInfo}>
-              <Text style={styles({ checkDimension }).addSwishBtnText}>{t("addSwishButtonText")}</Text>
-            </TouchableOpacity>
-          ) : (
-            (hasInteractedSwishNumber || hasInteractedSwishName || hasInteractedMessage || hasInteractedRadioButton) ? (
-              <TouchableOpacity style={styles({ checkDimension }).selectSwishBtn} onPress={validatePaymentInfo}>
-                <Text style={styles({ checkDimension }).selectSwishBtnText}>{t("addSwishButtonText")}</Text>
-              </TouchableOpacity>
-            ) : (
-              <TouchableOpacity style={styles({ checkDimension }).addSwishBtn} onPress={validatePaymentInfo}>
-                <Text style={styles({ checkDimension }).addSwishBtnText}>{t("addSwishButtonText")}</Text>
-              </TouchableOpacity>
-            )
-          )}
         </View>
         {/* Round up */}
-        <View style={styles({ checkDimension: checkDimension }).headerView}>
-          <Text style={styles({ checkDimension: checkDimension }).header}>
+        <View style={styles.roundUpContainer}>
+          <Text style={styles.header}>
             {t("settingHeaderRoundUpInfo")}
           </Text>
-        </View>
-        <Text style={styles({ checkDimension: checkDimension }).text}>
-          {t("settingsRoundUpExplained", { tip: t("settingsRoundUpItem") })}
-          {helloWorld}
-        </Text>
-        <View style={styles({ checkDimension: checkDimension }).swishBtnView}>
-          <CustomCheckboxButton
-            key={'roundUpActive'}
-            label={t('settingsRoundUpLabel')}
-            selected={roundUp}
-            onPress={() => {
-              updateRoundUpActive();
-            }}
-            showRedDotted={false}
-          />
+          <Text style={styles.paragraph}>
+            {t("settingsRoundUpExplained", { tip: t("settingsRoundUpItem") })}
+          </Text>
+          <View style={styles.roundUpCheckbox}>
+            <CustomCheckboxButton
+              key={'roundUpActive'}
+              label={t('settingsRoundUpLabel')}
+              selected={roundUpState}
+              onPress={() => {
+                updateRoundUpActive();
+              }}
+              showRedDotted={false}
+            />
+          </View>
         </View>
 
-
-        {/* Google settings */}
-        {/* <View>
-          <View
-            style={styles.googleHeaderView}>
-            <View
-              style={styles.googleHeaderTextView}>
-              <Text style={styles({ checkDimension: checkDimension }).header}>{t("settingHeaderGoogleInfo")}</Text>
-            </View>
-          </View>
-          <GoogleSignInComponent />
-        </View> */}
-        {/* Child lock */}
-        <View>
-          <View style={styles({ checkDimension: checkDimension }).headerView}>
-            <Text style={styles({ checkDimension: checkDimension }).header}>
-              {t("settingHeaderLockInfo")}
-            </Text>
-          </View>
-          <View
-            style={[
-              styles({ checkDimension: checkDimension }).childBtnview,
-              { flexDirection: props.childLockData ? "row" : null },
-            ]}
-          >
-            {props.childLockData ? (
+        <View style={styles.childLockContainer}>
+          <Text style={styles.header}>
+            {t("childLockHeader")}
+          </Text>
+          <Text style={styles.paragraph}>
+            {t("settingHeaderLockInfo")}
+          </Text>
+          <View style={styles.childLockButtonsContainer}>
+            {isChildLockActive() ? (
+              <>
+                <TouchableOpacity
+                  style={styles.button}
+                  onPress={() => {
+                    props.setChildLockData({
+                      status: "changePassword",
+                      password: props.childLockData.password,
+                    });
+                    props.setChildLock(true);
+                  }}
+                >
+                  <Text style={styles.buttonText}>
+                    {t("childlockChangeBtnText")}
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.button}
+                  onPress={() => {
+                    props.disableChildLock();
+                  }}
+                >
+                  <Text style={styles.buttonText}>
+                    {t("activeChildLockDeactivateBtn")}
+                  </Text>
+                </TouchableOpacity>
+              </>
+            ) : null}
+            {!isChildLockActive() ? (
               <TouchableOpacity
-                style={styles({ checkDimension: checkDimension }).lockBtn}
+                style={styles.button}
                 onPress={() => {
-                  props.setChildLockData({
-                    status: "changePassword",
-                    password: props.childLockData.password,
-                  });
                   props.setChildLock(true);
                 }}
               >
-                <Text
-                  style={styles({ checkDimension: checkDimension }).lockBtnText}
-                >
-                  {t("childlockChangeBtnText")}
+                <Text style={styles.buttonText}>
+                  {t("childLockBtn")}
                 </Text>
               </TouchableOpacity>
             ) : null}
-
-            <TouchableOpacity
-              style={styles({ checkDimension: checkDimension }).lockBtnRight}
-              onPress={() => {
-                if (!props.childLockData) {
-                  props.setChildLock(true);
-                } else if (props.childLockData?.status === "active") {
-                  AsyncStorage.removeItem("childLock");
-                  props.setChildLockData(null);
-                  ToastKatjing(t("ChildLockDeactivated"));
-                } else if (props.childLockData?.status === "inactive") {
-                  AsyncStorage.setItem(
-                    "childLock",
-                    JSON.stringify({
-                      status: "active",
-                      password: props.childLockData.password,
-                    })
-                  );
-                  navigation.navigate(t("navigationPayment"));
-                  ToastKatjing(t("ChildLockActivated"));
-                  // props.setChildLock(true)
-                }
-              }}
-            >
-              <Text
-                style={styles({ checkDimension: checkDimension }).lockBtnText}
-              >
-                {props.childLockData?.status === "active"
-                  ? t("activeChildLockDeactivateBtn")
-                  : t("childLockBtn")}
-              </Text>
-            </TouchableOpacity>
           </View>
         </View>
         {/* Language settings */}
         <View>
-          <Text style={styles({ checkDimension: checkDimension }).header}>
+          <Text style={styles.header}>
             {t("ChangeLanguageHeader")}
           </Text>
-          <View style={{ flexDirection: "row", height: 20, marginBottom: 20 }}>
+          <View style={styles.languageOptionsContainer}>
             <TouchableHighlight
               onPress={() => {
                 updateLanguage("sv");
               }}
             >
               <Image
-                style={styles({ checkDimension: checkDimension }).iconflags}
+                style={styles.languageOptionFlag}
                 source={require("../../../assets/swedish.png")}
               />
             </TouchableHighlight>
@@ -521,7 +355,7 @@ export function SettingsView(props) {
               }}
             >
               <Image
-                style={styles({ checkDimension: checkDimension }).iconflags}
+                style={styles.languageOptionFlag}
                 source={require("../../../assets/english.png")}
               />
             </TouchableHighlight>
@@ -531,7 +365,7 @@ export function SettingsView(props) {
               }}
             >
               <Image
-                style={styles({ checkDimension: checkDimension }).iconflags}
+                style={styles.languageOptionFlag}
                 source={require("../../../assets/danish.png")}
               />
             </TouchableHighlight>
@@ -541,7 +375,7 @@ export function SettingsView(props) {
               }}
             >
               <Image
-                style={styles({ checkDimension: checkDimension }).iconflags}
+                style={styles.languageOptionFlag}
                 source={require("../../../assets/suomi.png")}
               />
             </TouchableHighlight>

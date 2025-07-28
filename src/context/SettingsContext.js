@@ -36,6 +36,10 @@ export const SettingsProvider = ({ children }) => {
             // TODO: Validate loaded settings or simply setting them one by one
             setSettings(loadedSettings);
             i18n.changeLanguage(loadedSettings.language);
+            console.log("Settings loaded from storage:", loadedSettings);
+        }
+        else {
+            // TODO: migrate old settings if needed
         }
     };
 
@@ -149,18 +153,26 @@ export const SettingsProvider = ({ children }) => {
 
     return (
         <SettingsContext.Provider value={{
+            settings,
             // We do not expose: setSettings, only for internal use
+            recipientNumber: settings.recipientNumber,
             setRecipientNumber,
+            recipientName: settings.recipientName,
             setRecipientName,
+            recipientMessage: settings.recipientMessage,
             setRecipientMessage,
+            paymentMethod: settings.paymentMethod,
             setPaymentMethod,
+            roundUp: settings.roundUp,
             setRoundUp,
+            itemList: settings.itemList,
             setItemList,
+            language: settings.language,
             setLanguage,
             // also expose loadSettings and saveSettings for external use
             loadSettings,
             saveSettings,
-            clearSettings
+            clearSettings,
         }}>
             {children}
         </SettingsContext.Provider>

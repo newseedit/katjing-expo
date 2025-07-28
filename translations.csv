@@ -134,8 +134,8 @@ sheetColumnDate;Datum;Date;Dato;Päivämäärä
 sheetColumnSwishNumber;Mottagar-nummer;Recipient Number;Modtager nummer;Vastaanottajan numero
 sheetColumnSum;Summa;Sum;Sum;Summa
 ChangeLanguageHeader;Byt språk;Change language;Skift sprog;Vaihda kieli
-PaymentAlternativeText;Välj betalningsmetod;Choose payment method;Vælg betalingsmetode;Valitse maksutapa
-addPaymentInformationTextHeader;Betalningsinformation;Payment information;Betalingsinformation;Maksutiedot
+SettingsPaymentMethodAlternative;Välj betalningsmetod;Choose payment method;Vælg betalingsmetode;Valitse maksutapa
+SettingsPaymentHeader;Betalningsinformation;Payment information;Betalingsinformation;Maksutiedot
 recipientNameTextPlaceholder;Mottagarens namn;Recipient's name;Modtagerens navn;Vastaanottajan nimi
 showQRcodetext;Visa beställning;Show order;Vis rækkefølge;Näytä järjestys
 errorRegister;Lägg till produkterna för att visa beställningen;Add the products to view the order;Tilføj produkterne for at se QR-koden;Lisää tuotteet nähdäksesi QR-koodin

@@ -6,11 +6,9 @@ import { SettingsView } from './SettingsView';
 import { useTranslation } from 'react-i18next';
 import { ChildLock } from './childLock';
 import { useFocusEffect } from '@react-navigation/native';
-import * as WebBrowser from 'expo-web-browser'
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AntDesign } from '@expo/vector-icons';
-
-WebBrowser.maybeCompleteAuthSession();
+import { ToastKatjing } from "../../../services/Toast";
 
 export function Settings(props) {
   const { height, width } = useWindowDimensions();
@@ -37,7 +35,14 @@ export function Settings(props) {
       setChildLock(false)
     }
   }
-
+  
+  const disableChildLock = async () => {
+    await AsyncStorage.removeItem('childLock');
+    setChildLock(false);
+    setChildLockData(null);
+    ToastKatjing(t("ChildLockDeactivated"));
+  }
+  
   if(childLock) {
     return (
       <ChildLock
@@ -49,11 +54,11 @@ export function Settings(props) {
   } else {
     return (
       <>
-      <ScrollView style={styles({ checkDimension: checkDimension }).container} keyboardShouldPersistTaps='always'>
+      <ScrollView style={styles.settingsContainer} keyboardShouldPersistTaps='always'>
         {/* <Header navigation={props.navigation} showModal={showModal} setShowModal={setShowModal}></Header> */}
         {
           childLockData?.status === 'active' ?
-            <View style={styles({ checkDimension: checkDimension }).alertContainer}>
+            <View style={styles.alertContainer}>
               <Text style={{textAlign: 'center', margin:2, fontSize: checkDimension? 20 : 15 ,color:'white'}}>
                 <AntDesign
                   name='warning'
@@ -66,14 +71,16 @@ export function Settings(props) {
             null
 
         }
-        <View style={styles({ checkDimension: checkDimension }).partsContainer}>
-          <ItemsView></ItemsView>        
+        <View style={styles.partsContainer}>
+          <ItemsView style={{flex:1}}></ItemsView>        
           <SettingsView
+            style={{flex:1}}
             setShowModal ={setShowModal}
             setChildLock={setChildLock}
             childLock={childLock}
             childLockData={childLockData}
             setChildLockData={setChildLockData}
+            disableChildLock={disableChildLock}
           />
         </View> 
       </ScrollView>
@@ -83,15 +90,16 @@ export function Settings(props) {
 
 }
 
-const styles = ({checkDimension}) => StyleSheet.create({
-  container: {
+const styles = StyleSheet.create({
+  settingsContainer: {
+    display: 'flex',
     flex:1,
-    backgroundColor: '#ffffff',
   },
   partsContainer: {
+    display: 'flex',
     flex:1,
     flexDirection: 'row',
-    padding: checkDimension? 20 : 10,
+    padding: 20,
   },
   alertContainer: {
     color: 'black',

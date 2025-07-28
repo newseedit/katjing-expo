@@ -5,6 +5,10 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Platform } from "react-native";
 import { ToastKatjing } from "../../../services/Toast";
 import { useTranslation } from "react-i18next";
+import * as WebBrowser from "expo-web-browser";
+
+// TODO: moved this here because this is where login occurs, dont know if it is really needed
+WebBrowser.maybeCompleteAuthSession();
 
 const useGoogleLogin = () => {
     const { t } = useTranslation();

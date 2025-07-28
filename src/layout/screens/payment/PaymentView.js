@@ -10,10 +10,7 @@ import {
 } from "react-native";
 import { SwishQrCode, MobilePayDkQrCode, MobilePayFiQrCode } from "../../../services/qrCode";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import * as WebBrowser from "expo-web-browser";
 import { ToastKatjing } from '../../../services/Toast';
-
-WebBrowser.maybeCompleteAuthSession();
 
 export function PaymentView(props) {
   const { showSwish } = props;

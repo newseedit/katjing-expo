@@ -10,8 +10,6 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     flex: 4,
     padding: 5,
     paddingTop: 3,
-    borderRightWidth: 2,
-    borderColor: "#FAFAFA",
   },
   addItemContainerInner: {
     justifyContent: "space-between",
@@ -100,10 +98,6 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     allowFontScaling: false,
   },
   saveAreaContainer: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 10,
   },
   innerItemContainer: {
     flexDirection: 'row',
