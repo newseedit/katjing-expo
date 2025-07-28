@@ -4,7 +4,6 @@ import {
   TouchableOpacity,
   TextInput,
   SafeAreaView,
-  useWindowDimensions,
   TouchableHighlight,
   Image,
 } from "react-native";
@@ -12,7 +11,6 @@ import React, { useState, useCallback, useContext, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { ToastKatjing } from "../../../services/Toast";
-import { styles as googleStyles } from "./swishGoogleViewStyle";
 import { styles } from "./SettingsStyle";
 import CustomRadioButton from "../../../components/CustomRadioButton";
 import CustomCheckboxButton from "../../../components/CustomCheckboxButton";
@@ -20,8 +18,6 @@ import i18n from "../../../services/i18n";
 import { SettingsContext } from "../../../context/SettingsContext";
 
 export function SettingsView(props) {
-  const { height, width } = useWindowDimensions();
-  const checkDimension = height / width > 0.65;
   const { t } = useTranslation();
 
   // keep a separate variable for state values since they are used for updating state
@@ -76,7 +72,12 @@ export function SettingsView(props) {
   }, [navigation, roundUp, paymentMethod]);
 
   function validateSettings() {
-    return validateRecipientNumber() && validatePaymentInfo() && validateRecipientName();
+    return (
+      validateRecipientNumber() &&
+      validateRecipientNumber() &&
+      validateRecipientName() && 
+      validateRecipientMessage()
+    )
   }
 
   function validateRecipientNumber() {
@@ -114,7 +115,7 @@ export function SettingsView(props) {
     //if (!expPrice.test(recipientNumber.valueOf())) {
     //  return false;
     //}
-    if (!selectedOption) {
+    if (!paymentMethodState) {
       // TODO: Show error for no payment method selected
       return false;
     }
@@ -126,7 +127,6 @@ export function SettingsView(props) {
     setPaymentMethodState(method);
     setPaymentMethod(method);
     saveSettings(true);
-    ToastKatjing(t("paymentMethodChanged", { method: t(`payment.${method}`) }));
   }
 
   function updateRecipientNumber(number) {
@@ -150,7 +150,6 @@ export function SettingsView(props) {
     setRoundUp(!roundUpState); // save the setting context
     setRoundUpState(!roundUpState); // update the local state
     saveSettings();
-    ToastKatjing(t("settingHeaderRoundUpInfo"));
   }
 
   function updateLanguage(languageState) {
@@ -158,7 +157,6 @@ export function SettingsView(props) {
     setLanguage(languageState);
     saveSettings();
     i18n.changeLanguage(languageState);
-    ToastKatjing(t("languageChanged", { language: t(`language.${languageState}`) }));
   }
 
   function saveRecipientSettings(force = false) {
@@ -173,7 +171,6 @@ export function SettingsView(props) {
     }
     if (validateSettings()) {
       saveSettings(force);
-      ToastKatjing(t("settingsSaved"));
     }
   }
 
