@@ -72,16 +72,19 @@ export function Settings(props) {
 
         }
         <View style={styles.partsContainer}>
-          <ItemsView style={{flex:1}}></ItemsView>        
-          <SettingsView
-            style={{flex:1}}
-            setShowModal ={setShowModal}
-            setChildLock={setChildLock}
-            childLock={childLock}
-            childLockData={childLockData}
-            setChildLockData={setChildLockData}
-            disableChildLock={disableChildLock}
-          />
+          <View style={{flex:1}}>
+            <ItemsView></ItemsView>        
+          </View>
+          <View style={{flex:1}}>
+            <SettingsView
+              setShowModal ={setShowModal}
+              setChildLock={setChildLock}
+              childLock={childLock}
+              childLockData={childLockData}
+              setChildLockData={setChildLockData}
+              disableChildLock={disableChildLock}
+            />
+          </View>
         </View> 
       </ScrollView>
     </>

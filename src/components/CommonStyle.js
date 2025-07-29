@@ -13,43 +13,6 @@ export const styles = StyleSheet.create({
         fontFamily: 'Avenir',
         marginBottom: 8,
     },
-    button: {
-        borderColor: "black",
-        borderWidth: 1,
-        borderRadius: 10,
-        height: scaleSize(44),
-        width: "auto",
-        backgroundColor: "#457F24",
-        margin: 6,
-        marginLeft: 0,
-        paddingLeft: 18,
-        paddingRight: 18,
-    },
-    buttonText: {
-        fontSize: scaleSize(18),
-        textAlign: "center",
-        padding: 10,
-        fontFamily: 'Avenir',
-        color: "white",
-    },
-    inputLabel: {
-        marginTop: 6,
-        fontFamily: "Avenir",
-        fontSize: scaleSize(16),
-    },
-    inputText: {
-        height: scaleSize(40),
-        paddingLeft: 6,
-        borderColor: "grey",
-        borderRadius: 10,
-        borderWidth: 1,
-        marginTop: 8,
-        fontSize: scaleSize(18),
-        fontFamily: "Avenir"
-    },
-    inputTextError: {
-        borderColor: "red",
-    },
     header: {
         fontSize: scaleSize(24),
         color: "#457F24",
@@ -63,5 +26,54 @@ export const styles = StyleSheet.create({
         fontFamily: "Avenir",
         marginTop: 12,
         marginBottom: 6,
+    },
+    button: {
+        borderColor: "black",
+        borderWidth: 1,
+        borderRadius: 10,
+        height: scaleSize(40),
+        width: "auto",
+        backgroundColor: "transparent",
+        margin: 6,
+        marginTop: 0,
+        marginLeft: 0,
+    },
+    buttonText: {
+        fontSize: scaleSize(16),
+        textAlign: "center",
+        padding: 10,
+        fontFamily: 'Avenir',
+        color: "black",
+    },
+    buttonDanger: {
+        borderColor: "#FF4524",
+    },
+    buttonTextDanger: {
+        color: "#FF4524",
+    },
+    buttonInactive: {
+        backgroundColor: "#D3D3D3",
+        borderColor: "#A9A9A9",
+    },
+    buttonTextInactive: {
+        color: "#A9A9A9",
+    },
+    inputLabel: {
+        marginTop: 6,
+        fontFamily: "Avenir",
+        fontSize: scaleSize(16),
+    },
+    inputText: {
+        height: scaleSize(40),
+        paddingLeft: 6,
+        borderColor: "grey",
+        borderRadius: 10,
+        borderWidth: 1,
+        marginTop: 0,
+        fontSize: scaleSize(18),
+        fontFamily: "Avenir"
+    },
+    inputTextError: {
+        borderColor: "red",
     },
 });

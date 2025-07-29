@@ -2,10 +2,8 @@ import {
   View,
   Text,
   TextInput,
-  SafeAreaView,
   TouchableOpacity,
   Modal,
-  useWindowDimensions,
   Keyboard,
   Alert,
 } from "react-native";
@@ -14,13 +12,10 @@ import { useState, useCallback, use } from "react";
 import { useTranslation } from "react-i18next";
 import { useFocusEffect } from "@react-navigation/core";
 import { AntDesign } from "@expo/vector-icons";
-import { styles } from "./itemViewStyle";
+import { styles } from "./ItemsViewStyle";
 
 export function ItemsView() {
-  const { height, width } = useWindowDimensions();
-  const checkDimension = height / width > 0.65;
-
-  const [showModal, setShowModal] = useState(false);
+  const [showDeleteAllModal, setShowDeleteAllModal] = useState(false);
   const { t } = useTranslation();
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
@@ -116,121 +111,123 @@ export function ItemsView() {
 
   return (
 
-    <View style={styles({ checkDimension: checkDimension }).addItemsContainer}>
+    <View style={styles.itemsContainer}>
       <View>
-        <View style={styles({ checkDimension: checkDimension }).addItemContainerInner}>
-          <Text style={styles({ checkDimension: checkDimension }).header}>{t("addItemTextHeader")}</Text>
+        <View style={styles.itemsHeaderContainer}>
+          <Text style={styles.header}>{t("addItemTextHeader")}</Text>
 
           <TouchableOpacity
-            style={styles({ checkDimension: checkDimension }).deliteBtnStyle}
+            style={{ ...styles.button, ...styles.buttonDanger }}
             onPress={() => {
-              setShowModal(true);
+              setShowDeleteAllModal(true);
             }}
           >
-            <Text style={styles({ checkDimension: checkDimension }).deliteBtnStyleText}>
+            <Text style={[styles.buttonText, styles.buttonTextDanger]}>
               {t("deliteAllItemsBtn")}
             </Text>
           </TouchableOpacity>
         </View>
-        <SafeAreaView style={styles({ checkDimension: checkDimension }).saveAreaContainer}>
-          <View style={styles({ checkDimension: checkDimension }).innerItemContainer}>
-            <View style={styles({ checkDimension: checkDimension }).innerItemContainerLeft}>
-              <Text style={styles({ checkDimension: checkDimension }).text}>{t("addItemText1")}</Text>
-              <TextInput
-                style={styles({ checkDimension: checkDimension }).textInputAddItemName}
-                value={name}
-                placeholder={"sadfdsf"+t("addItemTextPlaceholder1")}
-                onChangeText={setName}
-              ></TextInput>
-              <Text style={styles({ checkDimension: checkDimension }).InputErrorName}>{InputErrorName}</Text>
-            </View>
-            <View>
-              <Text style={styles({ checkDimension: checkDimension }).text}>{t("addItemText2")}</Text>
-              <TextInput
-                style={styles({ checkDimension: checkDimension }).textInputAddItemPrice}
-                value={price}
-                placeholder={t("addItemTextPlaceholder2")}
-                keyboardType="numeric"
-                maxLength={4}
-                onChangeText={setPrice}
-              ></TextInput>
-              <Text style={styles({ checkDimension: checkDimension }).InputErrorPrice}>{InputErrorPrice}</Text>
-            </View>
-
-              <TouchableOpacity
-                style={styles({ checkDimension }).addBtnStyle}
-                onPress={() => {
-                  Keyboard.dismiss();
-                  validateAddItem();
-                }}
-              >
-                <Text style={styles({ checkDimension }).addBtnStyleText}>
-                  {t("addItemButtonText")}
-                </Text>
-              </TouchableOpacity>
-            </View>
-        </SafeAreaView>
+        <View style={styles.itemsAddItemContainer}>
+          <View style={styles.itemsNameContainer}>
+            <Text style={styles.inputLabel}>{t("addItemText1")}</Text>
+            <TextInput
+              style={styles.inputText}
+              value={name}
+              placeholder={t("addItemTextPlaceholder1")}
+              onChangeText={setName}
+            ></TextInput>
+            <Text style={styles.inputTextError}>{InputErrorName}</Text>
+          </View>
+          <View style={styles.itemsPriceContainer}>
+            <Text style={styles.inputLabel}>{t("addItemText2")}</Text>
+            <TextInput
+              style={styles.inputText}
+              value={price}
+              placeholder={t("addItemTextPlaceholder2")}
+              keyboardType="numeric"
+              maxLength={4}
+              onChangeText={setPrice}
+            ></TextInput>
+            <Text style={styles.inputTextError}>{InputErrorPrice}</Text>
+          </View>
+          <View style={styles.itemsAddContainer}>
+            <Text style={styles.inputLabel}>{" "}</Text>
+            <TouchableOpacity
+              style={styles.button}
+              onPress={() => {
+                Keyboard.dismiss();
+                validateAddItem();
+              }}
+            >
+              <Text style={styles.buttonText}>
+                {t("addItemButtonText")}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
       </View>
 
-      <View style={styles({ checkDimension: checkDimension }).itemListView}>
-        <Text style={styles({ checkDimension: checkDimension }).header}>{t("itemList")}</Text>
+      <View style={styles.itemsListContainer}>
+        <Text style={styles.header}>{t("itemList")}</Text>
         {cart.map((itemInCart, index) => {
-          console.log("Item in cart:", itemInCart, "Index:", index);
           return (
-            <View style={styles({ checkDimension: checkDimension }).itemContainer} key={itemInCart.id}>
-              <View style={styles({ checkDimension: checkDimension }).itemInnerContainerLeft}>
-                <Text style={styles({ checkDimension: checkDimension }).itemNameText}>{itemInCart.name} </Text>
-                <Text style={styles({ checkDimension: checkDimension }).itemText}>{itemInCart.price}{t("checkoutAmountCost")}</Text>
+            <View style={styles.itemContainer} key={itemInCart.id}>
+              <View style={styles.itemContainerInner}>
+                <Text numberOfLines={1} style={styles.itemListName}>{itemInCart.name} </Text>
+                <Text style={styles.itemListPrice}>{itemInCart.price} {t("checkoutAmountCost")}</Text>
               </View>
-              <View style={styles({ checkDimension: checkDimension }).itemInnerContainerRight}>
+              <View style={styles.itemControlContainer}>
                 {(index + 1 < cart.length) ? /* if it's not the last button show the button */
                   <TouchableOpacity
-                    style={styles({ checkDimension: checkDimension }).placechangeBtn}
+                    style={styles.button}
                     onPress={() => {
                       changeItemOrder(index, "down");
                     }}
                   >
                     <AntDesign
-                      style={styles({ checkDimension: checkDimension }).placechangeBtnText}
+                      style={styles.buttonText}
                       name="arrowdown"
                       size={20}
                       color="black"
                     />
                   </TouchableOpacity>
                   :
-                  <View style={styles({ checkDimension: checkDimension }).placechangeBtnInactive}><AntDesign
-                    style={styles({ checkDimension: checkDimension }).placechangeBtnTextInactive}
-                    name="arrowdown"
-                    size={20}
-                    color="black"
-                  /></View>
+                  <View style={[styles.button, styles.buttonInactive]}>
+                    <AntDesign
+                      style={[styles.buttonText, styles.buttonTextInactive]}
+                      name="arrowdown"
+                      size={20}
+                      color="black"
+                    />
+                  </View>
                 }
 
                 {(index > 0) ? /* if it's not the first item show the active button */
                   <TouchableOpacity
-                    style={styles({ checkDimension: checkDimension }).placechangeBtn}
+                    style={styles.button}
                     onPress={() => {
                       changeItemOrder(index, "up");
                     }}
                   >
                     <AntDesign
-                      style={styles({ checkDimension: checkDimension }).placechangeBtnText}
+                      style={styles.buttonText}
                       name="arrowup"
                       size={20}
                       color="black"
                     />
                   </TouchableOpacity>
                   :
-                  <View style={styles({ checkDimension: checkDimension }).placechangeBtnInactive}><AntDesign
-                    style={styles({ checkDimension: checkDimension }).placechangeBtnTextInactive}
-                    name="arrowup"
-                    size={20}
-                    color="black"
-                  /></View>
+                  <View style={[styles.button, styles.buttonInactive]}>
+                    <AntDesign
+                      style={[styles.buttonText, styles.buttonTextInactive]}
+                      name="arrowup"
+                      size={20}
+                      color="black"
+                    /></View>
                 }
 
                 <TouchableOpacity
-                  style={styles({ checkDimension: checkDimension }).deleteItemBtn}
+                  style={{ ...styles.button, ...styles.buttonDanger }}
                   onPress={() => {
                     Alert.alert(
                       t('settingDeliteItemHeader'),
@@ -251,7 +248,7 @@ export function ItemsView() {
                   }}
                 >
                   <AntDesign
-                    style={styles({ checkDimension: checkDimension }).placechangeBtnText}
+                    style={[styles.buttonText, styles.buttonTextDanger]}
                     name="delete"
                     size={20}
                     color="#D60000"
@@ -264,46 +261,44 @@ export function ItemsView() {
       </View>
       <Modal
         animationType='slide'
-        visible={showModal}
+        visible={showDeleteAllModal}
         onRequestClose={() => {
-          setShowModal(false)
+          setShowDeleteAllModal(false)
         }}
         transparent={true}
         supportedOrientations={["portrait", "landscape"]}
       >
-        <View style={styles({ checkDimension: checkDimension }).modalContainer}>
-          <SafeAreaView>
-            <Text style={styles({ checkDimension: checkDimension }).header}>
-              {t('settingDeliteAllItemsHeader')}
-            </Text>
-            <Text style={styles({ checkDimension: checkDimension }).instruction}>
-              {t('settingDeliteAllItemText')}
-            </Text>
-            <View style={styles({ checkDimension: checkDimension }).modalButtonContainer}>
-              <TouchableOpacity
-                style={styles({ checkDimension: checkDimension }).lockBtn}
-                onPress={() => {
-                  setShowModal(false)
-                }}
-              >
-                <Text style={{ ...styles({ checkDimension: checkDimension }).lockBtnText, color: '#D60000' }}>
-                  {t('settingDeliteAllItemBtnBack')}
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={styles({ checkDimension: checkDimension }).lockBtn}
-                onPress={() => {
-                  setShowModal(false);
-                  deleteAllItems();
-                  setCart([]);
-                }}
-              >
-                <Text style={styles({ checkDimension: checkDimension }).lockBtnText}>
-                  {t('settingDeliteAllItemBtnDelete')}
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </SafeAreaView>
+        <View style={styles.modalContainer}>
+          <Text style={styles.header}>
+            {t('settingDeliteAllItemsHeader')}
+          </Text>
+          <Text style={styles.paragraph}>
+            {t('settingDeliteAllItemText')}
+          </Text>
+          <View style={styles.modalButtonContainer}>
+            <TouchableOpacity
+              style={styles.button}
+              onPress={() => {
+                setShowDeleteAllModal(false);
+              }}
+            >
+              <Text style={styles.buttonText}>
+                {t('settingDeliteAllItemBtnBack')}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.button, styles.buttonDanger]}
+              onPress={() => {
+                setShowModal(false);
+                deleteAllItems();
+                setCart([]);
+              }}
+            >
+              <Text style={[styles.buttonText, styles.buttonTextDanger]}>
+                {t('settingDeliteAllItemBtnDelete')}
+              </Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </Modal>
     </View>
