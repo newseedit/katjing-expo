@@ -1,7 +1,11 @@
-import { View, TouchableOpacity, Text, useWindowDimensions } from 'react-native';
+import {
+  View,
+  TouchableOpacity,
+  Text,
+  StyleSheet
+} from 'react-native';
 import { ToastKatjing } from '../../../services/ToastKatjing';
 import { useTranslation } from 'react-i18next';
-import React, { useContext } from "react";
 
 
 export function CheckoutFooter({
@@ -14,31 +18,29 @@ export function CheckoutFooter({
   scrollViewRef,
 }) {
   const { t } = useTranslation();
-  const { height, width } = useWindowDimensions();
-  const checkDimension = height / width > 0.65;
 
 
   return (
-    <View style={styles({ checkDimension }).FooterContainer}>
+    <View style={styles.footerContainer}>
       <TouchableOpacity
-        style={styles({ checkDimension }).ButtonFooter}
+        style={styles.buttonFooter}
         onPress={() => {
           resetCart();
           setShowPaymentView(false);
         }}
       >
-        <Text style={styles({ checkDimension }).ButtonFooterText}>
+        <Text style={styles.buttonFooterText}>
           {t("swishViewNewCustumerText")}
         </Text>
       </TouchableOpacity>
 
-      <Text style={styles({ checkDimension }).headerTotalSum}>
+      <Text style={styles.headerTotalSum}>
         {totalSum} {t("checkoutTotalSumValue")}
       </Text>
 
       {cart?.some((item) => item.amount > 0) ? (
         <TouchableOpacity
-          style={styles({ checkDimension }).ButtonFooter}
+          style={styles.buttonFooter}
           onPress={() => {
             if (showPaymentView) {
               resetCart();
@@ -51,19 +53,19 @@ export function CheckoutFooter({
             }
           }}
         >
-          <Text style={styles({ checkDimension }).ButtonFooterText}>
+          <Text style={styles.buttonFooterText}>
             {showPaymentView ? t("swishViewRegBuyText") : t("showQRcodetext")}
           </Text>
         </TouchableOpacity>
       ) : (
         <TouchableOpacity
-          style={styles({ checkDimension }).ButtonFooter}
+          style={styles.buttonFooter}
           onPress={() => {
             ToastKatjing(t("errorRegister"));
             setShowPaymentView(false);
           }}
         >
-          <Text style={styles({ checkDimension }).ButtonFooterText}>
+          <Text style={styles.buttonFooterText}>
             {t("showQRcodetext")}
           </Text>
         </TouchableOpacity>
@@ -72,18 +74,18 @@ export function CheckoutFooter({
     </View>
   );
 }
-
-const styles = ({ checkDimension }) => ({
-  FooterContainer: {
-    width: '100%',
+// TODO: move to separate file and "inherit" from common styles
+const styles = StyleSheet.create({
+  footerContainer: {
+    flex: 1,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 10,
   },
-  ButtonFooter: {
+  buttonFooter: {
     width: '20%',
-    height: checkDimension ? 50 : 40,
+    height:  50,
     backgroundColor: '#FAFAFA',
     borderWidth: 1,
     borderRadius: 10,
@@ -95,14 +97,14 @@ const styles = ({ checkDimension }) => ({
     marginLeft: 100,
 
   },
-  ButtonFooterText: {
+  buttonFooterText: {
     color: 'black',
-    fontSize: checkDimension ? 18 : 14,
+    fontSize: 18,
     fontWeight: 'bold',
     textAlign: 'center',
   },
   headerTotalSum: {
-    fontSize: checkDimension ? 30 : 28,
+    fontSize: 30,
     fontWeight: 'bold',
     color: '#FFFFFF',
   },

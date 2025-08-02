@@ -167,7 +167,7 @@ export function PaymentView(props) {
   );
 }
 
-
+// TODO: move to separate file and "inherit" from common styles
 const styles = StyleSheet.create({
   paymentContainer: {
     flex: 1,
