@@ -95,11 +95,9 @@ export function Settings(props) {
 
 const styles = StyleSheet.create({
   settingsContainer: {
-    display: 'flex',
     flex:1,
   },
   partsContainer: {
-    display: 'flex',
     flex:1,
     flexDirection: 'row',
     padding: 20,

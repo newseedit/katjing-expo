@@ -10,8 +10,7 @@ import {
 import React, { useState, useCallback, useContext, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
-import { ToastKatjing } from "../../../services/Toast";
-import { styles } from "./SettingsStyle";
+import { styles } from "./SettingsViewStyle";
 import CustomRadioButton from "../../../components/CustomRadioButton";
 import CustomCheckboxButton from "../../../components/CustomCheckboxButton";
 import i18n from "../../../services/i18n";
