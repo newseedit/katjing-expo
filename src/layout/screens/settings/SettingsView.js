@@ -1,4 +1,5 @@
 import {
+  Alert,
   View,
   Text,
   TouchableOpacity,
@@ -40,21 +41,12 @@ export function SettingsView(props) {
     saveSettings
   } = useContext(SettingsContext);
 
-
-
-
-
   // Select payment method
   const paymentOptions = [
     { id: "Swish", label: "Swish" },
     { id: "MoPDK", label: "Mobile Pay - DK" },
     { id: "MoPFI", label: "Mobile Pay - FI" },
   ];
-
-  useFocusEffect(
-    useCallback(() => {
-    }, [])
-  );
 
   useEffect(() => {
     // on load update state settings from context
@@ -65,17 +57,42 @@ export function SettingsView(props) {
     setRecipientMessageState(recipientMessage);
     setChildLockDataState(props.childLockData);
     const unsubscribe = navigation.addListener('blur', () => {
-      saveRecipientSettings(true);
+      console.log("SettingsView: Saving settings on blur");
+      // Save settings when navigating away
+      if (validateSettings()) {
+        saveSettings();
+      }
+      else{
+        console.warn("Settings are not valid, not saving.");
+        // confirm navigation away if settings are not valid
+        Alert.alert(
+          t("settingsNotValidTitle"),
+          t("settingsNotValidMessage"),
+          [
+            {
+              text: t("settingsNotValidIgnore"),
+            },
+            {
+              text: t("settingsNotValidCheck"),
+              onPress: () => {
+                // User cancelled navigation
+                navigation.navigate('Settings');
+              },
+            },
+          ]
+        );
+      }
     });
     return unsubscribe;
-  }, [navigation, roundUp, paymentMethod]);
+  }, [navigation, roundUp, paymentMethod, recipientNumber, recipientName, recipientMessage]);
 
   function validateSettings() {
     return (
       validateRecipientNumber() &&
       validateRecipientNumber() &&
       validateRecipientName() && 
-      validateRecipientMessage()
+      validateRecipientMessage() &&
+      validatePaymentInfo()
     )
   }
 
@@ -105,17 +122,14 @@ export function SettingsView(props) {
       return true;
     }
     // Validate recipient message using a regex
-    const expMessage = /^[a-zåäöA-ZÅÄÖ0-9\s]+$/; // Allow alphanumeric characters and spaces
+    // Allow all characters except emojis
+    const expMessage = /^[^\p{Emoji}]+$/u;
     return expMessage.test(recipientMessageState);
   }
 
   function validatePaymentInfo() {
-    const expPrice = /^[0-9]*$/;
-    //if (!expPrice.test(recipientNumber.valueOf())) {
-    //  return false;
-    //}
     if (!paymentMethodState) {
-      // TODO: Show error for no payment method selected
+      // TODO: Show error for no payment method selected, should be impossible
       return false;
     }
     return true;
@@ -132,16 +146,28 @@ export function SettingsView(props) {
     console.log("Updating recipient number to:", number);
     const filteredTextNumber = number.replace(/[^0-9]/g, "");
     setRecipientNumberState(filteredTextNumber);
+    if (validateRecipientNumber(filteredTextNumber)) {
+      setRecipientNumber(filteredTextNumber);
+      saveSettings();
+    }
   }
 
   function updateRecipientName(name) {
     console.log("Updating recipient name to:", name);
     setRecipientNameState(name);
+    if (validateRecipientName(name)) {
+      setRecipientName(name);
+      saveSettings();
+    }
   }
 
   function updateRecipientMessage(message) {
     console.log("Updating recipient message to:", message);
     setRecipientMessageState(message);
+    if (validateRecipientMessage(message)) {
+      setRecipientMessage(message);
+      saveSettings();
+    }
   }
 
   function updateRoundUpActive() {
@@ -168,9 +194,7 @@ export function SettingsView(props) {
     if (validateRecipientMessage()) {
       setRecipientMessage(recipientMessageState);
     }
-    if (validateSettings()) {
-      saveSettings(force);
-    }
+    saveSettings(force);
   }
 
   function isChildLockActive() {

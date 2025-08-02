@@ -198,5 +198,9 @@
   "settingsRoundUpExplained": "Tämä tarjoaa ostajalle mahdollisuuden pyöristää ostoksen lähimpään kymmeneen. Tämän toiminnon kautta tehdyt ostokset kirjataan \"{{tip}}\".",
   "settingsRoundUpItem": "Kärki",
   "roundUpPlease": "Pyöristä ylöspäin ({{amount}})!",
-  "roundUpThankYou": "Kiitos vinkistä!"
+  "roundUpThankYou": "Kiitos vinkistä!",
+  "settingsNotValidTitle": "Virheellinen asetus",
+  "settingsNotValidMessage": "Yksi (tai useampi) asetus on virheellinen. Tietoja ei voi tallentaa. Haluatko silti poistua sivulta?",
+  "settingsNotValidIgnore": "Ohita",
+  "settingsNotValidCheck": "Vaihda asetus"
 }

@@ -201,5 +201,9 @@
   "settingsRoundUpExplained": "This offers the buyer the option to round up the purchase to the nearest 10. Purchases via this feature are recorded as \"{{tip}}\".",
   "settingsRoundUpItem": "Tip",
   "roundUpPlease": "Round up ({{amount}})!",
-  "roundUpThankYou": "Thanks for the tip!"
+  "roundUpThankYou": "Thanks for the tip!",
+  "settingsNotValidTitle": "Invalid setting",
+  "settingsNotValidMessage": "One (or more) settings are incorrect. Therefore, it cannot be saved. Do you still want to leave the page?",
+  "settingsNotValidIgnore": "Ignore",
+  "settingsNotValidCheck": "Change setting"
 }

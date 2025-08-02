@@ -201,5 +201,9 @@
   "settingsRoundUpExplained": "Dette giver køberen mulighed for at runde købet op til nærmeste 10. Køb via denne funktion registreres som \"{{tip}}\".",
   "settingsRoundUpItem": "Tip",
   "roundUpPlease": "Rund op ({{amount}})!",
-  "roundUpThankYou": "Tak for tippet!"
+  "roundUpThankYou": "Tak for tippet!",
+  "settingsNotValidTitle": "Ugyldig indstilling",
+  "settingsNotValidMessage": "En (eller flere) indstillinger er forkerte. Det kan derfor ikke gemmes. Vil du stadig forlade siden?",
+  "settingsNotValidIgnore": "Ignorer",
+  "settingsNotValidCheck": "Skift indstilling"
 }

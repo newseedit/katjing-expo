@@ -203,4 +203,7 @@ settingsRoundUpExplained;Detta erbjuder köparen att avrunda upp köpet till nä
 settingsRoundUpItem;Dricks;Tip;Tip;Kärki
 roundUpPlease;Avrunda upp ({{amount}})!;Round up ({{amount}})!;Rund op ({{amount}})!;Pyöristä ylöspäin ({{amount}})!
 roundUpThankYou;Tack för dricksen!;Thanks for the tip!;Tak for tippet!;Kiitos vinkistä!
-
+settingsNotValidTitle;Felaktig inställning;Invalid setting;Ugyldig indstilling;Virheellinen asetus
+settingsNotValidMessage;En (eller flera) inställningar är fel. Det går därmed inte att spara. Vill du ändå lämna sidan?;One (or more) settings are incorrect. Therefore, it cannot be saved. Do you still want to leave the page?;En (eller flere) indstillinger er forkerte. Det kan derfor ikke gemmes. Vil du stadig forlade siden?;Yksi (tai useampi) asetus on virheellinen. Tietoja ei voi tallentaa. Haluatko silti poistua sivulta?
+settingsNotValidIgnore;Ignorera;Ignore;Ignorer;Ohita
+settingsNotValidCheck;Ändra inställning;Change setting;Skift indstilling;Vaihda asetus
