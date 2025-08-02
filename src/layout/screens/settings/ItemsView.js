@@ -7,106 +7,125 @@ import {
   Keyboard,
   Alert,
 } from "react-native";
-import { setItems, getItems, deleteAllItems } from "../../../services/handleItems";
-import { useState, useCallback, use } from "react";
+import { useState, useCallback, useContext, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useFocusEffect } from "@react-navigation/core";
 import { AntDesign } from "@expo/vector-icons";
 import { styles } from "./ItemsViewStyle";
+import { SettingsContext } from "../../../context/SettingsContext";
+import { ToastKatjing } from "../../../services/ToastKatjing";
 
 export function ItemsView() {
   const [showDeleteAllModal, setShowDeleteAllModal] = useState(false);
   const { t } = useTranslation();
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
-  const [cart, setCart] = useState([]);
   const [InputErrorName, setInputErrorName] = useState();
   const [InputErrorPrice, setInputErrorPrice] = useState();
+  const [itemListState, setitemListState] = useState([]);
+  const {
+    itemList, setItemList,
+    saveSettings
+  } = useContext(SettingsContext);
 
+
+  useEffect(() => {
+    // Initialize itemListState with the current itemList from context
+    setitemListState(itemList);
+  }, [itemList]);
+
+
+  useFocusEffect(
+    useCallback(() => {
+      clearItemInput();
+    }, [])
+  );
 
   function validateAddItem() {
-    const expName = /^.{2,}$/;
-    const expPrice = /^[0-9]{1,}$/;
 
-    if (expName.test(name.valueOf()) && expPrice.test(price.valueOf())) {
-      setInputErrorName("");
-      setInputErrorPrice("");
+    if (validateName() && validatePrice()) {
       saveItem();
-    } else if (expPrice.test(price.valueOf())) {
-      setInputErrorName(t("inputMessageName"));
-      setInputErrorPrice("");
-    } else if (expName.test(name.valueOf())) {
-      setInputErrorPrice(t("inputMessagePrice"));
-      setInputErrorName("");
-    } else {
-      setInputErrorName(t("inputMessageName"));
-      setInputErrorPrice(t("inputMessagePrice"));
+      clearItemInput();
+    }
+
+    if (!validatePrice()) {
+      console.log("Price is not valid");
+      ToastKatjing(t("inputMessagePrice"));
+    }
+
+    if (!validateName()) {
+      console.log("Name is not valid");
+      ToastKatjing(t("inputMessageName"));
+    }
+  }
+
+  function validateName() {
+    const expName = /^.{1,}$/;
+    if (expName.test(name.valueOf())) {
+      return true;
+    }
+    else {
+      return false
+    }
+  }
+
+  function validatePrice() {
+    const expPrice = /^[0-9]{1,}$/;
+    if (expPrice.test(price.valueOf())) {
+      return true;
+    }
+    else {
+      return false
     }
   }
 
   function saveItem() {
-    if (name != "" && price != "") {
+    if (validateName() && validatePrice()) {
       const id = new Date().valueOf();
-      const addItemCart = [...cart, { name, price, id }]
-      setCart(addItemCart)
+      const newitemListState = [...itemListState, { name, price, id }]
+      setitemListState(newitemListState);
+      setItemList(newitemListState);
+      saveSettings(true);
       clearItemInput();
     }
   }
 
-  function clearItemInput() {
-    setName(""), setPrice("");
-  }
-
-  useFocusEffect(
-    useCallback(() => {
-      async function viewItems() {
-        const Items = await getItems();
-        setCart(
-          Items.map((Item) => {
-            return { ...Item, amount: 0 };
-          })
-        );
-      }
-      viewItems();
-    }, [])
-  );
-
-  useFocusEffect(
-    useCallback(() => {
-      function saveListToLocal() {
-        setItems(cart)
-      }
-      saveListToLocal();
-    }, [cart])
-  );
-
-  useFocusEffect(
-    useCallback(() => {
-      async function clearview() {
-        setInputErrorName("");
-        setInputErrorPrice("");
-      }
-      clearview();
-    }, [])
-  );
+  const clearItemInput = () => {
+    setName("");
+    setPrice("");
+    setInputErrorName("");
+    setInputErrorPrice("");
+  };
 
   const changeItemOrder = async (index, direction) => {
     if (index === 0 && direction == "up") {
       return;
     }
-    if (index === cart.length - 1 && direction == "down") {
+    if (index === itemListState.length - 1 && direction == "down") {
       return;
     }
-    const newCart = [...cart];
-    const movedItem = newCart.splice(index, 1)[0];
+    const newitemListState = [...itemListState];
+    const movedItem = newitemListState.splice(index, 1)[0];
     const newIndex = direction === "up" ? index - 1 : index + 1;
-    newCart.splice(newIndex, 0, movedItem);
-    setCart(newCart);
+    newitemListState.splice(newIndex, 0, movedItem);
+    setitemListState(newitemListState);
+    setItemList(newitemListState);
+    saveSettings(true);
   };
 
   function deleteItemId(key) {
     const id = key
-    setCart(cart.filter((item) => item.id !== id))
+    const newitemListState = itemListState.filter((item) => item.id !== id);
+    setitemListState(newitemListState);
+    setItemList(newitemListState);
+    saveSettings(true);
+  }
+
+  function deleteAllItems() {
+    setShowDeleteAllModal(false);
+    setitemListState([]);
+    setItemList([]);
+    saveSettings(true);
   }
 
   return (
@@ -131,24 +150,28 @@ export function ItemsView() {
           <View style={styles.itemsNameContainer}>
             <Text style={styles.inputLabel}>{t("addItemText1")}</Text>
             <TextInput
-              style={styles.inputText}
+              style={[
+                styles.inputText,
+                (name.length && !validateName()) && styles.inputTextError,
+              ]}
               value={name}
               placeholder={t("addItemTextPlaceholder1")}
               onChangeText={setName}
             ></TextInput>
-            <Text style={styles.inputTextError}>{InputErrorName}</Text>
           </View>
           <View style={styles.itemsPriceContainer}>
             <Text style={styles.inputLabel}>{t("addItemText2")}</Text>
             <TextInput
-              style={styles.inputText}
+              style={[
+                styles.inputText,
+                (price.length && !validatePrice()) && styles.inputTextError,
+              ]}
               value={price}
               placeholder={t("addItemTextPlaceholder2")}
               keyboardType="numeric"
               maxLength={4}
               onChangeText={setPrice}
             ></TextInput>
-            <Text style={styles.inputTextError}>{InputErrorPrice}</Text>
           </View>
           <View style={styles.itemsAddContainer}>
             <Text style={styles.inputLabel}>{" "}</Text>
@@ -168,16 +191,16 @@ export function ItemsView() {
       </View>
 
       <View style={styles.itemsListContainer}>
-        <Text style={styles.header}>{t("itemList")}</Text>
-        {cart.map((itemInCart, index) => {
+        <Text style={styles.header}>{t("checkoutHeaderText")}</Text>
+        {itemListState.map((currentItem, index) => {
           return (
-            <View style={styles.itemContainer} key={itemInCart.id}>
+            <View style={styles.itemContainer} key={currentItem.id}>
               <View style={styles.itemContainerInner}>
-                <Text numberOfLines={1} style={styles.itemListName}>{itemInCart.name} </Text>
-                <Text style={styles.itemListPrice}>{itemInCart.price} {t("checkoutAmountCost")}</Text>
+                <Text numberOfLines={1} style={styles.itemListStateName}>{currentItem.name} </Text>
+                <Text style={styles.itemListStatePrice}>{currentItem.price} {t("checkoutAmountCost")}</Text>
               </View>
               <View style={styles.itemControlContainer}>
-                {(index + 1 < cart.length) ? /* if it's not the last button show the button */
+                {(index + 1 < itemListState.length) ? /* if it's not the last button show the button */
                   <TouchableOpacity
                     style={styles.button}
                     onPress={() => {
@@ -240,7 +263,7 @@ export function ItemsView() {
                         {
                           text: t('settingDeliteAllItemBtnDelete'),
                           onPress: () => {
-                            deleteItemId(itemInCart.id);
+                            deleteItemId(currentItem.id);
                           },
                         },
                       ]
@@ -289,9 +312,7 @@ export function ItemsView() {
             <TouchableOpacity
               style={[styles.button, styles.buttonDanger]}
               onPress={() => {
-                setShowModal(false);
                 deleteAllItems();
-                setCart([]);
               }}
             >
               <Text style={[styles.buttonText, styles.buttonTextDanger]}>

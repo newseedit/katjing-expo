@@ -8,7 +8,7 @@ import { ChildLock } from './childLock';
 import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AntDesign } from '@expo/vector-icons';
-import { ToastKatjing } from "../../../services/Toast";
+import { ToastKatjing } from "../../../services/ToastKatjing";
 
 export function Settings(props) {
   const { height, width } = useWindowDimensions();

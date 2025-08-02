@@ -110,8 +110,6 @@
   "saveOneItem": "Kertamaksu on tallennettu",
   "errorSaved": "Ei tallennettu. Täytä molemmat kentät",
   "swishRemove": "Maksutiedot on poistettu",
-  "inputMessagePrice": "Syötä hinta. Vain numerot ilman välilyöntejä tai merkkejä.",
-  "inputMessageName": "Syötä tuotteen nimi. Vähintään kaksi merkkiä.",
   "inputMessageSwishNumber": "Syötä matkapuhelinnumero. Vain numerot.",
   "googleSheetToastSuccess": "Myyntiraportti ladattu Google Sheetsiin!",
   "googleSheetAddError": "Ei voitu tallentaa Google Sheetsiin!",
@@ -202,5 +200,7 @@
   "settingsNotValidTitle": "Virheellinen asetus",
   "settingsNotValidMessage": "Yksi (tai useampi) asetus on virheellinen. Tietoja ei voi tallentaa. Haluatko silti poistua sivulta?",
   "settingsNotValidIgnore": "Ohita",
-  "settingsNotValidCheck": "Vaihda asetus"
+  "settingsNotValidCheck": "Vaihda asetus",
+  "inputMessagePrice": "Syötä hinta. Vain numerot.",
+  "inputMessageName": "Syötä tuotteen nimi. Vähintään yksi merkki."
 }

@@ -2,9 +2,6 @@
 import { registerRootComponent } from 'expo';
 
 import Navigator from "./src/components/Navigator";
-import i18n from './src/services/i18n';
-import { RootSiblingParent } from 'react-native-root-siblings';
-import { I18nextProvider } from 'react-i18next'; // Import I18nextProvider
 import "setimmediate"
 import React, { useEffect } from 'react';
 import * as ScreenOrientation from 'expo-screen-orientation';
@@ -23,13 +20,9 @@ export default function App() {
  
   return (
     <>
-      <I18nextProvider i18n={i18n}>
-      <RootSiblingParent>
         <AppProviders>
           <Navigator />
         </AppProviders>
-      </RootSiblingParent>
-      </I18nextProvider>
     </>
   );
 }

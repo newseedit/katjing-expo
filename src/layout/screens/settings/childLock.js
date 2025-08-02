@@ -4,7 +4,7 @@ import { useCallback, useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { Modal } from 'react-native';
-import { ToastKatjing } from '../../../services/Toast';
+import { ToastKatjing } from '../../../services/ToastKatjing';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 
 export const ChildLock = (props) => {

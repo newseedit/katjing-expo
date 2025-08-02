@@ -113,8 +113,6 @@
   "saveOneItem": "The one-time amount is saved",
   "errorSaved": "Not saved. Fill in both fields",
   "swishRemove": "Payment information is removed",
-  "inputMessagePrice": "Enter the price. Numbers only without spaces or characters.",
-  "inputMessageName": "Enter the item name. At least two characters.",
   "inputMessageSwishNumber": "Enter mobile number. Numbers only.",
   "googleSheetToastSuccess": "Sales report uploaded to Google Sheets!",
   "googleSheetAddError": "Unable to save to Google Sheets!",
@@ -205,5 +203,7 @@
   "settingsNotValidTitle": "Invalid setting",
   "settingsNotValidMessage": "One (or more) settings are incorrect. Therefore, it cannot be saved. Do you still want to leave the page?",
   "settingsNotValidIgnore": "Ignore",
-  "settingsNotValidCheck": "Change setting"
+  "settingsNotValidCheck": "Change setting",
+  "inputMessagePrice": "Enter price. Numbers only.",
+  "inputMessageName": "Enter the item name. At least one character."
 }

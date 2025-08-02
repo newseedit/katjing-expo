@@ -1,5 +1,5 @@
 import { View, TouchableOpacity, Text, useWindowDimensions } from 'react-native';
-import { ToastKatjing } from '../../../services/Toast';
+import { ToastKatjing } from '../../../services/ToastKatjing';
 import { useTranslation } from 'react-i18next';
 import React, { useContext } from "react";
 import { SwishContext } from '../settings/swishContext';

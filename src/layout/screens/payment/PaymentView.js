@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { SwishQrCode, MobilePayDkQrCode, MobilePayFiQrCode } from "../../../services/qrCode";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { ToastKatjing } from '../../../services/Toast';
+import { ToastKatjing } from '../../../services/ToastKatjing';
 
 export function PaymentView(props) {
   const { showSwish } = props;

@@ -113,8 +113,6 @@
   "saveOneItem": "Engangsbetalingen er gemt",
   "errorSaved": "Ikke gemt. Udfyld begge felter",
   "swishRemove": "Betalingsinformation er fjernet",
-  "inputMessagePrice": "Indtast pris. Kun tal uden mellemrum eller tegn.",
-  "inputMessageName": "Indtast varenavn. Mindst to tegn.",
   "inputMessageSwishNumber": "Indtast mobilnummer. Kun tal.",
   "googleSheetToastSuccess": "Salgsrapport uploadet til Google Sheets!",
   "googleSheetAddError": "Kunne ikke gemme til Google Sheets!",
@@ -205,5 +203,7 @@
   "settingsNotValidTitle": "Ugyldig indstilling",
   "settingsNotValidMessage": "En (eller flere) indstillinger er forkerte. Det kan derfor ikke gemmes. Vil du stadig forlade siden?",
   "settingsNotValidIgnore": "Ignorer",
-  "settingsNotValidCheck": "Skift indstilling"
+  "settingsNotValidCheck": "Skift indstilling",
+  "inputMessagePrice": "Indtast pris. Kun tal.",
+  "inputMessageName": "Indtast varenavn. Mindst ét tegn."
 }

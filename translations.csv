@@ -114,8 +114,6 @@ savedSwish;Betalingsinformation är sparad;Payment information is saved;Betaling
 saveOneItem;Engångsbeloppet är sparat;The one-time amount is saved;Engangsbetalingen er gemt;Kertamaksu on tallennettu
 errorSaved;Ej sparad. Fyll i båda fälten;Not saved. Fill in both fields;Ikke gemt. Udfyld begge felter;Ei tallennettu. Täytä molemmat kentät
 swishRemove;Betalningsinformation är borttagen;Payment information is removed;Betalingsinformation er fjernet;Maksutiedot on poistettu
-inputMessagePrice;Fyll i pris. Endast siffor utan mellanslag eller tecken.;Enter the price. Numbers only without spaces or characters.;Indtast pris. Kun tal uden mellemrum eller tegn.;Syötä hinta. Vain numerot ilman välilyöntejä tai merkkejä.
-inputMessageName;Fyll i varans namn. Minst två tecken.;Enter the item name. At least two characters.;Indtast varenavn. Mindst to tegn.;Syötä tuotteen nimi. Vähintään kaksi merkkiä.
 inputMessageSwishNumber;Fyll i mobilnummer. Endast siffor.;Enter mobile number. Numbers only.;Indtast mobilnummer. Kun tal.;Syötä matkapuhelinnumero. Vain numerot.
 googleSheetToastSuccess;Säljrapport uppladdad till Google Sheets!;Sales report uploaded to Google Sheets!;Salgsrapport uploadet til Google Sheets!;Myyntiraportti ladattu Google Sheetsiin!
 googleSheetAddError;Det gick inte att spara till Google Sheets!;Unable to save to Google Sheets!;Kunne ikke gemme til Google Sheets!;Ei voitu tallentaa Google Sheetsiin!
@@ -207,3 +205,5 @@ settingsNotValidTitle;Felaktig inställning;Invalid setting;Ugyldig indstilling;
 settingsNotValidMessage;En (eller flera) inställningar är fel. Det går därmed inte att spara. Vill du ändå lämna sidan?;One (or more) settings are incorrect. Therefore, it cannot be saved. Do you still want to leave the page?;En (eller flere) indstillinger er forkerte. Det kan derfor ikke gemmes. Vil du stadig forlade siden?;Yksi (tai useampi) asetus on virheellinen. Tietoja ei voi tallentaa. Haluatko silti poistua sivulta?
 settingsNotValidIgnore;Ignorera;Ignore;Ignorer;Ohita
 settingsNotValidCheck;Ändra inställning;Change setting;Skift indstilling;Vaihda asetus
+inputMessagePrice;Fyll i pris. Endast siffor.;Enter price. Numbers only.;Indtast pris. Kun tal.;Syötä hinta. Vain numerot.
+inputMessageName;Fyll i varans namn. Minst ett tecken.;Enter the item name. At least one character.;Indtast varenavn. Mindst ét tegn.;Syötä tuotteen nimi. Vähintään yksi merkki.

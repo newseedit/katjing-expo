@@ -3,7 +3,7 @@ import * as Google from "expo-auth-session/providers/google";
 import * as AuthSession from "expo-auth-session";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Platform } from "react-native";
-import { ToastKatjing } from "../../../services/Toast";
+import { ToastKatjing } from "../../../services/ToastKatjing";
 import { useTranslation } from "react-i18next";
 import * as WebBrowser from "expo-web-browser";
 

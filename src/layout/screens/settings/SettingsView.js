@@ -31,12 +31,11 @@ export function SettingsView(props) {
   const navigation = useNavigation();
   // context values are the global (outside this component) values
   const {
-    helloWorld,
     recipientNumber, setRecipientNumber,
     recipientName, setRecipientName,
     recipientMessage, setRecipientMessage,
     paymentMethod, setPaymentMethod,
-    language, setLanguage,
+    setLanguage,
     roundUp, setRoundUp,
     saveSettings
   } = useContext(SettingsContext);

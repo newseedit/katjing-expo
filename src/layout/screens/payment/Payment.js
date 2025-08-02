@@ -5,7 +5,7 @@ import { useState, useCallback, useEffect } from "react";
 import { getItems } from "../../../services/handleItems";
 import { showSwishSettings } from "../../../services/handleSwish";
 import { useTranslation } from "react-i18next";
-import { ToastKatjing } from "../../../services/Toast";
+import { ToastKatjing } from "../../../services/ToastKatjing";
 import { useFocusEffect } from "@react-navigation/core";
 import { ScrollView } from "react-native-gesture-handler";
 import React, { useRef } from "react";

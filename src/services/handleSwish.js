@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { ToastKatjing } from './Toast';
+import { ToastKatjing } from './ToastKatjing';
 
 export function onPressAddPayment (selectedOption,recipientNumber,recipientName, message, savedSwish, errorSaved) { 
   const storeSwish = async (selectedOption, recipientNumber, recipientName, message) => { 

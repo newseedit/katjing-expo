@@ -113,8 +113,6 @@
   "saveOneItem": "Engångsbeloppet är sparat",
   "errorSaved": "Ej sparad. Fyll i båda fälten",
   "swishRemove": "Betalningsinformation är borttagen",
-  "inputMessagePrice": "Fyll i pris. Endast siffor utan mellanslag eller tecken.",
-  "inputMessageName": "Fyll i varans namn. Minst två tecken.",
   "inputMessageSwishNumber": "Fyll i mobilnummer. Endast siffor.",
   "googleSheetToastSuccess": "Säljrapport uppladdad till Google Sheets!",
   "googleSheetAddError": "Det gick inte att spara till Google Sheets!",
@@ -205,5 +203,7 @@
   "settingsNotValidTitle": "Felaktig inställning",
   "settingsNotValidMessage": "En (eller flera) inställningar är fel. Det går därmed inte att spara. Vill du ändå lämna sidan?",
   "settingsNotValidIgnore": "Ignorera",
-  "settingsNotValidCheck": "Ändra inställning"
+  "settingsNotValidCheck": "Ändra inställning",
+  "inputMessagePrice": "Fyll i pris. Endast siffor.",
+  "inputMessageName": "Fyll i varans namn. Minst ett tecken."
 }

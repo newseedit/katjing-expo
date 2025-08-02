@@ -1,12 +1,9 @@
 import React, { useContext } from "react";
 import { NavigationContainer, DrawerActions } from "@react-navigation/native";
 import { createDrawerNavigator } from "@react-navigation/drawer";
-import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
-import { createStackNavigator } from "@react-navigation/stack";
 import { AntDesign } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
-import { SwishProvider, SwishContext } from "../layout/screens/settings/swishContext";
+import { SwishProvider } from "../layout/screens/settings/swishContext";
 import CustomDrawerContent from "../components/CustomDrawerContent";
 import { Report } from "../layout/screens/report/Report";
 
@@ -18,15 +15,11 @@ import { Payment } from "../layout/screens/payment/Payment";
 
 // Custom Header
 import { Header } from "../components/Header";
-import { ToastKatjing } from "../services/Toast";
 
 const Drawer = createDrawerNavigator();
-const Switch = createMaterialTopTabNavigator();
-const Stack = createStackNavigator();
 
 function DrawerNavigator() {
   const { t } = useTranslation();
-  const { isSwishSaved } = useContext(SwishContext);
   return (
     <Drawer.Navigator
       initialRouteName="Home"
