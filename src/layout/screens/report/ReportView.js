@@ -11,7 +11,7 @@ import React, { useState, useCallback } from "react";
 import { useFocusEffect } from "@react-navigation/native";
 import { BarChart } from "react-native-chart-kit";
 import { styles } from "./ReportViewStyle";
-import Ionicons from "react-native-vector-icons/Ionicons";
+import { AntDesign } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { GoogleSignInComponent } from "../settings/GoogleSettingsView";
 
@@ -25,7 +25,8 @@ export function ReportView({
 
   // Assign unique IDs to the salesData
   const { t } = useTranslation();
-  const { height, width } = useWindowDimensions();
+  const { width } = useWindowDimensions();
+  const [barChartWidth, setBarChartWidth] = useState(0);
   const [totalItemsSold, setTotalItemsSold] = useState(0);
   const [totalSales, setTotalSales] = useState(0);
   const [chartIncludePrice, setChartIncludePrice] = useState(false);
@@ -36,6 +37,7 @@ export function ReportView({
 
   useFocusEffect(
     useCallback(() => {
+      updateBarChartWidth();
       parsePaymentLogToChartData();
     }, [paymentLog, chartIncludePrice, width]) // Add dependencies to ensure the latest values are used
   );
@@ -144,17 +146,13 @@ export function ReportView({
     await AsyncStorage.removeItem("PaymentLog");
   };
 
-  const getBarChartWidth = () => {
-    let barChartWidth = Math.floor(((width / 3) * 2) - 56);
-    if (barChartWidth < 200) {
-      return 600; // Force a certain width (will compensate with scrolling)
-    } else {
-      return barChartWidth; 
-    }
+  const updateBarChartWidth = () => {
+    let newBarChartWidth = Math.floor(((width / 3) * 2) - 32); // 2/3 of the screen width minus some padding
+    setBarChartWidth(newBarChartWidth);
   };
 
   return (
-    <View style={styles.container} nestedScrollEnabled={true}>
+    <View style={styles.reportViewContainer}>
       {/* Header */}
       <View style={styles.headerSection}>
         <Text style={styles.header}>{t("reportHeader")}</Text>
@@ -171,20 +169,20 @@ export function ReportView({
           >
           <BarChart
             data={chartData}
-            width={getBarChartWidth()}
-            height={456}
+            width={barChartWidth}
+            height={420}
             chartConfig={{
               backgroundColor: "#f0f0f0",
-              backgroundGradientFrom: "#f7f7f7",
-              backgroundGradientTo: "#f7f7f7",
+              backgroundGradientFrom: "#f0f0f0",
+              backgroundGradientTo: "#f0f0f0",
               color: (opacity = 1) => `rgba(69, 127, 36, ${opacity})`,
               decimalPlaces: 0,
-              barPercentage: 0.8, // Adjust bar spacing
+              barPercentage: 0.9, // Adjust bar spacing
             }}
             verticalLabelRotation={90}
             showValuesOnTopOfBars={true}
             fromZero={true}
-            style={styles.chartBorder}
+            style={styles.barChart}
           />
           </TouchableOpacity>
         </View>
@@ -268,10 +266,15 @@ export function ReportView({
               <Text style={styles.mediumCell}>{item.date}</Text>
 
               <TouchableOpacity
-                style={styles.deleteButton}
+                style={styles.buttonDelete}
                 onPress={() => handleDelete(index)}
               >
-                <Ionicons name="trash" size={20} color="red" />
+                  <AntDesign
+                    style={[styles.buttonText, styles.buttonTextDanger]}
+                    name="delete"
+                    size={20}
+                    color="#D60000"
+                  />
               </TouchableOpacity>
             </View>
           )}

@@ -1,47 +1,38 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from 'react-native';
+import { styles as commonStyles } from '../../../components/CommonStyle';
+import merge from 'deepmerge';
 
-export const styles = StyleSheet.create({
-  container: {
+const mergedStyles = merge(commonStyles, {
+  reportViewContainer: {
+    flex: 1,
     padding: 16,
     backgroundColor: "#ffffff",
   },
-  header: {
-    fontSize: 25,
-    color: "#457F24",
-    fontFamily: "Avenir",
+  headerSection: {
   },
   numberSection: {
-    width: "100vw",
-    marginVertical: 16,
+    flex: 1,
     flexDirection: "row",
     alignItems: "flex-start",
-    marginBottom: 24,
-    borderRadius: 8,
-    columnGap: 8,
-  },
-  buttons: {
-    flexDirection: "row",
-    columnGap: 8,
   },
   chart: {
     flex: 2,
-    backgroundColor: "#f7f7f7",
-    borderRadius: 8,
-    paddingTop: 32,
+    margin: 0,
+    marginRight: 16,
   },
   sidePanel: {
     flexDirection: "column",
     flex: 1,
-    rowGap: 8,
   },
   numberUnit: {
-    backgroundColor: "#f7f7f7",
+    backgroundColor: "#f0f0f0",
     padding: 16,
     flex: 0.01,
     flexDirection: "column",
     justifyContent: "center",
-    rowGap: 8,
     borderRadius: 8,
+    margin: 0,
+    marginBottom: 16,
   },
   numberUnitHeader: {
     fontSize: 20,
@@ -61,15 +52,11 @@ export const styles = StyleSheet.create({
     fontFamily: "Avenir",
     textAlign: "center",
   },
-  chartBorder: {
+  barChart: {
     borderRadius: 8,
+    backgroundColor: "#ffffff",
   },
 
-  headerSection: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
   refreshButton: {
     borderWidth: 1,
     borderColor: "#457F24",
@@ -190,3 +177,5 @@ export const styles = StyleSheet.create({
     marginBottom: 16,
   },
 });
+
+export const styles = StyleSheet.create(mergedStyles);
