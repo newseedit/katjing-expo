@@ -4,7 +4,6 @@ import {
   TouchableOpacity,
   TextInput,
   SafeAreaView,
-  useWindowDimensions,
   Keyboard,
   InteractionManager
 } from "react-native";
@@ -21,12 +20,9 @@ import b4 from "../../../../assets/tunes/b4.mp3";
 import c5 from "../../../../assets/tunes/c5.mp3";
 import { AntDesign } from "@expo/vector-icons";
 import { ScrollView } from "react-native-gesture-handler";
-import { styles } from "./checkoutViewStyle";
+import { styles } from "./CheckoutViewStyle";
 
 export default function CheckoutView(props) {
-  const { height, width } = useWindowDimensions();
-  const checkDimension = height / width > 0.65
-
   const [setSound] = useState();
   const { t } = useTranslation();
 
@@ -71,43 +67,40 @@ export default function CheckoutView(props) {
 
   return (
     <View>
-      <View
-        style={styles({ checkDimension: checkDimension }).CheckoutContainer}
-
-      >
+      <View style={styles.checkoutContainer}>
         <View >
-          <Text style={styles({ checkDimension: checkDimension }).header}>
+          <Text style={styles.header}>
             {t("checkoutHeaderText")}
           </Text>
           {/* TODO: Add visual hint for scrolling */}
           <ScrollView
-            style={styles({ checkDimension: checkDimension }).itemScrollView}
+            style={styles.itemScrollView}
           >
             {cart?.map((cartItem, index, arr) => {
               if (cartItem) {
                 return (
                   <View
                     style={
-                      styles({ checkDimension: checkDimension }).itemContainer
+                      styles.itemContainer
                     }
                     key={cartItem?.id}
                   >
                     <View
                       style={
-                        styles({ checkDimension: checkDimension })
+                        styles
                           .itemInnerContainerLeft
                       }
                     >
                       <Text
                         style={
-                          styles({ checkDimension: checkDimension }).itemText
+                          styles.itemText
                         }
                       >
                         {cartItem?.name}
                       </Text>
                       <Text
                         style={
-                          styles({ checkDimension: checkDimension }).itemText
+                          styles.itemText
                         }
                       >
                         {cartItem?.price} {t("checkoutAmountCost")}
@@ -115,13 +108,13 @@ export default function CheckoutView(props) {
                     </View>
                     <View
                       style={
-                        styles({ checkDimension: checkDimension })
+                        styles
                           .itemInnerContainerRight
                       }
                     >
                       <TouchableOpacity
                         style={
-                          styles({ checkDimension: checkDimension })
+                          styles
                             .modifyItemInCartButton
                         }
                         onPress={async () => {
@@ -132,20 +125,20 @@ export default function CheckoutView(props) {
                         <AntDesign
                           style={{ padding: 7 }}
                           name="minus"
-                          size={checkDimension ? 28 : 23}
+                          size={28}
                           color="black"
                         />
                       </TouchableOpacity>
                       <Text
                         style={
-                          styles({ checkDimension: checkDimension }).amountText
+                          styles.amountText
                         }
                       >
                         {cartItem?.amount} {t("checkoutAmountText")}
                       </Text>
                       <TouchableOpacity
                         style={
-                          styles({ checkDimension: checkDimension })
+                          styles
                             .modifyItemInCartButton
                         }
                         onPress={() => {
@@ -156,7 +149,7 @@ export default function CheckoutView(props) {
                         <AntDesign
                           style={{ padding: 7 }}
                           name="plus"
-                          size={checkDimension ? 28 : 23}
+                          size={28}
                           color="black"
                         />
                       </TouchableOpacity>
@@ -170,18 +163,18 @@ export default function CheckoutView(props) {
           <SafeAreaView>
             <View
               style={
-                styles({ checkDimension: checkDimension }).onePriceContainer
+                styles.onePriceContainer
               }
             >
               <View
                 style={
-                  styles({ checkDimension: checkDimension })
+                  styles
                     .onePriceMassageview
                 }
               >
                 <Text
                   style={
-                    styles({ checkDimension: checkDimension }).textToInput
+                    styles.textToInput
                   }
                 >
                   {t("oneCostNameText")}
@@ -189,7 +182,7 @@ export default function CheckoutView(props) {
 
                 <TextInput
                   style={
-                    styles({ checkDimension: checkDimension })
+                    styles
                       .textInputMessage
                   }
                   value={oneName}
@@ -201,12 +194,12 @@ export default function CheckoutView(props) {
               </View>
               <View
                 style={
-                  styles({ checkDimension: checkDimension }).onePricePriceview
+                  styles.onePricePriceview
                 }
               >
                 <Text
                   style={
-                    styles({ checkDimension: checkDimension }).textToInput
+                    styles.textToInput
                   }
                 >
                   {t("oneCostPriceText")}
@@ -214,7 +207,7 @@ export default function CheckoutView(props) {
 
                 <TextInput
                   style={
-                    styles({ checkDimension: checkDimension }).textInputPrice
+                    styles.textInputPrice
                   }
                   value={onePrice}
                   keyboardType="numeric"
@@ -224,27 +217,27 @@ export default function CheckoutView(props) {
                 ></TextInput>
                 <Text
                   style={
-                    styles({ checkDimension: checkDimension }).inputErrorPrice
+                    styles.inputErrorPrice
                   }
                 >
                   {InputErrorPrice}
                 </Text>
               </View>
               <TouchableOpacity
-                style={styles({ checkDimension: checkDimension }).addBtnStyle}
-  
+                style={styles.addBtnStyle}
+
                 onPress={() => {
-                 
-                   InteractionManager.runAfterInteractions(() => {
-                   validateItemOnce(); 
-               });
-            
+
+                  InteractionManager.runAfterInteractions(() => {
+                    validateItemOnce();
+                  });
+
                 }}
                 disabled={onePrice === ""}
               >
                 <Text
                   style={
-                    styles({ checkDimension: checkDimension }).addBtnStyleText
+                    styles.addBtnStyleText
                   }
                 >
                   {t("oneCostButtonText")}

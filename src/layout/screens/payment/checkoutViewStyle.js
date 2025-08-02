@@ -1,36 +1,11 @@
-import { StyleSheet, PixelRatio, Platform, Dimensions } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { styles as commonStyles } from '../../../components/CommonStyle';
+import merge from 'deepmerge';
 
+const mergedStyles = merge(commonStyles, {
 
-
-const { width: screenWidth } = Dimensions.get('window');
-const fontScale = PixelRatio.getFontScale();
-const scaleFont = (size) => size * PixelRatio.getFontScale();
-
-
-const getResponsiveWidth = (baseWidth = 400) => {
-  // Higher fontScale = less width; smaller screens = less width
-  const scaleFactor = fontScale > 1 ? (fontScale - 1) * 0.5 : 0;
-  const adjustedWidth = baseWidth * (1 - scaleFactor);
-
-  // Clamp to min and max
-  const minWidth = 150;
-  const maxWidth = Math.min(baseWidth, screenWidth); // Keep some margin
-
-  return Math.max(minWidth, Math.min(adjustedWidth, maxWidth));
-};
-
-
-
-
-export const styles = ({ checkDimension }) => StyleSheet.create({
-
-  CheckoutContainer: {
-    flex: 4,
-    padding: 10,
-    minWidth: "54%",
-    maxHeight: "100%",
-    paddingBottom: 20,
-    backgroundColor: "#FFFFFF",
+  checkoutContainer: {
+    flex: 1,
   },
   itemContainer: {
     flexDirection: "row",
@@ -38,17 +13,11 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     display: "flex",
     borderBottomWidth: 1,
     borderColor: "#DCDCDC",
-    padding: checkDimension ? 4 : 2,
+    padding: 2,
 
   },
   itemInnerContainer: {
     flexDirection: "row",
-  },
-  header: {
-    fontSize: scaleFont(25),
-    color: "#457F24",
-    marginTop: checkDimension ? 10 : 0,
-    fontFamily: "Avenir",
   },
   itemScrollView: {
     flexGrow: 0,
@@ -56,55 +25,55 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     borderBottomWidth: 0,
     borderColor: "black",
     marginBottom: 10,
-    minHeight: checkDimension ? 300 : 150,
+    minHeight: 300,
   },
   headerTotalSum: {
-    fontSize: scaleFont(30),
+    fontSize: 30,
     width: "auto",
     color: "#457F24",
-    marginTop: checkDimension ? 10 : 0,
+    marginTop: 10,
     textAlign: "right",
     fontFamily: "Avenir",
   },
   itemText: {
-    fontSize: scaleFont(20),
+    fontSize: 20,
     padding: 10,
     paddingLeft: 0,
     fontFamily: "Avenir",
   },
   textInputMessage: {
-    height: checkDimension ? 40 : 30,
-    width: checkDimension ? 290 : 280,
+    height: 40,
+    width: 290,
     borderColor: "grey",
     borderRadius: 10,
     borderWidth: 1,
     marginBottom: 10,
     padding: 5,
-    fontSize: checkDimension ? scaleFont(18) : scaleFont(13),
+    fontSize: 18,
   },
   inputErrorName: {
     width: 300,
     color: "red"
   },
   textInputPrice: {
-    height: checkDimension ? 40 : 30,
-    width: checkDimension ? 80 : 60,
+    height: 40,
+    width: 80,
     borderColor: "grey",
     borderRadius: 10,
     borderWidth: 1,
-    padding: checkDimension ? 10 : 5,
-    fontSize: scaleFont(18),
+    padding: 10,
+    fontSize: 18,
     fontFamily: "Avenir",
   },
   textToInput: {
-    fontSize: scaleFont(20),
+    fontSize: 20,
     marginTop: 10,
     marginBottom: 10,
     fontFamily: "Avenir",
     width: "auto",
   },
   amountText: {
-    fontSize: scaleFont(20),
+    fontSize: 20,
     margin: 10,
     marginLeft: 15,
     marginRight: 15,
@@ -115,7 +84,7 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
   },
   onePriceMassageview: {
     marginRight: 14,
-    width: Platform.OS === "Android" ? 270 : 290,
+    width: 290,
   },
   onePricePriceview: {
     flex: 1,
@@ -134,7 +103,7 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     paddingRight: 25,
-    width: getResponsiveWidth(400),
+    width: 400,
     fontFamily: "Avenir",
   },
   modifyItemInCartButton: {
@@ -148,22 +117,22 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
   },
   addBtnStyle: {
     width: 100,
-    height: checkDimension ? 40 : 30,
+    height: 40,
     borderColor: "darkgrey",
     borderWidth: 1,
     borderRadius: 10,
     margin: 20,
     marginTop: 23,
     position: "relative",
-    top: scaleFont(24),
+    top: 24,
     fontFamily: "Avenir",
   },
   addBtnStyleText: {
     color: "#457F24",
-    fontSize: scaleFont(18),
+    fontSize: 18,
     fontWeight: "bold",
     textAlign: "center",
-    paddingTop: checkDimension ? 8 : 5,
+    paddingTop: 8,
     fontFamily: "Avenir",
   },
   newCustumerBtnView: {
@@ -180,11 +149,11 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     borderRadius: 10,
     display: "flex",
     position: "relative",
-    top: checkDimension ? 20 : 0,
+    top: 20,
   },
   newCustumerBtnViewText: {
     color: "black",
-    fontSize: scaleFont(18),
+    fontSize: 18,
     fontWeight: "bold",
     paddingTop: 5,
     paddingLeft: 10,
@@ -192,4 +161,7 @@ export const styles = ({ checkDimension }) => StyleSheet.create({
     textAlign: "center",
     fontFamily: "Avenir",
   },
+
 });
+
+export const styles = StyleSheet.create(mergedStyles);

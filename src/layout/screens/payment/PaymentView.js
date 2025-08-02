@@ -151,7 +151,7 @@ export function PaymentView(props) {
 
 const styles = ({checkDimension}) => StyleSheet.create({
   swishContainer: {
-    flex: 4,
+    flex: 1,
     height: "100%",
     padding: 30,
     paddingTop: 0,
