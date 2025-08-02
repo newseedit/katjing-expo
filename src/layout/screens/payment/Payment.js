@@ -1,6 +1,8 @@
 import { 
+  Platform,
   StyleSheet,
-  View
+  View,
+  KeyboardAvoidingView,
 } from "react-native";
 import { PaymentView } from "./PaymentView";
 import CheckoutView from "./CheckoutView";
@@ -9,7 +11,6 @@ import {
   useEffect,
   useContext
 } from "react";
-import { showSwishSettings } from "../../../services/handleSwish";
 import { useTranslation } from "react-i18next";
 import { ToastKatjing } from "../../../services/ToastKatjing";
 import { ScrollView } from "react-native-gesture-handler";
@@ -25,7 +26,7 @@ export function Payment(props) {
   const [cart, setCart] = useState([]);
   const [totalSum, setTotalSum] = useState(0);
   const [swishSetting, setSwishSetting] = useState({});
-  const [showSwish, setShowSwish] = useState(false);
+  const [showPaymentView, setShowPaymentView] = useState(false);
   const [roundUpActive, setRoundUpActive] = useState(false);
 
   const {
@@ -75,20 +76,6 @@ export function Payment(props) {
     updateCart(newCart);
   }
 
-
-
-
-  // Called from Checkoutviews
-  async function viewSwish() {
-    const SwishSettings = await showSwishSettings();
-
-    if (SwishSettings.length != 0 && SwishSettings != undefined) {
-      setSwishSetting(SwishSettings);
-    }
-  }
-
-  async function saveCartToStorage(cartToSave) {
-  }
 
 
 
@@ -185,8 +172,15 @@ export function Payment(props) {
 
 
   return (
-    <View style={{ flex: 1, backgroundColor: "white" }}>
-      <ScrollView style={styles.container} ref={scrollViewRef}>
+    <KeyboardAvoidingView 
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      style={{ flex: 1, backgroundColor: "white" }}
+    >
+      <ScrollView
+        style={styles.container}
+        ref={scrollViewRef}
+        keyboardShouldPersistTaps='always'
+      >
         <View style={styles.partsContainer}>
           <CheckoutView
             styles={styles.checkoutContainer}
@@ -202,7 +196,7 @@ export function Payment(props) {
             totalSum={totalSum}
             cart={cart}
             setCart={setCart}
-            showSwish={showSwish}
+            showPaymentView={showPaymentView}
             addTip={addTip}
             roundUpActive={roundUpActive}
           />
@@ -212,15 +206,14 @@ export function Payment(props) {
         <CheckoutFooter
           totalSum={totalSum}
           cart={cart}
-          showSwish={showSwish}
-          setShowSwish={setShowSwish}
+          showPaymentView={showPaymentView}
+          setShowPaymentView={setShowPaymentView}
           resetCart={resetCart}
           registration={registration}
           scrollViewRef={scrollViewRef}
-          viewSwish={viewSwish}
         />
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 
 }
@@ -235,9 +228,10 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: "row",
     padding: 1,
+    backgroundColor: "white",
   },
   checkoutContainer: {
-    flex: 1,
+    flex: 2,
     padding: 10,
     backgroundColor: "white",
   },
@@ -245,6 +239,10 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 10,
     backgroundColor: "blue",
+    borderStyle: "solid",
+    borderWidth: 1,
+    borderColor: "darkgrey",
+    borderRadius: 10,
   },
   headerPageText: {
     justifyContent: "center",

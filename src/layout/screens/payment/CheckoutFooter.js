@@ -2,23 +2,20 @@ import { View, TouchableOpacity, Text, useWindowDimensions } from 'react-native'
 import { ToastKatjing } from '../../../services/ToastKatjing';
 import { useTranslation } from 'react-i18next';
 import React, { useContext } from "react";
-import { SwishContext } from '../settings/swishContext';
 
 
 export function CheckoutFooter({
   totalSum,
   cart,
-  showSwish,
-  setShowSwish,
+  showPaymentView,
+  setShowPaymentView,
   resetCart,
   registration,
   scrollViewRef,
-  viewSwish
 }) {
   const { t } = useTranslation();
   const { height, width } = useWindowDimensions();
   const checkDimension = height / width > 0.65;
-  const { recipientNumber, recipientName } = useContext(SwishContext);
 
 
   return (
@@ -27,7 +24,7 @@ export function CheckoutFooter({
         style={styles({ checkDimension }).ButtonFooter}
         onPress={() => {
           resetCart();
-          setShowSwish(false);
+          setShowPaymentView(false);
         }}
       >
         <Text style={styles({ checkDimension }).ButtonFooterText}>
@@ -43,20 +40,19 @@ export function CheckoutFooter({
         <TouchableOpacity
           style={styles({ checkDimension }).ButtonFooter}
           onPress={() => {
-            if (showSwish) {
+            if (showPaymentView) {
               resetCart();
-              setShowSwish(false);
+              setShowPaymentView(false);
               registration();
             } else {
               // Show QR and swish info
               scrollViewRef.current?.scrollTo({ y: 0, animated: true });
-              setShowSwish(true);
-              viewSwish();
+              setShowPaymentView(true);
             }
           }}
         >
           <Text style={styles({ checkDimension }).ButtonFooterText}>
-            {showSwish ? t("swishViewRegBuyText") : t("showQRcodetext")}
+            {showPaymentView ? t("swishViewRegBuyText") : t("showQRcodetext")}
           </Text>
         </TouchableOpacity>
       ) : (
@@ -64,7 +60,7 @@ export function CheckoutFooter({
           style={styles({ checkDimension }).ButtonFooter}
           onPress={() => {
             ToastKatjing(t("errorRegister"));
-            setShowSwish(false);
+            setShowPaymentView(false);
           }}
         >
           <Text style={styles({ checkDimension }).ButtonFooterText}>
