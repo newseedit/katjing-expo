@@ -3,7 +3,6 @@ import { NavigationContainer, DrawerActions } from "@react-navigation/native";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import { AntDesign } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
-import { SwishProvider } from "../layout/screens/settings/swishContext";
 import CustomDrawerContent from "../components/CustomDrawerContent";
 import { Report } from "../layout/screens/report/Report";
 
@@ -78,10 +77,8 @@ function DrawerNavigator() {
 
 export default function SideBarNavigator() {
   return (
-    <SwishProvider>
-      <NavigationContainer>
-        <DrawerNavigator />
-      </NavigationContainer>
-    </SwishProvider>
+    <NavigationContainer>
+      <DrawerNavigator />
+    </NavigationContainer>
   );
 }

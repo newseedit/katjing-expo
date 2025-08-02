@@ -7,7 +7,6 @@ const mergedStyles = merge(commonStyles, {
   checkoutContainer: {
     flex: 1,
     padding: 20,
-    backgroundColor: '#f4f0f0',
   },
   itemContainer: {
     flexDirection: "row",

@@ -13,10 +13,10 @@ export const SwishQrCode = (props) => {
             <QRCode
                 value={url}
                 logo={swishLogo}
-                logoSize={30}
+                logoSize={50}
                 logoBackgroundColor='white'
                 logoBorderRadius={50}
-                size={170}
+                size={220}
                 logoMargin={5}
             />
         )
@@ -29,7 +29,7 @@ export const SwishQrCode = (props) => {
                 logoSize={30}
                 logoBackgroundColor='white'
                 logoBorderRadius={50}
-                size={170}
+                size={220}
                 logoMargin={5}
             />
         )
@@ -44,7 +44,7 @@ export const MobilePayDkQrCode = (props) => {
     return(
         <QRCode
             value={url}
-            size={170}
+            size={220}
         />
     )
 }
@@ -57,7 +57,7 @@ export const MobilePayFiQrCode = (props) => {
     return(
         <QRCode
             value={url}
-            size={170}
+            size={220}
         />
     )
 }

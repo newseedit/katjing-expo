@@ -5,7 +5,6 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  useWindowDimensions
 } from "react-native";
 import { SwishQrCode, MobilePayDkQrCode, MobilePayFiQrCode } from "../../../services/qrCode";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -16,12 +15,13 @@ import { useFocusEffect } from "@react-navigation/native";
 export function PaymentView(props) {
   const showPaymentView = props.showPaymentView;
   const [ showPaymentQR, setShowPaymentQR ] = useState();
+  const [ number, setNumber ] = useState("");
 
   const { t } = useTranslation();
   const totalSum = props.totalSum;
   const swishSetting = props.swishSetting;
   // a Swish number must be in international format, fix it if its not
-  const number = swishSetting.recipientNumber?.startsWith("0") ? "46" + swishSetting.recipientNumber.substring(1) : swishSetting.recipientNumber;
+//  const number = swishSetting.recipientNumber?.startsWith("0") ? "46" + swishSetting.recipientNumber.substring(1) : swishSetting.recipientNumber;
   const amount = totalSum;
   const potentialTip = amount % 10 === 0 ? 0 : 10 - (amount % 10);
   const message = swishSetting.message;
@@ -33,7 +33,7 @@ export function PaymentView(props) {
     recipientNumber,
     recipientMessage,
     paymentMethod,
-    roundUpActive,
+    roundUp,
     itemList,
   } = useContext(SettingsContext);
 
@@ -44,6 +44,7 @@ export function PaymentView(props) {
   useFocusEffect(
     useCallback(() => {
       updateShowPaymentQR();
+      setNumber(recipientNumber);
     }, [recipientNumber, paymentMethod, totalSum])
   );
 
@@ -84,17 +85,19 @@ export function PaymentView(props) {
           <View style={styles.rotateView}>
             {
               showPaymentQR ?
-                <View>
+                <>
                   <View style={styles.qrImage}>
                     {Payment === "Swish" ? <SwishQrCode number={number} amount={amount} message={message} /> : null}
                     {Payment === "MoPDK" ? <MobilePayDkQrCode number={number} amount={amount} message={message} /> : null}
                     {Payment === "MoPFI" ? <MobilePayFiQrCode number={number} amount={amount} message={message} /> : null}
                   </View>
                   <Text style={styles.recipientNumber}>
-                    {swishSetting.recipientNumber}
+                    {recipientNumber}
                   </Text>
-                  <Text style={styles.InfoSwishText}>{showSwishName}</Text>
-                </View>
+                  <Text style={styles.recipientName}>
+                    {recipientName}
+                  </Text>
+                </>
                 :
                 null
             }
@@ -103,9 +106,9 @@ export function PaymentView(props) {
               {totalSum} {t("checkoutTotalSumValue")}
             </Text>
             {
-              (roundUpActive && (potentialTip > 0)) ?
+              (roundUp && (potentialTip > 0)) ?
                 <View>
-                  <Text style={styles.RoundUp}>
+                  <View style={styles.roundUpContainer}>
                     <TouchableOpacity
                       style={styles.roundUpButton}
                       onPress={() => {
@@ -117,37 +120,36 @@ export function PaymentView(props) {
                         {t("roundUpPlease", { amount: potentialTip })}
                       </Text>
                     </TouchableOpacity>
-
-                  </Text>
+                  </View>
                 </View>
                 :
                 null
             }
             {
-              swishSetting.message ?
+              recipientMessage ?
                 <View>
                   <Text style={styles.swishMessageText}>
                     {t("swishMsgText")}
                   </Text>
-                  <Text style={styles.SwishText}> {swishSetting.message} </Text>
+                  <Text style={styles.messageText}> {recipientMessage} </Text>
                 </View>
                 :
                 null
             }
             {
-              swishSetting.recipientNumber ?
+              recipientNumber ?
                 <View>
                   {
-                    swishSetting.recipientNumber && Payment === "Swish" ?
-                      <Text style={styles.InfoSwishText}>
+                    recipientNumber && Payment === "Swish" ?
+                      <Text style={styles.paymentInfoText}>
                         {t("swishInfoTextAboutSwish")}
                       </Text>
                       :
                       null
                   }
                   {
-                    swishSetting.recipientNumber && Payment === "MoPDK" || Payment === "MoPFI" ?
-                      <Text style={styles.InfoSwishText}>
+                    recipientNumber && (Payment === "MoPDK" || Payment === "MoPFI") ?
+                      <Text style={styles.paymentInfoText}>
                         {t("swishInfoTextAboutMobilepay")}
                       </Text>
                       :
@@ -155,7 +157,7 @@ export function PaymentView(props) {
                   }
                 </View>
                 :
-                <Text style={styles.InfoSwishText}>
+                <Text style={styles.paymentInfoText}>
                   {t("swishInfoTextMissingPaymentInfo")}
                 </Text>
             }
@@ -169,7 +171,7 @@ export function PaymentView(props) {
 const styles = StyleSheet.create({
   paymentContainer: {
     flex: 1,
-    padding: 30,
+    padding: 20,
   },
   rotateBtnIconView: {
     display: "flex",
@@ -179,6 +181,7 @@ const styles = StyleSheet.create({
     alignSelf: "flex-end",
     borderSize: 1,
     borderColor: "grey",
+    zIndex: 11, // eleven is even more powerful than 99999999
   },
   rotateBtnIcon: {
     fontSize: 40,
@@ -186,51 +189,38 @@ const styles = StyleSheet.create({
   rotateView: {
     alignItems: "center"
   },
-  header: {
-    fontSize: 20,
-    color: "green",
-    marginTop: 15,
-    fontFamily: "Avenir",
-  },
-  text: {
-    fontSize: 18,
-    marginTop: 5,
-    fontFamily: "Avenir",
-  },
-  Text: {
-    fontSize: 16,
-    marginTop: 5,
-    marginRight: 15,
-    fontFamily: "Avenir",
-  },
   qrImage: {
     margin: 20,
-    marginTop: 0,
+    padding: 0,
     width: 220,
     height: 220,
     justifyContent: "center",
+    backgroundColor: "red",
   },
   recipientNumber: {
     fontSize: 40,
     paddingTop: 10,
     fontFamily: "Avenir",
   },
-  RoundUp: {
+  roundUpContainer: {
+    textAlign: "center",
+  },
+  messageText: {
     fontSize: 40,
     textAlign: "center",
     fontFamily: "Avenir",
   },
-  SwishText: {
-    fontSize: 40,
+  recipientName: {
     textAlign: "center",
     fontFamily: "Avenir",
   },
-  InfoSwishText: {
+  paymentInfoText: {
     fontSize: 14,
     paddingBottom: 5,
     paddingTop: 5,
     paddingLeft: 12,
     fontFamily: "Avenir",
+    textAlign: "center",
   },
   totalSumText: {
     fontSize: 25,
