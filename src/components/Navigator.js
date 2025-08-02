@@ -28,9 +28,9 @@ function DrawerNavigator() {
           fontSize: 16,
           fontWeight: 'bold',
         },
-        drawerActiveTintColor: '#FFFFFF', 
+        drawerActiveTintColor: '#FFFFFF',
         drawerActiveBackgroundColor: '#457F24',
-        drawerInactiveTintColor: '#457F24', 
+        drawerInactiveTintColor: '#457F24',
 
         drawerIcon: ({ focused, color, size }) => {
           switch (route.name) {
