@@ -46,13 +46,13 @@ export const styles = StyleSheet.create({
         color: "black",
     },
     buttonDanger: {
-        borderColor: "#FF4524",
+        borderColor: "#ff0000",
     },
     buttonTextDanger: {
-        color: "#FF4524",
+        color: "#ff0000",
     },
     buttonInactive: {
-        backgroundColor: "#D3D3D3",
+        backgroundColor: "#f0f0f0",
         borderColor: "#A9A9A9",
     },
     buttonTextInactive: {

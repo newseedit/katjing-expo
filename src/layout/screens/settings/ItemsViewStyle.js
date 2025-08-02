@@ -49,10 +49,12 @@ const mergedStyles = merge(commonStyles, {
         display: "flex",
         flexDirection: "row",
         justifyContent: "space-between",
+        alignItems: 'center',
         marginRight: 14,
         flex: 1,
     },
     itemListName: {
+        justifyContent: 'center',
         fontSize: commonStyles.text.fontSize,
         flex: 1,
     },

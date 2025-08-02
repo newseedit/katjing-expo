@@ -196,8 +196,8 @@ export function ItemsView() {
           return (
             <View style={styles.itemContainer} key={currentItem.id}>
               <View style={styles.itemContainerInner}>
-                <Text numberOfLines={1} style={styles.itemListStateName}>{currentItem.name} </Text>
-                <Text style={styles.itemListStatePrice}>{currentItem.price} {t("checkoutAmountCost")}</Text>
+                <Text numberOfLines={1} style={styles.itemListName}>{currentItem.name} </Text>
+                <Text style={styles.itemListPrice}>{currentItem.price} {t("checkoutAmountCost")}</Text>
               </View>
               <View style={styles.itemControlContainer}>
                 {(index + 1 < itemListState.length) ? /* if it's not the last button show the button */
