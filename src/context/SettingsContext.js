@@ -8,14 +8,14 @@ export const SettingsContext = createContext();
 
 export const SettingsProvider = ({ children }) => {
     const [settings, setSettings] = useState({
-        version: KATJING_SETTINGS_VERSION, // Initialize with the current version
+        version: 0, // initialize with unset version
         recipientNumber: "",
         recipientName: "",
         recipientMessage: "",
         paymentMethod: "Swish", // Default payment method
         roundUp: false, // New state for round up setting
         itemList: [], // New state for item list
-        language: "en", // New state for language setting
+        language: "sv", // New state for language setting
         childLock: null, // New state for child lock setting
         helloWorld: "Hello World from context provider!", // Example state for testing
     });
@@ -128,6 +128,8 @@ export const SettingsProvider = ({ children }) => {
     };
 
     const saveSettings = async (force = false) => {
+        // set latest version when saving to storage
+        setSettings((settings) => ({ ...settings, version: KATJING_SETTINGS_VERSION }));
         // avoid multiple saves in a short time
         if (saveTimeout.current) {
             clearTimeout(saveTimeout.current);
