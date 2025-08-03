@@ -66,27 +66,25 @@ settingDeliteAllItemsHeader;Vill du verkligen radera alla varor?;Do you really w
 settingDeliteAllItemText;Om du går vidare kommer alla varor i listan att raderas.;If you proceed, all items in the list will be deleted.;Hvis du fortsætter, slettes alle varer på listen.;Jos jatkat, kaikki luettelossa olevat tuotteet poistetaan.
 settingDeliteAllItemBtnBack;Avbryt;Cancel;Annuller;Peruuta
 settingDeliteAllItemBtnDelete;Radera;Delete;Slet;Poista
-childLockHeader;Aktivera barnlås;Activate child lock;Aktiver børnelås;Aktivoi lapsilukko
+childLockHeader;Barnlås;Child lock;Børnelås;Lapsilukko
 childLockInstruction;Aktivera barnlås och lås inställningar genom att skriva in din valda sex-siffriga kod i fälten nedan.; Activate child lock and lock settings by entering your chosen six-digit code in the fields below.;Aktiver børnelås og lås indstillinger ved at indtaste din valgte seks-cifrede kode i felterne nedenfor.;Aktivoi lapsilukko ja lukitse asetukset kirjoittamalla valitsemasi kuusinumeroinen koodi alla oleviin kenttiin.
-childLockText1;Ange lösenkod:;Lösenkod:;Indtast adgangskode:;Syötä salasana:
-childLockText2;Upprepa lösenkod:;Repeat password:;Gentag adgangskode:;Toista salasana:
-childLockNote;OBS När du väljer att aktivera barnlås är det viktigt att du/ ni kommer ihåg denna. Det är endast genom denna kod man kan öppna upp vyn för inställningarna.;NOTE When you choose to activate the child lock, it is important that you remember this. It is only through this code that you can open the settings view.;BEMÆRK Når du vælger at aktivere børnelås, er det vigtigt, at du husker dette. Det er kun gennem denne kode, at du kan åbne indstillingsvisningen.;HUOM Kun valitset lapsilukon aktivoimisen, on tärkeää, että muistat tämän. Vain tämän koodin avulla voit avata asetusnäkymän.
+childLockText1;Ange lösenkod:;Passcode:;Indtast adgangskode:;Syötä salasana:
+childLockText2;Upprepa lösenkod:;Repeat passcode:;Gentag adgangskode:;Toista salasana:
 childLockCancelBtn;Avbryt;Cancel;Annuller;Peruuta
 childLockConfirmBtn;Aktivera barnlås;Activate child lock;Aktiver børnelås;Aktivoi lapsilukko
 activeChildLockHeader;Lås upp barnlås;Unlock child lock;Lås op børnelås;Avaa lapsilukko
-activeChildLockInstruction;Fyll i din 6-siffriga kod för att öppna inställningar. Du har fem försök att öppna låset innan inloggningen till inställningar låses.;Enter your 6-digit code to open settings. You have five attempts to open the lock before the login to settings is locked.;Indtast din 6-cifrede kode for at åbne indstillinger. Du har fem forsøg på at åbne låsen, før login til indstillinger er låst.;Syötä 6-numeroinen koodi avataksesi asetukset. Sinulla on viisi yritystä avata lukko ennen kuin kirjautuminen asetuksiin lukitaan.
 activeChildLockText1;Lösenkod:;Password:;Adgangskode:;Salasana:
-activeChildLockForgotPass;Glömt ditt lösenkod?;Forgot your password?;Glemt din adgangskode?;Unohditko salasanasi?
-activeChildLockNote;Om du glömt ditt lösenkod kan du låsa upp inställningarna genom denna knapp. MEN all sparad data i inställningar kommer att nollställas och behövas fyllas i på nytt.;If you have forgotten your password, you can unlock the settings through this button. BUT all saved data in settings will be reset and need to be filled in again.;Hvis du har glemt din adgangskode, kan du låse indstillingerne op gennem denne kn
-activeChildLockUnlockBtn;Lås upp barnlås;Unlock child lock;Lås op børnelås;Avaa lapsilukko
-activeChildLockDeactivateBtn;Inaktivera barnlås;Deactivate child lock;Deaktiver børnelås;Poista lapsilukko
-activeChildLockResetBtn;Återställ inställningar;Reset settings;Nulstil indstillinger;Palauta asetukset
-activeChildLockChangePassHeader;Byt lösenkod;Change password;Skift adgangskode;Vaihda salasana
-activeChildLockChangePassInfo;Byt lösenkod till barnlås genom att skriva in din valda sex-siffriga kod i fälten nedan.;Change password to child lock by entering your chosen six-digit code in the fields below.;Skift adgangskode til børnelås ved at indtaste din valgte seks-cifrede kode i felterne nedenfor.;Vaihda salasana lapsilukkoon kirjoittamalla valitsemasi kuusinumeroinen koodi alla oleviin kenttiin.
+childLockNote;OBS När du väljer att aktivera barnlås är det viktigt att du/ni kommer ihåg denna. Det är endast genom denna kod man kan öppna upp vyn för inställningarna.;NOTE When you choose to activate the child lock, it is important that you remember it. It is only with this code that you can open the settings view.;BEMÆRK Når du vælger at aktivere børnelåsen, er det vigtigt, at du/I husker denne. Det er kun med denne kode, du kan åbne indstillingsvisningen.;HUOM Kun valitset aktivoida lapsilukon, on tärkeää, että muistat tämän koodin. Vain tällä koodilla voit avata asetukset.
+activeChildLockInstruction;Fyll i din 6-siffriga kod för att öppna inställningar. Du har fem försök att öppna låset innan inloggningen till inställningar låses i en timme.;Enter your 6-digit code to open settings. You have five attempts to unlock before access to settings is locked for one hour.;Indtast din 6-cifrede kode for at åbne indstillinger. Du har fem forsøg til at åbne låsen, før adgangen til indstillinger låses i en time.;Syötä 6-numeroinen koodisi avataksesi asetukset. Sinulla on viisi yritystä avata lukko ennen kuin asetusten käyttö estetään tunniksi.
+activeChildLockNote;Om du glömt din lösenkod kan du låsa upp inställningarna genom att nollställa. OBS! All sparad data kommer att nollställas och alla inställningar behövas fyllas i på nytt.;If you have forgotten your passcode, you can unlock the settings by resetting. NOTE! All saved data will be reset and all settings will need to be entered again.;Hvis du har glemt din adgangskode, kan du låse op for indstillingerne ved at nulstille. BEMÆRK! Alle gemte data vil blive nulstillet, og alle indstillinger skal indtastes igen.;Jos olet unohtanut salasanasi, voit avata asetukset palauttamalla ne. HUOM! Kaikki tallennetut tiedot nollataan ja kaikki asetukset on täytettävä uudelleen.
+childLockModalInfo;All sparad data i Katjing kommer att nollställas och behövas fyllas i på nytt.;All saved data in Katjing will be reset and will need to be entered again.;Alle gemte data i Katjing vil blive nulstillet og skal indtastes igen.;Kaikki Katjingissa tallennetut tiedot nollataan ja ne on täytettävä uudelleen.
+activeChildLockUnlockBtn;Lås upp;Unlock;Lås op;Avaa
+activeChildLockResetBtn;Nollställ inställningar;Reset settings;Nulstil indstillinger;Palauta asetukset
+activeChildLockChangePassInfo;Byt lösenkod till barnlås genom att avaktivera det och sedan välja att aktivera det på nytt.;Change the child lock code by deactivating it and then choosing to activate it again.;Skift adgangskode til børnelås ved at deaktivere den og derefter vælge at aktivere den igen.;Vaihda lapsilukon salasana poistamalla se käytöstä ja aktivoimalla se sitten uudelleen.
+activeChildLockDeactivateBtn;Inaktivera barnlås;Deactivate child lock;Deaktiver børnelås;Poista lapsilukko käytöstä
 activeChildLockChangePassConfirmBtn;Byt lösenkod;Change password;Skift adgangskode;Vaihda salasana
 activeChildLockWarning;Barnlås är aktivt;Child lock is active;Børnelås er aktiv;Lapsilukko on aktiivinen
 childLockModalHeader;Är du säker på att du vill återställa inställningar?;Are you sure you want to reset settings?;Er du sikker på, at du vil nulstille indstillinger?;Oletko varma, että haluat palauttaa asetukset?
-childLockModalInfo;All sparad data i inställningar kommer att nollställas och behövas fyllas i på nytt.;All saved data in settings will be reset and need to be filled in again.;Alle gemte data i indstillingerne nulstilles, og de skal udfyldes igen.;Kaikki tallennetut tiedot asetuksissa nollataan ja ne on täytettävä uudelleen.
 paymentHeaderText;Kassa;Checkout;Kassen;Kassa
 checkoutHeaderText;Varulista;Shopping list;Indkøbsliste;Ostoslista
 checkoutAmountCost;kr;kr;kr;kr
@@ -181,10 +179,11 @@ swishInfoTextMissingPaymentInfo;Inget betalningssätt konfigurerat. Lägg till i
 resetPaymentCancel;Avbryt;Cancel;Annuller;Peruuta
 reportOtherItems;Övriga;Other;Andre;Muu
 reportLoadingPaymentLog;Laddar in försäljningsstatistik, vänligen vänta!;Loading sales statistics, please wait!;Indlæser salgsstatistik, vent venligst!;Myyntitilastoja ladataan, odota hetki!
-PasswordErrorMatch;Koden är inte samma i fälten;The code is not the same in the fields;Koden er ikke den samme i felterne;Koodi ei ole sama kentissä
-PasswordErrorLength;Koden är för kort;The code is too short;Koden er for kort;Koodi on liian lyhyt
-PasswordErrorNum;Koden är inte uteslutande siffror;The code is not exclusively numbers;Koden er ikke udelukkende tal;Koodi ei ole pelkästään numeroita
+PasscodeErrorMatch;Koden är inte samma i fälten;The code is not the same in the fields;Koden er ikke den samme i felterne;Koodi ei ole sama kentissä
+PasscodeErrorLength;Koden är för kort;The code is too short;Koden er for kort;Koodi on liian lyhyt
+PasscodeErrorNum;Koden är inte uteslutande siffror;The code is not exclusively numbers;Koden er ikke udelukkende tal;Koodi ei ole pelkästään numeroita
 LockedPasswordErrorMsg;Koden du angav var fel. Du har {{attempts}} försök kvar.;The code you entered was incorrect. You have {{attempts}} attempts left.;Koden du indtastede var forkert. Du har {{attempts}} tilbage.;Syöttämäsi koodi oli virheellinen. Sinulla on {{attempts}} jäljellä.
+LockedPasswordNoAttemptsLeft;Koden du angav var fel. Du har inga försök kvar.;The code you entered was incorrect. You have no attempts left.;Koden du indtastede var forkert. Du har ingen forsøg tilbage.;Syöttämäsi koodi oli virheellinen. Sinulla ei ole yrityksiä jäljellä.
 ChildLockActivated;Barnlås aktiverat;Child lock activated;Børnesikring aktiveret;Lapsilukko aktivoitu
 ChildLockDeactivated;Barnlås deaktiverat;Child lock deactivated;Børnesikring deaktiveret;Lapsilukko deaktivoitu
 ChildLockResetSettings;Alla inställningar är nollställda och barnlåset är inaktiverat;All settings are reset and the child lock is deactivated.;Alle indstillinger nulstilles, og børnesikringen deaktiveres.;Kaikki asetukset nollataan ja lapsilukko deaktivoidaan.

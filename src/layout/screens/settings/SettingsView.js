@@ -16,6 +16,7 @@ import CustomRadioButton from "../../../components/CustomRadioButton";
 import CustomCheckboxButton from "../../../components/CustomCheckboxButton";
 import i18n from "../../../services/i18n";
 import { SettingsContext } from "../../../context/SettingsContext";
+import { ToastKatjing } from '../../../services/ToastKatjing';
 
 export function SettingsView(props) {
   const { t } = useTranslation();
@@ -26,7 +27,6 @@ export function SettingsView(props) {
   const [recipientNumberState, setRecipientNumberState] = useState("");
   const [recipientNameState, setRecipientNameState] = useState("");
   const [recipientMessageState, setRecipientMessageState] = useState("");
-  const [childLockDataState, setChildLockDataState] = useState(null);
 
   const navigation = useNavigation();
   // context values are the global (outside this component) values
@@ -37,6 +37,7 @@ export function SettingsView(props) {
     paymentMethod, setPaymentMethod,
     setLanguage,
     roundUp, setRoundUp,
+    childLock, setChildLock,
     saveSettings
   } = useContext(SettingsContext);
 
@@ -54,14 +55,13 @@ export function SettingsView(props) {
     setRecipientNumberState(recipientNumber);
     setRecipientNameState(recipientName);
     setRecipientMessageState(recipientMessage);
-    setChildLockDataState(props.childLockData);
     const unsubscribe = navigation.addListener('blur', () => {
       console.log("SettingsView: Saving settings on blur");
       // Save settings when navigating away
       if (validateSettings()) {
         saveSettings();
       }
-      else{
+      else {
         console.warn("Settings are not valid, not saving.");
         // confirm navigation away if settings are not valid
         Alert.alert(
@@ -88,46 +88,45 @@ export function SettingsView(props) {
   function validateSettings() {
     return (
       validateRecipientNumber() &&
-      validateRecipientNumber() &&
-      validateRecipientName() && 
+      validateRecipientName() &&
       validateRecipientMessage() &&
       validatePaymentInfo()
     )
   }
 
-  function validateRecipientNumber() {
-    if (!recipientNumberState.length) {
+  function validateRecipientNumber(number = recipientNumberState) {
+    if (!number?.length) {
       // If no recipient number is set, consider it valid
       return true;
     }
     // Validate recipient number using a regex
     const expNumber = /^[0-9]{6,}$/; // Swedish phone numbers are typically at least 6 digits
-    return expNumber.test(recipientNumberState);
+    return expNumber.test(number);
   }
 
-  function validateRecipientName() {
-    if (!recipientName.length) {
+  function validateRecipientName(name = recipientNameState) {
+    if (!name?.length) {
       // If no recipient name is set, consider it valid
       return true;
     }
     // Validate recipient name using a regex
     const expName = /^[a-zåäöA-ZÅÄÖ0-9\s]+$/; // Allow alphanumeric characters and spaces
-    return expName.test(recipientName);
+    return expName.test(name);
   }
 
-  function validateRecipientMessage() {
-    if (!recipientMessageState.length) {
+  function validateRecipientMessage(message = recipientMessageState) {
+    if (!message?.length) {
       // If no recipient message is set, consider it valid
       return true;
     }
     // Validate recipient message using a regex
     // Allow all characters except emojis
     const expMessage = /^[^\p{Emoji}]+$/u;
-    return expMessage.test(recipientMessageState);
+    return expMessage.test(message);
   }
 
-  function validatePaymentInfo() {
-    if (!paymentMethodState) {
+  function validatePaymentInfo(method = paymentMethodState) {
+    if (!method) {
       // TODO: Show error for no payment method selected, should be impossible
       return false;
     }
@@ -143,30 +142,35 @@ export function SettingsView(props) {
 
   function updateRecipientNumber(number) {
     console.log("Updating recipient number to:", number);
-    const filteredTextNumber = number.replace(/[^0-9]/g, "");
-    setRecipientNumberState(filteredTextNumber);
-    if (validateRecipientNumber(filteredTextNumber)) {
-      setRecipientNumber(filteredTextNumber);
-      saveSettings();
-    }
+    number = number.replace(/[^0-9]/g, "");
+    setRecipientNumberState(number);
+    setRecipientNumber(number);
+    saveSettings();
   }
 
   function updateRecipientName(name) {
     console.log("Updating recipient name to:", name);
+    name = filterTextInput(name);
     setRecipientNameState(name);
-    if (validateRecipientName(name)) {
-      setRecipientName(name);
-      saveSettings();
-    }
+    setRecipientName(name);
+    saveSettings();
   }
 
   function updateRecipientMessage(message) {
     console.log("Updating recipient message to:", message);
+    message = filterTextInput(message);
     setRecipientMessageState(message);
-    if (validateRecipientMessage(message)) {
-      setRecipientMessage(message);
-      saveSettings();
+    setRecipientMessage(message);
+    saveSettings();
+  }
+
+  function filterTextInput(text) {
+    // Filter input to allow only alphanumeric characters and some special characters
+    const newText = text.replace(/[^a-zA-Z0-9åäöÅÄÖ\!\?\(\)\,\.\\\-\:\; ]/g, '');
+    if (newText != text) {
+      ToastKatjing(t("settingsInputInvalidCharacters"));
     }
+    return newText;
   }
 
   function updateRoundUpActive() {
@@ -183,21 +187,14 @@ export function SettingsView(props) {
     i18n.changeLanguage(languageState);
   }
 
-  function saveRecipientSettings(force = false) {
-    if (validateRecipientNumber()) {
-      setRecipientNumber(recipientNumberState);
-    }
-    if (validateRecipientName()) {
-      setRecipientName(recipientNameState);
-    }
-    if (validateRecipientMessage()) {
-      setRecipientMessage(recipientMessageState);
-    }
-    saveSettings(force);
+  function isChildLockActive() {
+    return childLock ? true : false;
   }
 
-  function isChildLockActive() {
-    return props.childLockData?.status === 'active';
+  function deactivateChildLock() {
+    setChildLock(null);
+    saveSettings(true);
+    ToastKatjing(t("ChildLockDeactivated"));
   }
 
 
@@ -306,51 +303,39 @@ export function SettingsView(props) {
           <Text style={styles.header}>
             {t("childLockHeader")}
           </Text>
-          <Text style={styles.paragraph}>
-            {t("settingHeaderLockInfo")}
-          </Text>
-          <View style={styles.childLockButtonsContainer}>
-            {isChildLockActive() ? (
-              <>
-                <TouchableOpacity
-                  style={styles.button}
-                  onPress={() => {
-                    props.setChildLockData({
-                      status: "changePassword",
-                      password: props.childLockData.password,
-                    });
-                    props.setChildLock(true);
-                  }}
-                >
-                  <Text style={styles.buttonText}>
-                    {t("childlockChangeBtnText")}
-                  </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={styles.button}
-                  onPress={() => {
-                    props.disableChildLock();
-                  }}
-                >
-                  <Text style={styles.buttonText}>
-                    {t("activeChildLockDeactivateBtn")}
-                  </Text>
-                </TouchableOpacity>
-              </>
-            ) : null}
-            {!isChildLockActive() ? (
+          {isChildLockActive() ?
+            <View style={styles.childLockButtonsContainer}>
+              <Text style={styles.paragraph}>
+                {t("activeChildLockChangePassInfo")}
+              </Text>
               <TouchableOpacity
                 style={styles.button}
                 onPress={() => {
-                  props.setChildLock(true);
+                  deactivateChildLock();
+                }}
+              >
+                <Text style={styles.buttonText}>
+                  {t("activeChildLockDeactivateBtn")}
+                </Text>
+              </TouchableOpacity>
+            </View>
+            :
+            <View style={styles.childLockButtonsContainer}>
+              <Text style={styles.paragraph}>
+                {t("settingHeaderLockInfo")}
+              </Text>
+              <TouchableOpacity
+                style={styles.button}
+                onPress={() => {
+                  navigation.navigate("ChildLock");
                 }}
               >
                 <Text style={styles.buttonText}>
                   {t("childLockBtn")}
                 </Text>
               </TouchableOpacity>
-            ) : null}
-          </View>
+            </View>
+          }
         </View>
         {/* Language settings */}
         <View>
@@ -400,8 +385,8 @@ export function SettingsView(props) {
             </TouchableHighlight>
           </View>
         </View>
-      </SafeAreaView>
-    </View>
+      </SafeAreaView >
+    </View >
   );
 }
 

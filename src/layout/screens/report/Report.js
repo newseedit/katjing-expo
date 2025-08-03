@@ -13,6 +13,7 @@ import { useTranslation } from "react-i18next";
 import { useFocusEffect } from "@react-navigation/native";
 import { AntDesign } from "@expo/vector-icons";
 import { ActivityIndicator } from "react-native";
+import { ChildUnlockComponent } from '../../../components/ChildUnlockComponent';
 
 // Report page displaying data from the current paymentlog
 export function Report(props) {
@@ -47,20 +48,24 @@ export function Report(props) {
 
   if (!paymentLog) {
     return (
-      <View  style={styles.reportCoontainer}>
-      <ActivityIndicator size="large" color="#0f0f0f" />
-      <Text>{t('reportLoadingPaymentLog')}</Text>
-      </View>
+      <ChildUnlockComponent>
+        <View style={styles.reportCoontainer}>
+          <ActivityIndicator size="large" color="#0f0f0f" />
+          <Text>{t('reportLoadingPaymentLog')}</Text>
+        </View>
+      </ChildUnlockComponent>
     );
   } else {
     return (
-       <ScrollView style={styles.reportCoontainer}>
-        <ReportView
-          paymentLog={paymentLog}
-          resetPaymentLog={resetPaymentLog}
-          setPaymentLog={setPaymentLog} 
-        />
-      </ScrollView>
+      <ChildUnlockComponent>
+        <ScrollView style={styles.reportCoontainer}>
+          <ReportView
+            paymentLog={paymentLog}
+            resetPaymentLog={resetPaymentLog}
+            setPaymentLog={setPaymentLog}
+          />
+        </ScrollView>
+      </ChildUnlockComponent>
     );
   }
 }
