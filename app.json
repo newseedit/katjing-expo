@@ -4,7 +4,6 @@
     "slug": "Katjing",
     "version": "1.7.0",
     "notification": false,
-    "orientation": "landscape",
     "icon": "./assets/icon.png",
     "newArchEnabled": true,
     "userInterfaceStyle": "light",

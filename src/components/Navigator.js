@@ -1,5 +1,4 @@
-import React, { useContext } from "react";
-import { NavigationContainer, DrawerActions } from "@react-navigation/native";
+import { NavigationContainer } from "@react-navigation/native";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import { AntDesign } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
