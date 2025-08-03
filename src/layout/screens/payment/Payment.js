@@ -25,12 +25,11 @@ export function Payment(props) {
   const { t } = useTranslation();
   const [cart, setCart] = useState([]);
   const [totalSum, setTotalSum] = useState(0);
-  const [swishSetting, setSwishSetting] = useState({});
   const [showPaymentView, setShowPaymentView] = useState(false);
-  const [roundUpActive, setRoundUpActive] = useState(false);
 
   const {
     itemList,
+    recipientNumber,
   } = useContext(SettingsContext);
 
   const scrollViewRef = useRef(null);
@@ -153,7 +152,7 @@ export function Payment(props) {
           localData.push({
             cart: buyCart,
             totalSum: totalSum,
-            recipientNumber: swishSetting.recipientNumber,
+            recipientNumber: recipientNumber,
             date: date,
           });
           const jsonValue = JSON.stringify(localData);
@@ -192,13 +191,11 @@ export function Payment(props) {
           />
           <PaymentView
             styles={styles.paymentContainer}
-            swishSetting={swishSetting}
             totalSum={totalSum}
             cart={cart}
             setCart={setCart}
             showPaymentView={showPaymentView}
             addTip={addTip}
-            roundUpActive={roundUpActive}
           />
         </View>
       </ScrollView>
