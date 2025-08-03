@@ -7,29 +7,18 @@ import {
 } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Entypo } from "@expo/vector-icons";
-import { getItems } from "../../../services/handleItems";
-import { useFocusEffect } from "@react-navigation/core";
-import { useCallback, useState } from "react";
+import {
+  useContext
+} from "react";
+import { SettingsContext } from "../../../context/SettingsContext";
 
 export function GetStartedView(props) {
   const { t } = useTranslation();
-  const [items, setItems] = useState([]);
-
-  useFocusEffect(
-    useCallback(() => {
-        async function fetchItems() {
-            const fetchedItems = await getItems();
-            console.log("Fetched items:", fetchedItems);
-            setItems(fetchedItems);
-        }
-        fetchItems();
-    }, [])
-  );
+  const { itemList } = useContext(SettingsContext);
 
 
 const includeFirstTimeText = () => {
-    console.log("Items length:", items.length);
-    if (items.length == 0) {
+    if (itemList.length == 0) {
         return (
         <>
             <Text style={styles.textFirstTimeBold}>{t("GetStartedFirstTime")}</Text>

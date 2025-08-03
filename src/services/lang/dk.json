@@ -204,5 +204,9 @@
   "settingsNotValidIgnore": "Ignorer",
   "settingsNotValidCheck": "Skift indstilling",
   "inputMessagePrice": "Indtast pris. Kun tal.",
-  "inputMessageName": "Indtast varenavn. Mindst ét tegn."
+  "inputMessageName": "Indtast varenavn. Mindst ét tegn.",
+  "upgradeNewVersion": "Ny version af Katjing! Opgrader dine data fra {{fromVersion}} til {{toVersion}}. Klik på knappen nedenfor.",
+  "upgradeHeader": "Opgrader Katjing",
+  "upgradeV0toV1": "I denne nye version af Katjing er der tilføjet nye indstillinger og generelle forbedringer af eksisterende funktioner. For at alt skal fungere, skal eksisterende indstillinger konverteres til den nye version.",
+  "performUpgrade": "Opgrader versionen"
 }

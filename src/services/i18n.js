@@ -8,10 +8,10 @@ import fijson from './lang/fi.json'; // Finnish translations
 
 // Define your translations object
 const supportedLanguages = {
-  en: { translation: enjson },
   sv: { translation: svjson },
   dk: { translation: dkjson },
   fi: { translation: fijson },
+  en: { translation: enjson },
 };
 
 
