@@ -1,34 +1,65 @@
 import {
-    Linking,
     StyleSheet,
     Text,
     View,
-    TouchableOpacity,
+    Pressable,
 } from "react-native";
 import { useTranslation } from "react-i18next";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
-    useContext
+    useContext,
+    useEffect,
+    useState
 } from "react";
 import { SettingsContext } from "../../../context/SettingsContext";
+import { KATJING_SETTINGS_VERSION } from "../../../../AppConstants";
 
-export function UpgradeView(props) {
+export function UpgradeView({children}) {
     const { t } = useTranslation();
-    const { settings } = useContext(SettingsContext);
+    const {
+        setRecipientNumber,
+        setRecipientName,
+        setRecipientMessage,
+        setPaymentMethod,
+        setItemList,
+        setChildLock,
+        settings,
+        saveSettings
+    } = useContext(SettingsContext);
+    const [currentVersion, setCurrentVersion] = useState(settings?.version || 0);
+
+    useEffect(() => {
+        setCurrentVersion(settings?.version || 0);
+    }, [settings]);
 
     async function upgradeSettingsV0toV1() {
         // Upgrade logic here
         try{
+            // debug
+            //AsyncStorage.removeItem('settings');
             let jsonTmp = await AsyncStorage.getItem('Items');
-            console.log("Items before upgrade:", jsonTmp);
             const itemListOld = jsonTmp != null ? JSON.parse(jsonTmp) : [];
             jsonTmp = await AsyncStorage.getItem('Swish');
-            console.log("Swish before upgrade:", jsonTmp);
             const swishInfoOld = jsonTmp != null ? JSON.parse(jsonTmp) : [];
-            console.log("Upgrading settings from v0 to v1");
-            console.log("Items:", itemListOld);
-            console.log("Swish:", swishInfoOld);
-            console.log("Settings before upgrade:", settings);
+            jsonTmp = await AsyncStorage.getItem('childLock');
+            const childLockOld = jsonTmp != null ? JSON.parse(jsonTmp) : {active: 'inactive', password: ''};
+            let convertedItemList = itemListOld.map(item => ({
+                id: item.id,
+                name: item.name,
+                price: item.price
+            }));
+            setRecipientName(swishInfoOld?.swishName || "");
+            setRecipientNumber(swishInfoOld?.swishNumber || "");
+            setRecipientMessage(swishInfoOld?.message || "");
+            setPaymentMethod(swishInfoOld?.selectedOption || "Swish");
+            setItemList(convertedItemList);
+            // Set child lock settings
+            if ((childLockOld?.active === 'active')&& childLockOld?.password?.length === 6) {
+                setChildLock(childLockOld.password);
+            }
+            AsyncStorage.removeItem('Items');
+            AsyncStorage.removeItem('Swish');
+            AsyncStorage.removeItem('childLock');
         } catch (error) {
             console.error("Error upgrading settings:", error);
         }
@@ -40,32 +71,39 @@ export function UpgradeView(props) {
 
     }
 
-    const includeFirstTimeText = () => {
-        if (!settings?.version) {
-            return (
-                <>
-                    <Text style={styles.textFirstTimeBold}>{t("upgradeNewVersion")}</Text>
-                    <TouchableOpacity
-                        onPress={() => {
-                            upgradeSettingsV0toV1();
-                        }}
-                        style={styles.getStartedNavButton}
-                    >
-                        <Text style={{ color: "white", fontSize: 16 }}>{t("performUpgrade")}</Text>
-                    </TouchableOpacity>
-                </>);
+    async function upgradeVersion() {
+        if (currentVersion === 0 && KATJING_SETTINGS_VERSION === 1) {
+            await upgradeSettingsV0toV1();
         }
-        else {
-            return null;
+        // always save settings at the end to make sure the version is updated
+        saveSettings();
+    }
+
+    function getUpgradeInfo() {
+        if (currentVersion === 0 && KATJING_SETTINGS_VERSION === 1) {
+            return t("upgradeV0toV1");
         }
     }
 
-
-    return (
-        <View style={styles.infoCompanyContainer}>
-            {includeFirstTimeText()}
-        </View>
-    );
+    if (currentVersion != KATJING_SETTINGS_VERSION) {
+        return (
+            <View style={styles.infoCompanyContainer}>
+                <Text style={styles.header}>{t("upgradeHeader")}</Text>
+                <Text style={styles.text}>{getUpgradeInfo()}</Text>
+                <Text style={styles.textFirstTimeBold}>{t("upgradeNewVersion", { fromVersion: settings.version, toVersion: KATJING_SETTINGS_VERSION })}</Text>
+                <Pressable
+                    onPress={() => {
+                        upgradeVersion();
+                    }}
+                    style={styles.getStartedNavButton}
+                >
+                    <Text style={{ color: "white", fontSize: 16 }}>{t("performUpgrade")}</Text>
+                </Pressable>
+            </View>);
+    }
+    else {
+        return children;
+    }
 }
 
 const styles = StyleSheet.create({
@@ -78,17 +116,21 @@ const styles = StyleSheet.create({
         borderRadius: 5
     },
     infoCompanyContainer: {
-        flex: 1,
-        padding: 40,
-        paddingTop: 10,
-        margin: 1,
-        borderRadius: 15,
+        maxHeight: 700,
+        width: '60%',
+        marginLeft: 'auto',
+        marginRight: 'auto',
+        marginTop: '5%',
+        textAlign: 'center',
+        padding: 30,
+        paddingTop: 30,
     },
     header: {
         fontSize: 24,
         color: "#457F24",
         marginTop: 15,
         fontFamily: "Avenir",
+        alignSelf: 'center',
     },
     text: {
         fontSize: 18,

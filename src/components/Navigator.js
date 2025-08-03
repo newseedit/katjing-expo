@@ -12,6 +12,7 @@ import { Home } from "../layout/screens/home/Home";
 import { Settings } from "../layout/screens/settings/Settings";
 import { Payment } from "../layout/screens/payment/Payment";
 import { ChildLockView } from "../layout/screens/settings/ChildLockView";
+import { UpgradeView } from "../layout/screens/home/UpgradeView";
 
 // Custom Header
 import { Header } from "../components/Header";
@@ -86,8 +87,10 @@ function DrawerNavigator() {
 
 export default function SideBarNavigator() {
   return (
-    <NavigationContainer>
-      <DrawerNavigator />
-    </NavigationContainer>
+    <UpgradeView>
+      <NavigationContainer>
+        <DrawerNavigator />
+      </NavigationContainer>
+    </UpgradeView>
   );
 }
