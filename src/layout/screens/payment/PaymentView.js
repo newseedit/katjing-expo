@@ -16,25 +16,20 @@ export function PaymentView(props) {
   const showPaymentView = props.showPaymentView;
   const [ showPaymentQR, setShowPaymentQR ] = useState();
   const [ number, setNumber ] = useState("");
+  const [ message, setMessage ] = useState("");
+  const [ payment, setPayment ] = useState("Swish");
 
   const { t } = useTranslation();
   const totalSum = props.totalSum;
-  const swishSetting = props.swishSetting;
-  // a Swish number must be in international format, fix it if its not
-//  const number = swishSetting.recipientNumber?.startsWith("0") ? "46" + swishSetting.recipientNumber.substring(1) : swishSetting.recipientNumber;
   const amount = totalSum;
   const potentialTip = amount % 10 === 0 ? 0 : 10 - (amount % 10);
-  const message = swishSetting.message;
-  const showSwishName = swishSetting.recipientName;
   // Default to Swish for backwards compatibility
-  const Payment = swishSetting.selectedOption || "Swish";
   const {
     recipientName,
     recipientNumber,
     recipientMessage,
     paymentMethod,
     roundUp,
-    itemList,
   } = useContext(SettingsContext);
 
   const styleSheet = (props) =>
@@ -45,11 +40,13 @@ export function PaymentView(props) {
     useCallback(() => {
       updateShowPaymentQR();
       setNumber(recipientNumber);
-    }, [recipientNumber, paymentMethod, totalSum])
+      setMessage(recipientMessage);
+      setPayment(paymentMethod);
+    }, [recipientNumber, recipientMessage, paymentMethod, totalSum])
   );
 
   function updateShowPaymentQR() {
-    if (recipientNumber && paymentMethod && totalSum > 0) {
+    if (number && payment && totalSum > 0) {
       setShowPaymentQR(true);
     } else {
       setShowPaymentQR(false);
@@ -87,9 +84,9 @@ export function PaymentView(props) {
               showPaymentQR ?
                 <>
                   <View style={styles.qrImage}>
-                    {Payment === "Swish" ? <SwishQrCode number={number} amount={amount} message={message} /> : null}
-                    {Payment === "MoPDK" ? <MobilePayDkQrCode number={number} amount={amount} message={message} /> : null}
-                    {Payment === "MoPFI" ? <MobilePayFiQrCode number={number} amount={amount} message={message} /> : null}
+                    {payment === "Swish" ? <SwishQrCode number={number} amount={amount} message={message} /> : null}
+                    {payment === "MoPDK" ? <MobilePayDkQrCode number={number} amount={amount} message={message} /> : null}
+                    {payment === "MoPFI" ? <MobilePayFiQrCode number={number} amount={amount} message={message} /> : null}
                   </View>
                   <Text style={styles.recipientNumber}>
                     {recipientNumber}
@@ -140,7 +137,7 @@ export function PaymentView(props) {
               recipientNumber ?
                 <View>
                   {
-                    recipientNumber && Payment === "Swish" ?
+                    recipientNumber && payment === "Swish" ?
                       <Text style={styles.paymentInfoText}>
                         {t("swishInfoTextAboutSwish")}
                       </Text>
@@ -148,7 +145,7 @@ export function PaymentView(props) {
                       null
                   }
                   {
-                    recipientNumber && (Payment === "MoPDK" || Payment === "MoPFI") ?
+                    recipientNumber && (payment === "MoPDK" || payment === "MoPFI") ?
                       <Text style={styles.paymentInfoText}>
                         {t("swishInfoTextAboutMobilepay")}
                       </Text>

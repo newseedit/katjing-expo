@@ -11,6 +11,7 @@ import { Report } from "../layout/screens/report/Report";
 import { Home } from "../layout/screens/home/Home";
 import { Settings } from "../layout/screens/settings/Settings";
 import { Payment } from "../layout/screens/payment/Payment";
+import { ChildLockView } from "../layout/screens/settings/ChildLockView";
 
 // Custom Header
 import { Header } from "../components/Header";
@@ -68,6 +69,14 @@ function DrawerNavigator() {
         name="Home"
         component={Home}
         options={{ drawerLabel: t("navigationInformation") }}
+      />
+      <Drawer.Screen
+        name="ChildLock"
+        component={ChildLockView}
+        options={{
+          drawerLabel: t("navigationChildLock"),
+          drawerItemStyle: { display: 'none' },
+        }}
       />
 
     </Drawer.Navigator>

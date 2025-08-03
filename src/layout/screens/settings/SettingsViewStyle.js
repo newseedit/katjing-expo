@@ -40,7 +40,7 @@ const mergedStyles = merge(commonStyles, {
     },
     childLockButtonsContainer: {
         display: "flex",
-        flexDirection: "row",
+        flexDirection: "column",
         justifyContent: "space-between",
         marginTop: 12,
     },

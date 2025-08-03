@@ -37,7 +37,7 @@ export const SettingsProvider = ({ children }) => {
         const loadedSettings = await SettingsService.load();
         if (loadedSettings) {
             // TODO: Validate loaded settings or simply setting them one by one
-            setSettings((settings) => ({ ...settings, version: loadedSettings.version || KATJING_SETTINGS_VERSION}));
+            setSettings(loadedSettings);
             i18n.changeLanguage(loadedSettings.language);
             console.log("Settings loaded from storage:", loadedSettings);
         }
@@ -57,19 +57,22 @@ export const SettingsProvider = ({ children }) => {
     };
     // set recipientName making sure it is and neither empty or more than 50 characters
     const setRecipientName = (name) => {
-        if (name.trim() === "" || name.length > 50) {
-            console.warn("Invalid recipient name. Name must be between 1 and 50 characters.");
-            return false;
+        name = name.trim(); // Trim whitespace
+        if (name.length > 50) {
+            name = name.substring(0, 50); // Trim to 50 characters
         }
         setSettings((settings) => ({ ...settings, recipientName: name }));
         return true;
     };
     // set recipientMessage making sure it is and neither empty or more than 100 characters
     const setRecipientMessage = (message) => {
-        if (message.trim() === "" || message.length > 100) {
-            console.warn("Invalid recipient message. Message must be between 1 and 100 characters.");
-            return false;
+        message = message.trim(); // Trim whitespace
+        // remove characters except a-z, 0-9, åäö, !?(),.-:; and space
+        message = message.replace(/[^a-zA-Z0-9åäöÅÄÖ\!\?\(\)\,\.\\\-\:\; ]/g, '');
+        if (message.length > 50) {
+            message = message.substring(0, 50); // Trim to 50 characters
         }
+        console.log("Setting recipient message to:", message);
         setSettings((settings) => ({ ...settings, recipientMessage: message }));
     };
     const setPaymentMethod = (method) => {
@@ -104,6 +107,22 @@ export const SettingsProvider = ({ children }) => {
             return true;
         } else {
             console.warn("Invalid language value. Only string values are allowed.");
+            return false;
+        }
+    };
+    // set childLock making sure it is either null or a 6-digit string
+    const setChildLock = (childLock) => {
+        if (childLock === null) {
+            // remove child lock
+            setSettings((settings) => ({ ...settings, childLock: null }));
+            return true;
+        }
+        if (typeof childLock === "string" && /^\d{6}$/.test(childLock)) {
+            // set child lock to a 6-digit string
+            setSettings((settings) => ({ ...settings, childLock }));
+            return true;
+        } else {
+            console.warn("Invalid childLock value. It must be null or a 6-digit string.");
             return false;
         }
     };
@@ -149,6 +168,7 @@ export const SettingsProvider = ({ children }) => {
                 paymentMethod: "Swish",
                 roundUp: false,
                 itemList: [],
+                childLock: false,
             });
         } catch (error) {
             console.error("Error clearing settings:", error);
@@ -173,6 +193,8 @@ export const SettingsProvider = ({ children }) => {
             setItemList,
             language: settings.language,
             setLanguage,
+            childLock: settings.childLock,
+            setChildLock,
             // also expose loadSettings and saveSettings for external use
             loadSettings,
             saveSettings,

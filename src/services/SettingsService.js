@@ -4,7 +4,6 @@ const STORAGE_KEY = 'settings';
 
 const SettingsService = {
     async save(settings, force = false) {
-        console.log("Saving settings:", settings);
         if (force || await this.isDirty(settings)) {
             console.log("Saving dirty, saving settings:", settings);
             await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
