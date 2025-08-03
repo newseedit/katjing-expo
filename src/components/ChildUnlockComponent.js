@@ -100,7 +100,7 @@ export const ChildUnlockComponent = ({ children }) => {
     const resetLockAndSettings = () => {
         AsyncStorage.clear(); // we delete EVERYTHING. What do you mean everything? EV-RY-THING!
         ToastKatjing(t("ChildLockReset"));
-        navigation.navigate('Payment');
+        navigation.navigate('Home');
     }
 
     const getResetModal = () => {
