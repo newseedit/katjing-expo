@@ -1,12 +1,14 @@
 // KatjingSettingsContext.js
-import React, { createContext, useState, useEffect, useRef } from 'react';
+import React, { createContext, useState, useEffect, useRef, version } from 'react';
 import SettingsService from '../services/SettingsService';
 import i18n from "../services/i18n";
+import { KATJING_SETTINGS_VERSION } from "../../AppConstants";
 
 export const SettingsContext = createContext();
 
 export const SettingsProvider = ({ children }) => {
     const [settings, setSettings] = useState({
+        version: KATJING_SETTINGS_VERSION, // Initialize with the current version
         recipientNumber: "",
         recipientName: "",
         recipientMessage: "",
@@ -14,6 +16,7 @@ export const SettingsProvider = ({ children }) => {
         roundUp: false, // New state for round up setting
         itemList: [], // New state for item list
         language: "en", // New state for language setting
+        childLock: null, // New state for child lock setting
         helloWorld: "Hello World from context provider!", // Example state for testing
     });
     const saveTimeout = useRef(null);
@@ -34,7 +37,7 @@ export const SettingsProvider = ({ children }) => {
         const loadedSettings = await SettingsService.load();
         if (loadedSettings) {
             // TODO: Validate loaded settings or simply setting them one by one
-            setSettings(loadedSettings);
+            setSettings((settings) => ({ ...settings, version: loadedSettings.version || KATJING_SETTINGS_VERSION}));
             i18n.changeLanguage(loadedSettings.language);
             console.log("Settings loaded from storage:", loadedSettings);
         }
@@ -139,6 +142,7 @@ export const SettingsProvider = ({ children }) => {
         try {
             await SettingsService.clear();
             setSettings({
+                version: KATJING_SETTINGS_VERSION, // Reset to the current version
                 recipientNumber: "",
                 recipientName: "",
                 recipientMessage: "",
