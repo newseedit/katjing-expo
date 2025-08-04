@@ -29,8 +29,36 @@ export function UpgradeView({children}) {
     const [currentVersion, setCurrentVersion] = useState(settings?.version || 0);
 
     useEffect(() => {
-        setCurrentVersion(settings?.version || 0);
+        // Warning - this will run on every render, so we need to keep it efficient
+        checkNeedForUpgrade();
     }, [settings]);
+
+    async function checkNeedForUpgrade() {
+        // Make a quick check for settings since that will be fastest
+        if (settings?.version === KATJING_SETTINGS_VERSION) {
+            setCurrentVersion(KATJING_SETTINGS_VERSION);
+            return;
+        }
+        // Check storage for keys that indicate an upgrade is needed
+        try {
+            AsyncStorage.getAllKeys().then((keys) => {
+                if (keys.includes('Items') || keys.includes('Swish') || keys.includes('childLock')) {
+                    setCurrentVersion(0);
+                }
+                else if (keys.includes('settings')) {
+                    setCurrentVersion(settings?.version || 0);
+                }
+                else{
+                    // no saved data, set to current version
+                    setCurrentVersion(KATJING_SETTINGS_VERSION);
+                }
+            });
+        } catch (error) {
+            console.error("Error checking for upgrade:", error);
+            // If there's an error, assume we do not have to upgrade
+            setCurrentVersion(KATJING_SETTINGS_VERSION);
+        }
+    }
 
     async function upgradeSettingsV0toV1() {
         // Upgrade logic here
@@ -57,18 +85,13 @@ export function UpgradeView({children}) {
             if ((childLockOld?.active === 'active')&& childLockOld?.password?.length === 6) {
                 setChildLock(childLockOld.password);
             }
-            AsyncStorage.removeItem('Items');
-            AsyncStorage.removeItem('Swish');
-            AsyncStorage.removeItem('childLock');
+            // Clear old settings
+            await AsyncStorage.removeItem('Items');
+            await AsyncStorage.removeItem('Swish');
+            await AsyncStorage.removeItem('childLock');
         } catch (error) {
             console.error("Error upgrading settings:", error);
         }
-
-
-        // Example: Update settings to new version
-        //AsyncStorage.removeItem('Items');
-        //AsyncStorage.removeItem('Swish');
-
     }
 
     async function upgradeVersion() {
