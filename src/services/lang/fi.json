@@ -206,5 +206,6 @@
   "upgradeNewVersion": "Katjingin uusi versio! Päivitä tietosi versiosta {{fromVersion}} versioon {{toVersion}}. Napsauta alla olevaa painiketta.",
   "upgradeHeader": "Päivitä Katjing",
   "upgradeV0toV1": "Tässä Katjingin uudessa versiossa on lisätty uusia asetuksia ja parannettu olemassa olevia toimintoja. Jotta kaikki toimisi, nykyiset asetukset on muunnettava uuteen versioon.",
-  "performUpgrade": "Päivitä versio"
+  "performUpgrade": "Päivitä versio",
+  "aboutFinePrint": "Katjing version {{version}}, © {{date}} NewSeed™"
 }
