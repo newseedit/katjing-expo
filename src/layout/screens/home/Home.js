@@ -1,18 +1,25 @@
-import { StyleSheet, View, TouchableOpacity, Text, TouchableHighlight, Button, Platform } from "react-native";
+import {
+  StyleSheet,
+  View,
+  Text,
+  Platform,
+  SafeAreaView
+} from "react-native";
 import { AppInfoView } from "./AppInfoView";
 import { CompanyInfoView } from "./CompanyInfoView";
 import { GetStartedView } from "./GetStartedView";
 import { UpgradeView } from "./UpgradeView";
 import { ScrollView } from "react-native-gesture-handler";
 import { useTranslation } from "react-i18next";
+import { KATJING_VERSION, KATJING_COPYRIGHT_DATE } from "../../../../AppConstants";
 
 export function Home(props) {
   const { t } = useTranslation();
 
   return (
-    <ScrollView
-      style={styles.container}>
-      <>
+    <View style={styles.container}>
+      <ScrollView
+        style={styles.container}>
         <View style={styles.infoAppContainer}>
           <Text style={styles.topheader}>{t("aboutHeaderText")}</Text>
           <Text style={styles.topHeadertext}>{t("aboutText")}</Text>
@@ -23,26 +30,39 @@ export function Home(props) {
             <CompanyInfoView></CompanyInfoView>
           </View>
         </View>
-      </>
-    </ScrollView>
+      </ScrollView>
+      <SafeAreaView style={styles.footer}>
+        <Text style={styles.finePrint}>{
+          t("aboutFinePrint", {
+            version: KATJING_VERSION,
+            date: KATJING_COPYRIGHT_DATE
+          })}
+        </Text>
+      </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    height: "100%",
-    width: "100%",
+    flex: 1,
     backgroundColor: "white",
-    position: "absolute",
-
+  },
+  footer: {
+    backgroundColor: "lightgrey",
+    padding: 0,
+    alignItems: "center",
+  },
+  finePrint: {
+    marginTop: 10,
+    color: "black",
+    fontSize: 14,
+    textAlign: "center",
+    fontFamily: Platform.OS === 'ios' ? 'Avenir' : 'sans-serif',
   },
   infoAppContainer: {
-    flex: 2,
-    padding: 10,
-    paddingTop: 10,
-    margin: 1,
-    borderRadius: 15,
-    marginBottom: 10,
+    flex: 1,
+    margin: 10,
   },
   topheader: {
     fontSize: 28,
@@ -59,31 +79,9 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   partsContainer: {
-    flex: 2,
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "white",
-  },
-  closeHomeViewIcon: {
-    alignSelf: "flex-center",
-    width: 75,
-    height: 75,
-    display: "flex",
-    position: "absolute",
-    top: 60,
-    right: 5,
-    backgroundColor: 'transparent',
-    zIndex: 10,
-  },
-  closeHomeBtnView: {
-    alignSelf: "center",
-    width: 110,
-    borderColor: "darkgrey",
-    marginTop: 15,
-    marginBottom: 15,
-    borderWidth: 1,
-    borderRadius: 10,
-    padding: 8,
   },
   closeHomeBtnText: {
     textAlign: "center",

@@ -208,5 +208,6 @@
   "upgradeNewVersion": "New version of Katjing! Upgrade your data from {{fromVersion}} to {{toVersion}}. Click the button below.",
   "upgradeHeader": "Upgrade Katjing",
   "upgradeV0toV1": "In this new version of Katjing, new settings have been added and general improvements have been made to existing features. For everything to work, existing settings must be converted to the new version.",
-  "performUpgrade": "Upgrade version"
+  "performUpgrade": "Upgrade version",
+  "aboutFinePrint": "Katjing version {{version}}, © {{date}} NewSeed™"
 }
