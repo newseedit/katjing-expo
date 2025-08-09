@@ -11,16 +11,19 @@ import {
   useContext
 } from "react";
 import { SettingsContext } from "../../../context/SettingsContext";
+import { ThemeContext } from "../../../context/ThemeContext";
+import ThemeService from "../../../services/ThemeService";
 
 export function GetStartedView(props) {
   const { t } = useTranslation();
   const { itemList } = useContext(SettingsContext);
-
+  const { themeSettings } = useContext(ThemeContext);
+  const styles = ThemeService.getStyle(getStartedStyles, themeSettings);
 
 const includeFirstTimeText = () => {
     if (itemList.length == 0) {
         return (
-        <>
+        <View style={styles.container}>
             <Text style={styles.textFirstTimeBold}>{t("GetStartedFirstTime")}</Text>
             <TouchableOpacity
                 onPress={() => {
@@ -30,7 +33,7 @@ const includeFirstTimeText = () => {
             >
                 <Text style={{ color: "white", fontSize: 16 }}>{t("settingsHeader")}</Text>
             </TouchableOpacity>
-        </>);
+        </View>);
     }
     else {    
         return null;
@@ -39,9 +42,9 @@ const includeFirstTimeText = () => {
 
 
   return (
-    <View style={styles.infoCompanyContainer}>
+    <View style={styles.container}>
       {includeFirstTimeText()}
-      <Text style={styles.text}>{t("GetStartedText")}</Text>
+      <Text style={styles.getStartedText}>{t("GetStartedText")}</Text>
       <View style={styles.linkView}>
         <TouchableOpacity
           style={styles.linkViewInner} 
@@ -49,15 +52,9 @@ const includeFirstTimeText = () => {
             Linking.openURL(t("GetStartedURL"));
           }}
         >
-          <View
-            style={styles.linkInnerTextView} 
-          >
+          <View style={styles.linkTextView}>
             <Entypo name="export" size={20} color="black" />
-            <Text
-              style={styles.linkText} 
-            >
-              {t("GetStartedLinkText")}
-            </Text>
+            <Text style={styles.linkText}>{t("GetStartedLinkText")}</Text>
           </View>
         </TouchableOpacity>
       </View>
@@ -65,67 +62,47 @@ const includeFirstTimeText = () => {
   );
 }
 
-const styles = StyleSheet.create({
+const getStartedStyles = (context) => StyleSheet.create({
   getStartedNavButton: {
     alignSelf: 'flex-start',
     alignSelf: 'center',
-    marginTop: 20,
-    padding: 10,
-    backgroundColor: "#457F24",
-    borderRadius: 5
+    margin: context.largeSpacing,
+    padding: context.mediumSpacing,
+    backgroundColor: context.mainColor,
+    borderRadius: 10,
   },
-  infoCompanyContainer: {
-   flex: 1,
-    padding: 40,
-    paddingTop: 10,
-    margin: 1,
-    borderRadius: 15,
-  },
-  header: {
-    fontSize: 24,
-    color: "#457F24",
-    marginTop: 15,
-    fontFamily: "Avenir",
-  },
-  text: {
-    fontSize: 18,
-    marginTop: 18,
-    fontFamily: "Avenir",
-    alignContent: "center",
+  getStartedText: {
+    fontSize: context.fontSize,
+    fontFamily: context.fontFamily,
     textAlign: "center",
   },
   textFirstTimeBold: {
-    fontSize: 18,
-    marginTop: 18,
-    fontFamily: "Avenir",
-    alignContent: "center",
+    fontSize: context.fontSize,
+    marginTop: context.mediumSpacing,
+    fontFamily: context.fontFamily,
     textAlign: "center",
     fontWeight: "bold",
   },
   linkView: {
+    margin: context.mediumSpacing,
     alignContent: "center",
     alignItems: "center",
-    marginTop: 20,
-    paddingTop: 10
   },
   linkViewInner: {
-    height: "auto",
-    borderColor: "darkgrey",
+    padding: context.smallSpacing,
+    borderColor: context.textColorComplementary,
+    padding: context.smallSpacing,
     borderWidth: 1,
     borderRadius: 10,
-    padding: 10,
-
   },
-  linkInnerTextView: {
-    display: "flex",
+  linkTextView: {
     flexDirection: "row",
-    marginRight: 10,
-  
+    justifyContent: "space-around",
   },
   linkText: {
-    color: "black",
-    fontSize: 18,
+    color: context.textColor,
+    fontSize: context.fontSize,
+    paddingLeft: context.smallSpacing,
     textAlign: "center",
-    paddingLeft: 10,
   },
 });

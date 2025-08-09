@@ -20,23 +20,20 @@ export const ThemeProvider = ({ children }) => {
         fontSize: THEME_CONSTANTS.fontSize,
         headerFontFamily: THEME_CONSTANTS.headerFontFamily,
         headerFontSize: THEME_CONSTANTS.headerFontSize,
+        fontFintprintFamily: THEME_CONSTANTS.fontFineprintFamily,
+        fontFineprintSize: THEME_CONSTANTS.fontFineprintSize,
         smallSpacing: THEME_CONSTANTS.smallSpacing,
         mediumSpacing: THEME_CONSTANTS.mediumSpacing,
         largeSpacing: THEME_CONSTANTS.largeSpacing,
+        dangerColor: THEME_CONSTANTS.dangerColor,
+        dangerColorComplementary: THEME_CONSTANTS.dangerColorComplementary,
+        infoColor: THEME_CONSTANTS.infoColor,
+        infoColorComplementary: THEME_CONSTANTS.infoColorComplementary,
+        fontFineprintSize: THEME_CONSTANTS.fontFineprintSize,
+        fontFineprintFamily: THEME_CONSTANTS.fontFineprintFamily,
+        layoutDirection: 'column', // Default to column, can be changed based on device orientation
         landscape: false, // Default to true, will be updated based on device orientation
     });
-
-    useEffect(() => {
-        // Check if the device is in landscape mode on initial load
-        ThemeService.isLandscape().then(isLandscape => {
-            setThemeSettings(prevSettings => ({
-                ...prevSettings,
-                landscape: isLandscape
-            }));
-        }).catch(error => {
-            console.error("Error checking landscape mode:", error);
-        });
-    }, []);
 
     return (
         <ThemeContext.Provider value={{

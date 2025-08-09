@@ -5,7 +5,7 @@ const scaleSize = (size) => size * PixelRatio.getFontScale();
 export const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: context.backgroundColor,
+        backgroundColor: '#ffffff',
     },
     text: {
         fontSize: scaleSize(18),
@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
         marginBottom: 8,
     },
     fineprint: {
-        color: context.textColorComplementary,
+        color: '#222222',
         fontSize: scaleSize(14),
         fontFamily: 'Avenir',
     },
