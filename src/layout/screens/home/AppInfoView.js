@@ -46,6 +46,8 @@ export function AppInfoView() {
 const AppInfoViewStyle = (context) => StyleSheet.create({
   appInfoContainer: {
     flex: 1,
+    marginTop: context.landscape ? 56 : 0,  // make containers align in landscape mode
+    marginRight: context.landscape ? context.smallSpacing : 0,
     alignItems: "center",
     justifyContent: "center",
   },
