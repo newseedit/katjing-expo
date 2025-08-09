@@ -1,7 +1,10 @@
 import React, {
   useContext,
+  useState,
 } from "react";
 import {
+  Dimensions,
+  StyleSheet,
   View,
   Text,
   SafeAreaView
