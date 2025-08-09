@@ -2,8 +2,11 @@ import { StyleSheet, PixelRatio } from 'react-native';
 
 const scaleSize = (size) => size * PixelRatio.getFontScale();
 
-
 export const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: context.backgroundColor,
+    },
     text: {
         fontSize: scaleSize(18),
         fontFamily: 'Avenir',
@@ -12,6 +15,11 @@ export const styles = StyleSheet.create({
         fontSize: scaleSize(16),
         fontFamily: 'Avenir',
         marginBottom: 8,
+    },
+    fineprint: {
+        color: context.textColorComplementary,
+        fontSize: scaleSize(14),
+        fontFamily: 'Avenir',
     },
     header: {
         fontSize: scaleSize(24),
