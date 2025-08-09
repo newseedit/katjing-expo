@@ -4,34 +4,39 @@ const scaleSize = (size) => size * PixelRatio.getFontScale();
 
 export const styles = (context) => StyleSheet.create({
     container: {
+        backgroundColor: context.backgroundColor,
         flex: 1,
+    },
+    pageContainer: {
+        flex: 1,
+        padding: context.mediumSpacing,
         backgroundColor: context.backgroundColor,
     },
     text: {
         fontSize: context.fontSize,
-        fontFamily: 'Avenir',
+        fontFamily: context.fontFamily,
     },
     paragraph: {
         fontSize: context.fontSize,
-        fontFamily: 'Avenir',
+        fontFamily: context.fontFamily,
         marginBottom: 8,
     },
     fineprint: {
         color: context.textColorComplementary,
-        fontSize: context.fontSize * 0.875,
-        fontFamily: 'Avenir',
+        fontSize: context.fontFineprintSize,
+        fontFamily: context.fontFineprintFamily,
     },
     header: {
         fontSize: context.headerFontSize,
-        color: "#457F24",
-        fontFamily: "Avenir",
+        color: context.mainColor,
+        fontFamily: context.headerFontFamily,
         marginTop: 12,
         marginBottom: 12,
     },
     headerSecondary: {
         fontSize: context.headerFontSize * 0.875,
-        color: "#457F24",
-        fontFamily: "Avenir",
+        color: context.mainColor,
+        fontFamily: context.headerFontFamily,
         marginTop: 12,
         marginBottom: 6,
     },
@@ -50,14 +55,14 @@ export const styles = (context) => StyleSheet.create({
         fontSize: scaleSize(16),
         textAlign: "center",
         padding: 10,
-        fontFamily: 'Avenir',
+        fontFamily: context.fontFamily,
         color: "black",
     },
     buttonDanger: {
-        borderColor: "#ff0000",
+        borderColor: context.dangerColor,
     },
     buttonTextDanger: {
-        color: "#ff0000",
+        color: context.dangerColor,
     },
     buttonInactive: {
         backgroundColor: "#f0f0f0",
@@ -68,7 +73,7 @@ export const styles = (context) => StyleSheet.create({
     },
     inputLabel: {
         marginTop: 6,
-        fontFamily: "Avenir",
+        fontFamily: context.fontFamily,
         fontSize: context.fontSize * 0.875,
     },
     inputText: {
@@ -79,9 +84,9 @@ export const styles = (context) => StyleSheet.create({
         borderWidth: 1,
         marginTop: 0,
         fontSize: context.fontSize,
-        fontFamily: "Avenir"
+        fontFamily: context.fontFamily
     },
     inputTextError: {
-        borderColor: "red",
+        borderColor: context.dangerColor,
     },
 });

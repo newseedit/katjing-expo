@@ -27,7 +27,6 @@ const styles = StyleSheet.create({
   },
   partsContainer: {
     flex: 1,
-    flexDirection: 'row',
-    padding: 20,
+    flexDirection: 'column',
   },
 });
