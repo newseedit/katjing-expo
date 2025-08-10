@@ -39,31 +39,6 @@ export const ThemeProvider = ({ children }) => {
         landscape: false, // Default to true, will be updated based on device orientation
     });
 
-    // make layoutDirection and landscape responsive to device orientation
-    useEffect(() => {
-        const updateLayout = () => {
-            const { width, height } = Dimensions.get('window');
-            if (width < 1200) {
-                setThemeSettings(prev => ({
-                    ...prev,
-                    layoutDirection: 'column',
-                    landscape: false,
-                }));
-            } else {
-                setThemeSettings(prev => ({
-                    ...prev,
-                    layoutDirection: 'row',
-                    landscape: true,
-                }));
-            }
-        };
-        const subscription = Dimensions.addEventListener('change', updateLayout);
-        updateLayout(); // Initial check
-        return () => {
-            subscription?.remove();
-        };
-    }, []);
-
     return (
         <ThemeContext.Provider value={{
             themeSettings, setThemeSettings
