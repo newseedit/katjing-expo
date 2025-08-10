@@ -10,8 +10,7 @@ class ThemeService {
         });
     }
 
-    static isLandscape() {
-        const { width, height } = Dimensions.get('window');
+    static isLandscape(width, height) {
         if (width < 1200) {
             return false;
         }
