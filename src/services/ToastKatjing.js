@@ -17,6 +17,9 @@ export function ToastKatjing (message) {
     else if (Platform.OS === 'android') {
         let toast = ToastAndroid.showWithGravity( message, ToastAndroid.LONG, ToastAndroid.CENTER);
     }
+    else{
+        alert(message); // Fallback for unsupported platforms
+    }
 
     return;
 }

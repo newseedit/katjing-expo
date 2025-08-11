@@ -13,8 +13,10 @@ import {
 } from 'react';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { ToastKatjing } from '../../../services/ToastKatjing';
-import { TouchableOpacity } from 'react-native-gesture-handler';
 import { SettingsContext } from "../../../context/SettingsContext";
+import ThemeService from "../../../services/ThemeService";
+import { ThemeContext } from "../../../context/ThemeContext";
+import CustomButton from "../../../components/CustomButton";
 
 export const ChildLockView = (props) => {
     const { t } = useTranslation()
@@ -26,6 +28,10 @@ export const ChildLockView = (props) => {
         setChildLock,
         saveSettings
     } = useContext(SettingsContext);
+
+    const { themeSettings } = useContext(ThemeContext);
+    const styles = ThemeService.getStyle(childLockViewStyle, themeSettings);
+
 
     useFocusEffect(
         useCallback(() => {
@@ -61,20 +67,24 @@ export const ChildLockView = (props) => {
     }
 
     return (
-        <View style={{ backgroundColor: 'white', flex: 1 }}>
-            <ScrollView style={styles.childLockContainer}>
+        <View style={styles.container}>
+            <ScrollView 
+                style={styles.childLockContainer}
+                keyboardShouldPersistTaps='always'
+                contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
+            >
                 <Text style={styles.header}>
                     {t('childLockHeader')}
                 </Text>
-                <Text style={styles.instruction}>
+                <Text style={styles.paragraph}>
                     {t('childLockInstruction')}
                 </Text>
                 <View style={styles.textFieldContainer}>
-                    <Text style={styles.textField}>
+                    <Text style={styles.text}>
                         {t('childLockText1')}
                     </Text>
                     <TextInput
-                        style={styles.textInput}
+                        style={styles.inputText}
                         value={passcode}
                         inputMode='numeric'
                         onChangeText={(value) => {
@@ -83,11 +93,12 @@ export const ChildLockView = (props) => {
                         maxLength={6}
                         secureTextEntry={true}
                     />
-                    <Text style={styles.textField}>
+                    <View style={styles.childLockInputSpacing} />
+                    <Text style={styles.text}>
                         {t('childLockText2')}
                     </Text>
                     <TextInput
-                        style={styles.textInput}
+                        style={styles.inputText}
                         value={repeatPasscode}
                         inputMode='numeric'
                         onChangeText={(value) => {
@@ -98,154 +109,56 @@ export const ChildLockView = (props) => {
                         secureTextEntry={true}
                     />
                 </View>
-                <Text style={styles.instruction}>
+                <Text style={styles.paragraph}>
                     {t('childLockNote')}
                 </Text>
                 <View style={styles.buttonContainer}>
-                    <TouchableOpacity
-                        style={styles.lockBtn}
+                    <CustomButton
+                        icon={'close'}
+                        label={t('childLockCancelBtn')}
+                        styleContainer={[styles.button, styles.buttonDanger]}
+                        styleLabel={[styles.buttonText, styles.buttonTextDanger]}
                         onPress={() => {
                             navigation.navigate('Settings');
                         }}
-                    >
-                        <Text style={{ ...styles.lockBtnText, color: '#D60000' }}>
-                            {t('childLockCancelBtn')}
-                        </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                        style={{ ...styles.lockBtn, marginTop: 15 }}
+                    />
+                    <CustomButton
+                        icon={'lock'}
+                        label={t('childLockConfirmBtn')}
+                        styleContainer={styles.button}
+                        styleLabel={styles.buttonText}
                         onPress={() => {
                             activateChildLock();
                         }}
-                    >
-                        <Text style={styles.lockBtnText}>
-                            {t('childLockConfirmBtn')}
-                        </Text>
-                    </TouchableOpacity>
+                    />
                 </View>
-
             </ScrollView>
         </View>
     )
 }
 
-const styles = StyleSheet.create({
-    text: {
-        fontSize: 18,
-        marginTop: 20,
-        marginBottom: 10,
-        fontFamily: "Avenir"
-    },
-    textField: {
-        fontSize: 18,
-        marginTop: 20,
-        marginBottom: 10,
-        fontFamily: "Avenir"
-    },
+const childLockViewStyle = (context) => StyleSheet.create({
     textFieldContainer: {
+        flex: 1,
         alignSelf: 'center',
         alignItems: 'center',
+        marginTop: context.mediumSpacing,
+        marginBottom: context.mediumSpacing,
     },
-    textInput: {
-        height: 40,
-        width: 200,
-        borderColor: 'grey',
-        borderRadius: 10,
-        borderWidth: 1,
-        marginBottom: 20,
-        fontFamily: "Avenir",
-        fontSize: 18,
-        paddingLeft: 15,
-    },
-    header: {
-        fontSize: 30,
-        marginTop: 15,
-        alignSelf: 'center',
-        fontFamily: "Avenir"
+    childLockInputSpacing: {
+        marginTop: context.mediumSpacing,
     },
     childLockContainer: {
-        maxHeight: 700,
-        width: '60%',
+        maxWidth: 500,
         marginLeft: 'auto',
         marginRight: 'auto',
-        marginTop: '5%',
         textAlign: 'center',
-        padding: 30,
-        paddingTop: 30,
-    },
-    instruction: {
-        fontSize: 18,
-        marginTop: 20,
-        marginBottom: 30,
-        alignSelf: 'center',
-        fontFamily: "Avenir"
+        padding: context.mediumSpacing,
     },
     buttonContainer: {
-        width: '100%',
-        marginTop: 30,
+        flex: 1,
+        marginTop: context.mediumSpacing,
         flexDirection: 'row',
         justifyContent: 'space-between',
-        alignSelf: 'center',
     },
-    activeLockButtonContainer: {
-        width: '100%',
-        marginTop: 30,
-        flexDirection: 'row',
-        justifyContent: 'flex-end',
-    },
-    modalContainer: {
-        borderRadius: 20,
-        shadowColor: '#000',
-        shadowOffset: {
-            width: 0,
-            height: 2,
-        },
-        shadowOpacity: 0.25,
-        shadowRadius: 4,
-        elevation: 5,
-        height: 300,
-        width: '60%',
-        marginLeft: 'auto',
-        marginRight: 'auto',
-        marginTop: '10%',
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 10,
-        backgroundColor: 'white',
-    },
-    modalButtonContainer: {
-        marginTop: 30,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignSelf: 'center',
-        width: '45%',
-    },
-    lockBtn: {
-        width: '100%',
-        height: 40,
-        marginTop: 0,
-        borderColor: 'darkgrey',
-        borderWidth: 1,
-        borderRadius: 10,
-        marginLeft: 20,
-    },
-    lockBtnReset: {
-        width: '100%',
-        height: 40,
-        marginTop: 0,
-        borderColor: 'darkgrey',
-        borderWidth: 1,
-        borderRadius: 10,
-        marginRight: 20,
-    },
-    lockBtnText: {
-        color: '#457F24',
-        fontSize: 18,
-        fontWeight: 'bold',
-        padding: 8,
-        paddingLeft: 10,
-        paddingRight: 10,
-        textAlign: 'center',
-        fontFamily: "Avenir"
-    }
 })

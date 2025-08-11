@@ -8,6 +8,7 @@ import {
   StyleSheet,
   ScrollView,
   useWindowDimensions,
+  SafeAreaView,
 } from "react-native";
 import { ItemsView } from './ItemsView';
 import { SettingsView } from './SettingsView';
@@ -52,6 +53,7 @@ export function Settings() {
       }}
     >
       <ChildUnlockComponent>
+        <SafeAreaView style={styles.container}>
         <ScrollView
           style={styles.settingsContainer}
           keyboardShouldPersistTaps='always'
@@ -66,6 +68,7 @@ export function Settings() {
             </View>
           </View>
         </ScrollView>
+        </SafeAreaView>
       </ChildUnlockComponent>
     </View>
   );
