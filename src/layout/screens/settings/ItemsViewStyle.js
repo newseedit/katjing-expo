@@ -4,7 +4,7 @@ export const itemViewStyle = (context) => ({
     itemsContainer: {
         display: "flex",
         flex: 1,
-        margin: context.smallSpacing,
+        margin: 0,
     },
     itemsHeaderContainer: {
         flex: 1,
@@ -16,15 +16,15 @@ export const itemViewStyle = (context) => ({
         justifyContent: "space-between",
     },
     itemsNameContainer: {
-        flex: 7,
+        flex: 8,
         marginRight: context.smallSpacing,
     },
     itemsPriceContainer: {
-        flex: 1,
+        flex: 2,
         marginRight: context.smallSpacing,
     },
     itemsAddContainer: {
-        flex: 3,
+        flex: 4,
     },
     itemsListContainer: {
         flex: 1,
@@ -33,6 +33,7 @@ export const itemViewStyle = (context) => ({
         display: "flex",
         flexDirection: "row",
         justifyContent: "space-between",
+        paddingBottom: context.smallSpacing,
         marginBottom: context.smallSpacing,
         borderBottomWidth: 1,
         borderBottomColor: context.backgroundColorComplementary,

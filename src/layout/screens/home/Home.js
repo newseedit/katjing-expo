@@ -58,7 +58,10 @@ export function Home(props) {
       }}
     >
       <ScrollView
-        style={styles.pageContainer}>
+        style={styles.pageContainer}
+        keyboardShouldPersistTaps='always'
+        contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
+      >
         <View style={styles.container}>
           <Text style={styles.homeHeader}>{t("aboutHeaderText")}</Text>
           <Text style={styles.homeHeadertext}>{t("aboutText")}</Text>
