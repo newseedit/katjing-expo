@@ -10,23 +10,26 @@ import {
 import { useState, useCallback, useContext, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useFocusEffect } from "@react-navigation/core";
-import { AntDesign } from "@expo/vector-icons";
-import { styles } from "./ItemsViewStyle";
+import { itemViewStyle } from "./ItemsViewStyle";
 import { SettingsContext } from "../../../context/SettingsContext";
 import { ToastKatjing } from "../../../services/ToastKatjing";
+import CustomButton from "../../../components/CustomButton";
+import ThemeService from "../../../services/ThemeService";
+import { ThemeContext } from "../../../context/ThemeContext";
+
 
 export function ItemsView() {
   const [showDeleteAllModal, setShowDeleteAllModal] = useState(false);
   const { t } = useTranslation();
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
-  const [InputErrorName, setInputErrorName] = useState();
-  const [InputErrorPrice, setInputErrorPrice] = useState();
   const [itemListState, setitemListState] = useState([]);
   const {
     itemList, setItemList,
     saveSettings
   } = useContext(SettingsContext);
+  const { themeSettings } = useContext(ThemeContext);
+  const styles = ThemeService.getStyle(itemViewStyle, themeSettings);
 
 
   useEffect(() => {
@@ -46,6 +49,7 @@ export function ItemsView() {
     if (validateName() && validatePrice()) {
       saveItem();
       clearItemInput();
+      Keyboard.dismiss();
     }
 
     if (!validatePrice()) {
@@ -93,8 +97,6 @@ export function ItemsView() {
   const clearItemInput = () => {
     setName("");
     setPrice("");
-    setInputErrorName("");
-    setInputErrorPrice("");
   };
 
   const changeItemOrder = async (index, direction) => {
@@ -113,7 +115,26 @@ export function ItemsView() {
     saveSettings(true);
   };
 
-  function deleteItemId(key) {
+  const confirmDeleteItem = (key) => {
+    Alert.alert(
+      t('settingDeliteItemHeader'),
+      t('settingDeliteItemText'),
+      [
+        {
+          text: t('settingGoogleDataDeleteCancelBtn'),
+          style: "cancel",
+        },
+        {
+          text: t('settingDeliteAllItemBtnDelete'),
+          onPress: () => {
+            deleteItemId(currentItem.id);
+          },
+        },
+      ]
+    );
+  }
+
+  const deleteItemId = (key) => {
     const id = key
     const newitemListState = itemListState.filter((item) => item.id !== id);
     setitemListState(newitemListState);
@@ -121,7 +142,7 @@ export function ItemsView() {
     saveSettings(true);
   }
 
-  function deleteAllItems() {
+  const deleteAllItems = () => {
     setShowDeleteAllModal(false);
     setitemListState([]);
     setItemList([]);
@@ -134,17 +155,6 @@ export function ItemsView() {
       <View>
         <View style={styles.itemsHeaderContainer}>
           <Text style={styles.header}>{t("addItemTextHeader")}</Text>
-
-          <TouchableOpacity
-            style={{ ...styles.button, ...styles.buttonDanger }}
-            onPress={() => {
-              setShowDeleteAllModal(true);
-            }}
-          >
-            <Text style={[styles.buttonText, styles.buttonTextDanger]}>
-              {t("deliteAllItemsBtn")}
-            </Text>
-          </TouchableOpacity>
         </View>
         <View style={styles.itemsAddItemContainer}>
           <View style={styles.itemsNameContainer}>
@@ -175,17 +185,14 @@ export function ItemsView() {
           </View>
           <View style={styles.itemsAddContainer}>
             <Text style={styles.inputLabel}>{" "}</Text>
-            <TouchableOpacity
-              style={styles.button}
+            <CustomButton
+              label={t("addItemButtonText")}
               onPress={() => {
-                Keyboard.dismiss();
                 validateAddItem();
               }}
-            >
-              <Text style={styles.buttonText}>
-                {t("addItemButtonText")}
-              </Text>
-            </TouchableOpacity>
+              styleContainer={styles.button}
+              styleLabel={styles.buttonText}
+            />
           </View>
         </View>
       </View>
@@ -201,82 +208,44 @@ export function ItemsView() {
               </View>
               <View style={styles.itemControlContainer}>
                 {(index + 1 < itemListState.length) ? /* if it's not the last button show the button */
-                  <TouchableOpacity
-                    style={styles.button}
+                  <CustomButton
+                    icon="caretdown"
+                    styleContainer={[styles.button,styles.itemButtonSpacing]}
+                    styleLabel={styles.buttonText}
                     onPress={() => {
                       changeItemOrder(index, "down");
                     }}
-                  >
-                    <AntDesign
-                      style={styles.buttonText}
-                      name="arrowdown"
-                      size={20}
-                      color="black"
-                    />
-                  </TouchableOpacity>
+                  />
                   :
-                  <View style={[styles.button, styles.buttonInactive]}>
-                    <AntDesign
-                      style={[styles.buttonText, styles.buttonTextInactive]}
-                      name="arrowdown"
-                      size={20}
-                      color="black"
-                    />
-                  </View>
+                  <CustomButton
+                    icon="caretdown"
+                    styleContainer={[styles.button,styles.buttonInactive,styles.itemButtonSpacing]}
+                    styleLabel={[styles.buttonText,styles.buttonTextInactive]}
+                  />
                 }
 
                 {(index > 0) ? /* if it's not the first item show the active button */
-                  <TouchableOpacity
-                    style={styles.button}
+                  <CustomButton
+                    icon="caretup"
+                    styleContainer={[styles.button,styles.itemButtonSpacing]}
+                    styleLabel={styles.buttonText}
                     onPress={() => {
                       changeItemOrder(index, "up");
                     }}
-                  >
-                    <AntDesign
-                      style={styles.buttonText}
-                      name="arrowup"
-                      size={20}
-                      color="black"
-                    />
-                  </TouchableOpacity>
-                  :
-                  <View style={[styles.button, styles.buttonInactive]}>
-                    <AntDesign
-                      style={[styles.buttonText, styles.buttonTextInactive]}
-                      name="arrowup"
-                      size={20}
-                      color="black"
-                    /></View>
-                }
-
-                <TouchableOpacity
-                  style={{ ...styles.button, ...styles.buttonDanger }}
-                  onPress={() => {
-                    Alert.alert(
-                      t('settingDeliteItemHeader'),
-                      t('settingDeliteItemText'),
-                      [
-                        {
-                          text: t('settingGoogleDataDeleteCancelBtn'),
-                          style: "cancel",
-                        },
-                        {
-                          text: t('settingDeliteAllItemBtnDelete'),
-                          onPress: () => {
-                            deleteItemId(currentItem.id);
-                          },
-                        },
-                      ]
-                    );
-                  }}
-                >
-                  <AntDesign
-                    style={[styles.buttonText, styles.buttonTextDanger]}
-                    name="delete"
-                    size={20}
-                    color="#D60000"
                   />
-                </TouchableOpacity>
+                  :
+                  <CustomButton
+                    icon="caretup"
+                    styleContainer={[styles.button,styles.buttonInactive,styles.itemButtonSpacing]}
+                    styleLabel={[styles.buttonText,styles.buttonTextInactive]}
+                  />
+                }
+                <CustomButton
+                  icon="delete"
+                  styleContainer={[styles.button,styles.buttonDanger,styles.itemButtonSpacing]}
+                  styleLabel={[styles.buttonText,styles.buttonTextDanger]}
+                  onPress={() => { confirmDeleteItem(currentItem.id) }}
+                />
               </View>
             </View>
           );

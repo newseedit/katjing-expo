@@ -3,28 +3,56 @@ import {
     Pressable,
     StyleSheet
 } from 'react-native';
-import { Entypo } from "@expo/vector-icons";
+import { AntDesign } from "@expo/vector-icons";
 import { THEME_CONSTANTS } from '../../AppConstants';
 
 const CustomButton = ({ label, icon, onPress, styleContainer, styleLabel }) => {
 
-    const includeIcon = (icon) => {
-        const color = styleLabel?.color || THEME_CONSTANTS.textColor;
-        const size = (styleLabel?.fontSize + 4) || THEME_CONSTANTS.fontSize + 4;
+    // Helper to get value from styleLabel (array or object)
+    const getStyleValue = (style, key, fallback) => {
+        if (Array.isArray(style)) {
+            for (let i = style.length - 1; i >= 0; i--) {
+                if (style[i] && style[i][key] !== undefined) {
+                    return style[i][key];
+                }
+            }
+        } else if (style && style[key] !== undefined) {
+            return style[key];
+        }
+        return fallback;
+    };
+
+    const includeIcon = () => {
+        const color = getStyleValue(styleLabel, 'color', THEME_CONSTANTS.textColor);
+        const size = getStyleValue(styleLabel, 'fontSize', THEME_CONSTANTS.fontSize);
         if (icon) {
-            return <Entypo 
+            return <AntDesign
                 name={icon}
                 size={size}
                 color={color}
                 style={styles.buttonIcon}
-             />
+            />
+        }
+    };
+
+    const includeSpacing = () => {
+        if (icon && label) {
+            return <Text style={{ width: THEME_CONSTANTS.smallSpacing }} />;
+        }
+        return null;
+    };
+
+    const includeLabel = () => {
+        if (label) {
+            return <Text style={[styles.buttonLabel, styleLabel]}>{label}</Text>;
         }
     };
 
     return (
         <Pressable onPress={onPress} style={[styles.buttonContainer, styleContainer]}>
-            {includeIcon(icon)}
-            <Text style={[styles.buttonLabel, styleLabel]}>{label}</Text>
+            {includeIcon()}
+            {includeSpacing()}
+            {includeLabel()}
         </Pressable>
     );
 };
@@ -44,7 +72,6 @@ const styles = StyleSheet.create({
         backgroundColor: 'transparent',
     },
     buttonIcon: {
-        marginRight: THEME_CONSTANTS.smallSpacing,
     },
     buttonLabel: {
         color: THEME_CONSTANTS.textColor,
