@@ -2,7 +2,8 @@ import { useTranslation } from "react-i18next";
 import {
   useState,
   useContext,
-  useCallback
+  useCallback,
+  useEffect
 } from "react";
 import {
   View,
@@ -15,6 +16,9 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { ToastKatjing } from '../../../services/ToastKatjing';
 import { SettingsContext } from "../../../context/SettingsContext";
 import { useFocusEffect } from "@react-navigation/native";
+import ThemeService from "../../../services/ThemeService";
+import { ThemeContext } from "../../../context/ThemeContext";
+import CustomButton from "../../../components/CustomButton";
 
 export function PaymentView(props) {
   const showPaymentView = props.showPaymentView;
@@ -36,16 +40,26 @@ export function PaymentView(props) {
     roundUp,
   } = useContext(SettingsContext);
 
+  const { themeSettings } = useContext(ThemeContext);
+  const styles = ThemeService.getStyle(checkoutViewStyle, themeSettings);
+
   const paymentStyleRotate = (props) =>
     StyleSheet.create({ transform: [{ rotate: props.rotate }] });
   const [rotateSwish, setRotateSwish] = useState("0deg");
 
+  useEffect(() => {
+    setNumber(recipientNumber);
+    setMessage(recipientMessage);
+    setPayment(paymentMethod);
+    updateShowPaymentQR();
+  }, [recipientNumber, recipientMessage, paymentMethod, totalSum]);
+
   useFocusEffect(
     useCallback(() => {
-      updateShowPaymentQR();
       setNumber(recipientNumber);
       setMessage(recipientMessage);
       setPayment(paymentMethod);
+      updateShowPaymentQR();
     }, [recipientNumber, recipientMessage, paymentMethod, totalSum])
   );
 
@@ -103,24 +117,22 @@ export function PaymentView(props) {
                 null
             }
             <Text style={styles.totalSumText}>{t("swishSumText")}</Text>
-            <Text style={styles.totalSum}>
+            <Text style={styles.totalSumValue}>
               {totalSum} {t("checkoutTotalSumValue")}
             </Text>
             {
               (roundUp && (potentialTip > 0)) ?
                 <View>
                   <View style={styles.roundUpContainer}>
-                    <TouchableOpacity
-                      style={styles.roundUpButton}
+                    <CustomButton
+                      label={t("roundUpPlease", { amount: potentialTip })}
+                      styleContainer={styles.button}
+                      styleLabel={styles.buttonText}
                       onPress={() => {
                         props.addTip(potentialTip);
                         ToastKatjing(t("roundUpThankYou"));
                       }}
-                    >
-                      <Text style={styles.roundUpButtonText}>
-                        {t("roundUpPlease", { amount: potentialTip })}
-                      </Text>
-                    </TouchableOpacity>
+                    />
                   </View>
                 </View>
                 :
@@ -129,7 +141,7 @@ export function PaymentView(props) {
             {
               recipientMessage ?
                 <View>
-                  <Text style={styles.swishMessageText}>
+                  <Text style={styles.messageHeader}>
                     {t("swishMsgText")}
                   </Text>
                   <Text style={styles.messageText}> {recipientMessage} </Text>
@@ -169,94 +181,71 @@ export function PaymentView(props) {
 }
 
 // TODO: move to separate file and "inherit" from common styles
-const styles = StyleSheet.create({
+const checkoutViewStyle = (context) => ({
   paymentContainer: {
     flex: 1,
-    padding: 20,
+    padding: context.mediumSpacing,
   },
   rotateBtnIconView: {
     display: "flex",
     position: "absolute",
     right: -10,
-    padding: 20,
+    padding: context.mediumSpacing,
     alignSelf: "flex-end",
-    borderSize: 1,
-    borderColor: "grey",
-    zIndex: 11, // eleven is even more powerful than 99999999
+    zIndex: 11, // eleven is even more powerful than 99999999. It goes to eleven!
   },
   rotateBtnIcon: {
-    fontSize: 40,
+    fontSize: context.fontSize * 2,
   },
   rotateView: {
     alignItems: "center"
   },
   qrImage: {
-    margin: 20,
+    margin: context.mediumSpacing,
+    marginBotom: 0,
     padding: 0,
     width: 220,
     height: 220,
     justifyContent: "center",
-    backgroundColor: "red",
   },
   recipientNumber: {
-    fontSize: 40,
-    paddingTop: 10,
-    fontFamily: "Avenir",
+    fontSize: context.fontSize * 1.5,
+    paddingTop: context.smallSpacing,
+    fontFamily: context.fontFamily,
   },
   roundUpContainer: {
     textAlign: "center",
   },
-  messageText: {
-    fontSize: 40,
-    textAlign: "center",
-    fontFamily: "Avenir",
-  },
   recipientName: {
     textAlign: "center",
-    fontFamily: "Avenir",
-  },
-  paymentInfoText: {
-    fontSize: 14,
-    paddingBottom: 5,
-    paddingTop: 5,
-    paddingLeft: 12,
-    fontFamily: "Avenir",
-    textAlign: "center",
+    fontFamily: context.fontFamily,
+    fontSize: context.fontSize,
   },
   totalSumText: {
-    fontSize: 25,
-    marginTop: 15,
-    fontFamily: "Avenir",
+    fontSize: context.fontSize * 1.5,
+    marginTop: context.mediumSpacing,
+    fontFamily: context.fontFamily,
   },
-  totalSum: {
-    fontSize: 70,
+  totalSumValue: {
+    fontSize: context.fontSize * 2.5,
     textAlign: "center",
-    fontFamily: "Avenir",
+    fontFamily: context.fontFamily,
   },
-  swishMessageText: {
-    fontSize: 20,
+  messageHeader: {
+    fontSize: context.fontSize,
+    fontFamily: context.fontFamily,
     textAlign: "center",
-    marginTop: 15,
-    fontFamily: "Avenir",
+    marginTop: context.mediumSpacing,
   },
-  roundUpButton: {
-    width: '200',
-    height: 50,
-    backgroundColor: '#FAFAFA',
-    borderWidth: 1,
-    borderRadius: 10,
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginHorizontal: 5,
-    marginRight: 100,
-    marginLeft: 100,
-
+  messageText: {
+    fontSize: context.fontSize * 1.5,
+    textAlign: "center",
+    fontFamily: context.fontFamily,
   },
-  roundUpButtonText: {
-    color: 'black',
-    fontSize: 18,
-    fontWeight: 'bold',
-    textAlign: 'center',
+  paymentInfoText: {
+    fontSize: context.fontFineprintSize,
+    padding: context.smallSpacing,
+    fontFamily: context.fontFamily,
+    textAlign: "center",
   },
 });
