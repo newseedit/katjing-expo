@@ -2,21 +2,26 @@ import {
   Alert,
   View,
   Text,
-  TouchableOpacity,
   TextInput,
-  SafeAreaView,
   TouchableHighlight,
   Image,
 } from "react-native";
-import React, { useState, useCallback, useContext, useEffect } from "react";
+import React, {
+  useState,
+  useContext,
+  useEffect
+} from "react";
 import { useTranslation } from "react-i18next";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
-import { styles } from "./SettingsViewStyle";
+import { useNavigation } from "@react-navigation/native";
+import { settingsViewStyle } from "./SettingsViewStyle";
 import CustomRadioButton from "../../../components/CustomRadioButton";
 import CustomCheckboxButton from "../../../components/CustomCheckboxButton";
 import i18n from "../../../services/i18n";
 import { SettingsContext } from "../../../context/SettingsContext";
 import { ToastKatjing } from '../../../services/ToastKatjing';
+import ThemeService from "../../../services/ThemeService";
+import { ThemeContext } from "../../../context/ThemeContext";
+import CustomButton from "../../../components/CustomButton";
 
 export function SettingsView(props) {
   const { t } = useTranslation();
@@ -40,6 +45,9 @@ export function SettingsView(props) {
     childLock, setChildLock,
     saveSettings
   } = useContext(SettingsContext);
+
+  const { themeSettings } = useContext(ThemeContext);
+  const styles = ThemeService.getStyle(settingsViewStyle, themeSettings);
 
   // Select payment method
   const paymentOptions = [
@@ -200,16 +208,15 @@ export function SettingsView(props) {
 
   return (
 
-    <View style={styles.settingsContainer}>
-      <Text style={styles.settingsPaymentHeader}>
+    <View style={styles.container}>
+      <Text style={styles.header}>
         {t("SettingsPaymentHeader")}
       </Text>
-      <SafeAreaView>
-        <View style={styles.paymentOptionsContainer}>
+        <View style={styles.container}>
           <Text style={styles.inputLabel}>
             {t("SettingsPaymentMethodAlternative")}
           </Text>
-          <View style={styles.paymentOptionsRadioButtons}>
+          <View style={styles.container}>
             {paymentOptions.map((option) => (
               <CustomRadioButton
                 key={option.id}
@@ -224,7 +231,6 @@ export function SettingsView(props) {
               />
             ))}
           </View>
-
         </View>
         <View style={styles.paymentNumberAndNameContainer}>
           <View style={{ flex: 20 }}>
@@ -278,7 +284,7 @@ export function SettingsView(props) {
             }}
           />
         </View>
-        {/* Round up */}
+
         <View style={styles.roundUpContainer}>
           <Text style={styles.header}>
             {t("settingHeaderRoundUpInfo")}
@@ -308,32 +314,34 @@ export function SettingsView(props) {
               <Text style={styles.paragraph}>
                 {t("activeChildLockChangePassInfo")}
               </Text>
-              <TouchableOpacity
-                style={styles.button}
-                onPress={() => {
-                  deactivateChildLock();
-                }}
-              >
-                <Text style={styles.buttonText}>
-                  {t("activeChildLockDeactivateBtn")}
-                </Text>
-              </TouchableOpacity>
+              <View>
+                <CustomButton
+                  icon={"unlock"}
+                  label={t("activeChildLockDeactivateBtn")}
+                  styleContainer={styles.button}
+                  styleLabel={styles.buttonText}
+                  onPress={() => {
+                    deactivateChildLock();
+                  }}
+                />
+              </View>
             </View>
             :
             <View style={styles.childLockButtonsContainer}>
               <Text style={styles.paragraph}>
                 {t("settingHeaderLockInfo")}
               </Text>
-              <TouchableOpacity
-                style={styles.button}
-                onPress={() => {
-                  navigation.navigate("ChildLock");
-                }}
-              >
-                <Text style={styles.buttonText}>
-                  {t("childLockBtn")}
-                </Text>
-              </TouchableOpacity>
+              <View>
+                <CustomButton
+                  icon={"lock"}
+                  label={t("childLockBtn")}
+                  styleContainer={styles.button}
+                  styleLabel={styles.buttonText}
+                  onPress={() => {
+                    navigation.navigate("ChildLock");
+                  }}
+                />
+              </View>
             </View>
           }
         </View>
@@ -385,7 +393,6 @@ export function SettingsView(props) {
             </TouchableHighlight>
           </View>
         </View>
-      </SafeAreaView >
     </View >
   );
 }

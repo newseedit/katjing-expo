@@ -75,7 +75,7 @@ export const styles = (context) => StyleSheet.create({
         color: "#A9A9A9",
     },
     inputLabel: {
-        marginTop: 6,
+        marginTop: context.smallSpacing,
         fontFamily: context.fontFamily,
         fontSize: context.fontSize * 0.875,
     },

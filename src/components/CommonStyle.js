@@ -1,3 +1,15 @@
+
+/**
+ * 
+ * DEPRECATED: These styles should no longer be used.
+ * 
+ * Please use ThemeService and ThemeContext instead.
+ * 
+ * This file is left here until all components using it are updated.
+ * 
+ */
+
+
 import { StyleSheet, PixelRatio } from 'react-native';
 
 const scaleSize = (size) => size * PixelRatio.getFontScale();

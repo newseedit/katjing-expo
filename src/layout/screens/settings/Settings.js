@@ -51,18 +51,22 @@ export function Settings() {
         setVw(w); setVh(h);
       }}
     >
-    <ChildUnlockComponent>
-      <ScrollView style={styles.settingsContainer} keyboardShouldPersistTaps='always'>
-        <View style={styles.partsContainer}>
-          <View style={{ flex: 1 }}>
-            <ItemsView />
+      <ChildUnlockComponent>
+        <ScrollView
+          style={styles.settingsContainer}
+          keyboardShouldPersistTaps='always'
+          contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
+        >
+          <View style={styles.partsContainer}>
+            <View style={{ flex: 1 }}>
+              <ItemsView />
+            </View>
+            <View style={{ flex: 1 }}>
+              <SettingsView />
+            </View>
           </View>
-          <View style={{ flex: 1 }}>
-            <SettingsView />
-          </View>
-        </View>
-      </ScrollView>
-    </ChildUnlockComponent>
+        </ScrollView>
+      </ChildUnlockComponent>
     </View>
   );
 }
