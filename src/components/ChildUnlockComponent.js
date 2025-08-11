@@ -5,7 +5,7 @@ import {
     Modal,
     Text,
     TextInput,
-    Pressable,
+    SafeAreaView,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import {
@@ -19,6 +19,9 @@ import { ToastKatjing } from '../services/ToastKatjing';
 import { SettingsContext } from "../context/SettingsContext";
 import { AntDesign } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import ThemeService from "../services/ThemeService";
+import { ThemeContext } from "../context/ThemeContext";
+import CustomButton from "./CustomButton";
 
 export const ChildUnlockComponent = ({ children }) => {
     const { t } = useTranslation()
@@ -33,7 +36,10 @@ export const ChildUnlockComponent = ({ children }) => {
     } = useContext(SettingsContext);
     const navigation = useNavigation();
 
-    const PASSCODE_ATTEMPTS = 500;
+    const { themeSettings } = useContext(ThemeContext);
+    const styles = ThemeService.getStyle(childUnlockStyles, themeSettings);
+
+    const PASSCODE_ATTEMPTS = 5;
 
     useEffect(() => {
         setPasscode('');
@@ -47,7 +53,6 @@ export const ChildUnlockComponent = ({ children }) => {
 
     useFocusEffect(
         useCallback(() => {
-            console.log("Attempts on focus:", unlockAttempts);
             setPasscode('');
             setChildLockActive(childLock?.length ? true : false);
             setChildLockUnlocked(false);
@@ -82,11 +87,10 @@ export const ChildUnlockComponent = ({ children }) => {
         if (childLock === passcode) {
             resetUnlockAttempts();
             setChildLockUnlocked(true);
-            ToastKatjing(t("ChildLockUnlocked"));
         }
         else {
             let attemptsLeft = PASSCODE_ATTEMPTS - unlockAttempts - 1; // minus one for the current attempt
-            if (attemptsLeft <= 0) {
+            if (attemptsLeft < 0) {
                 ToastKatjing(t("LockedPasswordNoAttemptsLeft"));
             }
             else {
@@ -98,8 +102,10 @@ export const ChildUnlockComponent = ({ children }) => {
     }
 
     const resetLockAndSettings = () => {
+        clearSettings();
         AsyncStorage.clear(); // we delete EVERYTHING. What do you mean everything? EV-RY-THING!
-        ToastKatjing(t("ChildLockReset"));
+        ToastKatjing(t("ChildLockResetSettings"));
+        setShowModal(false);
         navigation.navigate('Home');
     }
 
@@ -117,32 +123,31 @@ export const ChildUnlockComponent = ({ children }) => {
                     <Text style={styles.header}>
                         {t('childLockModalHeader')}
                     </Text>
-                    <Text style={styles.instruction}>
+                    <Text style={styles.paragraph}>
                         {t('childLockModalInfo')}
                     </Text>
-                    <View style={styles.modalButtonContainer}>
-                        <Pressable
-                            style={styles.lockBtnReset}
+                    <View style={styles.buttonContainer}>
+                        <CustomButton
+                            label={t('childLockCancelBtn')}
+                            styleContainer={[styles.button]}
+                            styleLabel={[styles.buttonText]}
                             onPress={() => {
                                 setShowModal(false)
                             }}
-                        >
-                            <Text style={{ ...styles.lockBtnText, color: '#D60000', }}>
-                                {t('childLockCancelBtn')}
-                            </Text>
-                        </Pressable>
-                        <Pressable
-                            style={styles.lockBtnReset}
+                        />
+                        <CustomButton
+                            icon={'delete'}
+                            label={t('activeChildLockResetBtn')}
+                            styleContainer={[styles.button, styles.buttonDanger]}
+                            styleLabel={[styles.buttonText, styles.buttonTextDanger]}
                             onPress={() => {
                                 resetLockAndSettings();
-                                setShowModal(false);
                             }}
-                        >
-                            <Text style={styles.lockBtnText}>
-                                {t('activeChildLockResetBtn')}
-                            </Text>
-                        </Pressable>
+                        />
                     </View>
+                    <Text style={styles.paragraph}>
+                        {" "}
+                    </Text>
                 </View>
             </Modal>
         );
@@ -154,23 +159,22 @@ export const ChildUnlockComponent = ({ children }) => {
                     <Text style={styles.header}>
                         {t('activeChildLockHeader')}
                     </Text>
-                    <Text style={styles.instruction}>
+                    <Text style={styles.paragraph}>
                         {t('LockedPasswordNoAttemptsLeft')}
                     </Text>
-                    <Text style={styles.instruction}>
+                    <Text style={styles.paragraph}>
                         {t('activeChildLockNote')}
                     </Text>
                     <View style={styles.buttonContainer}>
-                        <Pressable
-                            style={{ ...styles.lockBtn, borderColor: '#D60000' }}
+                        <CustomButton
+                            icon={'close'}
+                            label={t('activeChildLockResetBtn')}
+                            styleContainer={[styles.button, styles.buttonDanger]}
+                            styleLabel={[styles.buttonText, styles.buttonTextDanger]}
                             onPress={() => {
                                 setShowModal(true)
                             }}
-                        >
-                            <Text style={{ ...styles.lockBtnText, color: '#D60000' }}>
-                                {t('activeChildLockResetBtn')}
-                            </Text>
-                        </Pressable>
+                        />
                     </View>
                 </ScrollView>
                 {getResetModal()}
@@ -179,7 +183,7 @@ export const ChildUnlockComponent = ({ children }) => {
     }
     else if (childLockActive && childLockUnlocked) {
         return (
-            <View style={{ backgroundColor: 'white', flex: 1 }}>
+            <View style={styles.container}>
                 <View style={styles.alertContainer}>
                     <Text style={{ textAlign: 'center', margin: 2, fontSize: 20, color: 'white' }}>
                         <AntDesign
@@ -196,20 +200,24 @@ export const ChildUnlockComponent = ({ children }) => {
     }
     else if (childLockActive && !childLockUnlocked) {
         return (
-            <View style={{ backgroundColor: 'white', flex: 1 }}>
-                <ScrollView style={styles.childLockContainer} keyboardShouldPersistTaps='always'>
+            <View style={styles.container}>
+                <ScrollView 
+                    style={styles.childLockContainer}
+                    keyboardShouldPersistTaps='always'
+                    contentContainerStyle={{ paddingBottom: 264 }} // Add extra space at the end
+                >
                     <Text style={styles.header}>
                         {t('activeChildLockHeader')}
                     </Text>
-                    <Text style={styles.instruction}>
+                    <Text style={styles.paragraph}>
                         {t('activeChildLockInstruction')}
                     </Text>
                     <View style={styles.textFieldContainer}>
-                        <Text style={styles.textField}>
+                        <Text style={styles.text}>
                             {t('childLockText1')}
                         </Text>
                         <TextInput
-                            style={styles.textInput}
+                            style={styles.inputText}
                             value={passcode}
                             inputMode='numeric'
                             onChangeText={(value) => {
@@ -218,31 +226,31 @@ export const ChildUnlockComponent = ({ children }) => {
                             maxLength={6}
                             secureTextEntry={true}
                         />
-                        <Pressable
-                            style={{ ...styles.lockBtn }}
+                        <View style={styles.childLockInputSpacing} />
+                        <CustomButton
+                            icon={'unlock'}
+                            label={t('activeChildLockUnlockBtn')}
+                            styleContainer={styles.button}
+                            styleLabel={styles.buttonText}
                             onPress={() => {
                                 unlockChildLock();
                             }}
-                        >
-                            <Text style={styles.lockBtnText}>
-                                {t('activeChildLockUnlockBtn')}
-                            </Text>
-                        </Pressable>
+                        />
+                        <View style={styles.childLockInputSpacing} />
                     </View>
-                    <Text style={styles.instruction}>
+                    <Text style={styles.text}>
                         {t('activeChildLockNote')}
                     </Text>
                     <View style={styles.buttonContainer}>
-                        <Pressable
-                            style={{ ...styles.lockBtn, borderColor: '#D60000' }}
+                        <CustomButton
+                            icon={'delete'}
+                            label={t('activeChildLockResetBtn')}
+                            styleContainer={[styles.button, styles.buttonDanger]}
+                            styleLabel={[styles.buttonText, styles.buttonTextDanger]}
                             onPress={() => {
                                 setShowModal(true)
                             }}
-                        >
-                            <Text style={{ ...styles.lockBtnText, color: '#D60000' }}>
-                                {t('activeChildLockResetBtn')}
-                            </Text>
-                        </Pressable>
+                        />
                     </View>
                 </ScrollView>
                 {getResetModal()}
@@ -254,77 +262,37 @@ export const ChildUnlockComponent = ({ children }) => {
     }
 }
 
-const styles = StyleSheet.create({
+const childUnlockStyles = (context) => StyleSheet.create({
     alertContainer: {
-        color: 'black',
-        height: 30,
-        backgroundColor: '#333',
-    },
-    text: {
-        fontSize: 18,
-        marginTop: 20,
-        marginBottom: 10,
-        fontFamily: "Avenir"
-    },
-    textField: {
-        fontSize: 18,
-        marginTop: 20,
-        marginBottom: 10,
-        fontFamily: "Avenir"
-    },
-    textFieldContainer: {
-        alignSelf: 'center',
-        alignItems: 'center',
-    },
-    textInput: {
-        height: 40,
-        width: 200,
-        borderColor: 'grey',
-        borderRadius: 10,
-        borderWidth: 1,
-        marginBottom: 20,
-        fontFamily: "Avenir",
-        fontSize: 18,
-        paddingLeft: 15,
-    },
-    header: {
-        fontSize: 30,
-        marginTop: 15,
-        alignSelf: 'center',
-        fontFamily: "Avenir"
+        padding: context.smallSpacing,
+        backgroundColor: '#333333',
     },
     childLockContainer: {
-        maxHeight: 700,
-        width: '60%',
+        maxWidth: 500,
         marginLeft: 'auto',
         marginRight: 'auto',
-        marginTop: '5%',
         textAlign: 'center',
-        padding: 30,
-        paddingTop: 30,
+        padding: context.mediumSpacing,
     },
-    instruction: {
-        fontSize: 18,
-        marginTop: 20,
-        marginBottom: 30,
+    textFieldContainer: {
+        flex: 1,
         alignSelf: 'center',
-        fontFamily: "Avenir"
+        alignItems: 'center',
+        marginTop: context.mediumSpacing,
+        marginBottom: context.mediumSpacing,
+    },
+    childLockInputSpacing: {
+        marginTop: context.mediumSpacing,
     },
     buttonContainer: {
-        marginTop: 30,
+        marginTop: context.mediumSpacing,
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignSelf: 'center',
     },
-    activeLockButtonContainer: {
-        width: '100%',
-        marginTop: 30,
-        flexDirection: 'row',
-        justifyContent: 'flex-end',
-    },
     modalContainer: {
-        borderRadius: 20,
-        shadowColor: '#000',
+        borderRadius: context.smallSpacing,
+        shadowColor: context.textColor,
         shadowOffset: {
             width: 0,
             height: 2,
@@ -332,44 +300,12 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.25,
         shadowRadius: 4,
         elevation: 5,
-        height: 300,
         width: '60%',
-        marginLeft: 'auto',
-        marginRight: 'auto',
-        marginTop: '10%',
+        minWidth: 360,
+        margin: 'auto',
         justifyContent: 'center',
         alignItems: 'center',
-        padding: 10,
-        backgroundColor: 'white',
+        padding: context.mediumSpacing,
+        backgroundColor: context.backgroundColor,
     },
-    modalButtonContainer: {
-        marginTop: 30,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignSelf: 'center',
-        width: '45%',
-    },
-    lockBtn: {
-        borderColor: '#457F24',
-        borderWidth: 1,
-        borderRadius: 10,
-    },
-    lockBtnReset: {
-        marginTop: 0,
-        borderColor: 'darkgrey',
-        borderWidth: 1,
-        borderRadius: 10,
-        marginRight: 20,
-    },
-
-    lockBtnText: {
-        color: '#457F24',
-        fontSize: 18,
-        fontWeight: 'bold',
-        padding: 8,
-        paddingLeft: 10,
-        paddingRight: 10,
-        textAlign: 'center',
-        fontFamily: "Avenir"
-    }
 })

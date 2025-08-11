@@ -62,7 +62,7 @@ export function Home(props) {
         keyboardShouldPersistTaps='always'
         contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
       >
-        <View style={styles.container}>
+        <SafeAreaView style={styles.container}>
           <Text style={styles.homeHeader}>{t("aboutHeaderText")}</Text>
           <Text style={styles.homeHeadertext}>{t("aboutText")}</Text>
           <UpgradeView navigation={props.navigation}></UpgradeView>
@@ -71,7 +71,7 @@ export function Home(props) {
             <View style={styles.appInfoView}><AppInfoView/></View>
             <View style={styles.companyInfoView}><CompanyInfoView/></View>
           </View>
-        </View>
+        </SafeAreaView>
       </ScrollView>
       <SafeAreaView style={styles.footer}>
         <Text style={styles.copyrightPrint}>{

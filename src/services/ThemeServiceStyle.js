@@ -43,6 +43,7 @@ export const styles = (context) => StyleSheet.create({
     button: {
         borderWidth: 1,
         borderRadius: 10,
+        height: scaleSize(40),
         padding: context.smallSpacing,
         borderColor: context.backgroundColor,
         backgroundColor: context.mainColor,
@@ -77,13 +78,15 @@ export const styles = (context) => StyleSheet.create({
     inputLabel: {
         marginTop: context.smallSpacing,
         fontFamily: context.fontFamily,
-        fontSize: context.fontSize * 0.875,
+        fontSize: context.fontSize,
     },
     inputText: {
+        flex: 1,
+        alignSelf: 'stretch',
         height: scaleSize(40),
-        paddingLeft: 6,
-        borderColor: "grey",
-        borderRadius: 10,
+        paddingLeft: context.smallSpacing,
+        borderColor: context.textColorComplementary,
+        borderRadius: context.smallSpacing,
         borderWidth: 1,
         marginTop: 0,
         fontSize: context.fontSize,
