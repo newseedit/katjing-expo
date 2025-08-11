@@ -1,3 +1,4 @@
+import React, { useContext } from 'react';
 import {
   StyleSheet,
   Text,
@@ -5,26 +6,30 @@ import {
   SafeAreaView,
 } from "react-native";
 import { useTranslation } from "react-i18next";
-import { TouchableOpacity } from "react-native";
-import { FontAwesome5 } from '@expo/vector-icons';
+import { Pressable } from "react-native";
+import { AntDesign } from '@expo/vector-icons';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
+import ThemeService from "../services/ThemeService";
+import { ThemeContext } from "../context/ThemeContext";
 
 
 export function Header(props) {
   const { t } = useTranslation();
   const navigation = useNavigation();
+  const { themeSettings } = useContext(ThemeContext);
+  const styles = ThemeService.getStyle(headerStyles, themeSettings);
 
   return (
     <SafeAreaView style={styles.headerContainer}>
       {/* Hamburger Icon */}
-      <TouchableOpacity
+      <Pressable
         onPress={() => {
           navigation.dispatch(DrawerActions.toggleDrawer());
         }}
         style={{ marginLeft: 20, marginTop: 0 }}
       >
-        <FontAwesome5 name="bars" size={30} color="white" />
-      </TouchableOpacity>
+        <AntDesign name="menu-fold" size={30} color="white" />
+      </Pressable>
 
       {/* Text Info */}
       <View style={styles.headerTextContainer}>
@@ -38,16 +43,14 @@ export function Header(props) {
           {t("appInfo")}
         </Text>
       </View>
-
     </SafeAreaView>
-
   );
 }
 
-const styles = StyleSheet.create({
+const headerStyles = (context) =>StyleSheet.create({
   headerContainer: {
     flexDirection: 'row',
-    backgroundColor: "#457F24",
+    backgroundColor: context.mainColor,
     paddingVertical: 0,
     justifyContent: 'space-between',
 
@@ -61,7 +64,7 @@ const styles = StyleSheet.create({
     fontSize: 28,
     paddingTop: 0,
     paddingBottom: 5,
-    color: "white",
+    color: context.textColorInverted,
     fontFamily: "Helvetica",
     fontWeight: "bold"
   },
@@ -70,7 +73,7 @@ const styles = StyleSheet.create({
     paddingLeft: 0,
     paddingTop: 10,
     paddingBottom: 5,
-    color: "white",
+    color: context.textColorInverted,
     fontFamily: "Helvetica",
     fontWeight: "bold"
   },
@@ -79,7 +82,7 @@ const styles = StyleSheet.create({
     paddingLeft: 6,
     paddingTop: 10,
     paddingBottom: 5,
-    color: "white",
+    color: context.textColorInverted,
     fontFamily: "Avenir",
   },
 });

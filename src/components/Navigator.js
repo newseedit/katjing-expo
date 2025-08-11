@@ -1,9 +1,11 @@
+import React, { useContext } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import { AntDesign } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import CustomDrawerContent from "../components/CustomDrawerContent";
 import { Report } from "../layout/screens/report/Report";
+import { ThemeContext } from "../context/ThemeContext";
 
 
 // Screens
@@ -20,18 +22,20 @@ const Drawer = createDrawerNavigator();
 
 function DrawerNavigator() {
   const { t } = useTranslation();
+  const { themeSettings } = useContext(ThemeContext);
+
+
   return (
     <Drawer.Navigator
       initialRouteName="Home"
       screenOptions={({ route }) => ({
         header: (props) => <Header {...props} />,
         drawerLabelStyle: {
-          fontSize: 16,
-          fontWeight: 'bold',
+          fontSize: themeSettings.fontSize,
         },
-        drawerActiveTintColor: '#FFFFFF',
-        drawerActiveBackgroundColor: '#457F24',
-        drawerInactiveTintColor: '#457F24',
+        drawerActiveTintColor: themeSettings.backgroundColor,
+        drawerActiveBackgroundColor: themeSettings.mainColor,
+        drawerInactiveTintColor: themeSettings.mainColor,
 
         drawerIcon: ({ focused, color, size }) => {
           switch (route.name) {
@@ -74,7 +78,7 @@ function DrawerNavigator() {
         name="ChildLock"
         component={ChildLockView}
         options={{
-          drawerLabel: t("navigationChildLock"),
+          drawerLabel: t(" "),
           drawerItemStyle: { display: 'none' },
         }}
       />
