@@ -1,18 +1,22 @@
-import React from "react";
+import React, { useContext} from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { DrawerContentScrollView, DrawerItemList } from "@react-navigation/drawer";
 import { useTranslation } from "react-i18next";
 import Ionicons from "react-native-vector-icons/Ionicons"; 
+import ThemeService from "../services/ThemeService";
+import { ThemeContext } from "../context/ThemeContext";
 
 const CustomDrawerContent = (props) => {
   const { t } = useTranslation();
+  const { themeSettings } = useContext(ThemeContext);
+  const styles = ThemeService.getStyle(drawerContentStyle, themeSettings);
   return (
     <DrawerContentScrollView {...props}>
       {/* Title at the top of the drawer */}
       <View style={styles.titleContainer}>
         <Text style={styles.title}>{t("sideBarHeader")}</Text>
          <TouchableOpacity onPress={() => props.navigation.closeDrawer()}>
-          <Ionicons name="close" size={24} color="#457F24" />
+          <Ionicons name="close" size={(themeSettings.fontSize*2)} color={themeSettings.mainColor} />
         </TouchableOpacity>
 
       </View>
@@ -24,19 +28,18 @@ const CustomDrawerContent = (props) => {
   );
 };
 
-const styles = StyleSheet.create({
+const drawerContentStyle = (context) => ({
   titleContainer: {
-    marginTop: 10, // Space above the title
-    padding: 16,
-    backgroundColor: "#FFFFFF", // White background
+    padding: context.largeSpacing,
+    backgroundColor: context.backgroundColor,
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: 30, // Space below the title
+    marginBottom: context.largeSpacing,
     flexDirection: "row",
   },
   title: {
-    color: "#457F24", // White text
-    fontSize: 26,
+    color: context.mainColor,
+    fontSize: context.fontSize * 2,
     fontWeight: "bold",
     textAlign: "center",
     flex: 1, // Allow title to take available space
@@ -44,3 +47,4 @@ const styles = StyleSheet.create({
   },
 });
 export default CustomDrawerContent;
+
