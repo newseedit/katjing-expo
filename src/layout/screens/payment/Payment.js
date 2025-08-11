@@ -120,7 +120,6 @@ export function Payment(props) {
       ];
       setCart(addedOneSum);
       calculationTotalSum(addedOneSum);
-      ToastKatjing(t("saveOneItem"));
     } else {
       ToastKatjing(t("errorSaved"));
     }

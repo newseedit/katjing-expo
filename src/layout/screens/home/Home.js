@@ -97,14 +97,14 @@ export const homeStyle = (context) => ({
     textAlign: "center",
   },
   homeHeader: {
-    fontSize: context.headerFontSize,
+    fontSize: context.headerFontSize*2,
     color: context.mainColor,
     fontFamily: context.headerFontFamily,
     marginTop: context.mediumSpacing,
     textAlign: "center",
   },
   homeHeadertext: {
-    fontSize: context.fontSize,
+    fontSize: context.fontSize*2,
     fontFamily: context.fontFamily,
     marginTop: context.smallSpacing,
     marginBottom: context.mediumSpacing,
