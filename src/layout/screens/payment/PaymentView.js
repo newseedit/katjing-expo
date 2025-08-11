@@ -32,7 +32,7 @@ export function PaymentView(props) {
     roundUp,
   } = useContext(SettingsContext);
 
-  const styleSheet = (props) =>
+  const paymentStyleRotate = (props) =>
     StyleSheet.create({ transform: [{ rotate: props.rotate }] });
   const [rotateSwish, setRotateSwish] = useState("0deg");
 
@@ -78,7 +78,7 @@ export function PaymentView(props) {
             name="rotate-3d-variant"
           />
         </TouchableOpacity>
-        <View style={styleSheet({ rotate: rotateSwish })}>
+        <View style={paymentStyleRotate({ rotate: rotateSwish })}>
           <View style={styles.rotateView}>
             {
               showPaymentQR ?

@@ -1,11 +1,17 @@
+import React, {
+  useContext
+} from 'react';
 import {
   View,
   TouchableOpacity,
   Text,
-  StyleSheet
+  SafeAreaView,
 } from 'react-native';
 import { ToastKatjing } from '../../../services/ToastKatjing';
 import { useTranslation } from 'react-i18next';
+import ThemeService from "../../../services/ThemeService";
+import { ThemeContext } from "../../../context/ThemeContext";
+import CustomButton from "../../../components/CustomButton";
 
 
 export function CheckoutFooter({
@@ -18,29 +24,33 @@ export function CheckoutFooter({
   scrollViewRef,
 }) {
   const { t } = useTranslation();
+  const { themeSettings } = useContext(ThemeContext);
+  const styles = ThemeService.getStyle(footerStyle, themeSettings);
 
 
   return (
-    <View style={styles.footerContainer}>
-      <TouchableOpacity
-        style={styles.buttonFooter}
-        onPress={() => {
-          resetCart();
-          setShowPaymentView(false);
-        }}
-      >
-        <Text style={styles.buttonFooterText}>
-          {t("swishViewNewCustumerText")}
-        </Text>
-      </TouchableOpacity>
+      <SafeAreaView style={styles.footerContainer}>
+        <View style={styles.buttonContainer}>
+        <CustomButton
+          styleContainer={styles.button}
+          styleLabel={styles.buttonText}
+          onPress={() => {
+            resetCart();
+            setShowPaymentView(false);
+          }}
+          label={t("swishViewNewCustumerText")}
+        />
+        </View>
 
       <Text style={styles.headerTotalSum}>
         {totalSum} {t("checkoutTotalSumValue")}
       </Text>
 
+      <View style={styles.buttonContainer}>
       {cart?.some((item) => item.amount > 0) ? (
-        <TouchableOpacity
-          style={styles.buttonFooter}
+        <CustomButton
+          styleContainer={styles.button}
+          styleLabel={styles.buttonText}
           onPress={() => {
             if (showPaymentView) {
               resetCart();
@@ -52,60 +62,47 @@ export function CheckoutFooter({
               setShowPaymentView(true);
             }
           }}
-        >
-          <Text style={styles.buttonFooterText}>
-            {showPaymentView ? t("swishViewRegBuyText") : t("showQRcodetext")}
-          </Text>
-        </TouchableOpacity>
+            label={showPaymentView ? t("swishViewRegBuyText") : t("showQRcodetext")}
+          />
       ) : (
-        <TouchableOpacity
-          style={styles.buttonFooter}
+        <CustomButton
+          styleContainer={styles.button}
+          styleLabel={styles.buttonText}
           onPress={() => {
             ToastKatjing(t("errorRegister"));
             setShowPaymentView(false);
           }}
-        >
-          <Text style={styles.buttonFooterText}>
-            {t("showQRcodetext")}
-          </Text>
-        </TouchableOpacity>
+          label={t("showQRcodetext")}
+        />
       )}
-
-    </View>
+      </View>
+      </SafeAreaView>
   );
 }
 // TODO: move to separate file and "inherit" from common styles
-const styles = StyleSheet.create({
+const footerStyle = (context) => ({
   footerContainer: {
+    backgroundColor: context.backgroundColorComplementary,
+    marginTop: context.smallSpacing,
+    marginLeft: context.smallSpacing,
+    marginRight: context.smallSpacing,
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  buttonContainer: {
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center',
-    padding: 10,
   },
   buttonFooter: {
-    width: '20%',
-    height:  50,
-    backgroundColor: '#FAFAFA',
-    borderWidth: 1,
-    borderRadius: 10,
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginHorizontal: 5,
-    marginRight: 100,
-    marginLeft: 100,
-
   },
   buttonFooterText: {
-    color: 'black',
-    fontSize: 18,
-    fontWeight: 'bold',
-    textAlign: 'center',
   },
   headerTotalSum: {
-    fontSize: 30,
+    fontSize: context.headerFontSize,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: context.textColor,
   },
 });
