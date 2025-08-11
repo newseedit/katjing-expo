@@ -4,7 +4,6 @@ const scaleSize = (size) => size * PixelRatio.getFontScale();
 
 export const styles = (context) => StyleSheet.create({
     container: {
-        backgroundColor: context.backgroundColor,
         flex: 1,
     },
     pageContainer: {

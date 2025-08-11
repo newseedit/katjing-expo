@@ -3,13 +3,15 @@ import {
   StyleSheet,
   View,
   KeyboardAvoidingView,
+  useWindowDimensions,
 } from "react-native";
 import { PaymentView } from "./PaymentView";
 import CheckoutView from "./CheckoutView";
 import {
   useState,
   useEffect,
-  useContext
+  useContext,
+  useMemo,
 } from "react";
 import { useTranslation } from "react-i18next";
 import { ToastKatjing } from "../../../services/ToastKatjing";
@@ -19,6 +21,8 @@ import { CheckoutFooter } from "./CheckoutFooter";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Audio } from "expo-av";
 import { SettingsContext } from "../../../context/SettingsContext";
+import ThemeService from "../../../services/ThemeService";
+import { ThemeContext } from "../../../context/ThemeContext";
 
 
 export function Payment(props) {
@@ -31,6 +35,31 @@ export function Payment(props) {
     itemList,
     recipientNumber,
   } = useContext(SettingsContext);
+
+  /**
+   * OK - so there is a problem with handling landscape changes and it takes
+   * a lot of code to do it without remounting the component and keeping it
+   * efficient. I'd would have loved this to be part of the context but it is
+   * too slow.
+   */
+
+  const { width, height } = useWindowDimensions();
+  const { themeSettings } = useContext(ThemeContext);
+  const [vw, setVw] = useState(width);
+  const [vh, setVh] = useState(height);
+  const [ themeSettingsState, setThemeSettingsState ] = useState(themeSettings);
+
+  const landscape = ThemeService.isLandscape(vw, vh);
+
+  const styles = useMemo(() => {
+    const newThemeSettingsState = {
+      ...themeSettingsState,
+      layoutDirection: landscape ? "row" : "column",
+      landscape,
+    }
+    setThemeSettingsState(newThemeSettingsState);
+    return ThemeService.getStyle(paymentStyles, newThemeSettingsState);
+  }, [themeSettings, landscape, vw, vh]);
 
   const scrollViewRef = useRef(null);
 
@@ -171,14 +200,23 @@ export function Payment(props) {
 
 
   return (
-    <KeyboardAvoidingView 
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={{ flex: 1, backgroundColor: "white" }}
+    <View
+      style={[styles.container]}
+      key={landscape ? "land" : "port"} // tvingar remount vid byte
+      onLayout={e => {
+        const { width: w, height: h } = e.nativeEvent.layout;
+        setVw(w); setVh(h);
+      }}
     >
+      <KeyboardAvoidingView 
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      style={[styles.container]}
+      >
       <ScrollView
-        style={styles.container}
-        ref={scrollViewRef}
+        style={styles.pageContainer}
         keyboardShouldPersistTaps='always'
+        contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
+        ref={scrollViewRef}
       >
         <View style={styles.partsContainer}>
           <CheckoutView
@@ -199,60 +237,36 @@ export function Payment(props) {
           />
         </View>
       </ScrollView>
-      <View style={styles.footerContainer}>
-        <CheckoutFooter
-          totalSum={totalSum}
-          cart={cart}
-          showPaymentView={showPaymentView}
-          setShowPaymentView={setShowPaymentView}
-          resetCart={resetCart}
-          registration={registration}
-          scrollViewRef={scrollViewRef}
-        />
-      </View>
     </KeyboardAvoidingView>
+    <View style={styles.footerContainer}>
+      <CheckoutFooter
+        totalSum={totalSum}
+        cart={cart}
+        showPaymentView={showPaymentView}
+        setShowPaymentView={setShowPaymentView}
+        resetCart={resetCart}
+        registration={registration}
+        scrollViewRef={scrollViewRef}
+      />
+    </View>
+  </View>
   );
 
 }
 
 
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: 'white',
-    flex: 1,
-  },
+const paymentStyles = (context) => StyleSheet.create({
   partsContainer: {
     flex: 1,
-    flexDirection: "row",
-    padding: 1,
-    backgroundColor: "white",
+    flexDirection: context.layoutDirection,
   },
   checkoutContainer: {
-    flex: 2,
-    padding: 10,
-    backgroundColor: "white",
+    flex: 1,
   },
   paymentContainer: {
     flex: 1,
-    padding: 10,
-    backgroundColor: "blue",
-    borderStyle: "solid",
-    borderWidth: 1,
-    borderColor: "darkgrey",
-    borderRadius: 10,
-  },
-  headerPageText: {
-    justifyContent: "center",
-    fontSize: 25,
-    backgroundColor: "#457F24",
-    textAlign: "center",
-    padding: 30,
-    paddingBottom: 0,
   },
   footerContainer: {
     flexDirection: 'row',
-    backgroundColor: "#457F24",
-    paddingVertical: 10,
-    height: 80,
   }
 });
