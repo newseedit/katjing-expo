@@ -1,4 +1,4 @@
-import { 
+import {
   Platform,
   StyleSheet,
   View,
@@ -30,6 +30,7 @@ export function Payment(props) {
   const [cart, setCart] = useState([]);
   const [totalSum, setTotalSum] = useState(0);
   const [showPaymentView, setShowPaymentView] = useState(false);
+  const [paymentViewY, setPaymentViewY] = useState(0);
 
   const {
     itemList,
@@ -47,7 +48,7 @@ export function Payment(props) {
   const { themeSettings } = useContext(ThemeContext);
   const [vw, setVw] = useState(width);
   const [vh, setVh] = useState(height);
-  const [ themeSettingsState, setThemeSettingsState ] = useState(themeSettings);
+  const [themeSettingsState, setThemeSettingsState] = useState(themeSettings);
 
   const landscape = ThemeService.isLandscape(vw, vh);
 
@@ -67,12 +68,21 @@ export function Payment(props) {
     resetCart();
   }, [itemList]);
 
+  // since we need to scroll after a layout change we do the animation in a useEffect
+  useEffect(() => {
+    if (showPaymentView) {
+      requestAnimationFrame(() => {
+        scrollViewRef.current?.scrollTo({ y: paymentViewY + 20, animated: true });
+      });
+    }
+  }, [showPaymentView, paymentViewY]);
+
   function setItemListToCart() {
     const newCart = itemList.map((item) => ({ ...item, amount: 0 }));
     updateCart(newCart);
   }
 
-  function updateCart(newCart){
+  function updateCart(newCart) {
     setCart(newCart);
     calculationTotalSum(newCart);
   }
@@ -150,6 +160,7 @@ export function Payment(props) {
   }
 
   async function resetCart() {
+    setShowPaymentView(false);
     setItemListToCart();
     calculationTotalSum(0);
   }
@@ -195,8 +206,13 @@ export function Payment(props) {
       }
     };
     saveAllInfo();
+    resetCart();
+    setShowPaymentView(false);
   }
 
+  function showPayment() {
+    setShowPaymentView(true);
+  }
 
   return (
     <View
@@ -207,48 +223,58 @@ export function Payment(props) {
         setVw(w); setVh(h);
       }}
     >
-      <KeyboardAvoidingView 
+      <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={[styles.container]}
+        style={[styles.container]}
       >
-      <ScrollView
-        style={styles.pageContainer}
-        keyboardShouldPersistTaps='always'
-        contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
-        ref={scrollViewRef}
-      >
-        <View style={styles.partsContainer}>
-          <CheckoutView
-            styles={styles.checkoutContainer}
-            cart={cart}
-            onPressRemoveOneItemToAmount={onPressRemoveOneItemToAmount}
-            onPressAddOneItemToAmount={onPressAddOneItemToAmount}
-            onPressAddItemOnce={onPressAddItemOnce}
-            setCart={setCart}
-          />
-          <PaymentView
-            styles={styles.paymentContainer}
-            totalSum={totalSum}
-            cart={cart}
-            setCart={setCart}
-            showPaymentView={showPaymentView}
-            addTip={addTip}
-          />
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
-    <View style={styles.footerContainer}>
-      <CheckoutFooter
-        totalSum={totalSum}
-        cart={cart}
-        showPaymentView={showPaymentView}
-        setShowPaymentView={setShowPaymentView}
-        resetCart={resetCart}
-        registration={registration}
-        scrollViewRef={scrollViewRef}
-      />
+        <ScrollView
+          style={styles.pageContainer}
+          keyboardShouldPersistTaps='always'
+          contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
+          ref={scrollViewRef}
+        >
+          <View style={styles.partsContainer}>
+            <View
+              style={styles.paymentContainer}>
+            <CheckoutView
+              styles={styles.checkoutContainer}
+              cart={cart}
+              onPressRemoveOneItemToAmount={onPressRemoveOneItemToAmount}
+              onPressAddOneItemToAmount={onPressAddOneItemToAmount}
+              onPressAddItemOnce={onPressAddItemOnce}
+              setCart={setCart}
+            />
+            </View>
+            <View
+              style={styles.paymentContainer}
+              onLayout={(event) => {
+                const { y } = event.nativeEvent.layout;
+                setPaymentViewY(y);
+              }}
+            >
+              <PaymentView
+                styles={styles.paymentContainer}
+                totalSum={totalSum}
+                cart={cart}
+                setCart={setCart}
+                showPaymentView={showPaymentView}
+                addTip={addTip}
+              />
+            </View>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+      <View style={styles.footerContainer}>
+        <CheckoutFooter
+          totalSum={totalSum}
+          cart={cart}
+          showPaymentView={showPaymentView}
+          showPayment={showPayment}
+          resetCart={resetCart}
+          registration={registration}
+        />
+      </View>
     </View>
-  </View>
   );
 
 }

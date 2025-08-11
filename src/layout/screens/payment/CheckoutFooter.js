@@ -18,25 +18,25 @@ export function CheckoutFooter({
   totalSum,
   cart,
   showPaymentView,
-  setShowPaymentView,
+  showPayment,
   resetCart,
   registration,
-  scrollViewRef,
 }) {
   const { t } = useTranslation();
   const { themeSettings } = useContext(ThemeContext);
   const styles = ThemeService.getStyle(footerStyle, themeSettings);
+
+  const isDueForPayment = cart.length > 0 && totalSum > 0;
 
 
   return (
       <SafeAreaView style={styles.footerContainer}>
         <View style={styles.buttonContainer}>
         <CustomButton
-          styleContainer={styles.button}
-          styleLabel={styles.buttonText}
+          styleContainer={[styles.button, isDueForPayment ? {} : styles.buttonInactive]}
+          styleLabel={[styles.buttonText, isDueForPayment ? {} : styles.buttonTextInactive]}
           onPress={() => {
             resetCart();
-            setShowPaymentView(false);
           }}
           label={t("swishViewNewCustumerText")}
         />
@@ -47,30 +47,25 @@ export function CheckoutFooter({
       </Text>
 
       <View style={styles.buttonContainer}>
-      {cart?.some((item) => item.amount > 0) ? (
+      {isDueForPayment ? (
         <CustomButton
           styleContainer={styles.button}
           styleLabel={styles.buttonText}
           onPress={() => {
             if (showPaymentView) {
-              resetCart();
-              setShowPaymentView(false);
               registration();
             } else {
-              // Show QR and swish info
-              scrollViewRef.current?.scrollTo({ y: 0, animated: true });
-              setShowPaymentView(true);
+              showPayment();
             }
           }}
             label={showPaymentView ? t("swishViewRegBuyText") : t("showQRcodetext")}
           />
       ) : (
         <CustomButton
-          styleContainer={styles.button}
-          styleLabel={styles.buttonText}
+          styleContainer={[styles.button, styles.buttonInactive]}
+          styleLabel={[styles.buttonText, styles.buttonTextInactive]}
           onPress={() => {
             ToastKatjing(t("errorRegister"));
-            setShowPaymentView(false);
           }}
           label={t("showQRcodetext")}
         />
