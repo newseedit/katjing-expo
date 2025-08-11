@@ -7,12 +7,11 @@ import {
   Text,
   View,
   Image,
-  TouchableOpacity,
 } from "react-native";
 import { useTranslation } from "react-i18next";
-import { Entypo } from "@expo/vector-icons";
 import { ThemeContext } from "../../../context/ThemeContext";
 import ThemeService from "../../../services/ThemeService";
+import CustomButton from "../../../components/CustomButton";
 
 export function AppInfoView() {
   const { t } = useTranslation();
@@ -27,17 +26,15 @@ export function AppInfoView() {
       />
       <Text style={styles.paragraph}>{t("katjingText")}</Text>
       <View style={styles.linkView}>
-        <TouchableOpacity
-          style={styles.linkViewInner}
+        <CustomButton
+          icon="export"
+          styleContainer={[styles.button, styles.buttonLink]}
+          styleLabel={[styles.buttonText, styles.buttonTextLink]}
+          label={t("appLink")}
           onPress={() => {
             Linking.openURL(t("appLink"));
           }}
-        >
-          <View style={styles.linkTextView}>
-            <Entypo name="export" size={20} color="black" />
-            <Text style={styles.linkText}>{t("appLink")}</Text>
-          </View>
-        </TouchableOpacity>
+        />
       </View>
     </View>
   );
@@ -60,22 +57,5 @@ const AppInfoViewStyle = (context) => StyleSheet.create({
     margin: context.mediumSpacing,
     alignContent: "center",
     alignItems: "center",
-  },
-  linkViewInner: {
-    padding: context.smallSpacing,
-    borderColor: context.textColorComplementary,
-    padding: context.smallSpacing,
-    borderWidth: 1,
-    borderRadius: 10,
-  },
-  linkTextView: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-  },
-  linkText: {
-    color: context.textColor,
-    fontSize: context.fontSize,
-    paddingLeft: context.smallSpacing,
-    textAlign: "center",
   },
 });

@@ -3,16 +3,15 @@ import {
   StyleSheet,
   Text,
   View,
-  TouchableOpacity,
 } from "react-native";
 import { useTranslation } from "react-i18next";
-import { Entypo } from "@expo/vector-icons";
 import {
   useContext
 } from "react";
 import { SettingsContext } from "../../../context/SettingsContext";
 import { ThemeContext } from "../../../context/ThemeContext";
 import ThemeService from "../../../services/ThemeService";
+import CustomButton from "../../../components/CustomButton";
 
 export function GetStartedView(props) {
   const { t } = useTranslation();
@@ -25,14 +24,16 @@ const includeFirstTimeText = () => {
         return (
         <View style={styles.container}>
             <Text style={styles.textFirstTimeBold}>{t("GetStartedFirstTime")}</Text>
-            <TouchableOpacity
+            <View style={styles.linkView}>
+              <CustomButton
+                styleContainer={styles.button}
+                styleLabel={styles.buttonText}
+                label={t("settingsHeader")}
                 onPress={() => {
-                    props.navigation.navigate("Settings");
+                  props.navigation.navigate("Settings");
                 }}
-                style={styles.getStartedNavButton}
-            >
-                <Text style={{ color: "white", fontSize: 16 }}>{t("settingsHeader")}</Text>
-            </TouchableOpacity>
+              />
+            </View>
         </View>);
     }
     else {    
@@ -46,17 +47,15 @@ const includeFirstTimeText = () => {
       {includeFirstTimeText()}
       <Text style={styles.getStartedText}>{t("GetStartedText")}</Text>
       <View style={styles.linkView}>
-        <TouchableOpacity
-          style={styles.linkViewInner} 
+        <CustomButton
+          icon="export"
+          styleContainer={[styles.button, styles.buttonLink]}
+          styleLabel={[styles.buttonText, styles.buttonTextLink]}
+          label={t("GetStartedLinkText")}
           onPress={() => {
             Linking.openURL(t("GetStartedURL"));
           }}
-        >
-          <View style={styles.linkTextView}>
-            <Entypo name="export" size={20} color="black" />
-            <Text style={styles.linkText}>{t("GetStartedLinkText")}</Text>
-          </View>
-        </TouchableOpacity>
+        />
       </View>
     </View>
   );
@@ -87,22 +86,5 @@ const getStartedStyles = (context) => StyleSheet.create({
     margin: context.mediumSpacing,
     alignContent: "center",
     alignItems: "center",
-  },
-  linkViewInner: {
-    padding: context.smallSpacing,
-    borderColor: context.textColorComplementary,
-    padding: context.smallSpacing,
-    borderWidth: 1,
-    borderRadius: 10,
-  },
-  linkTextView: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-  },
-  linkText: {
-    color: context.textColor,
-    fontSize: context.fontSize,
-    paddingLeft: context.smallSpacing,
-    textAlign: "center",
   },
 });
