@@ -19,6 +19,7 @@ export const ThemeProvider = ({ children }) => {
         backgroundColorComplementary: THEME_CONSTANTS.backgroundColorComplementary,
         textColor: THEME_CONSTANTS.textColor,
         textColorComplementary: THEME_CONSTANTS.textColorComplementary,
+        textColorInverted: THEME_CONSTANTS.textColorInverted,
         logo: THEME_CONSTANTS.logo, // This should be a square image
         fontFamily: THEME_CONSTANTS.fontFamily,
         fontSize: THEME_CONSTANTS.fontSize,

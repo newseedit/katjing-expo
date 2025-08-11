@@ -43,6 +43,7 @@ export const THEME_CONSTANTS = {
     backgroundColorComplementary: '#e8e8e8',
     textColor: '#222222',
     textColorComplementary: '#111166',
+    textColorInverted: '#EEEEEE',
     dangerColor: '#ff0000',
     dangerColorComplementary: '#BB3333',
     infoColor: '#00FFFF',

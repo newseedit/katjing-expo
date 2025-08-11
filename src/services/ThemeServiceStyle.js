@@ -62,10 +62,10 @@ export const styles = (context) => StyleSheet.create({
         color: context.textColor,
     },
     buttonDanger: {
-        borderColor: context.dangerColor,
+        backgroundColor: context.dangerColor,
     },
     buttonTextDanger: {
-        color: context.dangerColor,
+        color: context.textColorInverted,
     },
     buttonInactive: {
         backgroundColor: "#f0f0f0",

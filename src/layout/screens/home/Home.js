@@ -3,13 +3,11 @@ import React, {
   useState,
   useMemo,
 } from "react";
-import { useWindowDimensions } from "react-native";
 import {
-  Dimensions,
-  StyleSheet,
   View,
   Text,
-  SafeAreaView
+  SafeAreaView,
+  useWindowDimensions
 } from "react-native";
 import { AppInfoView } from "./AppInfoView";
 import { CompanyInfoView } from "./CompanyInfoView";
@@ -46,7 +44,6 @@ export function Home(props) {
       layoutDirection: landscape ? "row" : "column",
       landscape,
     }
-    console.log("ThemeService.getStyle", newThemeSettingsState);
     setThemeSettingsState(newThemeSettingsState);
     return ThemeService.getStyle(homeStyle, newThemeSettingsState);
   }, [themeSettings, landscape, vw, vh]);
@@ -56,7 +53,6 @@ export function Home(props) {
       style={styles.container}
       key={landscape ? "land" : "port"} // tvingar remount vid byte
       onLayout={e => {
-        console.log("onLayout", e.nativeEvent.layout);
         const { width: w, height: h } = e.nativeEvent.layout;
         setVw(w); setVh(h);
       }}
