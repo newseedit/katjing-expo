@@ -24,7 +24,6 @@ export const itemViewStyle = (context) => ({
         marginRight: context.smallSpacing,
     },
     itemsAddContainer: {
-        flex: 4,
     },
     itemsListContainer: {
         flex: 1,

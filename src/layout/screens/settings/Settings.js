@@ -60,10 +60,10 @@ export function Settings() {
           contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
         >
           <View style={styles.partsContainer}>
-            <View style={{ flex: 1 }}>
+            <View style={styles.partItemContainer}>
               <ItemsView />
             </View>
-            <View style={{ flex: 1 }}>
+            <View style={styles.partSettingsContainer}>
               <SettingsView />
             </View>
           </View>
@@ -83,5 +83,13 @@ const settingsStyle = (context) => StyleSheet.create({
   partsContainer: {
     flex: 1,
     flexDirection: context.layoutDirection,
+  },
+  partItemContainer: {
+    flex: 1,
+    marginRight: context.landscape ? context.mediumSpacing : 0,
+  },
+  partSettingsContainer: {
+    flex: 1,
+    marginLeft: context.landscape ? context.mediumSpacing : 0,
   },
 });
