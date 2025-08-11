@@ -1,7 +1,6 @@
 import {
   View,
   Text,
-  TouchableOpacity,
   TextInput,
   Keyboard,
 } from "react-native";
@@ -19,7 +18,6 @@ import g4 from "../../../../assets/tunes/g4.mp3";
 import a4 from "../../../../assets/tunes/a4.mp3";
 import b4 from "../../../../assets/tunes/b4.mp3";
 import c5 from "../../../../assets/tunes/c5.mp3";
-import { AntDesign } from "@expo/vector-icons";
 import { checkoutViewStyle } from "./checkoutViewStyle";
 import { ToastKatjing } from "../../../services/ToastKatjing";
 import ThemeService from "../../../services/ThemeService";
@@ -63,8 +61,6 @@ export default function CheckoutView(props) {
   async function playNote(file) {
     const { sound } = await Audio.Sound.createAsync(file);
     setSound(sound);
-    // sound.setPositionAsync(300)
-    // await sound.playFromPositionAsync(500);
     await sound.playAsync();
   }
 

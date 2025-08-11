@@ -1,14 +1,14 @@
 import QRCode from 'react-native-qrcode-svg';
-
-const swishLogo = require('../../assets/SwishLogo.png');
-console.log(swishLogo);
+import { internationalPhoneNumberFormat } from "./HelperService";
 
 // Generate QR code for Swish
 export const SwishQrCode = (props) => {
     const {number, amount, message} = props
+    const swishLogo = require('../../assets/SwishLogo.png');
+    const formatedNumber = internationalPhoneNumberFormat(number, "46");
 
     if (amount != 0) {
-        const url = `https://app.swish.nu/1/p/sw/?sw=${number}&amt=${amount}.0&msg=`+encodeURIComponent(message);
+        const url = `https://app.swish.nu/1/p/sw/?sw=${formatedNumber}&amt=${amount}.0&msg=`+encodeURIComponent(message);
         return (
             <QRCode
                 value={url}
@@ -21,7 +21,7 @@ export const SwishQrCode = (props) => {
             />
         )
     } else {
-        const url = `https://app.swish.nu/1/p/sw/?sw=${number}&msg=`+encodeURIComponent(message);
+        const url = `https://app.swish.nu/1/p/sw/?sw=${formatedNumber}&msg=`+encodeURIComponent(message);
         return (
             <QRCode
                 value={url}
@@ -39,8 +39,8 @@ export const SwishQrCode = (props) => {
 // Generate QR code for MobilePay Denmark
 export const MobilePayDkQrCode = (props) => {
     const {number, amount, message} = props
-    const url = `https://mobilepay.dk/erhverv/betalingslink/betalingslink-svar?phone=${number}&amount=${amount}&comment=`+encodeURIComponent(message);
-    
+    const formatedNumber = internationalPhoneNumberFormat(number, "45");
+    const url = `https://mobilepay.dk/erhverv/betalingslink/betalingslink-svar?phone=${formatedNumber}&amount=${amount}&comment=`+encodeURIComponent(message);
     return(
         <QRCode
             value={url}
@@ -52,8 +52,8 @@ export const MobilePayDkQrCode = (props) => {
 // Generate QR code for MobilePay Finland
 export const MobilePayFiQrCode = (props) => {
     const {number, amount, message} = props
-    const url = `https://www.mobilepay.fi/Yrityksille/Maksulinkki/maksulinkki-vastaus?phone=${number}&amount=${amount}&comment=`+encodeURIComponent(message);
-    
+    const formatedNumber = internationalPhoneNumberFormat(number, "358");
+    const url = `https://www.mobilepay.fi/Yrityksille/Maksulinkki/maksulinkki-vastaus?phone=${formatedNumber}&amount=${amount}&comment=`+encodeURIComponent(message);
     return(
         <QRCode
             value={url}

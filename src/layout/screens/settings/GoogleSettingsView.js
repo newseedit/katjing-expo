@@ -13,7 +13,7 @@ import {
 import * as Google from "expo-auth-session/providers/google";
 import * as AuthSession from "expo-auth-session";
 import { uploadSpreadsheet } from "../../../services/GoogleDrive";
-import { filterEmojis } from "../../../services/filterEmojis";
+import { filterEmojis } from "../../../services/HelperService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useTranslation } from "react-i18next";
 import { ToastKatjing } from "../../../services/ToastKatjing";
