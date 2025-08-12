@@ -61,6 +61,12 @@ export function ReportView({
     let chartdata = [];
     if (!paymentLog || paymentLog.length === 0) {
       console.log("No payment log data available.");
+      setChartData({
+        labels: [''],
+        datasets: [{ data: [0] }],
+      });
+      setTotalItemsSold(0);
+      setTotalSales(0);
       return;
     }
 

@@ -28,6 +28,7 @@ export function Report(props) {
 
   useFocusEffect(
     useCallback(() => {
+      console.log("Report useFocusEffect");
       getPaymentLog();
     }, [])
   );
