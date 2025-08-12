@@ -1,59 +1,65 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import {
+    View,
+    Text,
+    Pressable,
+    StyleSheet
+} from 'react-native';
+import { THEME_CONSTANTS } from '../../AppConstants';
 
-const CustomCheckboxButton = ({ label, selected, onPress, showRedDotted  }) => {
+const CustomCheckboxButton = ({ label, selected, onPress, showRedDotted }) => {
+
     const checkboxCheckContent = () => {
         if (selected) {
             return (<Text style={styles.checkboxButtonInner}>✓</Text>);
         }
-        else{
+        else {
             return null;
         }
     };
-        return (
-    <TouchableOpacity onPress={onPress} style={[
-      styles.checkboxButtonContainer,
-     
-    ]}>
-      <View style={[styles.checkboxButton, selected && styles.checkboxButtonSelected,  showRedDotted && styles.errorBorder ]}>
-        { checkboxCheckContent()}
-      </View>
-      <Text style={styles.checkboxButtonLabel}>{label}</Text>
-    </TouchableOpacity>
-  );
+    return (
+        <Pressable
+            onPress={onPress}
+            style={[styles.checkboxButtonContainer]}
+        >
+            <View style={[styles.checkboxButton, selected && styles.checkboxButtonSelected, showRedDotted && styles.errorBorder]}>
+                {checkboxCheckContent()}
+            </View>
+            <Text style={styles.checkboxButtonLabel}>{label}</Text>
+        </Pressable>
+    );
 };
 
 const styles = StyleSheet.create({
     checkboxButtonContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        marginVertical: 5,
+        marginVertical: THEME_CONSTANTS.smallSpacing,
     },
     checkboxButton: {
-        height: 20,
-        width: 20,
+        height: THEME_CONSTANTS.fontSize * 1.5,
+        width: THEME_CONSTANTS.fontSize * 1.5,
         borderRadius: 2,
         borderWidth: 2,
-        borderColor: '#000',
+        borderColor: THEME_CONSTANTS.fontColor,
         alignItems: 'center',
         justifyContent: 'center',
     },
     checkboxButtonSelected: {
-        borderColor: 'green',
+        borderColor: THEME_CONSTANTS.mainColor,
         alignItems: 'center',
         justifyContent: 'center',
     },
     checkboxButtonInner: {
-        fontSize: 14,
-        color: 'green',
+        fontSize: THEME_CONSTANTS.fontSize,
+        color: THEME_CONSTANTS.mainColor,
         fontWeight: 'bold',
     },
     checkboxButtonLabel: {
-        marginLeft: 10,
-        fontSize: 16,
+        marginLeft: THEME_CONSTANTS.smallSpacing,
+        fontSize: THEME_CONSTANTS.fontSize,
     },
     errorBorder: {
-        borderColor: 'red',
+        borderColor: THEME_CONSTANTS.dangerColor,
         borderStyle: 'dotted',
     },
 });
