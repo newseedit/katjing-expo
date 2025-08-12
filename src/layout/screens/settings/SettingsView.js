@@ -140,8 +140,7 @@ export function SettingsView(props) {
       return true;
     }
     // Validate recipient message using a regex
-    // Allow all characters except emojis
-    const expMessage = /^[^\p{Emoji}]+$/u;
+    const expMessage = /^[a-zA-Z0-9åäöÅÄÖ\!\?\(\)\,\.\\\-\:\;\# ]+$/; // Allow alphanumeric characters and spaces
     return expMessage.test(message);
   }
 
@@ -154,14 +153,12 @@ export function SettingsView(props) {
   }
 
   function updatePaymentMethod(method) {
-    console.log("Updating payment method to:", method);
     setPaymentMethodState(method);
     setPaymentMethod(method);
     saveSettings(true);
   }
 
   function updateRecipientNumber(number) {
-    console.log("Updating recipient number to:", number);
     number = number.replace(/[^0-9]/g, "");
     setRecipientNumberState(number);
     setRecipientNumber(number);
@@ -169,7 +166,6 @@ export function SettingsView(props) {
   }
 
   function updateRecipientName(name) {
-    console.log("Updating recipient name to:", name);
     name = filterTextInput(name);
     setRecipientNameState(name);
     setRecipientName(name);
@@ -177,7 +173,6 @@ export function SettingsView(props) {
   }
 
   function updateRecipientMessage(message) {
-    console.log("Updating recipient message to:", message);
     message = filterTextInput(message);
     setRecipientMessageState(message);
     setRecipientMessage(message);
@@ -186,7 +181,7 @@ export function SettingsView(props) {
 
   function filterTextInput(text) {
     // Filter input to allow only alphanumeric characters and some special characters
-    const newText = text.replace(/[^a-zA-Z0-9åäöÅÄÖ\!\?\(\)\,\.\\\-\:\; ]/g, '');
+    const newText = text.replace(/[^a-zA-Z0-9åäöÅÄÖ\!\?\(\)\,\.\\\-\:\;\# ]/g, '');
     if (newText != text) {
       ToastKatjing(t("settingsInputInvalidCharacters"));
     }
@@ -194,14 +189,12 @@ export function SettingsView(props) {
   }
 
   function updateRoundUpActive() {
-    console.log("Updating roundUp to:", !roundUpState);
     setRoundUp(!roundUpState); // save the setting context
     setRoundUpState(!roundUpState); // update the local state
     saveSettings();
   }
 
   function updateLanguage(languageState) {
-    console.log("Updating language to:", languageState);
     setLanguage(languageState);
     saveSettings();
     i18n.changeLanguage(languageState);

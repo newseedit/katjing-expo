@@ -226,5 +226,6 @@
   "resetAllSettingsMessage": "Haluatko nollata KAIKKI asetukset sovelluksessa?",
   "dangerZoneAlertReset": "Nollaa",
   "paymentDataResetSuccess": "Myyntitiedot on nollattu",
-  "settingsResetSuccess": "Kaikki asetukset on nollattu"
+  "settingsResetSuccess": "Kaikki asetukset on nollattu",
+  "settingsInputInvalidCharacters": "Viestissä on virheellinen merkki (poistettu)."
 }

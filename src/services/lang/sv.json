@@ -228,5 +228,6 @@
   "resetAllSettingsMessage": "Vill du nollställa ALLA inställningar i appen?",
   "dangerZoneAlertReset": "Nollställ",
   "paymentDataResetSuccess": "Försäljningsdata är nollställd",
-  "settingsResetSuccess": "Alla inställningar är nollställda"
+  "settingsResetSuccess": "Alla inställningar är nollställda",
+  "settingsInputInvalidCharacters": "Otillåtet tecken i meddelande (bortaget)."
 }

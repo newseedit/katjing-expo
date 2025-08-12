@@ -230,3 +230,4 @@ resetAllSettingsMessage;Vill du nollställa ALLA inställningar i appen?;Do you 
 dangerZoneAlertReset;Nollställ;Reset;Nulstil;Nollaa
 paymentDataResetSuccess;Försäljningsdata är nollställd;Sales data has been reset;Salgsdata er nulstillet;Myyntitiedot on nollattu
 settingsResetSuccess;Alla inställningar är nollställda;All settings have been reset;Alle indstillinger er nulstillet;Kaikki asetukset on nollattu
+settingsInputInvalidCharacters;Otillåtet tecken i meddelande (bortaget).;Invalid character in message (removed).;Ugyldig tegn i besked (fjernet).;Viestissä on virheellinen merkki (poistettu).
