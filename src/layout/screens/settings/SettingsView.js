@@ -498,9 +498,11 @@ export function SettingsView(props) {
             styleLabel={[styles.buttonText, styles.buttonTextWarning]}
             onPress={toggleDangerZone}
           />
-          <Text style={styles.paragraph}>
-            {t("dangerZoneResetPaymentInformation")}
-          </Text>
+        </View>
+        <Text style={styles.paragraph}>
+          {t("dangerZoneResetPaymentInformation")}
+        </Text>
+        <View style={styles.dangerZoneButtonsContainer}>
           <CustomButton
             icon={"delete"}
             label={t("dangerZoneResetPaymentButton")}
@@ -508,9 +510,11 @@ export function SettingsView(props) {
             styleLabel={[styles.buttonText, dangerZone ? styles.buttonDanger : styles.buttonTextInactive]}
             onPress={resetPaymentData}
           />
-          <Text style={styles.paragraph}>
-            {t("dangerZoneResetSettingsInformation")}
-          </Text>
+        </View>
+        <Text style={styles.paragraph}>
+          {t("dangerZoneResetSettingsInformation")}
+        </Text>
+        <View style={styles.dangerZoneButtonsContainer}>
           <CustomButton
             icon={"delete"}
             label={t("dangerZoneResetSettingsButton")}
