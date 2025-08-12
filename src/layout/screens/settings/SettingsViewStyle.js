@@ -41,5 +41,6 @@ export const settingsViewStyle = (context) => StyleSheet.create({
     dangerZoneButtonsContainer:{
         flex: 1,
         alignSelf: "flex-start",
+        marginBottom: context.mediumSpacing,
     }
 });
