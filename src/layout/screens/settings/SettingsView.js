@@ -9,10 +9,11 @@ import {
 import React, {
   useState,
   useContext,
-  useEffect
+  useEffect,
+  useCallback,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigation } from "@react-navigation/native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { settingsViewStyle } from "./SettingsViewStyle";
 import CustomRadioButton from "../../../components/CustomRadioButton";
 import CustomCheckboxButton from "../../../components/CustomCheckboxButton";
@@ -23,6 +24,7 @@ import ThemeService from "../../../services/ThemeService";
 import { ThemeContext } from "../../../context/ThemeContext";
 import CustomButton from "../../../components/CustomButton";
 import { GoogleSettingsView } from "./GoogleSettingsView";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export function SettingsView(props) {
   const { t } = useTranslation();
@@ -33,6 +35,7 @@ export function SettingsView(props) {
   const [recipientNumberState, setRecipientNumberState] = useState("");
   const [recipientNameState, setRecipientNameState] = useState("");
   const [recipientMessageState, setRecipientMessageState] = useState("");
+  const [dangerZone, setDangerZone] = useState(false);
 
   const navigation = useNavigation();
   // context values are the global (outside this component) values
@@ -44,7 +47,8 @@ export function SettingsView(props) {
     setLanguage,
     roundUp, setRoundUp,
     childLock, setChildLock,
-    saveSettings
+    saveSettings,
+    clearSettings,
   } = useContext(SettingsContext);
 
   const { themeSettings } = useContext(ThemeContext);
@@ -93,6 +97,13 @@ export function SettingsView(props) {
     });
     return unsubscribe;
   }, [navigation, roundUp, paymentMethod, recipientNumber, recipientName, recipientMessage]);
+
+  useFocusEffect(
+    useCallback(() => {
+      // always set danger zone false after navigation
+      setDangerZone(false);
+    }, [])
+  );
 
   function validateSettings() {
     return (
@@ -206,9 +217,86 @@ export function SettingsView(props) {
     ToastKatjing(t("ChildLockDeactivated"));
   }
 
+  function toggleDangerZone() {
+    if (dangerZone) {
+      // if danger zone is already active, deactivate it
+      setDangerZone(false);
+      return;
+    }
+    else {
+      // confirm before activating danger zone
+      Alert.alert(
+        t("dangerZoneConfirmTitle"),
+        t("dangerZoneConfirmMessage"),
+        [
+          {
+            text: t("dangerZoneAlertCancel"),
+            style: "cancel"
+          },
+          {
+            text: t("dangerZoneAlertConfirm"),
+            style: "destructive",
+            onPress: () => setDangerZone(true)
+          }
+        ]
+      );
+    }
+  }
+
+  function resetPaymentData() {
+    if (!dangerZone) {
+      // if danger zone is not active, show a warning
+      ToastKatjing(t("dangerZoneNotActive"));
+      return;
+    }
+    Alert.alert(
+      t("resetPaymentDataTitle"),
+      t("resetPaymentDataMessage"),
+      [
+        {
+          text: t("dangerZoneAlertCancel"),
+          style: "cancel"
+        },
+        {
+          text: t("dangerZoneAlertReset"),
+          style: "destructive",
+          onPress: async () => {
+            await AsyncStorage.removeItem("PaymentLog");
+            ToastKatjing(t("paymentDataResetSuccess"));
+          }
+        }
+      ]
+    );
+  }
+
+  function resetAllSettings() {
+    if (!dangerZone) {
+      // if danger zone is not active, show a warning
+      ToastKatjing(t("dangerZoneNotActive"));
+      return;
+    }
+    Alert.alert(
+      t("resetAllSettingsTitle"),
+      t("resetAllSettingsMessage"),
+      [
+        {
+          text: t("dangerZoneAlertCancel"),
+          style: "cancel"
+        },
+        {
+          text: t("dangerZoneAlertReset"),
+          style: "destructive",
+          onPress: () => {
+            AsyncStorage.clear(); // delete everything
+            clearSettings();
+            ToastKatjing(t("settingsResetSuccess"));
+          }
+        }
+      ]
+    );
+  }
 
   return (
-
     <View style={styles.container}>
       <Text style={styles.header}>
         {t("SettingsPaymentHeader")}
@@ -401,6 +489,45 @@ export function SettingsView(props) {
           </Pressable>
         </View>
       </View>
+
+      <View>
+        <Text style={styles.header}>
+          {t("dangerZoneHeader")}
+        </Text>
+        <Text style={styles.paragraph}>
+          {t("dangerZoneInformation")}
+        </Text>
+        <View style={styles.dangerZoneButtonsContainer}>
+          <CustomButton
+            icon={"warning"}
+            label={t("dangerZoneActivateBtn")}
+            styleContainer={[styles.button, styles.buttonDanger]}
+            styleLabel={[styles.buttonText, styles.buttonTextWarning]}
+            onPress={toggleDangerZone}
+          />
+          <Text style={styles.paragraph}>
+            {t("dangerZoneResetPaymentInformation")}
+          </Text>
+          <CustomButton
+            icon={"delete"}
+            label={t("dangerZoneResetPaymentButton")}
+            styleContainer={[styles.button, dangerZone ? styles.buttonDanger : styles.buttonInactive]}
+            styleLabel={[styles.buttonText, dangerZone ? styles.buttonDanger : styles.buttonTextInactive]}
+            onPress={resetPaymentData}
+          />
+          <Text style={styles.paragraph}>
+            {t("dangerZoneResetSettingsInformation")}
+          </Text>
+          <CustomButton
+            icon={"delete"}
+            label={t("dangerZoneResetSettingsButton")}
+            styleContainer={[styles.button, dangerZone ? styles.buttonDanger : styles.buttonInactive]}
+            styleLabel={[styles.buttonText, dangerZone ? styles.buttonDanger : styles.buttonTextInactive]}
+            onPress={resetAllSettings}
+          />
+        </View>
+      </View>
+
     </View >
   );
 }

@@ -38,4 +38,8 @@ export const settingsViewStyle = (context) => StyleSheet.create({
         marginBottom: 10,
         borderRadius: 5,
     },
+    dangerZoneButtonsContainer:{
+        flex: 1,
+        alignSelf: "flex-start",
+    }
 });

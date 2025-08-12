@@ -211,3 +211,22 @@ upgradeHeader;Uppgradera Katjing;Upgrade Katjing;Opgrader Katjing;Päivitä Katj
 upgradeV0toV1;I denna nya version av Katjing har det tillkommit nya inställningar och allmänna förbättringar av befintliga funktioner. För att allt ska fungera så måste befintliga inställningar konverteras till den nya versionen.;In this new version of Katjing, new settings have been added and general improvements have been made to existing features. For everything to work, existing settings must be converted to the new version.;I denne nye version af Katjing er der tilføjet nye indstillinger og generelle forbedringer af eksisterende funktioner. For at alt skal fungere, skal eksisterende indstillinger konverteres til den nye version.;Tässä Katjingin uudessa versiossa on lisätty uusia asetuksia ja parannettu olemassa olevia toimintoja. Jotta kaikki toimisi, nykyiset asetukset on muunnettava uuteen versioon.
 performUpgrade;Uppgradera versionen;Upgrade version;Opgrader versionen;Päivitä versio
 aboutFinePrint;Katjing version {{version}}, © {{date}} NewSeed™;Katjing version {{version}}, © {{date}} NewSeed™;Katjing version {{version}}, © {{date}} NewSeed™;Katjing version {{version}}, © {{date}} NewSeed™
+dangerZoneHeader;Farliga inställningar;Dangerous settings;Farlige indstillinger;Vaaralliset asetukset
+dangerZoneInformation;Varning, dessa inställningar kan förstöra data. Använd med försiktighet.;Warning, these settings can destroy data. Use with caution.;Advarsel, disse indstillinger kan ødelægge data. Brug med forsigtighed.;Varoitus, nämä asetukset voivat tuhota tietoja. Käytä varoen.
+dangerZoneActivateBtn;Aktivera farliga inställningar;Activate dangerous settings;Aktiver farlige indstillinger;Aktivoi vaaralliset asetukset
+dangerZoneResetPaymentInformation;Nollställ försäljningshistorik tar bort all data om försäljning i appen.;Reset sales data deletes all records of sales in the app.;Nulstil salgsdata sletter alle salgsoplysninger i appen.;Nollaa myyntihistoria poistaa kaikki myyntitiedot sovelluksesta.
+dangerZoneResetPaymentButton;Nollställ försäljningshistorik;Reset sales data;Nulstil salgsdata;Nollaa myyntihistoria
+dangerZoneResetSettingsInformation;Nollställ inställningar tar bort ALL data som lagrats i appen.;Reset settings removes ALL data stored in the app.;Nulstil indstillinger fjerner ALLE data, der er gemt i appen.;Nollaa asetukset poistaa KAIKKI sovellukseen tallennetut tiedot.
+dangerZoneResetSettingsButton;Nollställ inställningar;Reset settings;Nulstil indstillinger;Nollaa asetukset
+dangerZoneConfirmTitle;Aktivera inställningar;Activate settings;Aktiver indstillinger;Aktivoi asetukset
+dangerZoneConfirmMessage;Vill du aktivera farliga inställningar?;Do you want to activate dangerous settings?;Vil du aktivere farlige indstillinger?;Haluatko aktivoida vaaralliset asetukset?
+dangerZoneAlertCancel;Avbryt;Cancel;Annuller;Peruuta
+dangerZoneAlertConfirm;Aktivera;Activate;Aktiver;Aktivoi
+dangerZoneNotActive;Farliga inställningar är inte aktiverade.;Dangerous settings is not activated;Farlige indstillinger er ikke aktiveret.;Vaaralliset asetukset eivät ole aktivoitu
+resetPaymentDataTitle;Nollställ försäljningsdata;Reset sales data;Nulstil salgsdata;Nollaa myyntitiedot
+resetPaymentDataMessage;Vill du nollställa all försäljningshistorik i appen?;Do you want to reset all sales data in the app?;Vil du nulstille al salgsdata i appen?;Haluatko nollata kaikki myyntitiedot sovelluksessa?
+resetAllSettingsTitle;Nollställ inställningar;Reset settings;Nulstil indstillinger;Nollaa asetukset
+resetAllSettingsMessage;Vill du nollställa ALLA inställningar i appen?;Do you want to reset ALL data in the app?;Vil du nulstille ALLE indstillinger i appen?;Haluatko nollata KAIKKI asetukset sovelluksessa?
+dangerZoneAlertReset;Nollställ;Reset;Nulstil;Nollaa
+paymentDataResetSuccess;Försäljningsdata är nollställd;Sales data has been reset;Salgsdata er nulstillet;Myyntitiedot on nollattu
+settingsResetSuccess;Alla inställningar är nollställda;All settings have been reset;Alle indstillinger er nulstillet;Kaikki asetukset on nollattu
