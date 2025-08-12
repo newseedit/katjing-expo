@@ -2,8 +2,6 @@ import {
   View,
   Text,
   TextInput,
-  TouchableOpacity,
-  Modal,
   Keyboard,
   Alert,
 } from "react-native";
@@ -19,7 +17,6 @@ import { ThemeContext } from "../../../context/ThemeContext";
 
 
 export function ItemsView() {
-  const [showDeleteAllModal, setShowDeleteAllModal] = useState(false);
   const { t } = useTranslation();
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
@@ -115,7 +112,7 @@ export function ItemsView() {
     saveSettings(true);
   };
 
-  const confirmDeleteItem = (key) => {
+  const confirmDeleteItem = (itemId) => {
     Alert.alert(
       t('settingDeliteItemHeader'),
       t('settingDeliteItemText'),
@@ -127,7 +124,7 @@ export function ItemsView() {
         {
           text: t('settingDeliteAllItemBtnDelete'),
           onPress: () => {
-            deleteItemId(currentItem.id);
+            deleteItemId(itemId);
           },
         },
       ]
@@ -139,13 +136,6 @@ export function ItemsView() {
     const newitemListState = itemListState.filter((item) => item.id !== id);
     setitemListState(newitemListState);
     setItemList(newitemListState);
-    saveSettings(true);
-  }
-
-  const deleteAllItems = () => {
-    setShowDeleteAllModal(false);
-    setitemListState([]);
-    setItemList([]);
     saveSettings(true);
   }
 
@@ -251,46 +241,6 @@ export function ItemsView() {
           );
         })}
       </View>
-      <Modal
-        animationType='slide'
-        visible={showDeleteAllModal}
-        onRequestClose={() => {
-          setShowDeleteAllModal(false)
-        }}
-        transparent={true}
-        supportedOrientations={["portrait", "landscape"]}
-      >
-        <View style={styles.modalContainer}>
-          <Text style={styles.header}>
-            {t('settingDeliteAllItemsHeader')}
-          </Text>
-          <Text style={styles.paragraph}>
-            {t('settingDeliteAllItemText')}
-          </Text>
-          <View style={styles.modalButtonContainer}>
-            <TouchableOpacity
-              style={styles.button}
-              onPress={() => {
-                setShowDeleteAllModal(false);
-              }}
-            >
-              <Text style={styles.buttonText}>
-                {t('settingDeliteAllItemBtnBack')}
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.button, styles.buttonDanger]}
-              onPress={() => {
-                deleteAllItems();
-              }}
-            >
-              <Text style={[styles.buttonText, styles.buttonTextDanger]}>
-                {t('settingDeliteAllItemBtnDelete')}
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
     </View>
   );
 }
