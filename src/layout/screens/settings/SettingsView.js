@@ -213,194 +213,194 @@ export function SettingsView(props) {
       <Text style={styles.header}>
         {t("SettingsPaymentHeader")}
       </Text>
+      <View style={styles.container}>
+        <Text style={styles.inputLabel}>
+          {t("SettingsPaymentMethodAlternative")}
+        </Text>
         <View style={styles.container}>
-          <Text style={styles.inputLabel}>
-            {t("SettingsPaymentMethodAlternative")}
-          </Text>
-          <View style={styles.container}>
-            {paymentOptions.map((option) => (
-              <CustomRadioButton
-                key={option.id}
-                label={option.label}
-                selected={paymentMethodState === option.id}
-                onPress={() => {
-                  if (paymentMethodState !== option.id) {
-                    updatePaymentMethod(option.id);
-                  }
-                }}
-                showRedDotted={false}
-              />
-            ))}
-          </View>
-        </View>
-        <View style={styles.paymentNumberAndNameContainer}>
-          <View style={{ flex: 20 }}>
-            <Text style={styles.inputLabel}>
-              {t("addSwishText1")}
-            </Text>
-            <TextInput
-              style={[
-                styles.inputText,
-                (!validateRecipientNumber()) && styles.inputTextError,
-              ]}
-              value={recipientNumberState}
-              placeholder={t("addSwishTextPlaceholder1")}
-              keyboardType="numeric"
-              onChangeText={(text) => {
-                updateRecipientNumber(text);
+          {paymentOptions.map((option) => (
+            <CustomRadioButton
+              key={option.id}
+              label={option.label}
+              selected={paymentMethodState === option.id}
+              onPress={() => {
+                if (paymentMethodState !== option.id) {
+                  updatePaymentMethod(option.id);
+                }
               }}
+              showRedDotted={false}
             />
-          </View>
-          <View style={{ flex: 1 }}></View>
-          <View style={{ flex: 20 }}>
-            <Text style={styles.inputLabel}>
-              {t("recipientNameText")}
-            </Text>
-            <TextInput
-              style={[
-                styles.inputText,
-                (!validateRecipientName()) && styles.inputTextError,
-              ]}
-              value={recipientNameState}
-              placeholder={t("recipientNameTextPlaceholder")}
-              onChangeText={(text) => {
-                updateRecipientName(text);
-              }}
-            />
-          </View>
+          ))}
         </View>
-        <View style={styles.paymentMessageContainer}>
+      </View>
+      <View style={styles.paymentNumberAndNameContainer}>
+        <View style={{ flex: 20 }}>
           <Text style={styles.inputLabel}>
-            {t("addSwishTextMessage")}
+            {t("addSwishText1")}
           </Text>
           <TextInput
             style={[
               styles.inputText,
-              (!validateRecipientMessage() && styles.inputTextError),
+              (!validateRecipientNumber()) && styles.inputTextError,
             ]}
-            value={recipientMessageState}
-            placeholder={t("addSwishTextMessagePlaceholder")}
+            value={recipientNumberState}
+            placeholder={t("addSwishTextPlaceholder1")}
+            keyboardType="numeric"
             onChangeText={(text) => {
-              updateRecipientMessage(text);
+              updateRecipientNumber(text);
             }}
           />
         </View>
+        <View style={{ flex: 1 }}></View>
+        <View style={{ flex: 20 }}>
+          <Text style={styles.inputLabel}>
+            {t("recipientNameText")}
+          </Text>
+          <TextInput
+            style={[
+              styles.inputText,
+              (!validateRecipientName()) && styles.inputTextError,
+            ]}
+            value={recipientNameState}
+            placeholder={t("recipientNameTextPlaceholder")}
+            onChangeText={(text) => {
+              updateRecipientName(text);
+            }}
+          />
+        </View>
+      </View>
+      <View style={styles.paymentMessageContainer}>
+        <Text style={styles.inputLabel}>
+          {t("addSwishTextMessage")}
+        </Text>
+        <TextInput
+          style={[
+            styles.inputText,
+            (!validateRecipientMessage() && styles.inputTextError),
+          ]}
+          value={recipientMessageState}
+          placeholder={t("addSwishTextMessagePlaceholder")}
+          onChangeText={(text) => {
+            updateRecipientMessage(text);
+          }}
+        />
+      </View>
 
-        <View style={styles.roundUpContainer}>
-          <Text style={styles.header}>
-            {t("settingHeaderRoundUpInfo")}
-          </Text>
-          <Text style={styles.paragraph}>
-            {t("settingsRoundUpExplained", { tip: t("settingsRoundUpItem") })}
-          </Text>
-          <View style={styles.roundUpCheckbox}>
-            <CustomCheckboxButton
-              key={'roundUpActive'}
-              label={t('settingsRoundUpLabel')}
-              selected={roundUpState}
-              onPress={() => {
-                updateRoundUpActive();
-              }}
-              showRedDotted={false}
+      <View style={styles.roundUpContainer}>
+        <Text style={styles.header}>
+          {t("settingHeaderRoundUpInfo")}
+        </Text>
+        <Text style={styles.paragraph}>
+          {t("settingsRoundUpExplained", { tip: t("settingsRoundUpItem") })}
+        </Text>
+        <View style={styles.roundUpCheckbox}>
+          <CustomCheckboxButton
+            key={'roundUpActive'}
+            label={t('settingsRoundUpLabel')}
+            selected={roundUpState}
+            onPress={() => {
+              updateRoundUpActive();
+            }}
+            showRedDotted={false}
+          />
+        </View>
+      </View>
+
+      <View style={styles.googleReportContainer}>
+        <Text style={styles.header}>
+          {t("settingHeaderGoogleInfo")}
+        </Text>
+        <GoogleSettingsView />
+      </View>
+
+      <View style={styles.childLockContainer}>
+        <Text style={styles.header}>
+          {t("childLockHeader")}
+        </Text>
+        {isChildLockActive() ?
+          <View style={styles.container}>
+            <Text style={styles.paragraph}>
+              {t("activeChildLockChangePassInfo")}
+            </Text>
+            <View style={styles.childLockButtonsContainer}>
+              <CustomButton
+                icon={"unlock"}
+                label={t("activeChildLockDeactivateBtn")}
+                styleContainer={styles.button}
+                styleLabel={styles.buttonText}
+                onPress={() => {
+                  deactivateChildLock();
+                }}
+              />
+            </View>
+          </View>
+          :
+          <View style={styles.container}>
+            <Text style={styles.paragraph}>
+              {t("settingHeaderLockInfo")}
+            </Text>
+            <View style={styles.childLockButtonsContainer}>
+              <CustomButton
+                icon={"lock"}
+                label={t("childLockBtn")}
+                styleContainer={styles.button}
+                styleLabel={styles.buttonText}
+                onPress={() => {
+                  navigation.navigate("ChildLock");
+                }}
+              />
+            </View>
+          </View>
+        }
+      </View>
+      {/* Language settings */}
+      <View>
+        <Text style={styles.header}>
+          {t("ChangeLanguageHeader")}
+        </Text>
+        <View style={styles.languageOptionsContainer}>
+          <Pressable
+            onPress={() => {
+              updateLanguage("sv");
+            }}
+          >
+            <Image
+              style={styles.languageOptionFlag}
+              source={require("../../../assets/swedish.png")}
             />
-          </View>
+          </Pressable>
+          <Pressable
+            onPress={() => {
+              updateLanguage("en");
+            }}
+          >
+            <Image
+              style={styles.languageOptionFlag}
+              source={require("../../../assets/english.png")}
+            />
+          </Pressable>
+          <Pressable
+            onPress={() => {
+              updateLanguage("dk");
+            }}
+          >
+            <Image
+              style={styles.languageOptionFlag}
+              source={require("../../../assets/danish.png")}
+            />
+          </Pressable>
+          <Pressable
+            onPress={() => {
+              updateLanguage("fi");
+            }}
+          >
+            <Image
+              style={styles.languageOptionFlag}
+              source={require("../../../assets/suomi.png")}
+            />
+          </Pressable>
         </View>
-
-        <View style={styles.googleReportContainer}>
-          <Text style={styles.header}>
-            {t("settingHeaderGoogleInfo")}
-          </Text>
-          <GoogleSettingsView/>
-        </View>
-
-        <View style={styles.childLockContainer}>
-          <Text style={styles.header}>
-            {t("childLockHeader")}
-          </Text>
-          {isChildLockActive() ?
-            <View style={styles.container}>
-              <Text style={styles.paragraph}>
-                {t("activeChildLockChangePassInfo")}
-              </Text>
-              <View style={styles.childLockButtonsContainer}>
-                <CustomButton
-                  icon={"unlock"}
-                  label={t("activeChildLockDeactivateBtn")}
-                  styleContainer={styles.button}
-                  styleLabel={styles.buttonText}
-                  onPress={() => {
-                    deactivateChildLock();
-                  }}
-                />
-              </View>
-            </View>
-            :
-            <View style={styles.container}>
-              <Text style={styles.paragraph}>
-                {t("settingHeaderLockInfo")}
-              </Text>
-              <View style={styles.childLockButtonsContainer}>
-                <CustomButton
-                  icon={"lock"}
-                  label={t("childLockBtn")}
-                  styleContainer={styles.button}
-                  styleLabel={styles.buttonText}
-                  onPress={() => {
-                    navigation.navigate("ChildLock");
-                  }}
-                />
-              </View>
-            </View>
-          }
-        </View>
-        {/* Language settings */}
-        <View>
-          <Text style={styles.header}>
-            {t("ChangeLanguageHeader")}
-          </Text>
-          <View style={styles.languageOptionsContainer}>
-            <Pressable
-              onPress={() => {
-                updateLanguage("sv");
-              }}
-            >
-              <Image
-                style={styles.languageOptionFlag}
-                source={require("../../../assets/swedish.png")}
-              />
-            </Pressable>
-            <Pressable
-              onPress={() => {
-                updateLanguage("en");
-              }}
-            >
-              <Image
-                style={styles.languageOptionFlag}
-                source={require("../../../assets/english.png")}
-              />
-            </Pressable>
-            <Pressable
-              onPress={() => {
-                updateLanguage("dk");
-              }}
-            >
-              <Image
-                style={styles.languageOptionFlag}
-                source={require("../../../assets/danish.png")}
-              />
-            </Pressable>
-            <Pressable
-              onPress={() => {
-                updateLanguage("fi");
-              }}
-            >
-              <Image
-                style={styles.languageOptionFlag}
-                source={require("../../../assets/suomi.png")}
-              />
-            </Pressable>
-          </View>
-        </View>
+      </View>
     </View >
   );
 }
