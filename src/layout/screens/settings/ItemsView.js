@@ -114,15 +114,16 @@ export function ItemsView() {
 
   const confirmDeleteItem = (itemId) => {
     Alert.alert(
-      t('settingDeliteItemHeader'),
-      t('settingDeliteItemText'),
+      t('settingsAlertDeleteItemHeader'),
+      t('settingsAlertDeleteItemText'),
       [
         {
-          text: t('settingGoogleDataDeleteCancelBtn'),
+          text: t('settingsAlertDeleteItemCancel'),
           style: "cancel",
         },
         {
-          text: t('settingDeliteAllItemBtnDelete'),
+          text: t('settingsAlertDeleteItemConfirm'),
+          style: "destructive",
           onPress: () => {
             deleteItemId(itemId);
           },

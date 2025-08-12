@@ -39,20 +39,6 @@ export function Report(props) {
     setPaymentLog(parsedLog); // Set the regular payment log for display
   };
 
-  const resetPaymentLog = async () => {
-    Alert.alert(t("resetReportWarningHeader"), t("resetReportWarningMessage"), [
-      { text: t("resetPaymentCancel"), style: "cancel" },
-      {
-        text: t("settingDeliteAllItemBtnDelete"),
-        style: "destructive",
-        onPress: async () => {
-          await AsyncStorage.removeItem("PaymentLog");
-          setPaymentLog([]);
-        },
-      },
-    ]);
-  };
-
   if (!paymentLog) {
     return (
       <View style={styles.pageContainer}>
@@ -72,7 +58,6 @@ export function Report(props) {
           >
             <ReportView
               paymentLog={paymentLog}
-              resetPaymentLog={resetPaymentLog}
               setPaymentLog={setPaymentLog}
             />
           </ScrollView>
