@@ -317,7 +317,7 @@ export function SettingsView(props) {
       <View style={styles.paymentNumberAndNameContainer}>
         <View style={{ flex: 20 }}>
           <Text style={styles.inputLabel}>
-            {t("addSwishText1")}
+            {t("recipientNumberLabel")}
           </Text>
           <TextInput
             style={[
@@ -325,7 +325,7 @@ export function SettingsView(props) {
               (!validateRecipientNumber()) && styles.inputTextError,
             ]}
             value={recipientNumberState}
-            placeholder={t("addSwishTextPlaceholder1")}
+            placeholder={t("recipientNumberTextPlaceholder")}
             keyboardType="numeric"
             onChangeText={(text) => {
               updateRecipientNumber(text);
@@ -335,7 +335,7 @@ export function SettingsView(props) {
         <View style={{ flex: 1 }}></View>
         <View style={{ flex: 20 }}>
           <Text style={styles.inputLabel}>
-            {t("recipientNameText")}
+            {t("recipientNameLabel")}
           </Text>
           <TextInput
             style={[
@@ -352,7 +352,7 @@ export function SettingsView(props) {
       </View>
       <View style={styles.paymentMessageContainer}>
         <Text style={styles.inputLabel}>
-          {t("addSwishTextMessage")}
+          {t("recipientMessageLabel")}
         </Text>
         <TextInput
           style={[
@@ -360,7 +360,7 @@ export function SettingsView(props) {
             (!validateRecipientMessage() && styles.inputTextError),
           ]}
           value={recipientMessageState}
-          placeholder={t("addSwishTextMessagePlaceholder")}
+          placeholder={t("recipientMessageTextPlaceholder")}
           onChangeText={(text) => {
             updateRecipientMessage(text);
           }}
