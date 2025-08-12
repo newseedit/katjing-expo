@@ -5,7 +5,6 @@ import {
   KeyboardAvoidingView,
   useWindowDimensions,
   SafeAreaView,
-  ScrollView,
 } from "react-native";
 import { PaymentView } from "./PaymentView";
 import CheckoutView from "./CheckoutView";
@@ -17,6 +16,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { ToastKatjing } from "../../../services/ToastKatjing";
+import { ScrollView } from "react-native-gesture-handler";
 import React, { useRef } from "react";
 import { CheckoutFooter } from "./CheckoutFooter";
 import AsyncStorage from "@react-native-async-storage/async-storage";
