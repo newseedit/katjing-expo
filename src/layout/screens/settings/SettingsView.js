@@ -3,7 +3,7 @@ import {
   View,
   Text,
   TextInput,
-  TouchableHighlight,
+  Pressable,
   Image,
 } from "react-native";
 import React, {
@@ -359,7 +359,7 @@ export function SettingsView(props) {
             {t("ChangeLanguageHeader")}
           </Text>
           <View style={styles.languageOptionsContainer}>
-            <TouchableHighlight
+            <Pressable
               onPress={() => {
                 updateLanguage("sv");
               }}
@@ -368,8 +368,8 @@ export function SettingsView(props) {
                 style={styles.languageOptionFlag}
                 source={require("../../../assets/swedish.png")}
               />
-            </TouchableHighlight>
-            <TouchableHighlight
+            </Pressable>
+            <Pressable
               onPress={() => {
                 updateLanguage("en");
               }}
@@ -378,8 +378,8 @@ export function SettingsView(props) {
                 style={styles.languageOptionFlag}
                 source={require("../../../assets/english.png")}
               />
-            </TouchableHighlight>
-            <TouchableHighlight
+            </Pressable>
+            <Pressable
               onPress={() => {
                 updateLanguage("dk");
               }}
@@ -388,8 +388,8 @@ export function SettingsView(props) {
                 style={styles.languageOptionFlag}
                 source={require("../../../assets/danish.png")}
               />
-            </TouchableHighlight>
-            <TouchableHighlight
+            </Pressable>
+            <Pressable
               onPress={() => {
                 updateLanguage("fi");
               }}
@@ -398,7 +398,7 @@ export function SettingsView(props) {
                 style={styles.languageOptionFlag}
                 source={require("../../../assets/suomi.png")}
               />
-            </TouchableHighlight>
+            </Pressable>
           </View>
         </View>
     </View >
