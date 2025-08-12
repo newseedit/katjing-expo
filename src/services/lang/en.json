@@ -162,5 +162,6 @@
   "dangerZoneAlertReset": "Reset",
   "paymentDataResetSuccess": "Sales data has been reset",
   "settingsResetSuccess": "All settings have been reset",
-  "settingsInputInvalidCharacters": "Invalid character in message (removed)."
+  "settingsInputInvalidCharacters": "Invalid character in message (removed).",
+  "LockedPasscodeNoteSet": "Please enter a six-digit code"
 }

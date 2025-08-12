@@ -162,5 +162,6 @@
   "dangerZoneAlertReset": "Nollställ",
   "paymentDataResetSuccess": "Försäljningsdata är nollställd",
   "settingsResetSuccess": "Alla inställningar är nollställda",
-  "settingsInputInvalidCharacters": "Otillåtet tecken i meddelande (bortaget)."
+  "settingsInputInvalidCharacters": "Otillåtet tecken i meddelande (bortaget).",
+  "LockedPasscodeNoteSet": "Vänligen ange en sexsiffrig kod"
 }

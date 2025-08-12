@@ -158,5 +158,6 @@
   "dangerZoneAlertReset": "Nollaa",
   "paymentDataResetSuccess": "Myyntitiedot on nollattu",
   "settingsResetSuccess": "Kaikki asetukset on nollattu",
-  "settingsInputInvalidCharacters": "Viestissä on virheellinen merkki (poistettu)."
+  "settingsInputInvalidCharacters": "Viestissä on virheellinen merkki (poistettu).",
+  "LockedPasscodeNoteSet": "Syötä kuusinumeroinen koodi"
 }
