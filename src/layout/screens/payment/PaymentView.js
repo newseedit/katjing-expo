@@ -116,7 +116,7 @@ export function PaymentView(props) {
                 :
                 null
             }
-            <Text style={styles.totalSumText}>{t("swishSumText")}</Text>
+            <Text style={styles.totalSumText}>{t("paymentDueSum")}</Text>
             <Text style={styles.totalSumValue}>
               {totalSum} {t("checkoutTotalSumValue")}
             </Text>
@@ -142,7 +142,7 @@ export function PaymentView(props) {
               recipientMessage ?
                 <View>
                   <Text style={styles.messageHeader}>
-                    {t("swishMsgText")}
+                    {t("paymentMessageInformation")}
                   </Text>
                   <Text style={styles.messageText}> {recipientMessage} </Text>
                 </View>
@@ -155,7 +155,7 @@ export function PaymentView(props) {
                   {
                     recipientNumber && payment === "Swish" ?
                       <Text style={styles.paymentInfoText}>
-                        {t("swishInfoTextAboutSwish")}
+                        {t("paymentInfoTextAboutSwish")}
                       </Text>
                       :
                       null
@@ -163,7 +163,7 @@ export function PaymentView(props) {
                   {
                     recipientNumber && (payment === "MoPDK" || payment === "MoPFI") ?
                       <Text style={styles.paymentInfoText}>
-                        {t("swishInfoTextAboutMobilepay")}
+                        {t("paymentInfoTextAboutMobilepay")}
                       </Text>
                       :
                       null
@@ -171,7 +171,7 @@ export function PaymentView(props) {
                 </View>
                 :
                 <Text style={styles.paymentInfoText}>
-                  {t("swishInfoTextMissingPaymentInfo")}
+                  {t("paymentInfoTextMissing")}
                 </Text>
             }
           </View>

@@ -38,7 +38,7 @@ export function CheckoutFooter({
           onPress={() => {
             resetCart();
           }}
-          label={t("swishViewNewCustumerText")}
+          label={t("paymentResetCart")}
         />
         </View>
 
@@ -58,7 +58,7 @@ export function CheckoutFooter({
               showPayment();
             }
           }}
-            label={showPaymentView ? t("swishViewRegBuyText") : t("showQRcodetext")}
+            label={showPaymentView ? t("paymentRegisterCart") : t("paymentShowPayment")}
           />
       ) : (
         <CustomButton
@@ -67,7 +67,7 @@ export function CheckoutFooter({
           onPress={() => {
             ToastKatjing(t("errorRegister"));
           }}
-          label={t("showQRcodetext")}
+          label={t("paymentShowPayment")}
         />
       )}
       </View>
