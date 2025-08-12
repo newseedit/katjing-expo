@@ -64,7 +64,6 @@ settingLockInfoText;Genom att aktivera barnlåset låses inställningar och kan 
 settingDeliteAllItemsHeader;Vill du verkligen radera alla varor?;Do you really want to delete all items?;Vil du virkelig slette alle varer?;
 settingDeliteAllItemText;Om du går vidare kommer alla varor i listan att raderas.;If you proceed, all items in the list will be deleted.;Hvis du fortsætter, slettes alle varer på listen.;Jos jatkat, kaikki luettelossa olevat tuotteet poistetaan.
 settingDeliteAllItemBtnBack;Avbryt;Cancel;Annuller;Peruuta
-settingDeliteAllItemBtnDelete;Radera;Delete;Slet;Poista
 childLockHeader;Barnlås;Child lock;Børnelås;Lapsilukko
 childLockInstruction;Aktivera barnlås och lås inställningar genom att skriva in din valda sex-siffriga kod i fälten nedan.; Activate child lock and lock settings by entering your chosen six-digit code in the fields below.;Aktiver børnelås og lås indstillinger ved at indtaste din valgte seks-cifrede kode i felterne nedenfor.;Aktivoi lapsilukko ja lukitse asetukset kirjoittamalla valitsemasi kuusinumeroinen koodi alla oleviin kenttiin.
 childLockText1;Ange lösenkod:;Passcode:;Indtast adgangskode:;Syötä salasana:
@@ -158,8 +157,10 @@ deletePurchaseConfirmationTitle;Radera köp;Delete purchase;Slet køb;Poista ost
 deletePurchaseConfirmationText;Är du säker på att du vill radera köpet?;Are you sure you want to delete the purchase?;Er du sikker på, at du vil slette købet?;Oletko varma, että haluat poistaa ostoksen?
 deletePurchaseConfirmationCancelButton;Avbryt;Cancel;Annuller;Peruuta
 deletePurchaseConfirmationDeleteButton;Radera;Delete;Slet;Poista
-settingDeliteItemHeader;Vill du verkligen radera varan?;Do you really want to delete the item?;Vil du virkelig slette varen?;Haluatko todella poistaa tuotteen?
-settingDeliteItemText;Om du går vidare kommer varan att raderas från listan.;If you proceed, the item will be deleted from the list.;Hvis du fortsætter, slettes varen fra listen.;Jos jatkat, tuote poistetaan luettelosta.
+settingsAlertDeleteItemHeader;Radera varan?;Delete the item?;
+settingsAlertDeleteItemText;Varan kommer att raderas från listan.;The item will be deleted from the list.;
+settingsAlertDeleteItemCancel;Avbryt;Cancel;Annuller;Peruuta
+settingsAlertDeleteItemConfirm;Radera;Delete;Slet;Poista
 googleSheetDeleteLogTitle;Google sheet har uppdaterats.;Google sheet has been updated.;Google sheet er blevet opdateret.;Google sheet on päivitetty.
 googleSheetDeleteLogMessage;Vill du återställa försäljningsdata i appen?;Do you want to reset the sales data in the app?;Vil du gendanne salgsdataene i appen?;Haluatko palauttaa myyntitiedot sovelluksessa?
 googleSheetDeleteLogNo;Nej;No;Nej;Ei
