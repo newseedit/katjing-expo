@@ -77,7 +77,6 @@ export function CheckoutFooter({
 // TODO: move to separate file and "inherit" from common styles
 const footerStyle = (context) => ({
   footerContainer: {
-    backgroundColor: context.backgroundColorComplementary,
     marginTop: context.smallSpacing,
     marginLeft: context.smallSpacing,
     marginRight: context.smallSpacing,
