@@ -228,5 +228,6 @@
   "resetAllSettingsMessage": "Vil du nulstille ALLE indstillinger i appen?",
   "dangerZoneAlertReset": "Nulstil",
   "paymentDataResetSuccess": "Salgsdata er nulstillet",
-  "settingsResetSuccess": "Alle indstillinger er nulstillet"
+  "settingsResetSuccess": "Alle indstillinger er nulstillet",
+  "settingsInputInvalidCharacters": "Ugyldig tegn i besked (fjernet)."
 }

@@ -228,5 +228,6 @@
   "resetAllSettingsMessage": "Do you want to reset ALL data in the app?",
   "dangerZoneAlertReset": "Reset",
   "paymentDataResetSuccess": "Sales data has been reset",
-  "settingsResetSuccess": "All settings have been reset"
+  "settingsResetSuccess": "All settings have been reset",
+  "settingsInputInvalidCharacters": "Invalid character in message (removed)."
 }
