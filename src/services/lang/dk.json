@@ -160,5 +160,6 @@
   "dangerZoneAlertReset": "Nulstil",
   "paymentDataResetSuccess": "Salgsdata er nulstillet",
   "settingsResetSuccess": "Alle indstillinger er nulstillet",
-  "settingsInputInvalidCharacters": "Ugyldig tegn i besked (fjernet)."
+  "settingsInputInvalidCharacters": "Ugyldig tegn i besked (fjernet).",
+  "LockedPasscodeNoteSet": "Indtast venligst en sekscifret kode"
 }

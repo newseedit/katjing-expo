@@ -2,10 +2,9 @@ import {
     StyleSheet,
     View,
     ScrollView,
-    Modal,
+    Alert,
     Text,
     TextInput,
-    SafeAreaView,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import {
@@ -84,7 +83,11 @@ export const ChildUnlockComponent = ({ children }) => {
     }
 
     const unlockChildLock = () => {
-        if (childLock === passcode) {
+        if (passcode.length !== 6) {
+            ToastKatjing(t("LockedPasscodeNoteSet"));
+            return;
+        }
+        else if (childLock === passcode) {
             resetUnlockAttempts();
             setChildLockUnlocked(true);
         }
@@ -109,49 +112,27 @@ export const ChildUnlockComponent = ({ children }) => {
         navigation.navigate('Home');
     }
 
-    const getResetModal = () => {
-        return (
-            <Modal
-                animationType='slide'
-                visible={showModal}
-                onRequestClose={() => {
-                    setShowModal(false)
-                }}
-                transparent={true}
-            >
-                <View style={styles.modalContainer}>
-                    <Text style={styles.header}>
-                        {t('childLockModalHeader')}
-                    </Text>
-                    <Text style={styles.paragraph}>
-                        {t('childLockModalInfo')}
-                    </Text>
-                    <View style={styles.buttonContainer}>
-                        <CustomButton
-                            label={t('childLockCancelBtn')}
-                            styleContainer={[styles.button]}
-                            styleLabel={[styles.buttonText]}
-                            onPress={() => {
-                                setShowModal(false)
-                            }}
-                        />
-                        <CustomButton
-                            icon={'delete'}
-                            label={t('activeChildLockResetBtn')}
-                            styleContainer={[styles.button, styles.buttonDanger]}
-                            styleLabel={[styles.buttonText, styles.buttonTextDanger]}
-                            onPress={() => {
-                                resetLockAndSettings();
-                            }}
-                        />
-                    </View>
-                    <Text style={styles.paragraph}>
-                        {" "}
-                    </Text>
-                </View>
-            </Modal>
+    const confirmResetLockAndSettings = () => {
+        Alert.alert(
+            t('childLockModalHeader'),
+            t('childLockModalInfo'),
+            [
+                {
+                    text: t('childLockCancelBtn'),
+                    style: 'cancel',
+                },
+                {
+                    text: t('activeChildLockResetBtn'),
+                    style: 'destructive',
+                    onPress: () => {
+                        resetLockAndSettings();
+                    },
+                },
+            ],
+            { cancelable: true }
         );
     }
+
     if (unlockAttempts > PASSCODE_ATTEMPTS) {
         return (
             <View style={{ backgroundColor: 'white', flex: 1 }}>
@@ -172,12 +153,11 @@ export const ChildUnlockComponent = ({ children }) => {
                             styleContainer={[styles.button, styles.buttonDanger]}
                             styleLabel={[styles.buttonText, styles.buttonTextDanger]}
                             onPress={() => {
-                                setShowModal(true)
+                                confirmResetLockAndSettings();
                             }}
                         />
                     </View>
                 </ScrollView>
-                {getResetModal()}
             </View>
         )
     }
@@ -201,7 +181,7 @@ export const ChildUnlockComponent = ({ children }) => {
     else if (childLockActive && !childLockUnlocked) {
         return (
             <View style={styles.container}>
-                <ScrollView 
+                <ScrollView
                     style={styles.childLockContainer}
                     keyboardShouldPersistTaps='always'
                     contentContainerStyle={{ paddingBottom: 264 }} // Add extra space at the end
@@ -248,12 +228,11 @@ export const ChildUnlockComponent = ({ children }) => {
                             styleContainer={[styles.button, styles.buttonDanger]}
                             styleLabel={[styles.buttonText, styles.buttonTextDanger]}
                             onPress={() => {
-                                setShowModal(true)
+                                confirmResetLockAndSettings()
                             }}
                         />
                     </View>
                 </ScrollView>
-                {getResetModal()}
             </View>
         )
     }
@@ -289,23 +268,5 @@ const childUnlockStyles = (context) => StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignSelf: 'center',
-    },
-    modalContainer: {
-        borderRadius: context.smallSpacing,
-        shadowColor: context.textColor,
-        shadowOffset: {
-            width: 0,
-            height: 2,
-        },
-        shadowOpacity: 0.25,
-        shadowRadius: 4,
-        elevation: 5,
-        width: '60%',
-        minWidth: 360,
-        margin: 'auto',
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: context.mediumSpacing,
-        backgroundColor: context.backgroundColor,
     },
 })

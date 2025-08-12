@@ -169,3 +169,4 @@ dangerZoneAlertReset;Nollställ;Reset;Nulstil;Nollaa
 paymentDataResetSuccess;Försäljningsdata är nollställd;Sales data has been reset;Salgsdata er nulstillet;Myyntitiedot on nollattu
 settingsResetSuccess;Alla inställningar är nollställda;All settings have been reset;Alle indstillinger er nulstillet;Kaikki asetukset on nollattu
 settingsInputInvalidCharacters;Otillåtet tecken i meddelande (bortaget).;Invalid character in message (removed).;Ugyldig tegn i besked (fjernet).;Viestissä on virheellinen merkki (poistettu).
+LockedPasscodeNoteSet;Vänligen ange en sexsiffrig kod;Please enter a six-digit code;Indtast venligst en sekscifret kode;Syötä kuusinumeroinen koodi
