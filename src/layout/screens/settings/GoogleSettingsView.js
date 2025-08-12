@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, {
+  useState,
+  useContext,
+} from "react";
 import {
   Text,
   View,
   TouchableOpacity,
   Platform,
-  StyleSheet,
   Linking,
-  Dimensions,
-  useWindowDimensions,
   Alert
 } from "react-native";
 import * as Google from "expo-auth-session/providers/google";
@@ -17,18 +17,23 @@ import { filterEmojis } from "../../../services/HelperService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useTranslation } from "react-i18next";
 import { ToastKatjing } from "../../../services/ToastKatjing";
-import useGoogleLogin from "./useGoogleLogin";
+import GoogleAccess from "../../../services/GoogleAccess";
+
+import ThemeService from "../../../services/ThemeService";
+import { ThemeContext } from "../../../context/ThemeContext";
+import CustomButton from "../../../components/CustomButton";
 
 
-export const GoogleSignInComponent = ({ handleDeletePaymentLog }) => {
-  const { height, width } = useWindowDimensions();
-  const checkDimension = height / width > 0.65;
+export const GoogleSettingsView = () => {
   const [spreadsheetId, setSpreadsheetId] = useState(null);
   const [lastSynced, setLastSynced] = useState(null);
   const useProxy = Platform.select({ default: false });
   const { t } = useTranslation();
 
-  const {login, logout, accessToken, refreshToken, refreshAccessToken} = useGoogleLogin();
+  const { login, logout, accessToken, refreshToken, refreshAccessToken } = GoogleAccess();
+
+  const { themeSettings } = useContext(ThemeContext);
+  const styles = ThemeService.getStyle(googleSettingsViewStyle, themeSettings);
 
   const handleUploadSpreadSheet = async () => {
     try {
@@ -41,8 +46,8 @@ export const GoogleSignInComponent = ({ handleDeletePaymentLog }) => {
           return false;
         }
 
-        const newSpreadSheet = await uploadSpreadsheet(accessToken,paymentLog);
-        console.log("new",newSpreadSheet);
+        const newSpreadSheet = await uploadSpreadsheet(accessToken, paymentLog);
+        console.log("new", newSpreadSheet);
         if (newSpreadSheet) {
           // everything went well, save the sheet id and last synced date
           const sheetData = {
@@ -56,10 +61,10 @@ export const GoogleSignInComponent = ({ handleDeletePaymentLog }) => {
           setSpreadsheetId(newSpreadSheet);
           setLastSynced(new Date().toLocaleString());
           // clear the log for next upload
-          
+
           ToastKatjing(t('googleSheetToastSuccess'));
           // show the Alert DO you want to delete the payment log or not
-        
+
           Alert.alert(
             t('googleSheetDeleteLogTitle'),
             t('googleSheetDeleteLogMessage'),
@@ -73,7 +78,6 @@ export const GoogleSignInComponent = ({ handleDeletePaymentLog }) => {
                 onPress: () => {
                   console.log("Payment Log deleted");
                   AsyncStorage.removeItem('PaymentLog');
-                  handleDeletePaymentLog();
                 },
               },
             ],
@@ -105,7 +109,7 @@ export const GoogleSignInComponent = ({ handleDeletePaymentLog }) => {
         t('sheetColumnPaid'),
         t('sheetColumnDate'),
       ]);
-  
+
       // insert the payment data into the array
       paymentLog.forEach(entry => {
         entry.cart.forEach((item, itemIndex, arr) => {
@@ -118,7 +122,7 @@ export const GoogleSignInComponent = ({ handleDeletePaymentLog }) => {
             '',
           ];
           jsonData.push(rowItem);
-          if ((itemIndex+1) == arr.length){
+          if ((itemIndex + 1) == arr.length) {
             // last row is a sum row
             let rowItem = [
               '',
@@ -149,12 +153,8 @@ export const GoogleSignInComponent = ({ handleDeletePaymentLog }) => {
     }
   };
 
-   const handleLogin = async () => {
+  const handleLogin = async () => {
     login();
-  };
-
-  const handleNotLoggedIn = async () => {
-    ToastKatjing(t('googleSheetNotLoggedIn'));
   };
 
   const handleUpload = async () => {
@@ -191,90 +191,70 @@ export const GoogleSignInComponent = ({ handleDeletePaymentLog }) => {
     }
   }
 
-  if (!refreshToken){
+  if (!refreshToken) {
     // the user is not logged in
     return (
-      <View style={styles({ checkDimension: checkDimension }).googleViewContainer}>
+      <View style={styles.googleViewContainer}>
         <Text>{t('settingGoogleInfoText')}</Text>
-        <View style={styles({ checkDimension: checkDimension }).googleButtonContainer}>
-          {/* <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButtonDisabled} onPress={() => { handleNotLoggedIn(); }}>
-            <Text style={styles({ checkDimension: checkDimension }).googleButtonTextDisabled}>{t("googleUploadBtn")}</Text>
-          </TouchableOpacity>
-          <View style={styles({ checkDimension: checkDimension }).googleButtonSpace}></View>
-          <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButtonDisabled} onPress={() => { handleNotLoggedIn(); }}>
-            <Text style={styles({ checkDimension: checkDimension }).googleButtonTextDisabled}>{t("googleBtnText")}</Text>
-          </TouchableOpacity> */}
-          <View style={styles({ checkDimension: checkDimension }).googleButtonSpace}></View>
-          <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButton} onPress={() => { handleLogin(); }}>
-            <Text style={styles({ checkDimension: checkDimension }).googleButtonText}>{t("googleSignInBtn")}</Text>
-          </TouchableOpacity>
+        <View style={styles.googleButtonContainer}>
+          <CustomButton
+            icon={'login'}
+            label={t("googleSignInBtn")}
+            onPress={handleLogin}
+            styleContainer={styles.button}
+            styleLabel={styles.buttonText}
+          />
         </View>
       </View>
     )
   }
-  else{
+  else {
     // the user is logged in
     return (
-      <View style={styles({ checkDimension: checkDimension }).googleViewContainer}>
-        <Text>{t("settingsGoogleSheetLastSync")} { lastSynced ? lastSynced : t('googleNotUploaded') }</Text>
-        <View style={styles({ checkDimension: checkDimension }).googleButtonContainer}>
-          <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButton} onPress={() => { handleUpload(); }}>
-            <Text style={styles({ checkDimension: checkDimension }).googleButtonText}>{t("googleUploadBtn")}</Text>
-          </TouchableOpacity>
-          <View style={styles({ checkDimension: checkDimension }).googleButtonSpace}></View>
-          <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButton} onPress={() => { openLastSpreadsheet(); }}>
-            <Text style={styles({ checkDimension: checkDimension }).googleButtonText}>{t("googleBtnText")}</Text>
-          </TouchableOpacity>
-          <View style={styles({ checkDimension: checkDimension }).googleButtonSpace}></View>
-          <TouchableOpacity style={styles({ checkDimension: checkDimension }).googleButton} onPress={() => { resetGoogleData(); }}>
-            <Text style={styles({ checkDimension: checkDimension }).googleButtonText}>{t("googleSignoutBtn")}</Text>
-          </TouchableOpacity>
+      <View style={styles.googleViewContainer}>
+        <Text>{t("settingGoogleInfoText")}</Text>
+        <View style={styles.googleButtonContainer}>
+          <CustomButton
+            icon={'logout'}
+            label={t("googleSignoutBtn")}
+            onPress={resetGoogleData}
+            styleContainer={styles.button}
+            styleLabel={styles.buttonText}
+          />
+        </View>
+        <Text>{t("settingsGoogleSheetLastSync")} {lastSynced ? lastSynced : t('googleNotUploaded')}</Text>
+        <View style={styles.googleButtonContainer}>
+          <CustomButton
+            icon={'upload'}
+            label={t("googleUploadBtn")}
+            onPress={handleUpload}
+            styleContainer={styles.button}
+            styleLabel={styles.buttonText}
+          />
+          <CustomButton
+            icon={'bars'}
+            label={t("googleBtnText")}
+            onPress={openLastSpreadsheet}
+            styleContainer={styles.button}
+            styleLabel={styles.buttonText}
+          />
         </View>
       </View>
     );
   }
 };
 
-const styles = ({checkDimension}) => StyleSheet.create({
+const googleSettingsViewStyle = (context) => ({
   googleViewContainer: {
-    paddingTop: 20,
-    paddingBottom: 20,
+    flex: 1,
   },
   googleButtonSpace: {
     width: 15
   },
   googleButtonContainer: {
-    flexDirection: "row",
-    paddingTop: 20,
-    paddingBottom: 20
+    flexDirection: "column",
+    alignSelf: "flex-start",
+    paddingTop: context.smallSpacing,
+    paddingBottom: context.smallSpacing,
   },
-  googleButton: {
-    borderWidth: 1,
-    borderColor: "#457F24",
-    borderRadius: 10,
-    flex: 1,
-  },
-  googleButtonDisabled: {
-    borderWidth: 1,
-    borderColor: "grey",
-    borderRadius: 10,
-    flex: 1,
-  },
-  googleButtonText: {
-    color: "#457F24",
-    fontSize: checkDimension? 18 : 15,
-    fontWeight: "bold",
-    padding: checkDimension? 10 : 5,
-    textAlign: "center",
-    fontFamily: "Avenir"
-  },
-  googleButtonTextDisabled: {
-    color: "gray",
-    fontSize: checkDimension? 18 : 15,
-    fontWeight: "bold",
-    padding: checkDimension? 10 : 5,
-    textAlign: "center",
-    fontFamily: "Avenir"
-  }
-
 });

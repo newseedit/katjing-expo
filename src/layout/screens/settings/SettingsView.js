@@ -22,6 +22,7 @@ import { ToastKatjing } from '../../../services/ToastKatjing';
 import ThemeService from "../../../services/ThemeService";
 import { ThemeContext } from "../../../context/ThemeContext";
 import CustomButton from "../../../components/CustomButton";
+import { GoogleSettingsView } from "./GoogleSettingsView";
 
 export function SettingsView(props) {
   const { t } = useTranslation();
@@ -305,16 +306,23 @@ export function SettingsView(props) {
           </View>
         </View>
 
+        <View style={styles.googleReportContainer}>
+          <Text style={styles.header}>
+            {t("settingHeaderGoogleInfo")}
+          </Text>
+          <GoogleSettingsView/>
+        </View>
+
         <View style={styles.childLockContainer}>
           <Text style={styles.header}>
             {t("childLockHeader")}
           </Text>
           {isChildLockActive() ?
-            <View style={styles.childLockButtonsContainer}>
+            <View style={styles.container}>
               <Text style={styles.paragraph}>
                 {t("activeChildLockChangePassInfo")}
               </Text>
-              <View>
+              <View style={styles.childLockButtonsContainer}>
                 <CustomButton
                   icon={"unlock"}
                   label={t("activeChildLockDeactivateBtn")}
@@ -327,11 +335,11 @@ export function SettingsView(props) {
               </View>
             </View>
             :
-            <View style={styles.childLockButtonsContainer}>
+            <View style={styles.container}>
               <Text style={styles.paragraph}>
                 {t("settingHeaderLockInfo")}
               </Text>
-              <View>
+              <View style={styles.childLockButtonsContainer}>
                 <CustomButton
                   icon={"lock"}
                   label={t("childLockBtn")}

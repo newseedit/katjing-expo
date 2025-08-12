@@ -3,14 +3,14 @@ import * as Google from "expo-auth-session/providers/google";
 import * as AuthSession from "expo-auth-session";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Platform } from "react-native";
-import { ToastKatjing } from "../../../services/ToastKatjing";
+import { ToastKatjing } from "./ToastKatjing";
 import { useTranslation } from "react-i18next";
 import * as WebBrowser from "expo-web-browser";
 
 // TODO: moved this here because this is where login occurs, dont know if it is really needed
 WebBrowser.maybeCompleteAuthSession();
 
-const useGoogleLogin = () => {
+const GoogleAccess = () => {
     const { t } = useTranslation();
     const [accessToken, setAccessToken] = useState(null);
     const [refreshToken, setRefreshToken] = useState(null);
@@ -184,4 +184,4 @@ const useGoogleLogin = () => {
     };
 };
 
-export default useGoogleLogin;
+export default GoogleAccess;

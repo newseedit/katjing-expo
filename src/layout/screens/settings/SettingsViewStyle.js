@@ -21,6 +21,8 @@ export const settingsViewStyle = (context) => StyleSheet.create({
         marginBottom: context.smallSpacing,
     },
     childLockButtonsContainer: {
+        flex: 1,
+        alignSelf: "flex-start",
     },
     languageOptionsContainer: {
         display: "flex",
