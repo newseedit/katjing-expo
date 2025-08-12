@@ -1,21 +1,14 @@
-import { StyleSheet } from 'react-native';
-import { styles as commonStyles } from '../../../components/CommonStyle';
-import merge from 'deepmerge';
 
-const mergedStyles = merge(commonStyles, {
+export const checkoutViewStyle = (context) => ({
 
-  checkoutContainer: {
-    flex: 1,
-    padding: 20,
-  },
   itemContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
     borderBottomWidth: 1,
-    borderColor: "#DCDCDC",
+    borderColor: context.backgroundColorComplementary,
     padding: 0,
-    marginBottom: 4,
-    marginTop: 4,
+    paddingBottom: context.smallSpacing / 2,
+    paddingTop: context.smallSpacing / 2,
   },
   itemInnerContainer: {
     flexDirection: "row",
@@ -23,49 +16,36 @@ const mergedStyles = merge(commonStyles, {
   itemInnerContainerLeft: {
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingRight: 25,
+    paddingRight: context.smallSpacing,
     flex: 1,
   },
   itemInnerContainerRight: {
     flexDirection: "row",
     justifyContent: "space-between",
   },
-  modifyItemInCartButton: {
-    borderColor: "darkgrey",
-    borderWidth: 1,
-    borderRadius: 10,
-    fontFamily: "Avenir",
-    padding: 1,
-    justifyContent: "center",
-  },
   itemText: {
-    fontSize: commonStyles.text.fontSize,
-    padding: 10,
+    fontSize: context.fontSize,
+    padding: context.smallSpacing,
     paddingLeft: 0,
   },
   amountText: {
-    fontSize: commonStyles.text.fontSize,
-    margin: 10,
-    marginLeft: 15,
-    marginRight: 15,
+    fontSize: context.fontSize,
+    padding: context.smallSpacing,
   },
   onePriceContainer: {
     flexDirection: "row",
   },
   onePriceNameView: {
-    marginRight: 14,
-    flex: 8,
+    marginRight: context.smallSpacing,
+    flex: 80,
   },
-  onePricePriceview: {
+  onePricePriceView: {
+    flex: 20,
+    marginRight: context.smallSpacing,
+  },
+  onePriceButtonView: {
     flex: 1,
-    marginRight: 20,
-    width: 120,
-  },
-  onePriceButtonview: {
-    flex: 2,
-    justifyContent: "center",
-    alignItems: "center",
+    minWidth: context.fontSize * 3,
   },
 });
 
-export const styles = StyleSheet.create(mergedStyles);

@@ -2,21 +2,29 @@ import {
   Alert,
   View,
   Text,
-  TouchableOpacity,
   TextInput,
-  SafeAreaView,
-  TouchableHighlight,
+  Pressable,
   Image,
 } from "react-native";
-import React, { useState, useCallback, useContext, useEffect } from "react";
+import React, {
+  useState,
+  useContext,
+  useEffect,
+  useCallback,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
-import { styles } from "./SettingsViewStyle";
+import { settingsViewStyle } from "./SettingsViewStyle";
 import CustomRadioButton from "../../../components/CustomRadioButton";
 import CustomCheckboxButton from "../../../components/CustomCheckboxButton";
 import i18n from "../../../services/i18n";
 import { SettingsContext } from "../../../context/SettingsContext";
 import { ToastKatjing } from '../../../services/ToastKatjing';
+import ThemeService from "../../../services/ThemeService";
+import { ThemeContext } from "../../../context/ThemeContext";
+import CustomButton from "../../../components/CustomButton";
+import { GoogleSettingsView } from "./GoogleSettingsView";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export function SettingsView(props) {
   const { t } = useTranslation();
@@ -27,6 +35,7 @@ export function SettingsView(props) {
   const [recipientNumberState, setRecipientNumberState] = useState("");
   const [recipientNameState, setRecipientNameState] = useState("");
   const [recipientMessageState, setRecipientMessageState] = useState("");
+  const [dangerZone, setDangerZone] = useState(false);
 
   const navigation = useNavigation();
   // context values are the global (outside this component) values
@@ -38,8 +47,12 @@ export function SettingsView(props) {
     setLanguage,
     roundUp, setRoundUp,
     childLock, setChildLock,
-    saveSettings
+    saveSettings,
+    clearSettings,
   } = useContext(SettingsContext);
+
+  const { themeSettings } = useContext(ThemeContext);
+  const styles = ThemeService.getStyle(settingsViewStyle, themeSettings);
 
   // Select payment method
   const paymentOptions = [
@@ -85,6 +98,13 @@ export function SettingsView(props) {
     return unsubscribe;
   }, [navigation, roundUp, paymentMethod, recipientNumber, recipientName, recipientMessage]);
 
+  useFocusEffect(
+    useCallback(() => {
+      // always set danger zone false after navigation
+      setDangerZone(false);
+    }, [])
+  );
+
   function validateSettings() {
     return (
       validateRecipientNumber() &&
@@ -120,8 +140,7 @@ export function SettingsView(props) {
       return true;
     }
     // Validate recipient message using a regex
-    // Allow all characters except emojis
-    const expMessage = /^[^\p{Emoji}]+$/u;
+    const expMessage = /^[a-zA-Z0-9åäöÅÄÖ\!\?\(\)\,\.\\\-\:\;\# ]+$/; // Allow alphanumeric characters and spaces
     return expMessage.test(message);
   }
 
@@ -134,14 +153,12 @@ export function SettingsView(props) {
   }
 
   function updatePaymentMethod(method) {
-    console.log("Updating payment method to:", method);
     setPaymentMethodState(method);
     setPaymentMethod(method);
     saveSettings(true);
   }
 
   function updateRecipientNumber(number) {
-    console.log("Updating recipient number to:", number);
     number = number.replace(/[^0-9]/g, "");
     setRecipientNumberState(number);
     setRecipientNumber(number);
@@ -149,7 +166,6 @@ export function SettingsView(props) {
   }
 
   function updateRecipientName(name) {
-    console.log("Updating recipient name to:", name);
     name = filterTextInput(name);
     setRecipientNameState(name);
     setRecipientName(name);
@@ -157,7 +173,6 @@ export function SettingsView(props) {
   }
 
   function updateRecipientMessage(message) {
-    console.log("Updating recipient message to:", message);
     message = filterTextInput(message);
     setRecipientMessageState(message);
     setRecipientMessage(message);
@@ -166,7 +181,7 @@ export function SettingsView(props) {
 
   function filterTextInput(text) {
     // Filter input to allow only alphanumeric characters and some special characters
-    const newText = text.replace(/[^a-zA-Z0-9åäöÅÄÖ\!\?\(\)\,\.\\\-\:\; ]/g, '');
+    const newText = text.replace(/[^a-zA-Z0-9åäöÅÄÖ\!\?\(\)\,\.\\\-\:\;\# ]/g, '');
     if (newText != text) {
       ToastKatjing(t("settingsInputInvalidCharacters"));
     }
@@ -174,14 +189,12 @@ export function SettingsView(props) {
   }
 
   function updateRoundUpActive() {
-    console.log("Updating roundUp to:", !roundUpState);
     setRoundUp(!roundUpState); // save the setting context
     setRoundUpState(!roundUpState); // update the local state
     saveSettings();
   }
 
   function updateLanguage(languageState) {
-    console.log("Updating language to:", languageState);
     setLanguage(languageState);
     saveSettings();
     i18n.changeLanguage(languageState);
@@ -197,195 +210,321 @@ export function SettingsView(props) {
     ToastKatjing(t("ChildLockDeactivated"));
   }
 
+  function toggleDangerZone() {
+    if (dangerZone) {
+      // if danger zone is already active, deactivate it
+      setDangerZone(false);
+      return;
+    }
+    else {
+      // confirm before activating danger zone
+      Alert.alert(
+        t("dangerZoneConfirmTitle"),
+        t("dangerZoneConfirmMessage"),
+        [
+          {
+            text: t("dangerZoneAlertCancel"),
+            style: "cancel"
+          },
+          {
+            text: t("dangerZoneAlertConfirm"),
+            style: "destructive",
+            onPress: () => setDangerZone(true)
+          }
+        ]
+      );
+    }
+  }
+
+  function resetPaymentData() {
+    if (!dangerZone) {
+      // if danger zone is not active, show a warning
+      ToastKatjing(t("dangerZoneNotActive"));
+      return;
+    }
+    Alert.alert(
+      t("resetPaymentDataTitle"),
+      t("resetPaymentDataMessage"),
+      [
+        {
+          text: t("dangerZoneAlertCancel"),
+          style: "cancel"
+        },
+        {
+          text: t("dangerZoneAlertReset"),
+          style: "destructive",
+          onPress: async () => {
+            await AsyncStorage.removeItem("PaymentLog");
+            ToastKatjing(t("paymentDataResetSuccess"));
+          }
+        }
+      ]
+    );
+  }
+
+  function resetAllSettings() {
+    if (!dangerZone) {
+      // if danger zone is not active, show a warning
+      ToastKatjing(t("dangerZoneNotActive"));
+      return;
+    }
+    Alert.alert(
+      t("resetAllSettingsTitle"),
+      t("resetAllSettingsMessage"),
+      [
+        {
+          text: t("dangerZoneAlertCancel"),
+          style: "cancel"
+        },
+        {
+          text: t("dangerZoneAlertReset"),
+          style: "destructive",
+          onPress: () => {
+            AsyncStorage.clear(); // delete everything
+            clearSettings();
+            ToastKatjing(t("settingsResetSuccess"));
+          }
+        }
+      ]
+    );
+  }
 
   return (
-
-    <View style={styles.settingsContainer}>
-      <Text style={styles.settingsPaymentHeader}>
+    <View style={styles.container}>
+      <Text style={styles.header}>
         {t("SettingsPaymentHeader")}
       </Text>
-      <SafeAreaView>
-        <View style={styles.paymentOptionsContainer}>
-          <Text style={styles.inputLabel}>
-            {t("SettingsPaymentMethodAlternative")}
-          </Text>
-          <View style={styles.paymentOptionsRadioButtons}>
-            {paymentOptions.map((option) => (
-              <CustomRadioButton
-                key={option.id}
-                label={option.label}
-                selected={paymentMethodState === option.id}
-                onPress={() => {
-                  if (paymentMethodState !== option.id) {
-                    updatePaymentMethod(option.id);
-                  }
-                }}
-                showRedDotted={false}
-              />
-            ))}
-          </View>
-
-        </View>
-        <View style={styles.paymentNumberAndNameContainer}>
-          <View style={{ flex: 20 }}>
-            <Text style={styles.inputLabel}>
-              {t("addSwishText1")}
-            </Text>
-            <TextInput
-              style={[
-                styles.inputText,
-                (!validateRecipientNumber()) && styles.inputTextError,
-              ]}
-              value={recipientNumberState}
-              placeholder={t("addSwishTextPlaceholder1")}
-              keyboardType="numeric"
-              onChangeText={(text) => {
-                updateRecipientNumber(text);
+      <View style={styles.container}>
+        <Text style={styles.inputLabel}>
+          {t("SettingsPaymentMethodAlternative")}
+        </Text>
+        <View style={styles.container}>
+          {paymentOptions.map((option) => (
+            <CustomRadioButton
+              key={option.id}
+              label={option.label}
+              selected={paymentMethodState === option.id}
+              onPress={() => {
+                if (paymentMethodState !== option.id) {
+                  updatePaymentMethod(option.id);
+                }
               }}
+              showRedDotted={false}
             />
-          </View>
-          <View style={{ flex: 1 }}></View>
-          <View style={{ flex: 20 }}>
-            <Text style={styles.inputLabel}>
-              {t("recipientNameText")}
-            </Text>
-            <TextInput
-              style={[
-                styles.inputText,
-                (!validateRecipientName()) && styles.inputTextError,
-              ]}
-              value={recipientNameState}
-              placeholder={t("recipientNameTextPlaceholder")}
-              onChangeText={(text) => {
-                updateRecipientName(text);
-              }}
-            />
-          </View>
+          ))}
         </View>
-        <View style={styles.paymentMessageContainer}>
+      </View>
+      <View style={styles.paymentNumberAndNameContainer}>
+        <View style={{ flex: 20 }}>
           <Text style={styles.inputLabel}>
-            {t("addSwishTextMessage")}
+            {t("recipientNumberLabel")}
           </Text>
           <TextInput
             style={[
               styles.inputText,
-              (!validateRecipientMessage() && styles.inputTextError),
+              (!validateRecipientNumber()) && styles.inputTextError,
             ]}
-            value={recipientMessageState}
-            placeholder={t("addSwishTextMessagePlaceholder")}
+            value={recipientNumberState}
+            placeholder={t("recipientNumberTextPlaceholder")}
+            keyboardType="numeric"
             onChangeText={(text) => {
-              updateRecipientMessage(text);
+              updateRecipientNumber(text);
             }}
           />
         </View>
-        {/* Round up */}
-        <View style={styles.roundUpContainer}>
-          <Text style={styles.header}>
-            {t("settingHeaderRoundUpInfo")}
+        <View style={{ flex: 1 }}></View>
+        <View style={{ flex: 20 }}>
+          <Text style={styles.inputLabel}>
+            {t("recipientNameLabel")}
           </Text>
-          <Text style={styles.paragraph}>
-            {t("settingsRoundUpExplained", { tip: t("settingsRoundUpItem") })}
-          </Text>
-          <View style={styles.roundUpCheckbox}>
-            <CustomCheckboxButton
-              key={'roundUpActive'}
-              label={t('settingsRoundUpLabel')}
-              selected={roundUpState}
-              onPress={() => {
-                updateRoundUpActive();
-              }}
-              showRedDotted={false}
-            />
-          </View>
+          <TextInput
+            style={[
+              styles.inputText,
+              (!validateRecipientName()) && styles.inputTextError,
+            ]}
+            value={recipientNameState}
+            placeholder={t("recipientNameTextPlaceholder")}
+            onChangeText={(text) => {
+              updateRecipientName(text);
+            }}
+          />
         </View>
+      </View>
+      <View style={styles.paymentMessageContainer}>
+        <Text style={styles.inputLabel}>
+          {t("recipientMessageLabel")}
+        </Text>
+        <TextInput
+          style={[
+            styles.inputText,
+            (!validateRecipientMessage() && styles.inputTextError),
+          ]}
+          value={recipientMessageState}
+          placeholder={t("recipientMessageTextPlaceholder")}
+          onChangeText={(text) => {
+            updateRecipientMessage(text);
+          }}
+        />
+      </View>
 
-        <View style={styles.childLockContainer}>
-          <Text style={styles.header}>
-            {t("childLockHeader")}
-          </Text>
-          {isChildLockActive() ?
+      <View style={styles.roundUpContainer}>
+        <Text style={styles.header}>
+          {t("settingHeaderRoundUpInfo")}
+        </Text>
+        <Text style={styles.paragraph}>
+          {t("settingsRoundUpExplained", { tip: t("settingsRoundUpItem") })}
+        </Text>
+        <View style={styles.roundUpCheckbox}>
+          <CustomCheckboxButton
+            key={'roundUpActive'}
+            label={t('settingsRoundUpLabel')}
+            selected={roundUpState}
+            onPress={() => {
+              updateRoundUpActive();
+            }}
+            showRedDotted={false}
+          />
+        </View>
+      </View>
+
+      <View style={styles.googleReportContainer}>
+        <Text style={styles.header}>
+          {t("settingHeaderGoogleInfo")}
+        </Text>
+        <GoogleSettingsView />
+      </View>
+
+      <View style={styles.childLockContainer}>
+        <Text style={styles.header}>
+          {t("childLockHeader")}
+        </Text>
+        {isChildLockActive() ?
+          <View style={styles.container}>
+            <Text style={styles.paragraph}>
+              {t("activeChildLockChangePassInfo")}
+            </Text>
             <View style={styles.childLockButtonsContainer}>
-              <Text style={styles.paragraph}>
-                {t("activeChildLockChangePassInfo")}
-              </Text>
-              <TouchableOpacity
-                style={styles.button}
+              <CustomButton
+                icon={"unlock"}
+                label={t("activeChildLockDeactivateBtn")}
+                styleContainer={styles.button}
+                styleLabel={styles.buttonText}
                 onPress={() => {
                   deactivateChildLock();
                 }}
-              >
-                <Text style={styles.buttonText}>
-                  {t("activeChildLockDeactivateBtn")}
-                </Text>
-              </TouchableOpacity>
+              />
             </View>
-            :
+          </View>
+          :
+          <View style={styles.container}>
+            <Text style={styles.paragraph}>
+              {t("settingHeaderLockInfo")}
+            </Text>
             <View style={styles.childLockButtonsContainer}>
-              <Text style={styles.paragraph}>
-                {t("settingHeaderLockInfo")}
-              </Text>
-              <TouchableOpacity
-                style={styles.button}
+              <CustomButton
+                icon={"lock"}
+                label={t("childLockBtn")}
+                styleContainer={styles.button}
+                styleLabel={styles.buttonText}
                 onPress={() => {
                   navigation.navigate("ChildLock");
                 }}
-              >
-                <Text style={styles.buttonText}>
-                  {t("childLockBtn")}
-                </Text>
-              </TouchableOpacity>
+              />
             </View>
-          }
-        </View>
-        {/* Language settings */}
-        <View>
-          <Text style={styles.header}>
-            {t("ChangeLanguageHeader")}
-          </Text>
-          <View style={styles.languageOptionsContainer}>
-            <TouchableHighlight
-              onPress={() => {
-                updateLanguage("sv");
-              }}
-            >
-              <Image
-                style={styles.languageOptionFlag}
-                source={require("../../../assets/swedish.png")}
-              />
-            </TouchableHighlight>
-            <TouchableHighlight
-              onPress={() => {
-                updateLanguage("en");
-              }}
-            >
-              <Image
-                style={styles.languageOptionFlag}
-                source={require("../../../assets/english.png")}
-              />
-            </TouchableHighlight>
-            <TouchableHighlight
-              onPress={() => {
-                updateLanguage("dk");
-              }}
-            >
-              <Image
-                style={styles.languageOptionFlag}
-                source={require("../../../assets/danish.png")}
-              />
-            </TouchableHighlight>
-            <TouchableHighlight
-              onPress={() => {
-                updateLanguage("fi");
-              }}
-            >
-              <Image
-                style={styles.languageOptionFlag}
-                source={require("../../../assets/suomi.png")}
-              />
-            </TouchableHighlight>
           </View>
+        }
+      </View>
+      {/* Language settings */}
+      <View>
+        <Text style={styles.header}>
+          {t("ChangeLanguageHeader")}
+        </Text>
+        <View style={styles.languageOptionsContainer}>
+          <Pressable
+            onPress={() => {
+              updateLanguage("sv");
+            }}
+          >
+            <Image
+              style={styles.languageOptionFlag}
+              source={require("../../../assets/swedish.png")}
+            />
+          </Pressable>
+          <Pressable
+            onPress={() => {
+              updateLanguage("en");
+            }}
+          >
+            <Image
+              style={styles.languageOptionFlag}
+              source={require("../../../assets/english.png")}
+            />
+          </Pressable>
+          <Pressable
+            onPress={() => {
+              updateLanguage("dk");
+            }}
+          >
+            <Image
+              style={styles.languageOptionFlag}
+              source={require("../../../assets/danish.png")}
+            />
+          </Pressable>
+          <Pressable
+            onPress={() => {
+              updateLanguage("fi");
+            }}
+          >
+            <Image
+              style={styles.languageOptionFlag}
+              source={require("../../../assets/suomi.png")}
+            />
+          </Pressable>
         </View>
-      </SafeAreaView >
+      </View>
+
+      <View>
+        <Text style={styles.header}>
+          {t("dangerZoneHeader")}
+        </Text>
+        <Text style={styles.paragraph}>
+          {t("dangerZoneInformation")}
+        </Text>
+        <View style={styles.dangerZoneButtonsContainer}>
+          <CustomButton
+            icon={"warning"}
+            label={t("dangerZoneActivateBtn")}
+            styleContainer={[styles.button, styles.buttonDanger]}
+            styleLabel={[styles.buttonText, styles.buttonTextWarning]}
+            onPress={toggleDangerZone}
+          />
+        </View>
+        <Text style={styles.paragraph}>
+          {t("dangerZoneResetPaymentInformation")}
+        </Text>
+        <View style={styles.dangerZoneButtonsContainer}>
+          <CustomButton
+            icon={"delete"}
+            label={t("dangerZoneResetPaymentButton")}
+            styleContainer={[styles.button, dangerZone ? styles.buttonDanger : styles.buttonInactive]}
+            styleLabel={[styles.buttonText, dangerZone ? styles.buttonDanger : styles.buttonTextInactive]}
+            onPress={resetPaymentData}
+          />
+        </View>
+        <Text style={styles.paragraph}>
+          {t("dangerZoneResetSettingsInformation")}
+        </Text>
+        <View style={styles.dangerZoneButtonsContainer}>
+          <CustomButton
+            icon={"delete"}
+            label={t("dangerZoneResetSettingsButton")}
+            styleContainer={[styles.button, dangerZone ? styles.buttonDanger : styles.buttonInactive]}
+            styleLabel={[styles.buttonText, dangerZone ? styles.buttonDanger : styles.buttonTextInactive]}
+            onPress={resetAllSettings}
+          />
+        </View>
+      </View>
+
     </View >
   );
 }

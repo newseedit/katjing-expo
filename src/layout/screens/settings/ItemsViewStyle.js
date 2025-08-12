@@ -1,20 +1,14 @@
 import { StyleSheet } from 'react-native';
-import { styles as commonStyles } from '../../../components/CommonStyle';
-import merge from 'deepmerge';
 
-const mergedStyles = merge(commonStyles, {
+export const itemViewStyle = (context) => ({
     itemsContainer: {
         display: "flex",
         flex: 1,
-        marginLeft: 20,
-        marginRight: 25,
+        margin: 0,
     },
     itemsHeaderContainer: {
         flex: 1,
-        marginTop: 10,
         display: "flex",
-        flexDirection: "row",
-        justifyContent: "space-between",
     },
     itemsAddItemContainer: {
         flex: 1,
@@ -22,15 +16,14 @@ const mergedStyles = merge(commonStyles, {
         justifyContent: "space-between",
     },
     itemsNameContainer: {
-        flex: 7,
-        marginRight: 12,
+        flex: 8,
+        marginRight: context.smallSpacing,
     },
     itemsPriceContainer: {
-        flex: 1,
-        marginRight: 12,
+        flex: 2,
+        marginRight: context.smallSpacing,
     },
     itemsAddContainer: {
-        flex: 3,
     },
     itemsListContainer: {
         flex: 1,
@@ -39,9 +32,10 @@ const mergedStyles = merge(commonStyles, {
         display: "flex",
         flexDirection: "row",
         justifyContent: "space-between",
-        marginBottom: 14,
+        paddingBottom: context.smallSpacing,
+        marginBottom: context.smallSpacing,
         borderBottomWidth: 1,
-        borderBottomColor: 'darkgray',
+        borderBottomColor: context.backgroundColorComplementary,
         borderStyle: 'solid',
 
     },
@@ -50,21 +44,24 @@ const mergedStyles = merge(commonStyles, {
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: 'center',
-        marginRight: 14,
+        marginRight: context.mediumSpacing,
         flex: 1,
     },
     itemListName: {
         justifyContent: 'center',
-        fontSize: commonStyles.text.fontSize,
+        fontSize: context.fontSize,
         flex: 1,
     },
     itemListPrice: {
-        fontSize: commonStyles.text.fontSize,
+        fontSize: context.fontSize,
     },
     itemControlContainer: {
         display: "flex",
         flexDirection: "row",
         justifyContent: "space-between",
+    },
+    itemButtonSpacing: {
+        marginLeft: context.smallSpacing,
     },
     modalContainer: {
         borderRadius: 20,
@@ -84,7 +81,7 @@ const mergedStyles = merge(commonStyles, {
         justifyContent: 'center',
         alignItems: 'center',
         padding: 10,
-        backgroundColor: 'white',
+        backgroundColor: context.backgroundColor,
     },
     modalButtonContainer: {
         marginTop: 30,
@@ -94,5 +91,3 @@ const mergedStyles = merge(commonStyles, {
 
 
 });
-
-export const styles = StyleSheet.create(mergedStyles);

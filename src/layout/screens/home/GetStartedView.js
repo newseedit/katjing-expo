@@ -3,34 +3,38 @@ import {
   StyleSheet,
   Text,
   View,
-  TouchableOpacity,
 } from "react-native";
 import { useTranslation } from "react-i18next";
-import { Entypo } from "@expo/vector-icons";
 import {
   useContext
 } from "react";
 import { SettingsContext } from "../../../context/SettingsContext";
+import { ThemeContext } from "../../../context/ThemeContext";
+import ThemeService from "../../../services/ThemeService";
+import CustomButton from "../../../components/CustomButton";
 
 export function GetStartedView(props) {
   const { t } = useTranslation();
   const { itemList } = useContext(SettingsContext);
-
+  const { themeSettings } = useContext(ThemeContext);
+  const styles = ThemeService.getStyle(getStartedStyles, themeSettings);
 
 const includeFirstTimeText = () => {
     if (itemList.length == 0) {
         return (
-        <>
+        <View style={styles.container}>
             <Text style={styles.textFirstTimeBold}>{t("GetStartedFirstTime")}</Text>
-            <TouchableOpacity
+            <View style={styles.linkView}>
+              <CustomButton
+                styleContainer={styles.button}
+                styleLabel={styles.buttonText}
+                label={t("settingsHeader")}
                 onPress={() => {
-                    props.navigation.navigate("Settings");
+                  props.navigation.navigate("Settings");
                 }}
-                style={styles.getStartedNavButton}
-            >
-                <Text style={{ color: "white", fontSize: 16 }}>{t("settingsHeader")}</Text>
-            </TouchableOpacity>
-        </>);
+              />
+            </View>
+        </View>);
     }
     else {    
         return null;
@@ -39,93 +43,48 @@ const includeFirstTimeText = () => {
 
 
   return (
-    <View style={styles.infoCompanyContainer}>
+    <View style={styles.container}>
       {includeFirstTimeText()}
-      <Text style={styles.text}>{t("GetStartedText")}</Text>
+      <Text style={styles.getStartedText}>{t("GetStartedText")}</Text>
       <View style={styles.linkView}>
-        <TouchableOpacity
-          style={styles.linkViewInner} 
+        <CustomButton
+          icon="export"
+          styleContainer={[styles.button, styles.buttonLink]}
+          styleLabel={[styles.buttonText, styles.buttonTextLink]}
+          label={t("GetStartedLinkText")}
           onPress={() => {
             Linking.openURL(t("GetStartedURL"));
           }}
-        >
-          <View
-            style={styles.linkInnerTextView} 
-          >
-            <Entypo name="export" size={20} color="black" />
-            <Text
-              style={styles.linkText} 
-            >
-              {t("GetStartedLinkText")}
-            </Text>
-          </View>
-        </TouchableOpacity>
+        />
       </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const getStartedStyles = (context) => StyleSheet.create({
   getStartedNavButton: {
     alignSelf: 'flex-start',
     alignSelf: 'center',
-    marginTop: 20,
-    padding: 10,
-    backgroundColor: "#457F24",
-    borderRadius: 5
+    margin: context.largeSpacing,
+    padding: context.mediumSpacing,
+    backgroundColor: context.mainColor,
+    borderRadius: 10,
   },
-  infoCompanyContainer: {
-   flex: 1,
-    padding: 40,
-    paddingTop: 10,
-    margin: 1,
-    borderRadius: 15,
-  },
-  header: {
-    fontSize: 24,
-    color: "#457F24",
-    marginTop: 15,
-    fontFamily: "Avenir",
-  },
-  text: {
-    fontSize: 18,
-    marginTop: 18,
-    fontFamily: "Avenir",
-    alignContent: "center",
+  getStartedText: {
+    fontSize: context.fontSize,
+    fontFamily: context.fontFamily,
     textAlign: "center",
   },
   textFirstTimeBold: {
-    fontSize: 18,
-    marginTop: 18,
-    fontFamily: "Avenir",
-    alignContent: "center",
+    fontSize: context.fontSize,
+    marginTop: context.mediumSpacing,
+    fontFamily: context.fontFamily,
     textAlign: "center",
     fontWeight: "bold",
   },
   linkView: {
+    margin: context.mediumSpacing,
     alignContent: "center",
     alignItems: "center",
-    marginTop: 20,
-    paddingTop: 10
-  },
-  linkViewInner: {
-    height: "auto",
-    borderColor: "darkgrey",
-    borderWidth: 1,
-    borderRadius: 10,
-    padding: 10,
-
-  },
-  linkInnerTextView: {
-    display: "flex",
-    flexDirection: "row",
-    marginRight: 10,
-  
-  },
-  linkText: {
-    color: "black",
-    fontSize: 18,
-    textAlign: "center",
-    paddingLeft: 10,
   },
 });

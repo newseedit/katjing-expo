@@ -1,9 +1,24 @@
+
+/**
+ * 
+ * DEPRECATED: These styles should no longer be used.
+ * 
+ * Please use ThemeService and ThemeContext instead.
+ * 
+ * This file is left here until all components using it are updated.
+ * 
+ */
+
+
 import { StyleSheet, PixelRatio } from 'react-native';
 
 const scaleSize = (size) => size * PixelRatio.getFontScale();
 
-
 export const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#ffffff',
+    },
     text: {
         fontSize: scaleSize(18),
         fontFamily: 'Avenir',
@@ -12,6 +27,11 @@ export const styles = StyleSheet.create({
         fontSize: scaleSize(16),
         fontFamily: 'Avenir',
         marginBottom: 8,
+    },
+    fineprint: {
+        color: '#222222',
+        fontSize: scaleSize(14),
+        fontFamily: 'Avenir',
     },
     header: {
         fontSize: scaleSize(24),

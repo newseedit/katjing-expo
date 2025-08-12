@@ -1,15 +1,18 @@
-import { 
+import {
   Platform,
   StyleSheet,
   View,
   KeyboardAvoidingView,
+  useWindowDimensions,
+  SafeAreaView,
 } from "react-native";
 import { PaymentView } from "./PaymentView";
 import CheckoutView from "./CheckoutView";
 import {
   useState,
   useEffect,
-  useContext
+  useContext,
+  useMemo,
 } from "react";
 import { useTranslation } from "react-i18next";
 import { ToastKatjing } from "../../../services/ToastKatjing";
@@ -19,6 +22,8 @@ import { CheckoutFooter } from "./CheckoutFooter";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Audio } from "expo-av";
 import { SettingsContext } from "../../../context/SettingsContext";
+import ThemeService from "../../../services/ThemeService";
+import { ThemeContext } from "../../../context/ThemeContext";
 
 
 export function Payment(props) {
@@ -26,11 +31,37 @@ export function Payment(props) {
   const [cart, setCart] = useState([]);
   const [totalSum, setTotalSum] = useState(0);
   const [showPaymentView, setShowPaymentView] = useState(false);
+  const [paymentViewY, setPaymentViewY] = useState(0);
 
   const {
     itemList,
     recipientNumber,
   } = useContext(SettingsContext);
+
+  /**
+   * OK - so there is a problem with handling landscape changes and it takes
+   * a lot of code to do it without remounting the component and keeping it
+   * efficient. I'd would have loved this to be part of the context but it is
+   * too slow.
+   */
+
+  const { width, height } = useWindowDimensions();
+  const { themeSettings } = useContext(ThemeContext);
+  const [vw, setVw] = useState(width);
+  const [vh, setVh] = useState(height);
+  const [themeSettingsState, setThemeSettingsState] = useState(themeSettings);
+
+  const landscape = ThemeService.isLandscape(vw, vh);
+
+  const styles = useMemo(() => {
+    const newThemeSettingsState = {
+      ...themeSettingsState,
+      layoutDirection: landscape ? "row" : "column",
+      landscape,
+    }
+    setThemeSettingsState(newThemeSettingsState);
+    return ThemeService.getStyle(paymentStyles, newThemeSettingsState);
+  }, [themeSettings, landscape, vw, vh]);
 
   const scrollViewRef = useRef(null);
 
@@ -38,12 +69,21 @@ export function Payment(props) {
     resetCart();
   }, [itemList]);
 
+  // since we need to scroll after a layout change we do the animation in a useEffect
+  useEffect(() => {
+    if (showPaymentView) {
+      requestAnimationFrame(() => {
+        scrollViewRef.current?.scrollTo({ y: paymentViewY + 20, animated: true });
+      });
+    }
+  }, [showPaymentView, paymentViewY]);
+
   function setItemListToCart() {
     const newCart = itemList.map((item) => ({ ...item, amount: 0 }));
     updateCart(newCart);
   }
 
-  function updateCart(newCart){
+  function updateCart(newCart) {
     setCart(newCart);
     calculationTotalSum(newCart);
   }
@@ -91,7 +131,6 @@ export function Payment(props) {
       ];
       setCart(addedOneSum);
       calculationTotalSum(addedOneSum);
-      ToastKatjing(t("saveOneItem"));
     } else {
       ToastKatjing(t("errorSaved"));
     }
@@ -122,6 +161,7 @@ export function Payment(props) {
   }
 
   async function resetCart() {
+    setShowPaymentView(false);
     setItemListToCart();
     calculationTotalSum(0);
   }
@@ -167,92 +207,95 @@ export function Payment(props) {
       }
     };
     saveAllInfo();
+    resetCart();
+    setShowPaymentView(false);
   }
 
+  function showPayment() {
+    setShowPaymentView(true);
+  }
 
   return (
-    <KeyboardAvoidingView 
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={{ flex: 1, backgroundColor: "white" }}
+    <View
+      style={[styles.container]}
+      key={landscape ? "land" : "port"} // tvingar remount vid byte
+      onLayout={e => {
+        const { width: w, height: h } = e.nativeEvent.layout;
+        setVw(w); setVh(h);
+      }}
     >
-      <ScrollView
-        style={styles.container}
-        ref={scrollViewRef}
-        keyboardShouldPersistTaps='always'
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={[styles.container]}
       >
-        <View style={styles.partsContainer}>
-          <CheckoutView
-            styles={styles.checkoutContainer}
-            cart={cart}
-            onPressRemoveOneItemToAmount={onPressRemoveOneItemToAmount}
-            onPressAddOneItemToAmount={onPressAddOneItemToAmount}
-            onPressAddItemOnce={onPressAddItemOnce}
-            setCart={setCart}
-          />
-          <PaymentView
-            styles={styles.paymentContainer}
-            totalSum={totalSum}
-            cart={cart}
-            setCart={setCart}
-            showPaymentView={showPaymentView}
-            addTip={addTip}
-          />
-        </View>
-      </ScrollView>
+          <ScrollView
+            style={styles.pageContainer}
+            keyboardShouldPersistTaps='always'
+            contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
+            ref={scrollViewRef}
+          >
+        <SafeAreaView style={styles.container}>
+            <View style={styles.partsContainer}>
+              <View
+                style={styles.paymentContainer}>
+                <CheckoutView
+                  styles={styles.checkoutContainer}
+                  cart={cart}
+                  onPressRemoveOneItemToAmount={onPressRemoveOneItemToAmount}
+                  onPressAddOneItemToAmount={onPressAddOneItemToAmount}
+                  onPressAddItemOnce={onPressAddItemOnce}
+                  setCart={setCart}
+                />
+              </View>
+              <View
+                style={styles.paymentContainer}
+                onLayout={(event) => {
+                  const { y } = event.nativeEvent.layout;
+                  setPaymentViewY(y);
+                }}
+              >
+                <PaymentView
+                  styles={styles.paymentContainer}
+                  totalSum={totalSum}
+                  cart={cart}
+                  setCart={setCart}
+                  showPaymentView={showPaymentView}
+                  addTip={addTip}
+                />
+              </View>
+            </View>
+        </SafeAreaView>
+          </ScrollView>
+      </KeyboardAvoidingView>
       <View style={styles.footerContainer}>
         <CheckoutFooter
           totalSum={totalSum}
           cart={cart}
           showPaymentView={showPaymentView}
-          setShowPaymentView={setShowPaymentView}
+          showPayment={showPayment}
           resetCart={resetCart}
           registration={registration}
-          scrollViewRef={scrollViewRef}
         />
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 
 }
 
 
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: 'white',
-    flex: 1,
-  },
+const paymentStyles = (context) => StyleSheet.create({
   partsContainer: {
     flex: 1,
-    flexDirection: "row",
-    padding: 1,
-    backgroundColor: "white",
+    flexDirection: context.layoutDirection,
   },
   checkoutContainer: {
-    flex: 2,
-    padding: 10,
-    backgroundColor: "white",
+    flex: 1,
   },
   paymentContainer: {
     flex: 1,
-    padding: 10,
-    backgroundColor: "blue",
-    borderStyle: "solid",
-    borderWidth: 1,
-    borderColor: "darkgrey",
-    borderRadius: 10,
-  },
-  headerPageText: {
-    justifyContent: "center",
-    fontSize: 25,
-    backgroundColor: "#457F24",
-    textAlign: "center",
-    padding: 30,
-    paddingBottom: 0,
   },
   footerContainer: {
     flexDirection: 'row',
-    backgroundColor: "#457F24",
-    paddingVertical: 10,
-    height: 80,
+    backgroundColor: context.backgroundColorComplementary,
   }
 });

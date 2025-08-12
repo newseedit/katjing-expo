@@ -1,3 +1,6 @@
+import React, {
+  useContext
+} from "react";
 import {
   Linking,
   StyleSheet,
@@ -7,89 +10,54 @@ import {
   Image,
 } from "react-native";
 import { useTranslation } from "react-i18next";
-import { Entypo } from "@expo/vector-icons";
+import { ThemeContext } from "../../../context/ThemeContext";
+import ThemeService from "../../../services/ThemeService";
+import CustomButton from "../../../components/CustomButton";
 
 export function CompanyInfoView() {
   const { t } = useTranslation();
+  const { themeSettings } = useContext(ThemeContext);
+  const styles = ThemeService.getStyle(companyInfoViewStyle, themeSettings);
+
   return (
-    <View style={styles.infoCompanyContainer}>
+    <View style={styles.companyContainer}>
       {/* Add the newseed logo here*/}
       <Image 
         source={require("../../../../assets/newseedLogo.png")}
-        style={{ width: "207", height: "95", alignSelf: "center", marginRight: 30 }}
+        style={styles.logoStyle}
       />
-      <Text style={styles.text}>{t("companyText")}</Text>
+      <Text style={styles.paragraph}>{t("companyText")}</Text>
       <View style={styles.linkView}>
-        <TouchableOpacity
-          style={styles.linkViewInner} 
+        <CustomButton
+          icon="export"
+          styleContainer={[styles.button, styles.buttonLink]}
+          styleLabel={[styles.buttonText, styles.buttonTextLink]}
+          label={t("companyLink")}
           onPress={() => {
             Linking.openURL(t("companyLink"));
           }}
-        >
-          <View
-            style={styles.linkInnerTextView} 
-          >
-            <Entypo name="export" size={20} color="black" />
-            <Text
-              style={styles.linkText} 
-            >
-              {t("companyLink")}
-            </Text>
-          </View>
-        </TouchableOpacity>
+        />
       </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  infoAppContainer: {
+const companyInfoViewStyle = (context) => StyleSheet.create({
+  companyContainer: {
+    marginLeft: context.landscape ? context.smallSpacing : 0,
     flex: 1,
-    padding: 15,
-    borderRadius: 15,
+    alignItems: "center",
+    justifyContent: "center",
   },
-  infoCompanyContainer: {
-   flex: 1,
-    padding: 40,
-    paddingTop: 10,
-    margin: 1,
-    borderRadius: 15,
-  },
-  header: {
-    fontSize: 24,
-    color: "#457F24",
-    marginTop: 15,
-    fontFamily: "Avenir",
-  },
-  text: {
-    fontSize: 18,
-    marginTop: 18,
-    fontFamily: "Avenir",
+  logoStyle: {
+    margin: context.mediumSpacing,
+    width: "207",
+    height: "95",
+    alignSelf: "center",
   },
   linkView: {
+    margin: context.mediumSpacing,
     alignContent: "center",
     alignItems: "center",
-    marginTop: 20,
-    paddingTop: 10
-  },
-  linkViewInner: {
-    height: "auto",
-    borderColor: "darkgrey",
-    borderWidth: 1,
-    borderRadius: 10,
-    padding: 10,
-
-  },
-  linkInnerTextView: {
-    display: "flex",
-    flexDirection: "row",
-    marginRight: 10,
-  
-  },
-  linkText: {
-    color: "black",
-    fontSize: 18,
-    textAlign: "center",
-    paddingLeft: 10,
   },
 });

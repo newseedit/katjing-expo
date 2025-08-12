@@ -1,53 +1,33 @@
 import { StyleSheet } from 'react-native';
-import { styles as commonStyles } from '../../../components/CommonStyle';
-import merge from 'deepmerge';
 
-const mergedStyles = merge(commonStyles, {
-    settingsContainer: {
-        flex: 4,
-        marginLeft: 20,
-        marginRight: 25,
-    },
-    settingsPaymentHeader: {
-        ...commonStyles.header,
-    },
-    paymentOptionsContainer: {
-    },
-    paymentOptionsRadioButtons: {
-        display: "flex",
-        flexDirection: "row",
-        justifyContent: "space-between",
-        marginTop: 10,
-    },
+export const settingsViewStyle = (context) => StyleSheet.create({
     paymentNumberAndNameContainer: {
         display: "flex",
         flexDirection: "row",
-        marginTop: 12,
+        marginTop: context.smallSpacing,
     },
     paymentMessageContainer: {
-        marginTop: 12, 
+        marginTop: context.smallSpacing,
     },
     roundUpContainer: {
-        marginTop: 12,
+        marginTop: context.smallSpacing,
     },
     roundUpCheckbox: {
-        marginTop: 12,
-        marginBottom: 12,
+        marginTop: context.smallSpacing,
+        marginBottom: context.smallSpacing,
     },
     childLockContainer: {
-        marginTop: 12,
-        marginBottom: 12,
+        marginTop: context.smallSpacing,
+        marginBottom: context.smallSpacing,
     },
     childLockButtonsContainer: {
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        marginTop: 12,
+        flex: 1,
+        alignSelf: "flex-start",
     },
     languageOptionsContainer: {
         display: "flex",
         flexDirection: "row",
-        marginTop: 12,
+        marginTop: context.smallSpacing,
     },
     languageOptionFlag:{
         width: 45,
@@ -58,6 +38,9 @@ const mergedStyles = merge(commonStyles, {
         marginBottom: 10,
         borderRadius: 5,
     },
+    dangerZoneButtonsContainer:{
+        flex: 1,
+        alignSelf: "flex-start",
+        marginBottom: context.mediumSpacing,
+    }
 });
-
-export const styles = StyleSheet.create(mergedStyles);

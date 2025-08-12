@@ -1,27 +1,34 @@
 import {
   ScrollView,
-  StatusBar,
   Text,
   View,
   Alert,
-  StyleSheet,
+  SafeAreaView,
 } from "react-native";
-import { useState, useCallback } from "react";
+import {
+  useState,
+  useCallback,
+  useContext,
+} from "react";
 import { ReportView } from "./ReportView";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useTranslation } from "react-i18next";
 import { useFocusEffect } from "@react-navigation/native";
-import { AntDesign } from "@expo/vector-icons";
 import { ActivityIndicator } from "react-native";
-import { ChildUnlockComponent } from '../../../components/ChildUnlockComponent';
+import ThemeService from "../../../services/ThemeService";
+import { ThemeContext } from "../../../context/ThemeContext";
 
 // Report page displaying data from the current paymentlog
 export function Report(props) {
   const [paymentLog, setPaymentLog] = useState(null);
   const { t } = useTranslation();
 
+  const { themeSettings } = useContext(ThemeContext);
+  const styles = ThemeService.getStyle(reportStyle, themeSettings);
+
   useFocusEffect(
     useCallback(() => {
+      console.log("Report useFocusEffect");
       getPaymentLog();
     }, [])
   );
@@ -48,31 +55,41 @@ export function Report(props) {
 
   if (!paymentLog) {
     return (
-      <ChildUnlockComponent>
-        <View style={styles.reportCoontainer}>
+      <View style={styles.pageContainer}>
+        <View style={[styles.loadingCoontainer]}>
           <ActivityIndicator size="large" color="#0f0f0f" />
           <Text>{t('reportLoadingPaymentLog')}</Text>
         </View>
-      </ChildUnlockComponent>
+      </View>
     );
   } else {
     return (
-      <ChildUnlockComponent>
-        <ScrollView style={styles.reportCoontainer}>
-          <ReportView
-            paymentLog={paymentLog}
-            resetPaymentLog={resetPaymentLog}
-            setPaymentLog={setPaymentLog}
-          />
-        </ScrollView>
-      </ChildUnlockComponent>
+      <View style={styles.container}>
+        <SafeAreaView style={styles.container}>
+          <ScrollView
+            style={styles.reportCoontainer}
+            contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
+          >
+            <ReportView
+              paymentLog={paymentLog}
+              resetPaymentLog={resetPaymentLog}
+              setPaymentLog={setPaymentLog}
+            />
+          </ScrollView>
+        </SafeAreaView>
+      </View>
     );
   }
 }
 
-const styles = StyleSheet.create({
+const reportStyle = (context) => ({
+  loadingCoontainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
   reportCoontainer: {
     flex: 1,
-    backgroundColor: "white",
+    padding: context.smallSpacing,
   },
 });

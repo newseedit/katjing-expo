@@ -68,7 +68,7 @@ export const SettingsProvider = ({ children }) => {
     const setRecipientMessage = (message) => {
         message = message.trim(); // Trim whitespace
         // remove characters except a-z, 0-9, åäö, !?(),.-:; and space
-        message = message.replace(/[^a-zA-Z0-9åäöÅÄÖ\!\?\(\)\,\.\\\-\:\; ]/g, '');
+        message = message.replace(/[^a-zA-Z0-9åäöÅÄÖ\!\?\(\)\,\.\\\-\:\;\# ]/g, '');
         if (message.length > 50) {
             message = message.substring(0, 50); // Trim to 50 characters
         }

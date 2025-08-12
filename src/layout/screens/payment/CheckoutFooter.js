@@ -1,111 +1,102 @@
+import React, {
+  useContext
+} from 'react';
 import {
   View,
   TouchableOpacity,
   Text,
-  StyleSheet
+  SafeAreaView,
 } from 'react-native';
 import { ToastKatjing } from '../../../services/ToastKatjing';
 import { useTranslation } from 'react-i18next';
+import ThemeService from "../../../services/ThemeService";
+import { ThemeContext } from "../../../context/ThemeContext";
+import CustomButton from "../../../components/CustomButton";
 
 
 export function CheckoutFooter({
   totalSum,
   cart,
   showPaymentView,
-  setShowPaymentView,
+  showPayment,
   resetCart,
   registration,
-  scrollViewRef,
 }) {
   const { t } = useTranslation();
+  const { themeSettings } = useContext(ThemeContext);
+  const styles = ThemeService.getStyle(footerStyle, themeSettings);
+
+  const isDueForPayment = cart.length > 0 && totalSum > 0;
 
 
   return (
-    <View style={styles.footerContainer}>
-      <TouchableOpacity
-        style={styles.buttonFooter}
-        onPress={() => {
-          resetCart();
-          setShowPaymentView(false);
-        }}
-      >
-        <Text style={styles.buttonFooterText}>
-          {t("swishViewNewCustumerText")}
-        </Text>
-      </TouchableOpacity>
+      <SafeAreaView style={styles.footerContainer}>
+        <View style={styles.buttonContainer}>
+        <CustomButton
+          styleContainer={[styles.button, isDueForPayment ? {} : styles.buttonInactive]}
+          styleLabel={[styles.buttonText, isDueForPayment ? {} : styles.buttonTextInactive]}
+          onPress={() => {
+            resetCart();
+          }}
+          label={t("paymentResetCart")}
+        />
+        </View>
 
       <Text style={styles.headerTotalSum}>
         {totalSum} {t("checkoutTotalSumValue")}
       </Text>
 
-      {cart?.some((item) => item.amount > 0) ? (
-        <TouchableOpacity
-          style={styles.buttonFooter}
+      <View style={styles.buttonContainer}>
+      {isDueForPayment ? (
+        <CustomButton
+          styleContainer={styles.button}
+          styleLabel={styles.buttonText}
           onPress={() => {
             if (showPaymentView) {
-              resetCart();
-              setShowPaymentView(false);
               registration();
             } else {
-              // Show QR and swish info
-              scrollViewRef.current?.scrollTo({ y: 0, animated: true });
-              setShowPaymentView(true);
+              showPayment();
             }
           }}
-        >
-          <Text style={styles.buttonFooterText}>
-            {showPaymentView ? t("swishViewRegBuyText") : t("showQRcodetext")}
-          </Text>
-        </TouchableOpacity>
+            label={showPaymentView ? t("paymentRegisterCart") : t("paymentShowPayment")}
+          />
       ) : (
-        <TouchableOpacity
-          style={styles.buttonFooter}
+        <CustomButton
+          styleContainer={[styles.button, styles.buttonInactive]}
+          styleLabel={[styles.buttonText, styles.buttonTextInactive]}
           onPress={() => {
             ToastKatjing(t("errorRegister"));
-            setShowPaymentView(false);
           }}
-        >
-          <Text style={styles.buttonFooterText}>
-            {t("showQRcodetext")}
-          </Text>
-        </TouchableOpacity>
+          label={t("paymentShowPayment")}
+        />
       )}
-
-    </View>
+      </View>
+      </SafeAreaView>
   );
 }
 // TODO: move to separate file and "inherit" from common styles
-const styles = StyleSheet.create({
+const footerStyle = (context) => ({
   footerContainer: {
+    marginTop: context.smallSpacing,
+    marginLeft: context.smallSpacing,
+    marginRight: context.smallSpacing,
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  buttonContainer: {
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center',
-    padding: 10,
   },
   buttonFooter: {
-    width: '20%',
-    height:  50,
-    backgroundColor: '#FAFAFA',
-    borderWidth: 1,
-    borderRadius: 10,
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginHorizontal: 5,
-    marginRight: 100,
-    marginLeft: 100,
-
   },
   buttonFooterText: {
-    color: 'black',
-    fontSize: 18,
-    fontWeight: 'bold',
-    textAlign: 'center',
   },
   headerTotalSum: {
-    fontSize: 30,
+    fontSize: context.headerFontSize,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: context.textColor,
   },
 });

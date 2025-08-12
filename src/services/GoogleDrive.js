@@ -61,6 +61,21 @@ export const uploadSpreadsheet = async (accessToken, jsonData) => {
   }
 };
 
+
+
+
+
+/* 
+ * UNUSED! Kept in case it is needed but can probably be removed. 
+ * Advanced Google Sheet handling should be done in the future web 
+ * service and not in the app.
+ */
+/*
+
+
+
+
+
 // Fetch all the spreadsheets white Katjing in the mane
 export const fetchSpreadsheets = async (accessToken) => {
   try {
@@ -306,3 +321,5 @@ export const uploadSpreadsheetData = async (spreadsheetId, sheetName, data, acce
     return false;
   }
 };
+*/
+/* END UNUSED */
