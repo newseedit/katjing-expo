@@ -4,6 +4,7 @@ import {
   View,
   KeyboardAvoidingView,
   useWindowDimensions,
+  SafeAreaView,
 } from "react-native";
 import { PaymentView } from "./PaymentView";
 import CheckoutView from "./CheckoutView";
@@ -227,42 +228,44 @@ export function Payment(props) {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={[styles.container]}
       >
-        <ScrollView
-          style={styles.pageContainer}
-          keyboardShouldPersistTaps='always'
-          contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
-          ref={scrollViewRef}
-        >
-          <View style={styles.partsContainer}>
-            <View
-              style={styles.paymentContainer}>
-            <CheckoutView
-              styles={styles.checkoutContainer}
-              cart={cart}
-              onPressRemoveOneItemToAmount={onPressRemoveOneItemToAmount}
-              onPressAddOneItemToAmount={onPressAddOneItemToAmount}
-              onPressAddItemOnce={onPressAddItemOnce}
-              setCart={setCart}
-            />
+          <ScrollView
+            style={styles.pageContainer}
+            keyboardShouldPersistTaps='always'
+            contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
+            ref={scrollViewRef}
+          >
+        <SafeAreaView style={styles.container}>
+            <View style={styles.partsContainer}>
+              <View
+                style={styles.paymentContainer}>
+                <CheckoutView
+                  styles={styles.checkoutContainer}
+                  cart={cart}
+                  onPressRemoveOneItemToAmount={onPressRemoveOneItemToAmount}
+                  onPressAddOneItemToAmount={onPressAddOneItemToAmount}
+                  onPressAddItemOnce={onPressAddItemOnce}
+                  setCart={setCart}
+                />
+              </View>
+              <View
+                style={styles.paymentContainer}
+                onLayout={(event) => {
+                  const { y } = event.nativeEvent.layout;
+                  setPaymentViewY(y);
+                }}
+              >
+                <PaymentView
+                  styles={styles.paymentContainer}
+                  totalSum={totalSum}
+                  cart={cart}
+                  setCart={setCart}
+                  showPaymentView={showPaymentView}
+                  addTip={addTip}
+                />
+              </View>
             </View>
-            <View
-              style={styles.paymentContainer}
-              onLayout={(event) => {
-                const { y } = event.nativeEvent.layout;
-                setPaymentViewY(y);
-              }}
-            >
-              <PaymentView
-                styles={styles.paymentContainer}
-                totalSum={totalSum}
-                cart={cart}
-                setCart={setCart}
-                showPaymentView={showPaymentView}
-                addTip={addTip}
-              />
-            </View>
-          </View>
-        </ScrollView>
+        </SafeAreaView>
+          </ScrollView>
       </KeyboardAvoidingView>
       <View style={styles.footerContainer}>
         <CheckoutFooter
@@ -293,5 +296,6 @@ const paymentStyles = (context) => StyleSheet.create({
   },
   footerContainer: {
     flexDirection: 'row',
+    backgroundColor: context.backgroundColorComplementary,
   }
 });

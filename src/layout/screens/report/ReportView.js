@@ -1,26 +1,25 @@
+import React, {
+  useState,
+  useCallback,
+  useContext,
+  useEffect
+} from "react";
 import {
   View,
   Text,
   FlatList,
   useWindowDimensions,
-  TouchableOpacity,
-  Alert,
+  Pressable,
 } from "react-native";
 import { useTranslation } from "react-i18next";
-import React, { useState, useCallback } from "react";
 import { useFocusEffect } from "@react-navigation/native";
 import { BarChart } from "react-native-chart-kit";
-import { styles } from "./ReportViewStyle";
-import { AntDesign } from "@expo/vector-icons";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { GoogleSignInComponent } from "../settings/GoogleSettingsView";
-
-
+import { reportViewStyle } from "./ReportViewStyle";
+import ThemeService from "../../../services/ThemeService";
+import { ThemeContext } from "../../../context/ThemeContext";
 
 export function ReportView({
   paymentLog,
-  resetPaymentLog,
-  setPaymentLog,
 }) {
 
   // Assign unique IDs to the salesData
@@ -35,11 +34,17 @@ export function ReportView({
     datasets: [{ data: [0] }],
   });
 
+  const { themeSettings } = useContext(ThemeContext);
+  const styles = ThemeService.getStyle(reportViewStyle, themeSettings);
+
+  useEffect(() => {
+    parsePaymentLogToChartData();
+  }, [paymentLog, chartIncludePrice]);
+
   useFocusEffect(
     useCallback(() => {
-      updateBarChartWidth();
       parsePaymentLogToChartData();
-    }, [paymentLog, chartIncludePrice, width]) // Add dependencies to ensure the latest values are used
+    }, [paymentLog, chartIncludePrice]) // Add dependencies to ensure the latest values are used
   );
 
   const changBarChartValue = (setBarChartValue) => {
@@ -88,8 +93,8 @@ export function ReportView({
     // Iterate through the chartdata sorted by amount
     let sortedData = chartdata.sort((a, b) => a.amount - b.amount);
     let otherSum = 0;
-    // remove items more than 14 and sum them up
-    const limitBarChartItems = 14;
+    // based on chart size limit the number of visible items
+    const limitBarChartItems = (barChartWidth < 400) ? 5 : 14;
     if (sortedData.length > limitBarChartItems) {
       otherItems = sortedData.slice(0, sortedData.length - limitBarChartItems);
       otherSum = otherItems.reduce((sum, item) => sum + item.amount, 0);
@@ -113,69 +118,35 @@ export function ReportView({
 
   }
 
-  // Handle deletion of a sale entry
-  const handleDelete = (id) => {
-    Alert.alert(
-      t("deletePurchaseConfirmationTitle"),
-      t("deletePurchaseConfirmationText"),
-      [
-        { text: t("deletePurchaseConfirmationCancelButton"), style: "cancel" },
-        {
-          text: t("deletePurchaseConfirmationDeleteButton"),
-          style: "destructive",
-          onPress: async () => {
-            const updatedData = paymentLog.filter((item, index) => index !== id);
-
-            // Update state (via prop)
-            setPaymentLog(updatedData);
-
-            try {
-              await AsyncStorage.setItem("PaymentLog", JSON.stringify(updatedData));
-              console.log("Deleted item and updated AsyncStorage.");
-            } catch (error) {
-              console.error("Failed to update AsyncStorage:", error);
-            }
-          },
-        },
-      ]
-    );
-  };
-
-  const resetdataPaymentLog = async () => {
-    setPaymentLog([]);
-    await AsyncStorage.removeItem("PaymentLog");
-  };
-
-  const updateBarChartWidth = () => {
-    let newBarChartWidth = Math.floor(((width / 3) * 2) - 32); // 2/3 of the screen width minus some padding
-    setBarChartWidth(newBarChartWidth);
-  };
-
   return (
-    <View style={styles.reportViewContainer}>
-      {/* Header */}
-      <View style={styles.headerSection}>
-        <Text style={styles.header}>{t("reportHeader")}</Text>
-      </View>
+    <View style={styles.container}>
+      <Text style={styles.header}>{t("reportHeader")}</Text>
 
-      {/* Chart and overview */}
-      <View style={styles.numberSection}>
-        {/* Bar Chart */}
-        <View style={styles.chart}>
-          <TouchableOpacity
-            onPress={() => {
-              changBarChartValue();
-            }}
-          >
+
+      {/* Bar Chart */}
+      <View
+        style={styles.chart}
+        onLayout={(event) => {
+          const { width } = event.nativeEvent.layout;
+          console.log("BarChart width:", width);
+          setBarChartWidth(width);
+        }}
+
+      >
+        <Pressable
+          onPress={() => {
+            changBarChartValue();
+          }}
+        >
           <BarChart
             data={chartData}
             width={barChartWidth}
             height={420}
             chartConfig={{
-              backgroundColor: "#f0f0f0",
-              backgroundGradientFrom: "#f0f0f0",
-              backgroundGradientTo: "#f0f0f0",
-              color: (opacity = 1) => `rgba(69, 127, 36, ${opacity})`,
+              backgroundColor: themeSettings.backgroundColorComplementary,
+              backgroundGradientFrom: themeSettings.backgroundColorComplementary,
+              backgroundGradientTo: themeSettings.backgroundColorComplementary,
+              color: (opacity = 1) => themeSettings.mainColor,
               decimalPlaces: 0,
               barPercentage: 0.9, // Adjust bar spacing
             }}
@@ -184,58 +155,37 @@ export function ReportView({
             fromZero={true}
             style={styles.barChart}
           />
-          </TouchableOpacity>
-        </View>
+        </Pressable>
+      </View>
+
+      {/* Chart and overview */}
+      <View style={styles.numberSection}>
         {/* Total earnings */}
         <View style={styles.sidePanel}>
-          <TouchableOpacity
-              onPress={() => {
-                changBarChartValue(true);
-              }}
+          <Pressable
+            onPress={() => {
+              changBarChartValue(true);
+            }}
           >
-          <View style={styles.numberUnit}>
-            <Text style={styles.numberUnitHeader}>{t("reportText1")}</Text>
-            <Text style={styles.numberUnitNumber}>
-              {totalSales} {t("checkoutTotalSumValue")}
-            </Text>
-          </View>
-          </TouchableOpacity>
-          <TouchableOpacity
-              onPress={() => {
-                changBarChartValue(false);
-              }}
-          >
-          <View style={styles.numberUnit}>
-            <Text style={styles.numberUnitHeader}>{t("reportText3")}</Text>
-            <Text style={styles.numberUnitNumber}>
-              {totalItemsSold} {t("checkoutAmountText")}
-            </Text>
-          </View>
-          </TouchableOpacity>
-          {/*
-          {bestProduct.count != 0 && (
-            <View style={styles.numberUnit}>
-              <Text style={styles.numberUnitHeader}>
-                <MaterialCommunityIcons
-                  name="cart-heart"
-                  size={28}
-                  color="#457F24"
-                />
-                {t("mostSoldItemText")}
+            <View style={[styles.numberUnit, (chartIncludePrice ? styles.numberUnitFocus : {})]}>
+              <Text style={styles.numberUnitHeader}>{t("reportText1")}</Text>
+              <Text style={styles.numberUnitNumber}>
+                {totalSales} {t("checkoutTotalSumValue")}
               </Text>
-              <Text style={styles.numberUnitNumber}>{bestProduct.name}!</Text>
             </View>
-          )}
-
-*/}
-          <View>
-            <View>
-              <Text style={styles.salesHeader}>{t("settingHeaderGoogleInfo")}</Text>
+          </Pressable>
+          <Pressable
+            onPress={() => {
+              changBarChartValue(false);
+            }}
+          >
+            <View style={[styles.numberUnit, (!chartIncludePrice ? styles.numberUnitFocus : {})]}>
+              <Text style={styles.numberUnitHeader}>{t("reportText3")}</Text>
+              <Text style={styles.numberUnitNumber}>
+                {totalItemsSold} {t("checkoutAmountText")}
+              </Text>
             </View>
-            <GoogleSignInComponent handleDeletePaymentLog={resetdataPaymentLog} />
-          </View>
-
-
+          </Pressable>
         </View>
       </View>
 
@@ -245,7 +195,6 @@ export function ReportView({
 
       </View>
       <View style={styles.listContainer}>
-
         <FlatList
           data={paymentLog}
           keyExtractor={(_, index) => index.toString()}
@@ -259,29 +208,13 @@ export function ReportView({
                   </Text>
                 ))}
               </Text>
-              <Text style={styles.smallCell}>
-                {item.cart.reduce((sum, product) => sum + product.amount, 0)}
-              </Text>
               <Text style={styles.smallCell}>{item.totalSum}</Text>
               <Text style={styles.mediumCell}>{item.date}</Text>
-
-              <TouchableOpacity
-                style={styles.buttonDelete}
-                onPress={() => handleDelete(index)}
-              >
-                  <AntDesign
-                    style={[styles.buttonText, styles.buttonTextDanger]}
-                    name="delete"
-                    size={20}
-                    color="#D60000"
-                  />
-              </TouchableOpacity>
             </View>
           )}
           ListHeaderComponent={
             <View style={styles.tableHeader}>
               <Text style={styles.bigCellHeader}>{t("itemList")}</Text>
-              <Text style={styles.smallCellHeader}>{t("sheetColumnAmount")}</Text>
               <Text style={styles.smallCellHeader}>{t("sheetColumnPrice")}</Text>
               <Text style={styles.mediumCellHeader}>{t("sheetColumnDate")}</Text>
             </View>
@@ -289,26 +222,15 @@ export function ReportView({
           ListFooterComponent={
             <View style={styles.tableBottom}>
               <Text style={styles.bigCellHeader}>{t("checkoutTotalSumText")}</Text>
-              <Text style={styles.smallCellHeader}>{totalItemsSold}</Text>
-              <Text style={styles.smallCellHeader}>
+              {/* SWAP: Intentional swap of medium and small cell to make more room for sum */}
+              <Text style={styles.mediumCellHeader}>
                 {totalSales} {t("checkoutAmountCost")}
               </Text>
-              <Text style={styles.mediumCellHeader}>{""}</Text>
+              <Text style={styles.smallCellHeader}>{""}</Text>
+              {/* /SWAP: End of swap of columns */}
             </View>
           }
         />
-      </View>
-
-      {/* Reset button */}
-      <View style={styles.resetButtonContainer}>
-        <TouchableOpacity
-          style={styles.resetButton}
-          onPress={() => {
-            resetPaymentLog(), console.log("Reset button clicked");
-          }}
-        >
-          <Text style={styles.resetButtonText}>{t("resetButtonText")}</Text>
-        </TouchableOpacity>
       </View>
     </View>
   );
