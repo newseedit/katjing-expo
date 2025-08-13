@@ -163,5 +163,11 @@
   "paymentDataResetSuccess": "Försäljningsdata är nollställd",
   "settingsResetSuccess": "Alla inställningar är nollställda",
   "settingsInputInvalidCharacters": "Otillåtet tecken i meddelande (bortaget).",
-  "LockedPasscodeNoteSet": "Vänligen ange en sexsiffrig kod"
+  "LockedPasscodeNoteSet": "Vänligen ange en sexsiffrig kod",
+  "SocialMediaHeadline": "Hjälp oss hjälpa dig! Dela Katjing!",
+  "SocialMediaInformation": "Hjälp oss genom att gilla Katjing i sociala media! Vi hade blivit jätteglada om ni delade en bild med oss om hur ni anvnder Katjing.",
+  "SocialMediaFacebookUrl": "https://www.facebook.com/profile.php?id=61554974873947",
+  "SocialMediaInstagramUrl": "https://www.instagram.com/katjing.app/",
+  "SocialMediaTikTokUrl": "https://www.tiktok.com/@katjing.app",
+  "SocialMediaYouTubeUrl": "https://www.youtube.com/@katjing-app"
 }
