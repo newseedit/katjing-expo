@@ -23,7 +23,7 @@ export function CompanyInfoView() {
     <View style={styles.companyContainer}>
       {/* Add the newseed logo here*/}
       <Image 
-        source={require("../../../../assets/newseedLogo.png")}
+        source={require("../../../../assets/newseed_520x140.png")}
         style={styles.logoStyle}
       />
       <Text style={styles.paragraph}>{t("companyText")}</Text>
@@ -50,13 +50,12 @@ const companyInfoViewStyle = (context) => StyleSheet.create({
     justifyContent: "center",
   },
   logoStyle: {
-    margin: context.mediumSpacing,
-    width: "207",
-    height: "95",
+    width: "340",
+    height: "92",
     alignSelf: "center",
   },
   linkView: {
-    margin: context.mediumSpacing,
+    marginBottom: context.mediumSpacing,
     alignContent: "center",
     alignItems: "center",
   },
