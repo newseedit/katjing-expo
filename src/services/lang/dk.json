@@ -161,5 +161,11 @@
   "paymentDataResetSuccess": "Salgsdata er nulstillet",
   "settingsResetSuccess": "Alle indstillinger er nulstillet",
   "settingsInputInvalidCharacters": "Ugyldig tegn i besked (fjernet).",
-  "LockedPasscodeNoteSet": "Indtast venligst en sekscifret kode"
+  "LockedPasscodeNoteSet": "Indtast venligst en sekscifret kode",
+  "SocialMediaHeadline": "Hjælp os med at hjælpe dig! Del Katjing!",
+  "SocialMediaInformation": "Hjælp os ved at synes godt om Katjing på sociale medier! Jo flere der bruger Katjing, jo mere kan vi udvikle appen. Del gerne eller læg et billede op af, hvordan det ser ud, når I bruger Katjing. Vi ville blive meget glade!",
+  "SocialMediaFacebookUrl": "https://www.facebook.com/profile.php?id=61554974873947",
+  "SocialMediaInstagramUrl": "https://www.instagram.com/katjing.app/",
+  "SocialMediaTikTokUrl": "https://www.tiktok.com/@katjing.app",
+  "SocialMediaYouTubeUrl": "https://www.youtube.com/@katjing-app"
 }

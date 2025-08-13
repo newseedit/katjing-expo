@@ -12,7 +12,7 @@ import {
 import { AppInfoView } from "./AppInfoView";
 import { CompanyInfoView } from "./CompanyInfoView";
 import { GetStartedView } from "./GetStartedView";
-import { UpgradeView } from "./UpgradeView";
+import { SocialMediaView } from "./SocialMediaView";
 import { ScrollView } from "react-native-gesture-handler";
 import { useTranslation } from "react-i18next";
 import { KATJING_VERSION, KATJING_COPYRIGHT_DATE } from "../../../../AppConstants";
@@ -65,8 +65,8 @@ export function Home(props) {
         <SafeAreaView style={styles.container}>
           <Text style={styles.homeHeader}>{t("aboutHeaderText")}</Text>
           <Text style={styles.homeHeadertext}>{t("aboutText")}</Text>
-          <UpgradeView navigation={props.navigation}></UpgradeView>
           <GetStartedView navigation={props.navigation}></GetStartedView>
+          <SocialMediaView/>
           <View style={styles.partsContainer}>
             <View style={styles.appInfoView}><AppInfoView/></View>
             <View style={styles.companyInfoView}><CompanyInfoView/></View>
