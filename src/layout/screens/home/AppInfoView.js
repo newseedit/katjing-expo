@@ -21,7 +21,7 @@ export function AppInfoView() {
   return (
     <View style={styles.appInfoContainer}>
       <Image
-        source={require("../../../../assets/appLogo.png")}
+        source={require("../../../../assets/katjing_520x140.png")}
         style={styles.logoStyle}
       />
       <Text style={styles.paragraph}>{t("katjingText")}</Text>
@@ -48,13 +48,12 @@ const AppInfoViewStyle = (context) => StyleSheet.create({
     justifyContent: "center",
   },
   logoStyle: {
-    margin: context.mediumSpacing,
-    width: "230",
-    height: "60",
+    width: "340",
+    height: "92",
     alignSelf: "center",
   },
   linkView: {
-    margin: context.mediumSpacing,
+    marginBottom: context.mediumSpacing,
     alignContent: "center",
     alignItems: "center",
   },
