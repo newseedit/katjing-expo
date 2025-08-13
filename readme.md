@@ -144,9 +144,10 @@ TODO: The reload of the app could possibly be triggered by either the run transl
 
 ## Git Branches
 ```
-master				# main branch with stable released version
-master-ios			# main branch for ios builds
-master-android		# main branch for android builds
+main				# main branch with stable released version
+main-ios			# main branch for ios builds
+main-android		# main branch for android builds
+release				# a branch currently being tested before release
 develop				# current stable development
 feature/*			# one branch for each development issue
 hotfix/*			# used if ever a hotfix is required
@@ -156,6 +157,20 @@ The setup is loosely based on [https://nvie.com/posts/a-successful-git-branching
 The master branch should always contain the latest stable published version of the app. Since there might be a difference between releases on iOS and Android we have a special case with two additional master branches.
 
 The branches master-ios and master-android SHOULD always reflect the latest built and deployed version of the app for the platforms.
+
+***Branch flow:***
+ 1. Create a new branch to work in `feature/123_issue_github`, always branch out from `develop`.
+ 2. When ready merge `feature`-branch back into `develop`.
+ 3. When ready for `release`, merge develop into `release`. The release branch should now update version numbers wherever needed.
+ 4. When `release` is done being tested and it builds it should be merge to `main-ios` and/or `main-android`.
+ 5. When either of the platform branches got released merge that branch into `main`.
+ 6. After release merge `main` into `develop`.
+
+ To create a hotfix do the same flow as above only branch out from `main` instead. Also a hotfix can go straight to `release` without passing through `develop`.
+
+***Caveat:***
+ - if the build for some reason fails in `main-ios` or `main-android` you should either not push the change to the repository and do a local reset on the branch or if that is too late do a revert. These branches MUST reflect what the current latest version is.
+ - main can get merge conflicts from ios/android but try and keep conflicting settings separate to avoid repeated conflicts due to this.
 
 ## Testing
 
