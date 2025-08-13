@@ -136,7 +136,10 @@ export const ChildUnlockComponent = ({ children }) => {
     if (unlockAttempts > PASSCODE_ATTEMPTS) {
         return (
             <View style={{ backgroundColor: 'white', flex: 1 }}>
-                <ScrollView style={styles.childLockContainer} keyboardShouldPersistTaps='always'>
+                <ScrollView
+                    style={styles.childLockContainer}
+                    keyboardShouldPersistTaps='handled'
+                >
                     <Text style={styles.header}>
                         {t('activeChildLockHeader')}
                     </Text>
@@ -183,7 +186,7 @@ export const ChildUnlockComponent = ({ children }) => {
             <View style={styles.container}>
                 <ScrollView
                     style={styles.childLockContainer}
-                    keyboardShouldPersistTaps='always'
+                    keyboardShouldPersistTaps='handled'
                     contentContainerStyle={{ paddingBottom: 264 }} // Add extra space at the end
                 >
                     <Text style={styles.header}>

@@ -234,7 +234,7 @@ export function Payment(props) {
       >
           <ScrollView
             style={styles.pageContainer}
-            keyboardShouldPersistTaps='always'
+            keyboardShouldPersistTaps='handled'
             contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
             ref={scrollViewRef}
           >
