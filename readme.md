@@ -56,6 +56,7 @@ src/services/lang/	 # Language files (generated)
 - Delete unused code! If you really want to keep it place a comment of WHY it is kept.
 - Generally functions contain verbs and classes do not contain verbs.
 - Generally file names should match the class names they contain.
+- Components with only one attribute can be single line. Components with multiple attributes should be multiline.
 
 When writing this there are many deviations. The ambition is to remove them during continued development.
 
@@ -126,6 +127,20 @@ const localStyle = (context) => ({
 const { themeSettings } = useContext(ThemeContext);
 const  styles = ThemeService.getStyle(localStyle, themeSettings);
 ```
+
+## Translation
+All translations are written in the `translation.csv` file. To add a new translation to the app do the following steps:
+
+ 1. Write a new line in translation.csv containing the key and translations of the new text.
+ 2. Run `npm run translate` in the command line
+ 3. The files in src/services/lang/ are now updated with the latest language files however it is generally not detected by the auto reload.
+ 4. Caveat: Manually reload the app in the simulator/development environment.
+
+The translation will ignore any keys that are not present in the `src`-folder. This is to avoid having unused translations included in the app.
+
+Regarding the need to reload the app: This is due to performance issues with loading the i18n library multiple times. Since it is pretty rare to add translations it's a small caveat.
+
+TODO: The reload of the app could possibly be triggered by either the run translate command or by detecting the change in the lang-folder but is as of writing not a priority.
 
 ## Git Branches
 ```
