@@ -43,7 +43,6 @@ export function AppInfoView() {
 const AppInfoViewStyle = (context) => StyleSheet.create({
   appInfoContainer: {
     flex: 1,
-    marginTop: 48,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -51,6 +50,7 @@ const AppInfoViewStyle = (context) => StyleSheet.create({
     width: "340",
     height: "92",
     alignSelf: "center",
+    marginBottom: context.mediumSpacing,
   },
   linkView: {
     marginBottom: context.mediumSpacing,
