@@ -23,7 +23,7 @@ export function CompanyInfoView() {
     <View style={styles.companyContainer}>
       {/* Add the newseed logo here*/}
       <Image 
-        source={require("../../../../assets/newseed_520x140.png")}
+        source={require("../../../assets/newseed_520x140.png")}
         style={styles.logoStyle}
       />
       <Text style={styles.paragraph}>{t("companyText")}</Text>

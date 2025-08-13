@@ -38,6 +38,7 @@ App.js				 # Entry
 AppConstants.js		 # Constants used throughout the app
 AppProviders.js		 # Context providers for the app
 translations.csv	 # All text and translations for the app
+assets/				 # Support files for deployment (like icons etc)
 src/                 # Main source code
 src/assets/          # Support files like images, fonts, sounds
 src/components/		 # Reusable components

@@ -21,7 +21,7 @@ export function AppInfoView() {
   return (
     <View style={styles.appInfoContainer}>
       <Image
-        source={require("../../../../assets/katjing_520x140.png")}
+        source={require("../../../assets/katjing_520x140.png")}
         style={styles.logoStyle}
       />
       <Text style={styles.paragraph}>{t("katjingText")}</Text>

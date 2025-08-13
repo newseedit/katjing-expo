@@ -24,6 +24,7 @@ import { Audio } from "expo-av";
 import { SettingsContext } from "../../../context/SettingsContext";
 import ThemeService from "../../../services/ThemeService";
 import { ThemeContext } from "../../../context/ThemeContext";
+import katjingsound from "../../../assets/tunes/katjing.mp3";
 
 
 export function Payment(props) {
@@ -167,9 +168,7 @@ export function Payment(props) {
   }
 
   async function playSound() {
-    const { sound } = await Audio.Sound.createAsync(
-      require("../../../../assets/katjingSound.mp3")
-    );
+    const { sound } = await Audio.Sound.createAsync(katjingsound);
     setSound(sound);
     await sound.playAsync();
   }

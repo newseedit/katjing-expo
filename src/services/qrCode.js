@@ -4,7 +4,7 @@ import { internationalPhoneNumberFormat } from "./HelperService";
 // Generate QR code for Swish
 export const SwishQrCode = (props) => {
     const {number, amount, message} = props
-    const swishLogo = require('../../assets/SwishLogo.png');
+    const swishLogo = require('../assets/SwishLogo.png');
     const formatedNumber = internationalPhoneNumberFormat(number, "46");
 
     if (amount != 0) {
