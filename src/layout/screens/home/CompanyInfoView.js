@@ -44,7 +44,6 @@ export function CompanyInfoView() {
 
 const companyInfoViewStyle = (context) => StyleSheet.create({
   companyContainer: {
-    marginLeft: context.landscape ? context.smallSpacing : 0,
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
@@ -53,6 +52,7 @@ const companyInfoViewStyle = (context) => StyleSheet.create({
     width: "340",
     height: "92",
     alignSelf: "center",
+    marginBottom: context.mediumSpacing,
   },
   linkView: {
     marginBottom: context.mediumSpacing,
