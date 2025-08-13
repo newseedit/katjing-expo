@@ -70,7 +70,7 @@ export const ChildLockView = (props) => {
         <View style={styles.container}>
             <ScrollView 
                 style={styles.childLockContainer}
-                keyboardShouldPersistTaps='always'
+                keyboardShouldPersistTaps='handled'
                 contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
             >
                 <Text style={styles.header}>

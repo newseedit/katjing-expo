@@ -56,7 +56,7 @@ export function Settings() {
         <SafeAreaView style={styles.container}>
         <ScrollView
           style={styles.settingsContainer}
-          keyboardShouldPersistTaps='always'
+          keyboardShouldPersistTaps='handled'
           contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
         >
           <View style={styles.partsContainer}>

@@ -59,7 +59,7 @@ export function Home(props) {
     >
       <ScrollView
         style={styles.pageContainer}
-        keyboardShouldPersistTaps='always'
+        keyboardShouldPersistTaps='handled'
         contentContainerStyle={{ paddingBottom: 64 }} // Add extra space at the end
       >
         <SafeAreaView style={styles.container}>
