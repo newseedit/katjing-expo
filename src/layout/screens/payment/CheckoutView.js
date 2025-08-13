@@ -9,23 +9,22 @@ import {
   useContext,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { Audio } from "expo-av";
-import c4 from "../../../../assets/tunes/c4.mp3";
-import d4 from "../../../../assets/tunes/d4.mp3";
-import e4 from "../../../../assets/tunes/e4.mp3";
-import f4 from "../../../../assets/tunes/f4.mp3";
-import g4 from "../../../../assets/tunes/g4.mp3";
-import a4 from "../../../../assets/tunes/a4.mp3";
-import b4 from "../../../../assets/tunes/b4.mp3";
-import c5 from "../../../../assets/tunes/c5.mp3";
+import c4 from "../../../assets/tunes/c4.mp3";
+import d4 from "../../../assets/tunes/d4.mp3";
+import e4 from "../../../assets/tunes/e4.mp3";
+import f4 from "../../../assets/tunes/f4.mp3";
+import g4 from "../../../assets/tunes/g4.mp3";
+import a4 from "../../../assets/tunes/a4.mp3";
+import b4 from "../../../assets/tunes/b4.mp3";
+import c5 from "../../../assets/tunes/c5.mp3";
 import { checkoutViewStyle } from "./checkoutViewStyle";
 import { ToastKatjing } from "../../../services/ToastKatjing";
 import ThemeService from "../../../services/ThemeService";
 import { ThemeContext } from "../../../context/ThemeContext";
 import CustomButton from "../../../components/CustomButton";
+import { useAudioPlayer } from 'expo-audio';
 
 export default function CheckoutView(props) {
-  const [setSound] = useState();
   const { t } = useTranslation();
 
   const [oneName, setName] = useState("");
@@ -59,9 +58,14 @@ export default function CheckoutView(props) {
   }
 
   async function playNote(file) {
-    const { sound } = await Audio.Sound.createAsync(file);
-    setSound(sound);
-    await sound.playAsync();
+    // TODO: Fix audio player, this doesnt seem to work?
+    /*
+    let audioplayer = useAudioPlayer(file);
+    if (audioplayer) {
+      audioplayer.seekTo(0);
+      audioplayer.play();
+    }
+    */
   }
 
   return (
