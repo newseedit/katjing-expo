@@ -20,11 +20,11 @@ import { ScrollView } from "react-native-gesture-handler";
 import React, { useRef } from "react";
 import { CheckoutFooter } from "./CheckoutFooter";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Audio } from "expo-av";
 import { SettingsContext } from "../../../context/SettingsContext";
 import ThemeService from "../../../services/ThemeService";
 import { ThemeContext } from "../../../context/ThemeContext";
 import katjingsound from "../../../assets/tunes/katjing.mp3";
+import { useAudioPlayer } from 'expo-audio';
 
 
 export function Payment(props) {
@@ -168,9 +168,14 @@ export function Payment(props) {
   }
 
   async function playSound() {
-    const { sound } = await Audio.Sound.createAsync(katjingsound);
-    setSound(sound);
-    await sound.playAsync();
+    // TODO: Fix audio player, this doesnt seem to work?
+    /*
+    let audioplayer = useAudioPlayer(katjingsound);
+    if (audioplayer) {
+      audioplayer.seekTo(0);
+      audioplayer.play();
+    }
+    */
   }
 
   function registration() {
