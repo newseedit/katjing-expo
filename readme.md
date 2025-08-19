@@ -155,20 +155,20 @@ For smaller releases (minor features or bugfixes) only increase the build versio
 | Minor version number | A milestone release that we collect new features into. | 7 |
 | Build version number | A build number that steadily increase for each deployment. | 22 |
 
-*** Major version number ***
+***Major version number***
 The major version number is only increased if major changes are done in the project. Such major changes
 could be redesign, refactor or a significant new feature (or multiple or combination of these).
 
-*** Minor version number ***
+***Minor version number***
 Between major versions there are minor versions deployed. These contain new features and updates. The minor
 version number is reset to zero when a new major version is released.
 
-*** Build version number ***
+***Build version number***
 Each time a new build is made and deployed the build number must be increased. This number therefore steadily
 increase over time during the same major/minor version. The build version number is set to zero when a
 new major or minor version is released.
 
-*** Settings version number (internal) ***
+***Settings version number (internal)***
 In addition to the version number for the project there is an internal version number for the settings data.
 This version number should only be changed if the stored settings structure change and an update is needed
 in order to make older versions compatible with newer versions.
