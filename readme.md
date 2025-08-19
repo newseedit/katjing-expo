@@ -143,6 +143,36 @@ Regarding the need to reload the app: This is due to performance issues with loa
 
 TODO: The reload of the app could possibly be triggered by either the run translate command or by detecting the change in the lang-folder but is as of writing not a priority.
 
+## Version numbers
+
+We use a tree part version number for this project, for example 1.7.22. Both major and minor version number increases
+should be planned and set up as milestones in the project. Do not increase these values without such a milestone set.
+For smaller releases (minor features or bugfixes) only increase the build version number.
+
+| Type | Description  | Example |
+|--|--|--|
+| Major version number | A big release number with major new features. | 1 |
+| Minor version number | A milestone release that we collect new features into. | 7 |
+| Build version number | A build number that steadily increase for each deployment. | 22 |
+
+*** Major version number ***
+The major version number is only increased if major changes are done in the project. Such major changes
+could be redesign, refactor or a significant new feature (or multiple or combination of these).
+
+*** Minor version number ***
+Between major versions there are minor versions deployed. These contain new features and updates. The minor
+version number is reset to zero when a new major version is released.
+
+*** Build version number ***
+Each time a new build is made and deployed the build number must be increased. This number therefore steadily
+increase over time during the same major/minor version. The build version number is set to zero when a
+new major or minor version is released.
+
+*** Settings version number (internal) ***
+In addition to the version number for the project there is an internal version number for the settings data.
+This version number should only be changed if the stored settings structure change and an update is needed
+in order to make older versions compatible with newer versions.
+
 ## Git Branches
 ```
 main				# main branch with stable released version
