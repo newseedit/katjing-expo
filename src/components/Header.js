@@ -26,7 +26,7 @@ export function Header(props) {
         onPress={() => {
           navigation.dispatch(DrawerActions.toggleDrawer());
         }}
-        style={{ marginLeft: 20, marginTop: 0 }}
+        style={{ marginLeft: 20, marginTop: 4}}
       >
         <AntDesign name="menu-fold" size={30} color="white" />
       </Pressable>

@@ -23,8 +23,6 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SettingsContext } from "../../../context/SettingsContext";
 import ThemeService from "../../../services/ThemeService";
 import { ThemeContext } from "../../../context/ThemeContext";
-import katjingsound from "../../../assets/tunes/katjing.mp3";
-import { useAudioPlayer } from 'expo-audio';
 
 
 export function Payment(props) {

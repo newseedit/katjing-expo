@@ -11,7 +11,7 @@ class ThemeService {
     }
 
     static isLandscape(width, height) {
-        if (width < 1200) {
+        if (width < 800) {
             return false;
         }
         return width > height;
