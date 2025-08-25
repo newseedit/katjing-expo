@@ -22,7 +22,6 @@ import { ToastKatjing } from "../../../services/ToastKatjing";
 import ThemeService from "../../../services/ThemeService";
 import { ThemeContext } from "../../../context/ThemeContext";
 import CustomButton from "../../../components/CustomButton";
-import { useAudioPlayer } from 'expo-audio';
 
 export default function CheckoutView(props) {
   const { t } = useTranslation();
