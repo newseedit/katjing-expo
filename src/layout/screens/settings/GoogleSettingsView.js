@@ -37,63 +37,81 @@ export const GoogleSettingsView = () => {
 
   const handleUploadSpreadSheet = async () => {
     try {
-      if (accessToken) {
-        console.log("Access Token", accessToken);
+      if (!accessToken) return;
 
-        const paymentLog = await getPaymentLog();
-        if (!paymentLog) {
-          ToastKatjing(t('googleSheetToastEmptyStorage'));
-          return false;
+      console.log("Access Token", accessToken);
+      console.log("Refresh Token", refreshToken);
+
+      const paymentLog = await getPaymentLog();
+      if (!paymentLog) {
+        ToastKatjing(t("googleSheetToastEmptyStorage"));
+        return false;
+      }
+
+      let accessTokenToUse = accessToken;
+
+      let newSpreadSheet = await uploadSpreadsheet(accessTokenToUse, paymentLog);
+      console.log("New Spreadsheet ID", newSpreadSheet);
+
+      // if token expired → try refresh
+      if (!newSpreadSheet) {
+        console.log("Access token expired. Trying refresh...");
+
+        const newAccessToken = await refreshAccessToken();
+        console.log("New Access Token", newAccessToken);
+
+        if (!newAccessToken) {
+          ToastKatjing(t("googleSheetGenericError"));
+          return;
         }
 
-        const newSpreadSheet = await uploadSpreadsheet(accessToken, paymentLog);
-        console.log("new", newSpreadSheet);
-        if (newSpreadSheet) {
-          // everything went well, save the sheet id and last synced date
-          const sheetData = {
-            accessToken: accessToken,
-            refreshToken: refreshToken,
-            sheetId: newSpreadSheet,
-            lastSynced: new Date(),
-          };
-          // save the sheet data to local storage for reference
-          await AsyncStorage.setItem("SheetData", JSON.stringify(sheetData));
-          setSpreadsheetId(newSpreadSheet);
-          setLastSynced(new Date().toLocaleString());
-          // clear the log for next upload
+        accessTokenToUse = newAccessToken;
+        newSpreadSheet = await uploadSpreadsheet(accessTokenToUse, paymentLog);
+        console.log("New Spreadsheet ID with new token", newSpreadSheet);
+      }
 
-          ToastKatjing(t('googleSheetToastSuccess'));
-          // show the Alert DO you want to delete the payment log or not
+      if (newSpreadSheet) {
+        const syncedTime = new Date();
 
-          Alert.alert(
-            t('googleSheetDeleteLogTitle'),
-            t('googleSheetDeleteLogMessage'),
-            [
-              {
-                text: t('googleSheetDeleteLogNo'),
-                style: 'cancel',
+        // update storage with the latest token + sheet info
+        const sheetData = {
+          accessToken: accessTokenToUse,
+          refreshToken: refreshToken,
+          sheetId: newSpreadSheet,
+          lastSynced: syncedTime,
+        };
+        await AsyncStorage.setItem("SheetData", JSON.stringify(sheetData));
+
+        // update UI state
+        setSpreadsheetId(newSpreadSheet);
+        setLastSynced(syncedTime.toLocaleString());
+
+        ToastKatjing(t("googleSheetToastSuccess"));
+
+        Alert.alert(
+          t("googleSheetDeleteLogTitle"),
+          t("googleSheetDeleteLogMessage"),
+          [
+            { text: t("googleSheetDeleteLogNo"), style: "cancel" },
+            {
+              text: t("googleSheetDeleteLogYes"),
+              onPress: () => {
+                console.log("Payment Log deleted");
+                AsyncStorage.removeItem("PaymentLog");
               },
-              {
-                text: t('googleSheetDeleteLogYes'),
-                onPress: () => {
-                  console.log("Payment Log deleted");
-                  AsyncStorage.removeItem('PaymentLog');
-                },
-              },
-            ],
-            { cancelable: true }
-          );
-
-        }
-        else {
-          ToastKatjing(t('googleSheetAddError'));
-        }
+            },
+          ],
+          { cancelable: true }
+        );
+      } else {
+        ToastKatjing(t("googleSheetAddError"));
       }
     } catch (error) {
-      ToastKatjing(t('googleSheetGenericError'));
+      console.error("Upload error", error);
+      ToastKatjing(t("googleSheetGenericError"));
     }
-
   };
+
 
   const getPaymentLog = async () => {
     const paymentLog = JSON.parse(await AsyncStorage.getItem('PaymentLog'));

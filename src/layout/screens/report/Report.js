@@ -68,10 +68,15 @@ export function Report(props) {
 }
 
 const reportStyle = (context) => ({
-  loadingCoontainer: {
+  container: {
+    flex: 1,
+    backgroundColor: context.backgroundColor,
+  },
+  loadingContainer: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
+  
   },
   reportCoontainer: {
     flex: 1,
