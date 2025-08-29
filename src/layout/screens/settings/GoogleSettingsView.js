@@ -62,6 +62,7 @@ export const GoogleSettingsView = () => {
 
         if (!newAccessToken) {
           ToastKatjing(t("googleSheetGenericError"));
+          logout();
           return;
         }
 
