@@ -25,15 +25,40 @@ import CustomButton from "../../../components/CustomButton";
 
 
 export const GoogleSettingsView = () => {
-  const [spreadsheetId, setSpreadsheetId] = useState(null);
-  const [lastSynced, setLastSynced] = useState(null);
-  const useProxy = Platform.select({ default: false });
-  const { t } = useTranslation();
+  
+ 
+
 
   const { login, logout, accessToken, refreshToken, refreshAccessToken } = GoogleAccess();
 
   const { themeSettings } = useContext(ThemeContext);
   const styles = ThemeService.getStyle(googleSettingsViewStyle, themeSettings);
+
+  const { t } = useTranslation();
+
+  const [spreadsheetId, setSpreadsheetId] = useState(null);
+  const [lastSynced, setLastSynced] = useState(null);
+
+  React.useEffect(() => {
+    const fetchSheetData = async () => {
+      try {
+        const storedData = await AsyncStorage.getItem("SheetData");
+        if (storedData) {
+          const parsedData = JSON.parse(storedData);
+          if (parsedData.sheetId) {
+            setSpreadsheetId(parsedData.sheetId);
+          }
+          if (parsedData.lastSynced) {
+            const syncedDate = new Date(parsedData.lastSynced);
+            setLastSynced(syncedDate.toLocaleString());
+          }
+        }
+      } catch (error) {
+        console.log("Error fetching sheet data", error);
+      }
+    };
+    fetchSheetData();
+  }, []);
 
   const handleUploadSpreadSheet = async () => {
     try {
