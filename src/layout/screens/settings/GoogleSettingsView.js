@@ -86,7 +86,7 @@ export const GoogleSettingsView = () => {
         console.log("New Access Token", newAccessToken);
 
         if (!newAccessToken) {
-          ToastKatjing(t("googleSheetGenericError"));
+          ToastKatjing(t("googleAccessError"));
           logout();
           return;
         }

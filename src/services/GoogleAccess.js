@@ -27,7 +27,8 @@ const GoogleAccess = () => {
     if (Platform.OS === "android") {
         redirectUri = "se.newseed.katjing:/oauthredirect";
     }
-
+    // redirectUri = "se.newseed.katjing:/oauthredirect";
+    console.log("Redirect URI:", redirectUri);
     const [request, response, promptAsync] = Google.useAuthRequest({
         webClientId: webClientId,
         iosClientId: iosClientId,
@@ -36,7 +37,7 @@ const GoogleAccess = () => {
         redirectUri: redirectUri,
         extraParams: {
             access_type: "offline",
-            prompt: "consent", // Forces consent screen
+            prompt: "consent",
           },
     });
 

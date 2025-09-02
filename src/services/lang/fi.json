@@ -121,6 +121,7 @@
   "GetStartedFirstTime": "Käytätkö Katjingia ensimmäistä kertaa? Mene suoraan asetuksiin ja aloita tuotteiden julkaiseminen myytäväksi!",
   "GetStartedLinkText": "Lue lisää verkkosivuiltamme",
   "googleSheetNoAccess": "Kirjautuminen onnistui, mutta Google Sheetsin käyttöoikeutta ei ollut!",
+  "googleAccessError": "Kirjautuminen epäonnistui. Yritä kirjautua uudelleen.",
   "googleSheetGenericError": "Google-kirjautuminen epäonnistui. Yritä kirjautua ulos ja sitten uudelleen sisään.",
   "settingHeaderRoundUpInfo": "Pyöristä ylöspäin / Tip",
   "settingsRoundUpLabel": "Näytä \"pyöristä ylöspäin\" -painike",
