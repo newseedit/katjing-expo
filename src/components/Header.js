@@ -4,6 +4,7 @@ import {
   Text,
   View,
   SafeAreaView,
+  StatusBar,
 } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable } from "react-native";
@@ -22,6 +23,7 @@ export function Header(props) {
   const insets = useSafeAreaInsets();
   return (
     <SafeAreaView style={[styles.headerContainer, { paddingTop: insets.top }]}>
+      <StatusBar backgroundColor={themeSettings.mainColor} barStyle="light-content" />
       {/* Hamburger Icon */}
       <Pressable
         onPress={() => {
