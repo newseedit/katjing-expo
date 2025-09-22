@@ -20,9 +20,6 @@ export function ToastKatjing (message) {
     else{
         alert(message); // Fallback for unsupported platforms
     }
-    else{
-        alert(message); // Fallback for unsupported platforms
-    }
 
     return;
 }
