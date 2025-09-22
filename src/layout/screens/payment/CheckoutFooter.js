@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import ThemeService from "../../../services/ThemeService";
 import { ThemeContext } from "../../../context/ThemeContext";
 import CustomButton from "../../../components/CustomButton";
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 
 export function CheckoutFooter({
@@ -27,10 +28,11 @@ export function CheckoutFooter({
   const styles = ThemeService.getStyle(footerStyle, themeSettings);
 
   const isDueForPayment = cart.length > 0 && totalSum > 0;
+  const insets = useSafeAreaInsets();
 
 
   return (
-      <SafeAreaView style={styles.footerContainer}>
+      <SafeAreaView style={[styles.footerContainer, { paddingBottom: insets.bottom }]}>
         <View style={styles.buttonContainer}>
         <CustomButton
           styleContainer={[styles.button, isDueForPayment ? {} : styles.buttonInactive]}

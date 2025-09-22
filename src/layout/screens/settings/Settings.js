@@ -79,6 +79,7 @@ const settingsStyle = (context) => StyleSheet.create({
   settingsContainer: {
     flex: 1,
     padding: context.landscape ? context.mediumSpacing : context.smallSpacing,
+    backgroundColor: context.backgroundColor,
   },
   partsContainer: {
     flex: 1,

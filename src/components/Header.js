@@ -4,6 +4,7 @@ import {
   Text,
   View,
   SafeAreaView,
+  StatusBar,
 } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable } from "react-native";
@@ -11,6 +12,7 @@ import { AntDesign } from '@expo/vector-icons';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
 import ThemeService from "../services/ThemeService";
 import { ThemeContext } from "../context/ThemeContext";
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 
 export function Header(props) {
@@ -18,15 +20,16 @@ export function Header(props) {
   const navigation = useNavigation();
   const { themeSettings } = useContext(ThemeContext);
   const styles = ThemeService.getStyle(headerStyles, themeSettings);
-
+  const insets = useSafeAreaInsets();
   return (
-    <SafeAreaView style={styles.headerContainer}>
+    <SafeAreaView style={[styles.headerContainer, { paddingTop: insets.top }]}>
+      <StatusBar backgroundColor={themeSettings.mainColor} barStyle="light-content" />
       {/* Hamburger Icon */}
       <Pressable
         onPress={() => {
           navigation.dispatch(DrawerActions.toggleDrawer());
         }}
-        style={{ marginLeft: 20, marginTop: 4}}
+        style={{ marginLeft: 20, marginTop: 4 }}
       >
         <AntDesign name="menu-fold" size={30} color="white" />
       </Pressable>
@@ -47,7 +50,7 @@ export function Header(props) {
   );
 }
 
-const headerStyles = (context) =>StyleSheet.create({
+const headerStyles = (context) => StyleSheet.create({
   headerContainer: {
     flexDirection: 'row',
     backgroundColor: context.mainColor,

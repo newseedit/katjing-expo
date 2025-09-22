@@ -125,6 +125,7 @@
   "GetStartedFirstTime": "First time using Katjing? Go straight to settings and start posting products to sell!",
   "GetStartedLinkText": "Read more on our website",
   "googleSheetNoAccess": "Login was successful but access to Google Sheet was not authorized!",
+  "googleAccessError": "Login failed. Try logging in again.",
   "googleSheetGenericError": "Google sign-in failed. Try signing out and then signing in again.",
   "settingHeaderRoundUpInfo": "Round up / Tip",
   "settingsRoundUpLabel": "Show \"round up\" button",

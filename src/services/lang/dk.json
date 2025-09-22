@@ -123,6 +123,7 @@
   "GetStartedFirstTime": "Bruger du Katjing for første gang? Gå direkte til indstillinger og begynd at poste produkter til salg!",
   "GetStartedLinkText": "Læs mere på vores hjemmeside",
   "googleSheetNoAccess": "Login lykkedes, men adgang til Google Sheet var ikke autoriseret!",
+  "googleAccessError": "Login mislykkedes. Prøv at logge ind igen.",
   "googleSheetGenericError": "Google-login mislykkedes. Prøv at logge ud og derefter logge ind igen.",
   "settingHeaderRoundUpInfo": "Rund op / Tip",
   "settingsRoundUpLabel": "Vis knappen \"rund op\"",

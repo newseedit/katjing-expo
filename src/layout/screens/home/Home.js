@@ -18,6 +18,7 @@ import { useTranslation } from "react-i18next";
 import { KATJING_VERSION, KATJING_COPYRIGHT_DATE } from "../../../../AppConstants";
 import ThemeService from "../../../services/ThemeService";
 import { ThemeContext } from "../../../context/ThemeContext";
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 
 export function Home(props) {
@@ -35,6 +36,7 @@ export function Home(props) {
   const [vw, setVw] = useState(width);
   const [vh, setVh] = useState(height);
   const [ themeSettingsState, setThemeSettingsState ] = useState(themeSettings);
+  const insets = useSafeAreaInsets();
 
   const landscape = ThemeService.isLandscape(vw, vh);
 
@@ -73,7 +75,7 @@ export function Home(props) {
           </View>
         </SafeAreaView>
       </ScrollView>
-      <SafeAreaView style={styles.footer}>
+      <SafeAreaView style={[styles.footer, { paddingBottom: insets.bottom }]}>
         <Text style={styles.copyrightPrint}>{
           t("aboutFinePrint", {
             version: KATJING_VERSION,
