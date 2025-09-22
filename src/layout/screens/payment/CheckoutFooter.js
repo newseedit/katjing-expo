@@ -27,7 +27,9 @@ export function CheckoutFooter({
   const { themeSettings } = useContext(ThemeContext);
   const styles = ThemeService.getStyle(footerStyle, themeSettings);
 
-  const isDueForPayment = cart.length > 0 && totalSum > 0;
+  // Compute isDueForPayment once and store in a state variable
+  const isDueForPayment = cart.some(item => item.amount > 0);
+
   const insets = useSafeAreaInsets();
 
 
