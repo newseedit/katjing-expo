@@ -99,6 +99,7 @@ export function ReportView({
     // Iterate through the chartdata sorted by amount
     let sortedData = chartdata.sort((a, b) => a.amount - b.amount);
     let otherSum = 0;
+    let otherItems = [];
     // based on chart size limit the number of visible items
     const limitBarChartItems = (barChartWidth < 400) ? 5 : 14;
     if (sortedData.length > limitBarChartItems) {

@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { DrawerContentScrollView, DrawerItemList } from "@react-navigation/drawer";
 import { useTranslation } from "react-i18next";
 import Ionicons from "react-native-vector-icons/Ionicons"; 
+import { AntDesign } from "@expo/vector-icons";
 import ThemeService from "../services/ThemeService";
 import { ThemeContext } from "../context/ThemeContext";
 
@@ -16,7 +17,7 @@ const CustomDrawerContent = (props) => {
       <View style={styles.titleContainer}>
         <Text style={styles.title}>{t("sideBarHeader")}</Text>
          <TouchableOpacity onPress={() => props.navigation.closeDrawer()}>
-          <Ionicons name="close" size={(themeSettings.fontSize*2)} color={themeSettings.mainColor} />
+          <AntDesign name="close" size={(themeSettings.fontSize*2)} color={themeSettings.mainColor} />
         </TouchableOpacity>
 
       </View>

@@ -44,9 +44,9 @@ function DrawerNavigator() {
             case 'Settings':
               return <AntDesign name="setting" size={size} color={color} />;
             case 'Payment':
-              return <AntDesign name="creditcard" size={size} color={color} />;
+              return <AntDesign name="credit-card" size={size} color={color} />;
             case 'Report':
-              return <AntDesign name="filetext1" size={size} color={color} />
+              return <AntDesign name="file-text" size={size} color={color} />
             default:
               return null;
           }
