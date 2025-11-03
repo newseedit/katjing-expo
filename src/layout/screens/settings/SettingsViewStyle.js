@@ -24,6 +24,12 @@ export const settingsViewStyle = (context) => StyleSheet.create({
         flex: 1,
         alignSelf: "flex-start",
     },
+    importExportButtonsContainer: {
+        flex: 1,
+        alignSelf: "flex-start",
+        marginTop: context.mediumSpacing,
+        marginBottom: context.mediumSpacing,
+    },
     languageOptionsContainer: {
         display: "flex",
         flexDirection: "row",

@@ -25,6 +25,9 @@ import { ThemeContext } from "../../../context/ThemeContext";
 import CustomButton from "../../../components/CustomButton";
 import { GoogleSettingsView } from "./GoogleSettingsView";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import JWTSettingsService from '../../../services/JWTSettingsService';
+import { encodeSettings } from 'settings-jwt-lib';
+import QRCode from 'react-native-qrcode-svg';
 
 export function SettingsView(props) {
   const { t } = useTranslation();
@@ -40,6 +43,7 @@ export function SettingsView(props) {
   const navigation = useNavigation();
   // context values are the global (outside this component) values
   const {
+    settings,
     recipientNumber, setRecipientNumber,
     recipientName, setRecipientName,
     recipientMessage, setRecipientMessage,
@@ -60,6 +64,11 @@ export function SettingsView(props) {
     { id: "MoPDK", label: "Mobile Pay - DK" },
     { id: "MoPFI", label: "Mobile Pay - FI" },
   ];
+
+const jwt = encodeSettings(settings);
+const base64Jwt = typeof btoa === 'function' ? btoa(jwt) : Buffer.from(jwt, 'utf-8').toString('base64');
+const shareLink = `https://katjing.newseed.se/app/share-settings/#${base64Jwt}`;
+console.log("Share Link: ", shareLink);
 
   useEffect(() => {
     // on load update state settings from context
@@ -480,6 +489,29 @@ export function SettingsView(props) {
               source={require("../../../assets/suomi.png")}
             />
           </Pressable>
+        </View>
+      </View>
+
+      {/* Import / Export Settings */}
+
+      <View>
+        <Text style={styles.header}>
+          {t("importExportSettingsHeader")}
+        </Text>
+        <Text style={styles.paragraph}>
+          {t("importExportSettingsInfo")}
+        </Text>
+        <View style={styles.importExportButtonsContainer}>
+          <CustomButton
+            icon={"export"}
+            label={t("exportSettingsBtn")}
+            styleContainer={styles.button}
+            styleLabel={styles.buttonText}
+            onPress={() => {
+              navigation.navigate("ExportSettings");
+            }}
+          />
+          <QRCode value={shareLink} size={200} />
         </View>
       </View>
 
