@@ -200,7 +200,7 @@ export function ItemsView() {
               <View style={styles.itemControlContainer}>
                 {(index + 1 < itemListState.length) ? /* if it's not the last button show the button */
                   <CustomButton
-                    icon="caretdown"
+                    icon="caret-down"
                     styleContainer={[styles.button,styles.itemButtonSpacing]}
                     styleLabel={styles.buttonText}
                     onPress={() => {
@@ -209,7 +209,7 @@ export function ItemsView() {
                   />
                   :
                   <CustomButton
-                    icon="caretdown"
+                    icon="caret-down"
                     styleContainer={[styles.button,styles.buttonInactive,styles.itemButtonSpacing]}
                     styleLabel={[styles.buttonText,styles.buttonTextInactive]}
                   />
@@ -217,7 +217,7 @@ export function ItemsView() {
 
                 {(index > 0) ? /* if it's not the first item show the active button */
                   <CustomButton
-                    icon="caretup"
+                    icon="caret-up"
                     styleContainer={[styles.button,styles.itemButtonSpacing]}
                     styleLabel={styles.buttonText}
                     onPress={() => {
@@ -226,7 +226,7 @@ export function ItemsView() {
                   />
                   :
                   <CustomButton
-                    icon="caretup"
+                    icon="caret-up"
                     styleContainer={[styles.button,styles.buttonInactive,styles.itemButtonSpacing]}
                     styleLabel={[styles.buttonText,styles.buttonTextInactive]}
                   />
