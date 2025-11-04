@@ -1,50 +1,63 @@
-import { jwtDecode } from 'jwt-decode';
+// settings-jwt.ts
+import CryptoJS from 'crypto-js';
 
 export interface Settings {
-  version: number;
   recipientNumber: string;
   recipientName: string;
   recipientMessage: string;
   paymentMethod: string;
-  roundUp: boolean;
-  itemList: Array<{ id: string; name: string; price: number }>;
   language: string;
+  roundUp: boolean;
   childLock: string | null;
-  helloWorld?: string;
+  // Add other fields as needed
 }
 
-// Unicode-safe base64url encoder
-function base64url(str: string): string {
-  // Encode to UTF-8, then base64
-  let utf8 = encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (_, p1) =>
-    String.fromCharCode(parseInt(p1, 16))
-  );
-  let encoded: string;
-  if (typeof btoa === 'function') {
-    encoded = btoa(utf8);
-  } else {
-    // Fallback for Node.js (not used in React Native/browser)
-    encoded = Buffer.from(str, 'utf-8').toString('base64');
-  }
-  // Convert base64 to base64url
-  return encoded.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const SECRET = '65ed14a29c463cd951d75e53910feadf'; // Use env variable in production
+
+function base64url(input: string): string {
+  const wordArray = CryptoJS.enc.Utf8.parse(input);
+  return CryptoJS.enc.Base64.stringify(wordArray)
+    .replace(/=/g, '')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_');
+}
+
+
+
+function base64urlDecode(input: string): string {
+  let base64 = input.replace(/-/g, '+').replace(/_/g, '/');
+  while (base64.length % 4) base64 += '=';
+  const parsedWordArray = CryptoJS.enc.Base64.parse(base64);
+  return CryptoJS.enc.Utf8.stringify(parsedWordArray);
 }
 
 export function encodeSettings(settings: Settings): string {
-  const header = { alg: "none", typ: "JWT" };
+  const header = { alg: 'HS256', typ: 'JWT' };
   const now = Math.floor(Date.now() / 1000);
   const payload = {
     ...settings,
+    iat: now,
     iss: "katjing@newseed.se",
-    exp: now + 7 * 24 * 60 * 60, // 7 days from now
+    exp: now + 7 * 24 * 60 * 60, // 7 days in seconds
   };
-  return `${base64url(JSON.stringify(header))}.${base64url(JSON.stringify(payload))}.`;
+  const headerB64 = base64url(JSON.stringify(header));
+  const payloadB64 = base64url(JSON.stringify(payload));
+  const signature = CryptoJS.HmacSHA256(`${headerB64}.${payloadB64}`, SECRET)
+    .toString(CryptoJS.enc.Base64)
+    .replace(/=/g, '')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_');
+  return `${headerB64}.${payloadB64}.${signature}`;
 }
 
 export function decodeSettings(token: string): Settings | null {
-  try {
-    return jwtDecode<Settings>(token);
-  } catch (e) {
-    return null;
-  }
+  const [headerB64, payloadB64, signature] = token.split('.');
+  const validSignature = CryptoJS.HmacSHA256(`${headerB64}.${payloadB64}`, SECRET)
+    .toString(CryptoJS.enc.Base64)
+    .replace(/=/g, '')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_');
+  if (signature !== validSignature) return null;
+  const payload = JSON.parse(base64urlDecode(payloadB64));
+  return payload as Settings;
 }

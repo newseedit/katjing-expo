@@ -5,6 +5,7 @@
   "types": "src/index.ts",
   "license": "MIT",
   "dependencies": {
+    "crypto-js": "^4.2.0",
     "jsonwebtoken": "^9.0.0",
     "jwt-decode": "^4.0.0"
   }

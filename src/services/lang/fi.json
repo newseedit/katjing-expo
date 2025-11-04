@@ -141,8 +141,10 @@
   "performUpgrade": "Päivitä versio",
   "aboutFinePrint": "Katjing version {{version}}, © {{date}} NewSeed™",
   "importExportSettingsHeader": "Tuo / vie asetukset",
-  "importExportSettingsInfo": "Voit helposti viedä asetuksesi tallentaaksesi kopion tai tuoda aiemmin vietyjä asetuksia.",
-  "exportSettingsBtn": "Tuo",
+  "exportSettingsInfo": "Vie tämän sovelluksen asetukset toiseen sovellukseen.",
+  "exportSettingsBtn": "Vie asetukset",
+  "importSettingsInfo": "Tuoda asetuksia jaetusta asetuksesta.",
+  "importSettingsBtn": "Tuo",
   "dangerZoneHeader": "Vaaralliset asetukset",
   "dangerZoneInformation": "Varoitus, nämä asetukset voivat tuhota tietoja. Käytä varoen.",
   "dangerZoneActivateBtn": "Aktivoi vaaralliset asetukset",
@@ -169,5 +171,8 @@
   "SocialMediaFacebookUrl": "https://www.facebook.com/profile.php?id=61554974873947",
   "SocialMediaInstagramUrl": "https://www.instagram.com/katjing.app/",
   "SocialMediaTikTokUrl": "https://www.tiktok.com/@katjing.app",
-  "SocialMediaYouTubeUrl": "https://www.youtube.com/@katjing-app"
+  "SocialMediaYouTubeUrl": "https://www.youtube.com/@katjing-app",
+  "TransferAppDataHeader": "Siirrä asetukset",
+  "TransferAppDataInfo": "Siirtääksesi asetukset toiseen Katjing-sovellukseen, skannaa QR-koodi toisella laitteella tai siirrä linkki käyttämällä jotakin jakamisvaihtoehdoista.",
+  "TransferLinkBtn": "Jaa linkki"
 }

@@ -14,6 +14,8 @@ import { Settings } from "../layout/screens/settings/Settings";
 import { Payment } from "../layout/screens/payment/Payment";
 import { ChildLockView } from "../layout/screens/settings/ChildLockView";
 import { UpgradeView } from "../layout/screens/home/UpgradeView";
+import { ExportSettings } from "../layout/screens/settings/ExportSettings";
+import { ImportSettings } from "../layout/screens/settings/ImportSettings";
 
 // Custom Header
 import { Header } from "../components/Header";
@@ -77,6 +79,22 @@ function DrawerNavigator() {
       <Drawer.Screen
         name="ChildLock"
         component={ChildLockView}
+        options={{
+          drawerLabel: t(" "),
+          drawerItemStyle: { display: 'none' },
+        }}
+      />
+      <Drawer.Screen
+        name="ExportSettings"
+        component={ExportSettings}
+        options={{
+          drawerLabel: t(" "),
+          drawerItemStyle: { display: 'none' },
+        }}
+      />
+      <Drawer.Screen
+        name="ImportSettings"
+        component={ImportSettings}
         options={{
           drawerLabel: t(" "),
           drawerItemStyle: { display: 'none' },

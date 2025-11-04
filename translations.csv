@@ -151,8 +151,10 @@ upgradeV0toV1;I denna nya version av Katjing har det tillkommit nya inställning
 performUpgrade;Uppgradera versionen;Upgrade version;Opgrader versionen;Päivitä versio
 aboutFinePrint;Katjing version {{version}}, © {{date}} NewSeed™;Katjing version {{version}}, © {{date}} NewSeed™;Katjing version {{version}}, © {{date}} NewSeed™;Katjing version {{version}}, © {{date}} NewSeed™
 importExportSettingsHeader;Importera / Exportera inställningar;Import / Export settings;Importer / Eksporter indstillinger;Tuo / vie asetukset
-importExportSettingsInfo;Du kan enkelt exportera dina inställningar för att spara en kopia eller importera inställningar från en tidigare export.;You can easily export your settings to save a copy or import settings from a previous export.;Du kan nemt eksportere dine indstillinger for at gemme en kopi eller importere indstillinger fra en tidligere eksport.;Voit helposti viedä asetuksesi tallentaaksesi kopion tai tuoda aiemmin vietyjä asetuksia.
-exportSettingsBtn;Importera;Import;Importer;Tuo
+exportSettingsInfo;Exportera inställningarna för den här appen till en annan app.;Export the settings for this app to another app.;Eksporter indstillingerne for denne app til en anden app.;Vie tämän sovelluksen asetukset toiseen sovellukseen.
+exportSettingsBtn;Exportera inställningar;Export settings;Eksporter indstillinger;Vie asetukset
+importSettingsInfo;Importera inställningar från en delad inställning.;Import settings from a shared setting.;Importer indstillinger fra en delt indstilling.;Tuoda asetuksia jaetusta asetuksesta.
+importSettingsBtn;Importera inställningar;Import settings;Importer indstillinger;Tuo
 dangerZoneHeader;Farliga inställningar;Dangerous settings;Farlige indstillinger;Vaaralliset asetukset
 dangerZoneInformation;Varning, dessa inställningar kan förstöra data. Använd med försiktighet.;Warning, these settings can destroy data. Use with caution.;Advarsel, disse indstillinger kan ødelægge data. Brug med forsigtighed.;Varoitus, nämä asetukset voivat tuhota tietoja. Käytä varoen.
 dangerZoneActivateBtn;Aktivera farliga inställningar;Activate dangerous settings;Aktiver farlige indstillinger;Aktivoi vaaralliset asetukset
@@ -180,3 +182,6 @@ SocialMediaFacebookUrl;https://www.facebook.com/profile.php?id=61554974873947;ht
 SocialMediaInstagramUrl;https://www.instagram.com/katjing.app/;https://www.instagram.com/katjing.app/;https://www.instagram.com/katjing.app/;https://www.instagram.com/katjing.app/
 SocialMediaTikTokUrl;https://www.tiktok.com/@katjing.app;https://www.tiktok.com/@katjing.app;https://www.tiktok.com/@katjing.app;https://www.tiktok.com/@katjing.app
 SocialMediaYouTubeUrl;https://www.youtube.com/@katjing-app;https://www.youtube.com/@katjing-app;https://www.youtube.com/@katjing-app;https://www.youtube.com/@katjing-app
+TransferAppDataHeader;Överför inställningar;Transfer settings;Overfør indstillinger;Siirrä asetukset
+TransferAppDataInfo;För att överföra inställningarna till en annan Katjing-app, skanna QR-koden med den andra enheten eller överför länken med hjälp av ett av delningsalternativen.;To transfer the settings to another Katjing app, scan the QR code with the other device or transfer the link using one of the sharing options.;For at overføre indstillingerne til en anden Katjing-app, skal du scanne QR-koden med den anden enhed eller overføre linket ved hjælp af en af delingsmulighederne.;Siirtääksesi asetukset toiseen Katjing-sovellukseen, skannaa QR-koodi toisella laitteella tai siirrä linkki käyttämällä jotakin jakamisvaihtoehdoista.
+TransferLinkBtn;Dela länk;Share link;Del link;Jaa linkki

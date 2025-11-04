@@ -145,8 +145,10 @@
   "performUpgrade": "Upgrade version",
   "aboutFinePrint": "Katjing version {{version}}, © {{date}} NewSeed™",
   "importExportSettingsHeader": "Import / Export settings",
-  "importExportSettingsInfo": "You can easily export your settings to save a copy or import settings from a previous export.",
-  "exportSettingsBtn": "Import",
+  "exportSettingsInfo": "Export the settings for this app to another app.",
+  "exportSettingsBtn": "Export settings",
+  "importSettingsInfo": "Import settings from a shared setting.",
+  "importSettingsBtn": "Import settings",
   "dangerZoneHeader": "Dangerous settings",
   "dangerZoneInformation": "Warning, these settings can destroy data. Use with caution.",
   "dangerZoneActivateBtn": "Activate dangerous settings",
@@ -173,5 +175,8 @@
   "SocialMediaFacebookUrl": "https://www.facebook.com/profile.php?id=61554974873947",
   "SocialMediaInstagramUrl": "https://www.instagram.com/katjing.app/",
   "SocialMediaTikTokUrl": "https://www.tiktok.com/@katjing.app",
-  "SocialMediaYouTubeUrl": "https://www.youtube.com/@katjing-app"
+  "SocialMediaYouTubeUrl": "https://www.youtube.com/@katjing-app",
+  "TransferAppDataHeader": "Transfer settings",
+  "TransferAppDataInfo": "To transfer the settings to another Katjing app, scan the QR code with the other device or transfer the link using one of the sharing options.",
+  "TransferLinkBtn": "Share link"
 }

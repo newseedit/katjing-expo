@@ -25,9 +25,7 @@ import { ThemeContext } from "../../../context/ThemeContext";
 import CustomButton from "../../../components/CustomButton";
 import { GoogleSettingsView } from "./GoogleSettingsView";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import JWTSettingsService from '../../../services/JWTSettingsService';
-import { encodeSettings } from 'settings-jwt-lib';
-import QRCode from 'react-native-qrcode-svg';
+
 
 export function SettingsView(props) {
   const { t } = useTranslation();
@@ -43,7 +41,6 @@ export function SettingsView(props) {
   const navigation = useNavigation();
   // context values are the global (outside this component) values
   const {
-    settings,
     recipientNumber, setRecipientNumber,
     recipientName, setRecipientName,
     recipientMessage, setRecipientMessage,
@@ -64,11 +61,6 @@ export function SettingsView(props) {
     { id: "MoPDK", label: "Mobile Pay - DK" },
     { id: "MoPFI", label: "Mobile Pay - FI" },
   ];
-
-const jwt = encodeSettings(settings);
-const base64Jwt = typeof btoa === 'function' ? btoa(jwt) : Buffer.from(jwt, 'utf-8').toString('base64');
-const shareLink = `https://katjing.newseed.se/app/share-settings/#${base64Jwt}`;
-console.log("Share Link: ", shareLink);
 
   useEffect(() => {
     // on load update state settings from context
@@ -499,9 +491,9 @@ console.log("Share Link: ", shareLink);
           {t("importExportSettingsHeader")}
         </Text>
         <Text style={styles.paragraph}>
-          {t("importExportSettingsInfo")}
+          {t("exportSettingsInfo")}
         </Text>
-        <View style={styles.importExportButtonsContainer}>
+        <View style={styles.exportButtonsContainer}>
           <CustomButton
             icon={"export"}
             label={t("exportSettingsBtn")}
@@ -511,7 +503,20 @@ console.log("Share Link: ", shareLink);
               navigation.navigate("ExportSettings");
             }}
           />
-          <QRCode value={shareLink} size={200} />
+        </View>
+           <Text style={styles.paragraph}>
+            {t("importSettingsInfo")}
+          </Text>
+         <View style={styles.importButtonsContainer}>
+          <CustomButton
+            icon={"import"}
+            label={t("importSettingsBtn")}
+            styleContainer={styles.button}
+            styleLabel={styles.buttonText}
+            onPress={() => {
+              navigation.navigate("ImportSettings");
+            }}
+          />
         </View>
       </View>
 

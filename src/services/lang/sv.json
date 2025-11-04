@@ -145,8 +145,10 @@
   "performUpgrade": "Uppgradera versionen",
   "aboutFinePrint": "Katjing version {{version}}, © {{date}} NewSeed™",
   "importExportSettingsHeader": "Importera / Exportera inställningar",
-  "importExportSettingsInfo": "Du kan enkelt exportera dina inställningar för att spara en kopia eller importera inställningar från en tidigare export.",
-  "exportSettingsBtn": "Importera",
+  "exportSettingsInfo": "Exportera inställningarna för den här appen till en annan app.",
+  "exportSettingsBtn": "Exportera inställningar",
+  "importSettingsInfo": "Importera inställningar från en delad inställning.",
+  "importSettingsBtn": "Importera inställningar",
   "dangerZoneHeader": "Farliga inställningar",
   "dangerZoneInformation": "Varning, dessa inställningar kan förstöra data. Använd med försiktighet.",
   "dangerZoneActivateBtn": "Aktivera farliga inställningar",
@@ -173,5 +175,8 @@
   "SocialMediaFacebookUrl": "https://www.facebook.com/profile.php?id=61554974873947",
   "SocialMediaInstagramUrl": "https://www.instagram.com/katjing.app/",
   "SocialMediaTikTokUrl": "https://www.tiktok.com/@katjing.app",
-  "SocialMediaYouTubeUrl": "https://www.youtube.com/@katjing-app"
+  "SocialMediaYouTubeUrl": "https://www.youtube.com/@katjing-app",
+  "TransferAppDataHeader": "Överför inställningar",
+  "TransferAppDataInfo": "För att överföra inställningarna till en annan Katjing-app, skanna QR-koden med den andra enheten eller överför länken med hjälp av ett av delningsalternativen.",
+  "TransferLinkBtn": "Dela länk"
 }
