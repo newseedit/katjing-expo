@@ -9,7 +9,6 @@ export interface Settings {
   language: string;
   roundUp: boolean;
   childLock: string | null;
-  // Add other fields as needed
 }
 
 const SECRET = '65ed14a29c463cd951d75e53910feadf'; // Use env variable in production

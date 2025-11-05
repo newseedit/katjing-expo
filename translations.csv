@@ -185,3 +185,15 @@ SocialMediaYouTubeUrl;https://www.youtube.com/@katjing-app;https://www.youtube.c
 TransferAppDataHeader;Överför inställningar;Transfer settings;Overfør indstillinger;Siirrä asetukset
 TransferAppDataInfo;För att överföra inställningarna till en annan Katjing-app, skanna QR-koden med den andra enheten eller överför länken med hjälp av ett av delningsalternativen.;To transfer the settings to another Katjing app, scan the QR code with the other device or transfer the link using one of the sharing options.;For at overføre indstillingerne til en anden Katjing-app, skal du scanne QR-koden med den anden enhed eller overføre linket ved hjælp af en af delingsmulighederne.;Siirtääksesi asetukset toiseen Katjing-sovellukseen, skannaa QR-koodi toisella laitteella tai siirrä linkki käyttämällä jotakin jakamisvaihtoehdoista.
 TransferLinkBtn;Dela länk;Share link;Del link;Jaa linkki
+LinkCopiedAlert;Länk kopierad till urklipp!;Link copied to clipboard!;Link kopieret til udklipsholder!;Linkki kopioitu leikepöydälle!
+ImportAppDataHeader;Importera inställningar;Import settings;Importer indstillinger;Tuo asetukset
+ImportAppDataInfo;För att importera inställningar, kopiera en länk eller skanna en QR-kod från en annan enhet.;To import settings, copy a link or scan a QR code from another device.;For at importere indstillinger, skal du kopiere et link eller scanne en QR-kode fra en anden enhed.;Tuoaksesi asetuksia, kopioi linkki tai skannaa QR-koodi toiselta laitteelta.
+ImportLinkPlaceholder;Klistra in länk här;Paste link here;Indsæt link her;Liitä linkki tähän
+ImportLinkBtn;Importera;Import;Importer;Tuo
+ImportAppDataCameraInfo;Använd kameran för att skanna QR-koden;Use the camera to scan the QR code;Brug kameraet til at scanne QR-koden;Käytä kameraa QR-koodin skannaamiseen
+OpenCameraApp;Öppna kamera;Open camera;Åbn kamera;Avaa kamera
+DecodedSettingsHeader;Följande information är hämtad från länken/QR-koden.;The following information is retrieved from the link/QR code.;Følgende oplysninger hentes fra linket/QR-koden.;Seuraavat tiedot haetaan linkistä/QR-koodista.
+ImportSettingBtn;Importera;Import;Importer;Tuo
+DecodedSettingsInfo;Vill du importera dessa inställningar?;Do you want to import these settings?;Vil du importere disse indstillinger?;Haluatko tuoda nämä asetukset?
+DecodedSettingsCancel;Avbryt;Cancel;Annuller;Peruuta
+DecodedSettingsImport;Importera;Import;Importer;Tuo

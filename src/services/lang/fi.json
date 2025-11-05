@@ -174,5 +174,17 @@
   "SocialMediaYouTubeUrl": "https://www.youtube.com/@katjing-app",
   "TransferAppDataHeader": "Siirrä asetukset",
   "TransferAppDataInfo": "Siirtääksesi asetukset toiseen Katjing-sovellukseen, skannaa QR-koodi toisella laitteella tai siirrä linkki käyttämällä jotakin jakamisvaihtoehdoista.",
-  "TransferLinkBtn": "Jaa linkki"
+  "TransferLinkBtn": "Jaa linkki",
+  "LinkCopiedAlert": "Linkki kopioitu leikepöydälle!",
+  "ImportAppDataHeader": "Tuo asetukset",
+  "ImportAppDataInfo": "Tuoaksesi asetuksia, kopioi linkki tai skannaa QR-koodi toiselta laitteelta.",
+  "ImportLinkPlaceholder": "Liitä linkki tähän",
+  "ImportLinkBtn": "Tuo",
+  "ImportAppDataCameraInfo": "Käytä kameraa QR-koodin skannaamiseen",
+  "OpenCameraApp": "Avaa kamera",
+  "DecodedSettingsHeader": "Seuraavat tiedot haetaan linkistä/QR-koodista.",
+  "ImportSettingBtn": "Tuo",
+  "DecodedSettingsInfo": "Haluatko tuoda nämä asetukset?",
+  "DecodedSettingsCancel": "Peruuta",
+  "DecodedSettingsImport": "Tuo"
 }

@@ -7,11 +7,16 @@
     "icon": "./assets/icon.png",
     "newArchEnabled": true,
     "userInterfaceStyle": "light",
-    "scheme":"se.newseed.katjing",
+    "scheme": "se.newseed.katjing",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
+    },
+    "expo-camera": {
+      "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera",
+      "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone",
+      "recordAudioAndroid": true
     },
     "ios": {
       "deploymentTarget": "8.0",
@@ -70,7 +75,8 @@
     "plugins": [
       "expo-localization",
       "expo-font",
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-barcode-scanner"
     ]
   }
 }

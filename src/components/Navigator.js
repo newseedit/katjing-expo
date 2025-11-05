@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import CustomDrawerContent from "../components/CustomDrawerContent";
 import { Report } from "../layout/screens/report/Report";
 import { ThemeContext } from "../context/ThemeContext";
+import * as Linking from 'expo-linking';
 
 
 // Screens
@@ -16,16 +17,18 @@ import { ChildLockView } from "../layout/screens/settings/ChildLockView";
 import { UpgradeView } from "../layout/screens/home/UpgradeView";
 import { ExportSettings } from "../layout/screens/settings/ExportSettings";
 import { ImportSettings } from "../layout/screens/settings/ImportSettings";
-
+import { InAppQRScanner } from "../layout/screens/settings/InAppQrScanner"; 
 // Custom Header
 import { Header } from "../components/Header";
 
 const Drawer = createDrawerNavigator();
 
+
 function DrawerNavigator() {
   const { t } = useTranslation();
   const { themeSettings } = useContext(ThemeContext);
 
+  
 
   return (
     <Drawer.Navigator
@@ -100,6 +103,14 @@ function DrawerNavigator() {
           drawerItemStyle: { display: 'none' },
         }}
       />
+      <Drawer.Screen
+        name="ScanQRCodeScreen"
+        component={InAppQRScanner}
+        options={{
+          drawerLabel: t(" "),
+          drawerItemStyle: { display: 'none' },
+        }}
+      />
 
     </Drawer.Navigator>
 
@@ -107,9 +118,18 @@ function DrawerNavigator() {
 }
 
 export default function SideBarNavigator() {
+  const prefix = Linking.createURL('/');
+const linking = {
+  prefixes: [prefix, 'myapp://'],
+  config: {
+    screens: {
+      InAppQRScanner: 'Camera',
+    },
+  },
+};
   return (
     <UpgradeView>
-      <NavigationContainer>
+      <NavigationContainer linking={linking}>
         <DrawerNavigator />
       </NavigationContainer>
     </UpgradeView>

@@ -178,5 +178,17 @@
   "SocialMediaYouTubeUrl": "https://www.youtube.com/@katjing-app",
   "TransferAppDataHeader": "Transfer settings",
   "TransferAppDataInfo": "To transfer the settings to another Katjing app, scan the QR code with the other device or transfer the link using one of the sharing options.",
-  "TransferLinkBtn": "Share link"
+  "TransferLinkBtn": "Share link",
+  "LinkCopiedAlert": "Link copied to clipboard!",
+  "ImportAppDataHeader": "Import settings",
+  "ImportAppDataInfo": "To import settings, copy a link or scan a QR code from another device.",
+  "ImportLinkPlaceholder": "Paste link here",
+  "ImportLinkBtn": "Import",
+  "ImportAppDataCameraInfo": "Use the camera to scan the QR code",
+  "OpenCameraApp": "Open camera",
+  "DecodedSettingsHeader": "The following information is retrieved from the link/QR code.",
+  "ImportSettingBtn": "Import",
+  "DecodedSettingsInfo": "Do you want to import these settings?",
+  "DecodedSettingsCancel": "Cancel",
+  "DecodedSettingsImport": "Import"
 }

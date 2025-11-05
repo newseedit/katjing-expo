@@ -8,9 +8,7 @@ import ThemeService from '../../../services/ThemeService';
 import { ExportSettingsStyle } from './ExportSettingsStyle';
 import { useTranslation } from "react-i18next";
 import CustomButton from '../../../components/CustomButton';
-
-
-
+import * as Clipboard from 'expo-clipboard';
 
 
 export const ExportSettings = () => {
@@ -60,16 +58,20 @@ export const ExportSettings = () => {
     try {
       await Share.share({ message: shareLink });
     } catch (error) {
-      // handle error
+      console.error("Error sharing link:", error);
     }
   };
+
+  const handleCopy = () => {
+  Clipboard.setString(shareLink);
+  alert(t("LinkCopiedAlert"));
+};
 
   return (
     <View style={styles.exportContainer}>
       <Text style={styles.header}>
         {t('TransferAppDataHeader')}
         </Text>
-        
           <View style={styles.qrContainer}>
             {jwt && <QRCode value={shareLink} size={350} />}
           </View>
@@ -81,6 +83,7 @@ export const ExportSettings = () => {
                 styleLabel={styles.buttonText}
                 onPress={() => {
                   handleShare();
+                  handleCopy();
                 }}
             />
           </View>
