@@ -17,7 +17,7 @@ import { ChildLockView } from "../layout/screens/settings/ChildLockView";
 import { UpgradeView } from "../layout/screens/home/UpgradeView";
 import { ExportSettings } from "../layout/screens/settings/ExportSettings";
 import { ImportSettings } from "../layout/screens/settings/ImportSettings";
-import { InAppQRScanner } from "../layout/screens/settings/InAppQrScanner"; 
+
 // Custom Header
 import { Header } from "../components/Header";
 
@@ -103,14 +103,6 @@ function DrawerNavigator() {
           drawerItemStyle: { display: 'none' },
         }}
       />
-      <Drawer.Screen
-        name="ScanQRCodeScreen"
-        component={InAppQRScanner}
-        options={{
-          drawerLabel: t(" "),
-          drawerItemStyle: { display: 'none' },
-        }}
-      />
 
     </Drawer.Navigator>
 
@@ -118,18 +110,9 @@ function DrawerNavigator() {
 }
 
 export default function SideBarNavigator() {
-  const prefix = Linking.createURL('/');
-const linking = {
-  prefixes: [prefix, 'myapp://'],
-  config: {
-    screens: {
-      InAppQRScanner: 'Camera',
-    },
-  },
-};
   return (
     <UpgradeView>
-      <NavigationContainer linking={linking}>
+      <NavigationContainer >
         <DrawerNavigator />
       </NavigationContainer>
     </UpgradeView>
