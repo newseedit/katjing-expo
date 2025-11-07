@@ -181,6 +181,7 @@ export const SettingsProvider = ({ children }) => {
         <SettingsContext.Provider value={{
             settings,
             // We do not expose: setSettings, only for internal use
+            setSettings,
             recipientNumber: settings.recipientNumber,
             setRecipientNumber,
             recipientName: settings.recipientName,

@@ -17,10 +17,10 @@ export const ImportSettings = () => {
   const [error, setError] = useState('');
   const [showCamera, setShowCamera] = useState(false);
   const [scanned, setScanned] = useState(false);
+  const route = useRoute();
 
   const { setSettings } = useContext(SettingsContext);
   const navigation = useNavigation();
-  const route = useRoute();
 
   const [permission, requestPermission] = useCameraPermissions();
   const { themeSettings } = useContext(ThemeContext);
@@ -34,10 +34,8 @@ export const ImportSettings = () => {
     }
   }, []);
 
-  // Check for deep link JWT on mount
-  useEffect(() => {
-    const url = route?.params?.initialUrl || '';
-    const match = url.match(/#(.+)$/);
+  const extractAndDecodeJwt = (input, setJwt, setError) => {
+    const match = input.match(/#(.+)$/);
     if (match) {
       try {
         const base64Jwt = match[1];
@@ -45,10 +43,22 @@ export const ImportSettings = () => {
           ? atob(base64Jwt)
           : Buffer.from(base64Jwt, 'base64').toString('utf-8');
         setJwt(jwtString);
+        return jwtString;
       } catch (e) {
         setError('Could not decode the link.');
+        return null;
       }
+    } else {
+      setError('No valid settings link found.');
+      return null;
     }
+  };
+
+
+  // Check for deep link JWT on mount
+  useEffect(() => {
+    const url = route?.params?.initialUrl || '';
+    extractAndDecodeJwt(url, setJwt, setError);
   }, [route]);
 
   // Decode JWT if present
@@ -87,51 +97,27 @@ export const ImportSettings = () => {
 
   // Paste/import from input
   const handlePasteImport = () => {
-    const match = inputLink.match(/#(.+)$/);
-    if (match) {
-      try {
-        const base64Jwt = match[1];
-        const jwtString = typeof atob === 'function'
-          ? atob(base64Jwt)
-          : Buffer.from(base64Jwt, 'base64').toString('utf-8');
-        setJwt(jwtString);
-      } catch (e) {
-        setError('Could not decode the link.');
-      }
-    } else {
-      setError('No valid settings link found.');
-    }
+    extractAndDecodeJwt(inputLink, setJwt, setError);
   };
 
   // Handle QR code scanned
-  const handleBarcodeScanned = ({ data }) => {
-    if (scanned) return;
-    setScanned(true);
-    setShowCamera(false);
+ const handleBarcodeScanned = ({ data }) => {
+  if (scanned) return;
+  setScanned(true);
+  setShowCamera(false);
 
-    try {
-      const match = data.match(/#(.+)$/);
-      if (match) {
-        const base64Jwt = match[1];
-        const jwtString = typeof atob === 'function'
-          ? atob(base64Jwt)
-          : Buffer.from(base64Jwt, 'base64').toString('utf-8');
-        setJwt(jwtString);
-
-        const settings = decodeSettings(jwtString);
-        if (settings) {
-          setSettings(settings);
-          navigation.goBack(); // 👈 Go back automatically
-        } else {
-          setError('Invalid QR code.');
-        }
-      } else {
-        setError('No valid settings found in QR code.');
-      }
-    } catch (e) {
-      setError('Failed to decode QR code.');
+  const jwtString = extractAndDecodeJwt(data, setJwt, setError);
+  if (jwtString) {
+    const settings = decodeSettings(jwtString);
+    if (settings) {
+      handleImport();
+      setSettings(settings);
+      navigation.goBack();
+    } else {
+      setError('Invalid QR code.');
     }
-  };
+  }
+};
 
   // Show fullscreen camera
   if (showCamera) {

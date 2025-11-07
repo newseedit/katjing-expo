@@ -20,7 +20,6 @@ export const ExportSettings = () => {
   const { t } = useTranslation();
    
   const [jwt, setJwt] = useState(null);
-  const [loading, setLoading] = useState(true);
   const [shareLink, setShareLink] = useState('');
 
   const token = encodeSettings(settings);
@@ -38,7 +37,6 @@ export const ExportSettings = () => {
       }
     };
     const generateJwt = async () => {
-      setLoading(true);
       try {
         const base64Jwt = toBase64(token);
         const link = `https://katjing.newseed.se/app/share-settings/#${base64Jwt}`;
@@ -48,7 +46,6 @@ export const ExportSettings = () => {
         setJwt(null);
         setShareLink('');
       }
-      setLoading(false);
     };
     generateJwt();
   }, [settings]);
