@@ -176,15 +176,18 @@
   "TransferAppDataInfo": "Siirtääksesi asetukset toiseen Katjing-sovellukseen, skannaa QR-koodi toisella laitteella tai siirrä linkki käyttämällä jotakin jakamisvaihtoehdoista.",
   "TransferLinkBtn": "Jaa linkki",
   "LinkCopiedAlert": "Linkki kopioitu leikepöydälle!",
+  "InvalidQRScanError": "Virheellinen QR-koodi.",
   "ImportAppDataHeader": "Tuo asetukset",
   "ImportAppDataInfo": "Tuoaksesi asetuksia, kopioi linkki tai skannaa QR-koodi toiselta laitteelta.",
   "ImportLinkPlaceholder": "Liitä linkki tähän",
   "ImportLinkBtn": "Tuo",
   "ImportAppDataCameraInfo": "Käytä kameraa QR-koodin skannaamiseen",
+  "ImportSettingBtn": "Tuo",
+  "InvalidImportError": "Virheellinen linkki. Tuonti epäonnistui.",
   "OpenCameraApp": "Avaa kamera",
   "DecodedSettingsHeader": "Seuraavat tiedot haetaan linkistä/QR-koodista.",
-  "ImportSettingBtn": "Tuo",
   "DecodedSettingsInfo": "Haluatko tuoda nämä asetukset?",
   "DecodedSettingsCancel": "Peruuta",
-  "DecodedSettingsImport": "Tuo"
+  "DecodedSettingsImport": "Tuo",
+  "DecodeLinkError": "Linkkiä ei voitu dekoodata."
 }

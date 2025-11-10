@@ -180,15 +180,18 @@
   "TransferAppDataInfo": "För att överföra inställningarna till en annan Katjing-app, skanna QR-koden med den andra enheten eller överför länken med hjälp av ett av delningsalternativen.",
   "TransferLinkBtn": "Dela länk",
   "LinkCopiedAlert": "Länk kopierad till urklipp!",
+  "InvalidQRScanError": "Ogiltig QR-kod.",
   "ImportAppDataHeader": "Importera inställningar",
   "ImportAppDataInfo": "För att importera inställningar, kopiera en länk eller skanna en QR-kod från en annan enhet.",
   "ImportLinkPlaceholder": "Klistra in länk här",
   "ImportLinkBtn": "Importera",
   "ImportAppDataCameraInfo": "Använd kameran för att skanna QR-koden",
+  "ImportSettingBtn": "Importera",
+  "InvalidImportError": "Ogiltig länk. Kunde inte importera.",
   "OpenCameraApp": "Öppna kamera",
   "DecodedSettingsHeader": "Följande information är hämtad från länken/QR-koden.",
-  "ImportSettingBtn": "Importera",
   "DecodedSettingsInfo": "Vill du importera dessa inställningar?",
   "DecodedSettingsCancel": "Avbryt",
-  "DecodedSettingsImport": "Importera"
+  "DecodedSettingsImport": "Importera",
+  "DecodeLinkError": "Det gick inte att avkoda länken."
 }

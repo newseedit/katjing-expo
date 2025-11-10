@@ -18,14 +18,10 @@ export const ExportSettings = () => {
   const styles = ThemeService.getStyle(ExportSettingsStyle, themeSettings);
 
   const { t } = useTranslation();
-   
-  const [jwt, setJwt] = useState(null);
+   const [jwt, setJwt] = useState(null);
   const [shareLink, setShareLink] = useState('');
 
   const token = encodeSettings(settings);
-        const decoded = decodeSettings(token);
-        console.log('Decoded settings:', decoded);
-        console.log('Original settings:',token);
 
   useEffect(() => {
     const toBase64 = (str) => {
@@ -60,7 +56,7 @@ export const ExportSettings = () => {
   };
 
   const handleCopy = () => {
-  Clipboard.setString(shareLink);
+  Clipboard.setStringAsync(shareLink);
   alert(t("LinkCopiedAlert"));
 };
 

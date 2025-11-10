@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { View, Text, TextInput, Alert, StyleSheet } from 'react-native';
 import { decodeSettings } from 'settings-jwt-lib';
+import { Buffer } from 'buffer';
 import { SettingsContext } from '../../../context/SettingsContext';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { ThemeContext } from '../../../context/ThemeContext';
@@ -39,17 +40,14 @@ export const ImportSettings = () => {
     if (match) {
       try {
         const base64Jwt = match[1];
-        const jwtString = typeof atob === 'function'
-          ? atob(base64Jwt)
-          : Buffer.from(base64Jwt, 'base64').toString('utf-8');
+        const jwtString = Buffer.from(base64Jwt, 'base64').toString('utf-8');
         setJwt(jwtString);
         return jwtString;
       } catch (e) {
-        setError('Could not decode the link.');
+        setError(t('DecodeLinkError'));
         return null;
       }
     } else {
-      setError('No valid settings link found.');
       return null;
     }
   };
@@ -67,10 +65,9 @@ export const ImportSettings = () => {
       const settings = decodeSettings(jwt);
       if (settings) {
         setDecoded(settings);
-        setError('');
       } else {
         setDecoded(null);
-        setError('Invalid settings link. Could not import.');
+        setError(t('InvalidImportError'));
       }
     }
   }, [jwt]);
@@ -101,7 +98,7 @@ export const ImportSettings = () => {
   };
 
   // Handle QR code scanned
- const handleBarcodeScanned = ({ data }) => {
+const handleBarcodeScanned = ({ data }) => {
   if (scanned) return;
   setScanned(true);
   setShowCamera(false);
@@ -110,11 +107,9 @@ export const ImportSettings = () => {
   if (jwtString) {
     const settings = decodeSettings(jwtString);
     if (settings) {
-      handleImport();
-      setSettings(settings);
-      navigation.goBack();
+      setDecoded(settings); 
     } else {
-      setError('Invalid QR code.');
+      setError(t('InvalidQRScanError'));
     }
   }
 };

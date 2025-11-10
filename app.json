@@ -15,7 +15,6 @@
     },
     "expo-camera": {
       "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera",
-      "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone",
       "recordAudioAndroid": true
     },
     "ios": {
@@ -38,6 +37,7 @@
           "UIInterfaceOrientationLandscapeLeft",
           "UIInterfaceOrientationLandscapeRight"
         ],
+        "NSCameraUsageDescription": "This app needs access to your camera to scan QR codes and import settings.",
         "UIDeviceFamily": [
           2
         ],
@@ -75,8 +75,7 @@
     "plugins": [
       "expo-localization",
       "expo-font",
-      "expo-web-browser",
-      "expo-barcode-scanner"
+      "expo-web-browser"
     ]
   }
 }
