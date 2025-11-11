@@ -1,5 +1,10 @@
 // settings-jwt.ts
 import CryptoJS from 'crypto-js';
+import * as dotenv from 'dotenv';
+dotenv.config();
+
+
+
 
 export interface Settings {
   recipientNumber: string;
@@ -11,7 +16,7 @@ export interface Settings {
   childLock: string | null;
 }
 
-const SECRET = '65ed14a29c463cd951d75e53910feadf'; // Use env variable in production
+const JWT_SECRET = process.env.JWT_SECRET as string;
 
 function base64url(input: string): string {
   const wordArray = CryptoJS.enc.Utf8.parse(input);
@@ -41,7 +46,7 @@ export function encodeSettings(settings: Settings): string {
   };
   const headerB64 = base64url(JSON.stringify(header));
   const payloadB64 = base64url(JSON.stringify(payload));
-  const signature = CryptoJS.HmacSHA256(`${headerB64}.${payloadB64}`, SECRET)
+  const signature = CryptoJS.HmacSHA256(`${headerB64}.${payloadB64}`, JWT_SECRET)
     .toString(CryptoJS.enc.Base64)
     .replace(/=/g, '')
     .replace(/\+/g, '-')
@@ -51,7 +56,7 @@ export function encodeSettings(settings: Settings): string {
 
 export function decodeSettings(token: string): Settings | null {
   const [headerB64, payloadB64, signature] = token.split('.');
-  const validSignature = CryptoJS.HmacSHA256(`${headerB64}.${payloadB64}`, SECRET)
+  const validSignature = CryptoJS.HmacSHA256(`${headerB64}.${payloadB64}`, JWT_SECRET)
     .toString(CryptoJS.enc.Base64)
     .replace(/=/g, '')
     .replace(/\+/g, '-')
