@@ -18,16 +18,17 @@
       "recordAudioAndroid": true
     },
     "ios": {
-      "deploymentTarget": "8.0",
+      "deploymentTarget": "13.0",
       "supportsTablet": true,
       "bundleIdentifier": "katjing.newseed.se",
       "requireFullScreen": true,
       "isTabletOnly": true,
-      "buildNumber": "21",
+      "buildNumber": "22",
       "entitlements": {
         "aps-environment": "development"
       },
       "infoPlist": {
+        "NSCameraUsageDescription": "This app uses the camera to scan QR codes for importing settings.",
         "UIRequiresFullScreen": true,
         "UISupportedInterfaceOrientations": [
           "UIInterfaceOrientationPortrait",
@@ -37,7 +38,6 @@
           "UIInterfaceOrientationLandscapeLeft",
           "UIInterfaceOrientationLandscapeRight"
         ],
-        "NSCameraUsageDescription": "This app needs access to your camera to scan QR codes and import settings.",
         "UIDeviceFamily": [
           2
         ],

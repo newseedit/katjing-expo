@@ -28,13 +28,6 @@ export const ImportSettings = () => {
   const styles = ThemeService.getStyle(ImportSettingsStyle, themeSettings);
   const { t } = useTranslation();
 
-  // Request camera permission
-  useEffect(() => {
-    if (!permission || !permission.granted) {
-      requestPermission();
-    }
-  }, []);
-
   const extractAndDecodeJwt = (input, setJwt, setError) => {
     const match = input.match(/#(.+)$/);
     if (match) {
@@ -62,12 +55,17 @@ export const ImportSettings = () => {
   // Decode JWT if present
   useEffect(() => {
     if (jwt) {
-      const settings = decodeSettings(jwt);
-      if (settings) {
-        setDecoded(settings);
-      } else {
-        setDecoded(null);
+      try {
+        const settings = decodeSettings(jwt);
+        if (settings) {
+          setDecoded(settings);
+        } else {
+          setError(t('InvalidImportError'));
+        }
+      } catch (e) {
+        console.error('Failed to decode settings:', e);
         setError(t('InvalidImportError'));
+        setDecoded(null);
       }
     }
   }, [jwt]);
@@ -98,36 +96,26 @@ export const ImportSettings = () => {
   };
 
   // Handle QR code scanned
-const handleBarcodeScanned = ({ data }) => {
-  if (scanned) return;
-  setScanned(true);
-  setShowCamera(false);
+  const handleBarcodeScanned = ({ data }) => {
+    if (scanned) return;
+    setScanned(true);
+    setShowCamera(false);
 
-  const jwtString = extractAndDecodeJwt(data, setJwt, setError);
-  if (jwtString) {
-    const settings = decodeSettings(jwtString);
-    if (settings) {
-      setDecoded(settings); 
-    } else {
-      setError(t('InvalidQRScanError'));
+    const jwtString = extractAndDecodeJwt(data, setJwt, setError);
+    if (jwtString) {
+      const settings = decodeSettings(jwtString);
+      if (settings) {
+        setDecoded(settings);
+      } else {
+        setError(t('InvalidQRScanError'));
+      }
     }
-  }
-};
+  };
 
   // Show fullscreen camera
   if (showCamera) {
     return (
       <View style={StyleSheet.absoluteFill}>
-        {!permission || !permission.granted ? (
-          <View style={styles.importContainer}>
-            <Text>Requesting camera permission...</Text>
-            <CustomButton
-              icon="check"
-              label="Allow Camera"
-              onPress={requestPermission}
-            />
-          </View>
-        ) : (
           <>
             <CameraView
               onBarcodeScanned={handleBarcodeScanned}
@@ -142,12 +130,9 @@ const handleBarcodeScanned = ({ data }) => {
               />
             </View>
           </>
-        )}
       </View>
     );
   }
-
-  // View Mode 1: No JWT
   if (!jwt) {
     return (
       <View style={styles.importContainer}>
@@ -177,17 +162,20 @@ const handleBarcodeScanned = ({ data }) => {
             label={t("OpenCameraApp")}
             styleContainer={styles.button}
             styleLabel={styles.buttonText}
-            onPress={() => {
+            onPress={async () => {
               setScanned(false);
-              setShowCamera(true);
+              const { granted } = await requestPermission();
+              if (granted) {
+                setShowCamera(true);
+              } else {
+                setError(t('CameraPermissionDenied'));
+              }
             }}
           />
         </View>
       </View>
     );
   }
-
-  // View Mode 2: JWT Present
   return (
     <View style={styles.importContainer}>
       <Text style={styles.header}>{t('ImportAppDataHeader')}</Text>

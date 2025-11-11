@@ -195,6 +195,7 @@ ImportAppDataCameraInfo;Använd kameran för att skanna QR-koden;Use the camera 
 ImportSettingBtn;Importera;Import;Importer;Tuo
 InvalidImportError;Ogiltig länk. Kunde inte importera.;Invalid link. Could not import.;Ugyldigt link. Kunne ikke importeres.;Virheellinen linkki. Tuonti epäonnistui.
 OpenCameraApp;Öppna kamera;Open camera;Åbn kamera;Avaa kamera
+CloseCamera;Stäng kamera;Close camera;Luk kamera;Sulje kamera
 DecodedSettingsHeader;Följande information är hämtad från länken/QR-koden.;The following information is retrieved from the link/QR code.;Følgende oplysninger hentes fra linket/QR-koden.;Seuraavat tiedot haetaan linkistä/QR-koodista.
 DecodedSettingsInfo;Vill du importera dessa inställningar?;Do you want to import these settings?;Vil du importere disse indstillinger?;Haluatko tuoda nämä asetukset?
 DecodedSettingsCancel;Avbryt;Cancel;Annuller;Peruuta
