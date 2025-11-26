@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useContext } from 'react';
-import { View, Text, TextInput, Alert, StyleSheet } from 'react-native';
+import React, { useState, useEffect, useContext, useCallback } from 'react';
+import { View, Text, TextInput, Alert, StyleSheet, TouchableOpacity, Modal } from 'react-native';
 import { decodeSettings } from 'settings-jwt-lib';
 import { Buffer } from 'buffer';
 import { SettingsContext } from '../../../context/SettingsContext';
@@ -10,6 +10,7 @@ import { ImportSettingsStyle } from './ImportSettingsStyle';
 import { useTranslation } from "react-i18next";
 import CustomButton from '../../../components/CustomButton';
 import { CameraView, useCameraPermissions } from 'expo-camera';
+import { AntDesign } from "@expo/vector-icons";
 
 export const ImportSettings = () => {
   const [inputLink, setInputLink] = useState('');
@@ -18,6 +19,7 @@ export const ImportSettings = () => {
   const [error, setError] = useState('');
   const [showCamera, setShowCamera] = useState(false);
   const [scanned, setScanned] = useState(false);
+  const [showForcedImport, setShowForcedImport] = useState(false);
   const route = useRoute();
 
   const { setSettings } = useContext(SettingsContext);
@@ -27,6 +29,7 @@ export const ImportSettings = () => {
   const { themeSettings } = useContext(ThemeContext);
   const styles = ThemeService.getStyle(ImportSettingsStyle, themeSettings);
   const { t } = useTranslation();
+  const jwtParam = route.params?.jwt; // This will be the token from the URL
 
   const extractAndDecodeJwt = (input, setJwt, setError) => {
     const match = input.match(/#(.+)$/);
@@ -48,9 +51,14 @@ export const ImportSettings = () => {
 
   // Check for deep link JWT on mount
   useEffect(() => {
-    const url = route?.params?.initialUrl || '';
-    extractAndDecodeJwt(url, setJwt, setError);
-  }, [route]);
+    if (jwtParam) {
+      console.log('Deep link JWT detected:', jwtParam);
+      const jwtString = extractAndDecodeJwt(`#${jwtParam}`, setJwt, setError);
+      if (jwtString) {
+        setShowForcedImport(true);
+      }
+    }
+  }, [jwtParam]);
 
   // Decode JWT if present
   useEffect(() => {
@@ -73,21 +81,15 @@ export const ImportSettings = () => {
   // Import settings handler
   const handleImport = () => {
     if (!decoded) return;
-    Alert.alert(
-      t('ImportAppDataHeader'),
-      t('DecodedSettingsInfo'),
-      [
-        { text: t('DecodedSettingsCancel'), style: "cancel" },
-        {
-          text: t('DecodedSettingsImport'),
-          style: "destructive",
-          onPress: () => {
-            setSettings(decoded);
-            navigation.navigate('Settings');
-          }
-        }
-      ]
-    );
+    setSettings(decoded);
+    setShowForcedImport(false);
+    navigation.navigate('Settings');
+  };
+
+  // Cancel forced import
+  const handleCancelForcedImport = () => {
+    setShowForcedImport(false);
+    navigation.navigate('Settings');
   };
 
   // Paste/import from input
@@ -116,27 +118,74 @@ export const ImportSettings = () => {
   if (showCamera) {
     return (
       <View style={StyleSheet.absoluteFill}>
-          <>
-            <CameraView
-              onBarcodeScanned={handleBarcodeScanned}
-              style={StyleSheet.absoluteFill}
-              barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
+        <>
+          <CameraView
+            onBarcodeScanned={handleBarcodeScanned}
+            style={StyleSheet.absoluteFill}
+            barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
+          />
+          <View style={{ position: 'absolute', bottom: 40, alignSelf: 'center' }}>
+            <CustomButton
+              icon="close"
+              label={t("CloseCamera")}
+              onPress={() => setShowCamera(false)}
+              styleContainer={styles.button}
+              styleLabel={styles.buttonText}
             />
-            <View style={{ position: 'absolute', bottom: 40, alignSelf: 'center' }}>
-              <CustomButton
-                icon="close"
-                label={t("CloseCamera")}
-                onPress={() => setShowCamera(false)}
-              />
-            </View>
-          </>
+          </View>
+        </>
       </View>
     );
   }
+  // Forced import modal overlay
+  if (showForcedImport && jwt) {
+    return (
+      <Modal visible={true} animationType="slide" transparent={false}>
+        <View style={[styles.importContainer, { justifyContent: 'center', flex: 1 }]}>
+          <View style={styles.headerContainer}>
+            <Text style={styles.header}>{t('ImportAppDataHeader')}</Text>
+          </View>
+          {error ? (
+            <Text style={styles.error}>{error}</Text>
+          ) : (
+            <>
+              <Text style={styles.paragraph}>{t('DecodedSettingsHeader')}</Text>
+              <Text style={styles.paragraph}>{t('Recipient')}: {decoded?.recipientName}</Text>
+              <Text style={styles.paragraph}>{t('Number')}: {decoded?.recipientNumber}</Text>
+              <Text style={styles.paragraph}>{t('Language')}: {decoded?.language}</Text>
+              <Text style={styles.paragraph}>{t('PaymentMethod')}: {decoded?.paymentMethod}</Text>
+              <CustomButton
+                icon="import"
+                label={t("ImportSettingBtn")}
+                styleContainer={styles.button}
+                styleLabel={styles.buttonText}
+                onPress={handleImport}
+              />
+              <CustomButton
+                icon="close"
+                label={t("DecodedSettingsCancel")}
+                styleContainer={styles.button}
+                styleLabel={styles.buttonText}
+                onPress={handleCancelForcedImport}
+              />
+            </>
+          )}
+        </View>
+      </Modal>
+    );
+  }
+  // ...existing code...
   if (!jwt) {
     return (
       <View style={styles.importContainer}>
-        <Text style={styles.header}>{t('ImportAppDataHeader')}</Text>
+        <View style={styles.headerContainer}>
+          <TouchableOpacity onPress={() => navigation.navigate('Settings')}>
+            <AntDesign name="close" size={(themeSettings.fontSize * 2)} color={themeSettings.mainColor} />
+          </TouchableOpacity>
+          <View style={styles.headerText}>
+            <Text style={styles.header}>{t('ImportAppDataHeader')}</Text>
+          </View>
+        </View>
         <View style={styles.linkContainer}>
           <Text style={styles.paragraph}>{t('ImportAppDataInfo')}</Text>
           <TextInput
@@ -178,7 +227,14 @@ export const ImportSettings = () => {
   }
   return (
     <View style={styles.importContainer}>
-      <Text style={styles.header}>{t('ImportAppDataHeader')}</Text>
+      <View style={styles.headerContainer}>
+        <TouchableOpacity onPress={() => navigation.navigate('Settings')}>
+          <AntDesign name="close" size={(themeSettings.fontSize * 2)} color={themeSettings.mainColor} />
+        </TouchableOpacity>
+        <View style={styles.headerText}>
+          <Text style={styles.header}>{t('ImportAppDataHeader')}</Text>
+        </View>
+      </View>
       {error ? (
         <Text style={styles.error}>{error}</Text>
       ) : (

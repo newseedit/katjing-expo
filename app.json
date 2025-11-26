@@ -38,9 +38,6 @@
           "UIInterfaceOrientationLandscapeLeft",
           "UIInterfaceOrientationLandscapeRight"
         ],
-        "UIDeviceFamily": [
-          2
-        ],
         "CFBundleAllowMixedLocalizations": true,
         "CFBundleDevelopmentRegion": "sv",
         "ITSAppUsesNonExemptEncryption": false
@@ -67,6 +64,7 @@
       "favicon": "./assets/favicon.png"
     },
     "extra": {
+      "JWT_SECRET": "65ed14a29c463cd951d75e53910feadf",
       "eas": {
         "projectId": "751e6d41-ae3c-4eb3-b957-496ae71df9ec"
       }

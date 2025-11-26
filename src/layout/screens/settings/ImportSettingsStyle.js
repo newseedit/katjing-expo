@@ -7,6 +7,16 @@ export const ImportSettingsStyle = (context) => StyleSheet.create({
         marginBottom: context.largeSpacing,
         padding: context.largeSpacing,
     },
+    headerContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        width: '100%',
+    },
+    headerText:{
+        alignItems: 'center', 
+        flex: 1,
+    },
     inputText: {
         borderWidth: 1,
         borderColor: '#ccc',
@@ -26,7 +36,7 @@ export const ImportSettingsStyle = (context) => StyleSheet.create({
         marginTop: context.largeSpacing,
         alignItems: 'center',
     },
-   
+
 
     error: { color: 'red', marginVertical: context.smallSpacing },
 

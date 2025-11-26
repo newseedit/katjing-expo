@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import { AntDesign } from "@expo/vector-icons";
@@ -28,6 +28,7 @@ function DrawerNavigator() {
   const { t } = useTranslation();
   const { themeSettings } = useContext(ThemeContext);
 
+  
   
 
   return (
@@ -110,9 +111,25 @@ function DrawerNavigator() {
 }
 
 export default function SideBarNavigator() {
+  const linking = {
+  prefixes: ['https://katjing.newseed.se', 'katjing://'],
+  config: {
+    screens: {
+      ImportSettings: 'app/share-settings/:jwt',
+    },
+  },
+};
+
+useEffect(() => {
+  const sub = Linking.addEventListener('url', (event) => {
+    console.log('Incoming URL:', event.url);
+  });
+  return () => sub.remove();
+}, []);
+
   return (
     <UpgradeView>
-      <NavigationContainer >
+      <NavigationContainer linking={linking}>
         <DrawerNavigator />
       </NavigationContainer>
     </UpgradeView>

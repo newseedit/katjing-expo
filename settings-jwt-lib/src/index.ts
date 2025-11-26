@@ -1,10 +1,6 @@
 // settings-jwt.ts
 import CryptoJS from 'crypto-js';
-import * as dotenv from 'dotenv';
-dotenv.config();
-
-
-
+import Constants from 'expo-constants';
 
 export interface Settings {
   recipientNumber: string;
@@ -16,7 +12,9 @@ export interface Settings {
   childLock: string | null;
 }
 
-const JWT_SECRET = process.env.JWT_SECRET as string;
+const JWT_SECRET = Constants.expoConfig?.extra?.JWT_SECRET as string;
+
+console.log("JWT_SECRET:", JWT_SECRET);
 
 function base64url(input: string): string {
   const wordArray = CryptoJS.enc.Utf8.parse(input);
@@ -42,7 +40,7 @@ export function encodeSettings(settings: Settings): string {
     ...settings,
     iat: now,
     iss: "katjing@newseed.se",
-    exp: now + 7 * 24 * 60 * 60, // 7 days in seconds
+    exp: now + 7 * 24 * 60 * 60  // 7 days expiration
   };
   const headerB64 = base64url(JSON.stringify(header));
   const payloadB64 = base64url(JSON.stringify(payload));
@@ -63,5 +61,7 @@ export function decodeSettings(token: string): Settings | null {
     .replace(/\//g, '_');
   if (signature !== validSignature) return null;
   const payload = JSON.parse(base64urlDecode(payloadB64));
+  const now = Math.floor(Date.now() / 1000);
+  if (payload.exp && now > payload.exp) return null; // Expired
   return payload as Settings;
 }

@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useContext } from 'react';
-import { View, Text, StyleSheet, ActivityIndicator, Button, Share } from 'react-native';
+import { View, Text, TouchableOpacity,  Share } from 'react-native';
 import { encodeSettings, decodeSettings, Settings } from 'settings-jwt-lib';
 import { SettingsContext } from '../../../context/SettingsContext';
 import QRCode from 'react-native-qrcode-svg';
@@ -9,19 +9,22 @@ import { ExportSettingsStyle } from './ExportSettingsStyle';
 import { useTranslation } from "react-i18next";
 import CustomButton from '../../../components/CustomButton';
 import * as Clipboard from 'expo-clipboard';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { AntDesign } from "@expo/vector-icons";
 
 
 export const ExportSettings = () => {
   const { settings } = useContext(SettingsContext);
-  
+
   const { themeSettings } = useContext(ThemeContext);
   const styles = ThemeService.getStyle(ExportSettingsStyle, themeSettings);
 
   const { t } = useTranslation();
-   const [jwt, setJwt] = useState(null);
+  const [jwt, setJwt] = useState(null);
   const [shareLink, setShareLink] = useState('');
 
   const token = encodeSettings(settings);
+  const navigation = useNavigation();
 
   useEffect(() => {
     const toBase64 = (str) => {
@@ -56,34 +59,42 @@ export const ExportSettings = () => {
   };
 
   const handleCopy = () => {
-  Clipboard.setStringAsync(shareLink);
-  alert(t("LinkCopiedAlert"));
-};
+    Clipboard.setStringAsync(shareLink);
+  };
 
   return (
     <View style={styles.exportContainer}>
-      <Text style={styles.header}>
-        {t('TransferAppDataHeader')}
-        </Text>
-          <View style={styles.qrContainer}>
-            {jwt && <QRCode value={shareLink} size={350} />}
-          </View>
-          <View style={styles.shareButtonContainer}>
-            <CustomButton
-                icon={"share-alt"}
-                label={t("TransferLinkBtn")}
-                styleContainer={styles.button}
-                styleLabel={styles.buttonText}
-                onPress={() => {
-                  handleShare();
-                  handleCopy();
-                }}
-            />
-          </View>
-            <Text style={styles.paragraph}>
-           {t('TransferAppDataInfo')}
-          </Text>
-      
+      <View style={styles.headerContainer}>
+       <TouchableOpacity onPress= {() => navigation.navigate('Settings')}>
+          <AntDesign name="close" size={(themeSettings.fontSize*2)} color={themeSettings.mainColor} />
+        </TouchableOpacity>
+        <View style={styles.headerText}>
+          <Text style={styles.header}>{t('TransferAppDataHeader')}</Text>
+        </View>
+      </View>
+      <View style={styles.qrContainer}>
+        {jwt &&
+          <TouchableOpacity onPress={handleShare}>
+            <QRCode value={shareLink} size={350} />
+          </TouchableOpacity>
+        }
+      </View>
+      <View style={styles.shareButtonContainer}>
+        <CustomButton
+          icon={"share-alt"}
+          label={t("TransferLinkBtn")}
+          styleContainer={styles.button}
+          styleLabel={styles.buttonText}
+          onPress={() => {
+            handleShare();
+            handleCopy();
+          }}
+        />
+      </View>
+      <Text style={styles.paragraph}>
+        {t('TransferAppDataInfo')}
+      </Text>
+
     </View>
   );
 };
