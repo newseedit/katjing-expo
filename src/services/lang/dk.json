@@ -187,9 +187,12 @@
   "ImportSettingBtn": "Importer",
   "InvalidImportError": "Ugyldigt link. Kunne ikke importeres.",
   "OpenCameraApp": "Åbn kamera",
+  "CloseCamera": "Luk kamera",
   "DecodedSettingsHeader": "Følgende oplysninger hentes fra linket/QR-koden.",
   "DecodedSettingsInfo": "Vil du importere disse indstillinger?",
   "DecodedSettingsCancel": "Annuller",
   "DecodedSettingsImport": "Importer",
-  "DecodeLinkError": "Kunne ikke dekode linket."
+  "DecodeLinkError": "Kunne ikke dekode linket.",
+  "language": "Sprog",
+  "PaymentMethod": "Betalingsmetode"
 }

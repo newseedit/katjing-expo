@@ -22,6 +22,7 @@
     "@react-navigation/native": "^7.1.8",
     "@react-navigation/stack": "^7.3.1",
     "axios": "^1.6.0",
+    "base-64": "^1.0.0",
     "base64-js": "^1.5.1",
     "buffer": "^6.0.3",
     "emoji-regex": "^10.3.0",
@@ -78,6 +79,8 @@
   "devDependencies": {
     "@babel/core": "^7.26.0",
     "@babel/preset-env": "^7.25.4",
+    "@react-native-community/cli": "latest",
+    "@types/base-64": "^1.0.2",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/react": "~19.1.10",
     "babel-loader": "^9.1.3",

@@ -193,11 +193,14 @@ ImportLinkPlaceholder;Klistra in länk här;Paste link here;Indsæt link her;Lii
 ImportLinkBtn;Importera;Import;Importer;Tuo
 ImportAppDataCameraInfo;Använd kameran för att skanna QR-koden;Use the camera to scan the QR code;Brug kameraet til at scanne QR-koden;Käytä kameraa QR-koodin skannaamiseen
 ImportSettingBtn;Importera;Import;Importer;Tuo
-InvalidImportError;Ogiltig länk. Kunde inte importera.;Invalid link. Could not import.;Ugyldigt link. Kunne ikke importeres.;Virheellinen linkki. Tuonti epäonnistui.
+InvalidImportError;Token har gått ut. Du kan inte importera den här länken.;Token has expired. You cannot import this link.;Token er udløbet. Du kan ikke importere dette link.;Tunnus on vanhentunut. Et voi tuoda tätä linkkiä.
 OpenCameraApp;Öppna kamera;Open camera;Åbn kamera;Avaa kamera
 CloseCamera;Stäng kamera;Close camera;Luk kamera;Sulje kamera
 DecodedSettingsHeader;Följande information är hämtad från länken/QR-koden.;The following information is retrieved from the link/QR code.;Følgende oplysninger hentes fra linket/QR-koden.;Seuraavat tiedot haetaan linkistä/QR-koodista.
 DecodedSettingsInfo;Vill du importera dessa inställningar?;Do you want to import these settings?;Vil du importere disse indstillinger?;Haluatko tuoda nämä asetukset?
 DecodedSettingsCancel;Avbryt;Cancel;Annuller;Peruuta
 DecodedSettingsImport;Importera;Import;Importer;Tuo
+DecodedSettingsCancel;Avbryt;Cancel;Annuller;Peruuta
 DecodeLinkError;Det gick inte att avkoda länken.;Could not decode the link.;Kunne ikke dekode linket.;Linkkiä ei voitu dekoodata.
+language;Språk;Language;Sprog;Kieli
+PaymentMethod;Betalningsmetod;Payment method;Betalingsmetode;Maksutapa

@@ -24,6 +24,12 @@ export const ImportSettingsStyle = (context) => StyleSheet.create({
         marginVertical: context.smallSpacing,
         width: '80%',
     },
+    buttonSpacing: {
+        flexDirection: 'row',
+        gap: context.mediumSpacing,
+        marginTop: context.mediumSpacing,
+    },
+
 
     linkContainer: {
         marginTop: context.largeSpacing,

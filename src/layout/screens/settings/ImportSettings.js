@@ -11,6 +11,8 @@ import { useTranslation } from "react-i18next";
 import CustomButton from '../../../components/CustomButton';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { AntDesign } from "@expo/vector-icons";
+import { decode as atob } from 'base-64';
+
 
 export const ImportSettings = () => {
   const [inputLink, setInputLink] = useState('');
@@ -19,7 +21,7 @@ export const ImportSettings = () => {
   const [error, setError] = useState('');
   const [showCamera, setShowCamera] = useState(false);
   const [scanned, setScanned] = useState(false);
-  const [showForcedImport, setShowForcedImport] = useState(false);
+  const [showLinkImport, setShowLinkImport] = useState(false);
   const route = useRoute();
 
   const { setSettings } = useContext(SettingsContext);
@@ -31,35 +33,27 @@ export const ImportSettings = () => {
   const { t } = useTranslation();
   const jwtParam = route.params?.jwt; // This will be the token from the URL
 
-  const extractAndDecodeJwt = (input, setJwt, setError) => {
-    const match = input.match(/#(.+)$/);
-    if (match) {
-      try {
-        const base64Jwt = match[1];
-        const jwtString = Buffer.from(base64Jwt, 'base64').toString('utf-8');
-        setJwt(jwtString);
-        return jwtString;
-      } catch (e) {
-        setError(t('DecodeLinkError'));
-        return null;
-      }
-    } else {
-      return null;
+const extractAndDecodeJwt = (base64Jwt, setJwt, setError) => {
+  try {
+    const jwtString = atob(base64Jwt);
+    setJwt(jwtString);
+    return jwtString;
+  } catch (e) {
+    setError(t('DecodeLinkError'));
+    return null;
+  }
+};
+
+// check the deep link param on mount
+useEffect(() => {
+  if (jwtParam) {
+    console.log('Deep link JWT detected:', jwtParam);
+    const jwtString = extractAndDecodeJwt(jwtParam, setJwt, setError);
+    if (jwtString) {
+      setShowLinkImport(true);
     }
-  };
-
-
-  // Check for deep link JWT on mount
-  useEffect(() => {
-    if (jwtParam) {
-      console.log('Deep link JWT detected:', jwtParam);
-      const jwtString = extractAndDecodeJwt(`#${jwtParam}`, setJwt, setError);
-      if (jwtString) {
-        setShowForcedImport(true);
-      }
-    }
-  }, [jwtParam]);
-
+  }
+}, [jwtParam]);
   // Decode JWT if present
   useEffect(() => {
     if (jwt) {
@@ -81,14 +75,27 @@ export const ImportSettings = () => {
   // Import settings handler
   const handleImport = () => {
     if (!decoded) return;
-    setSettings(decoded);
-    setShowForcedImport(false);
-    navigation.navigate('Settings');
+    Alert.alert(
+      t('ImportAppDataHeader'),
+      t('DecodedSettingsInfo'),
+      [
+        { text: t('DecodedSettingsCancel'), style: "cancel" },
+        {
+          text: t('DecodedSettingsImport'),
+          style: "destructive",
+          onPress: () => {
+            setSettings(decoded);
+            setShowLinkImport(false);
+            navigation.navigate('Settings');
+          }
+        }
+      ]
+    );
   };
 
   // Cancel forced import
   const handleCancelForcedImport = () => {
-    setShowForcedImport(false);
+    setShowLinkImport(false);
     navigation.navigate('Settings');
   };
 
@@ -138,43 +145,56 @@ export const ImportSettings = () => {
     );
   }
   // Forced import modal overlay
-  if (showForcedImport && jwt) {
+  if (showLinkImport && jwt) {
     return (
-      <Modal visible={true} animationType="slide" transparent={false}>
-        <View style={[styles.importContainer, { justifyContent: 'center', flex: 1 }]}>
-          <View style={styles.headerContainer}>
+
+      <View style={styles.importContainer}>
+        <View style={styles.headerContainer}>
+          <TouchableOpacity onPress={() => navigation.navigate('Settings')}>
+            <AntDesign name="close" size={(themeSettings.fontSize * 2)} color={themeSettings.mainColor} />
+          </TouchableOpacity>
+          <View style={styles.headerText}>
             <Text style={styles.header}>{t('ImportAppDataHeader')}</Text>
           </View>
-          {error ? (
-            <Text style={styles.error}>{error}</Text>
-          ) : (
-            <>
-              <Text style={styles.paragraph}>{t('DecodedSettingsHeader')}</Text>
-              <Text style={styles.paragraph}>{t('Recipient')}: {decoded?.recipientName}</Text>
-              <Text style={styles.paragraph}>{t('Number')}: {decoded?.recipientNumber}</Text>
-              <Text style={styles.paragraph}>{t('Language')}: {decoded?.language}</Text>
-              <Text style={styles.paragraph}>{t('PaymentMethod')}: {decoded?.paymentMethod}</Text>
-              <CustomButton
-                icon="import"
-                label={t("ImportSettingBtn")}
-                styleContainer={styles.button}
-                styleLabel={styles.buttonText}
-                onPress={handleImport}
-              />
-              <CustomButton
-                icon="close"
-                label={t("DecodedSettingsCancel")}
-                styleContainer={styles.button}
-                styleLabel={styles.buttonText}
-                onPress={handleCancelForcedImport}
-              />
-            </>
-          )}
         </View>
-      </Modal>
+        {error ? (
+          <>
+            <Text style={styles.error}>{t('InvalidImportError')}</Text>
+            <CustomButton
+              icon="close"
+              label={t("DecodedSettingsCancel")}
+              styleContainer={styles.button}
+              styleLabel={styles.buttonText}
+              onPress={handleCancelForcedImport}
+            />
+          </>
+        ) : (
+          <>
+            <Text style={styles.paragraph}>{t('DecodedSettingsHeader')}</Text>
+            <Text style={styles.paragraph}>{t('Recipient')}: {decoded?.recipientName}</Text>
+            <Text style={styles.paragraph}>{t('Number')}: {decoded?.recipientNumber}</Text>
+            <Text style={styles.paragraph}>{t('Language')}: {decoded?.language}</Text>
+            <Text style={styles.paragraph}>{t('PaymentMethod')}: {decoded?.paymentMethod}</Text>
+            <CustomButton
+              icon="import"
+              label={t("ImportSettingBtn")}
+              styleContainer={styles.button}
+              styleLabel={styles.buttonText}
+              onPress={handleImport}
+            />
+            <CustomButton
+              icon="close"
+              label={t("DecodedSettingsCancel")}
+              styleContainer={styles.button}
+              styleLabel={styles.buttonText}
+              onPress={handleCancelForcedImport}
+            />
+          </>
+        )}
+      </View>
+
     );
   }
-  // ...existing code...
   if (!jwt) {
     return (
       <View style={styles.importContainer}>
@@ -227,30 +247,43 @@ export const ImportSettings = () => {
   }
   return (
     <View style={styles.importContainer}>
-      <View style={styles.headerContainer}>
-        <TouchableOpacity onPress={() => navigation.navigate('Settings')}>
-          <AntDesign name="close" size={(themeSettings.fontSize * 2)} color={themeSettings.mainColor} />
-        </TouchableOpacity>
-        <View style={styles.headerText}>
-          <Text style={styles.header}>{t('ImportAppDataHeader')}</Text>
-        </View>
+      <View style={styles.headerText}>
+        <Text style={styles.header}>{t('ImportAppDataHeader')}</Text>
       </View>
       {error ? (
-        <Text style={styles.error}>{error}</Text>
+        <>
+          <Text style={styles.error}>{error}</Text>
+          <CustomButton
+            icon="close"
+            label={t("DecodedSettingsCancel")}
+            styleContainer={styles.button}
+            styleLabel={styles.buttonText}
+            onPress={handleCancelForcedImport}
+          />
+        </>
       ) : (
         <>
           <Text style={styles.paragraph}>{t('DecodedSettingsHeader')}</Text>
-          <Text style={styles.paragraph}>{t('Recipient')}: {decoded?.recipientName}</Text>
-          <Text style={styles.paragraph}>{t('Number')}: {decoded?.recipientNumber}</Text>
+          <Text style={styles.paragraph}>{t('recipientNameLabel')}: {decoded?.recipientName}</Text>
+          <Text style={styles.paragraph}>{t('recipientNumberLabel')}: {decoded?.recipientNumber}</Text>
           <Text style={styles.paragraph}>{t('Language')}: {decoded?.language}</Text>
           <Text style={styles.paragraph}>{t('PaymentMethod')}: {decoded?.paymentMethod}</Text>
-          <CustomButton
-            icon="import"
-            label={t("ImportSettingBtn")}
-            styleContainer={styles.button}
-            styleLabel={styles.buttonText}
-            onPress={handleImport}
-          />
+          <View style={styles.buttonSpacing} >
+            <CustomButton
+              icon="import"
+              label={t("ImportSettingBtn")}
+              styleContainer={styles.button}
+              styleLabel={styles.buttonText}
+              onPress={handleImport}
+            />
+            <CustomButton
+              icon="close"
+              label={t("DecodedSettingsCancel")}
+              styleContainer={styles.button}
+              styleLabel={styles.buttonText}
+              onPress={handleCancelForcedImport}
+            />
+          </View>
         </>
       )}
     </View>

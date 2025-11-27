@@ -185,9 +185,12 @@
   "ImportSettingBtn": "Tuo",
   "InvalidImportError": "Virheellinen linkki. Tuonti epäonnistui.",
   "OpenCameraApp": "Avaa kamera",
+  "CloseCamera": "Sulje kamera",
   "DecodedSettingsHeader": "Seuraavat tiedot haetaan linkistä/QR-koodista.",
   "DecodedSettingsInfo": "Haluatko tuoda nämä asetukset?",
   "DecodedSettingsCancel": "Peruuta",
   "DecodedSettingsImport": "Tuo",
-  "DecodeLinkError": "Linkkiä ei voitu dekoodata."
+  "DecodeLinkError": "Linkkiä ei voitu dekoodata.",
+  "language": "Kieli",
+  "PaymentMethod": "Maksutapa"
 }

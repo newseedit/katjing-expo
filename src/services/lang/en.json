@@ -189,9 +189,12 @@
   "ImportSettingBtn": "Import",
   "InvalidImportError": "Invalid link. Could not import.",
   "OpenCameraApp": "Open camera",
+  "CloseCamera": "Close camera",
   "DecodedSettingsHeader": "The following information is retrieved from the link/QR code.",
   "DecodedSettingsInfo": "Do you want to import these settings?",
   "DecodedSettingsCancel": "Cancel",
   "DecodedSettingsImport": "Import",
-  "DecodeLinkError": "Could not decode the link."
+  "DecodeLinkError": "Could not decode the link.",
+  "language": "Language",
+  "PaymentMethod": "Payment method"
 }
