@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import { AntDesign } from "@expo/vector-icons";
@@ -29,8 +29,8 @@ function DrawerNavigator() {
   const { t } = useTranslation();
   const { themeSettings } = useContext(ThemeContext);
 
-  
-  
+
+
 
   return (
     <Drawer.Navigator
@@ -113,39 +113,54 @@ function DrawerNavigator() {
 
 export default function SideBarNavigator() {
   const navigationRef = useNavigationContainerRef();
+  const { themeSettings } = useContext(ThemeContext);
   const [forcedImportJwt, setForcedImportJwt] = useState(null);
+
+  // Linking config
   const linking = {
-  prefixes: ['https://katjing.newseed.se', 'katjing://'],
-  config: {
-    screens: {
-      ImportSettings: {
-        path: 'app/share-settings/:jwt',
-        parse: {
-          jwt: (jwt) => jwt,
-        }
+    prefixes: ['https://katjing.newseed.se', 'katjing://'],
+    config: {
+      screens: {
+        ImportSettings: 'app/share-settings/:jwt',
+        Home: 'home',
+        Settings: 'settings',
+        Payment: 'payment',
+        Report: 'report'
       },
-      // Add all screens:
-      Home: 'home',
-      Settings: 'settings',
-      Payment: 'payment',
-      Report: 'report'
     },
-  },
+  };
+
+  // Handle deep links both on cold start and foreground
+  useEffect(() => {
+    const handleUrl = (url) => {
+  console.log("🔥 Deep link URL received:", url);
+  const parsed = Linking.parse(url);
+  console.log("🔥 Parsed:", parsed);
+
+  // If using Expo Dev Client, the real link is inside queryParams.url
+  let actualUrl = parsed.queryParams?.url ?? url;
+
+  const parsedActual = Linking.parse(actualUrl);
+  console.log("🔥 Actual parsed:", parsedActual);
+
+  const match = parsedActual.path?.match(/^app\/share-settings\/(.+)$/);
+  if (match) {
+    const jwt = match[1];
+    console.log("🔥 Forced JWT extracted:", jwt);
+    setForcedImportJwt(jwt);
+  }
 };
- useEffect(() => {
+
+
+
+    // Cold start
+    Linking.getInitialURL().then((url) => {
+      if (url) handleUrl(url);
+    });
+
+    // Foreground links
     const sub = Linking.addEventListener('url', ({ url }) => {
-      console.log("Deep link received:", url);
-      const { pathname } = Linking.parse(url);
-
-      // Example: /app/share-settings/base64jwt
-      const match = pathname.match(/^\/app\/share-settings\/(.+)$/);
-
-      if (match) {
-        const jwt = match[1];
-        
-        // Force navigation to the ImportSettings screen
-        navigationRef.navigate("ImportSettings", { jwt });
-      }
+      handleUrl(url);
     });
 
     return () => sub.remove();
@@ -153,9 +168,16 @@ export default function SideBarNavigator() {
 
   return (
     <UpgradeView>
-      <NavigationContainer linking={linking} ref={navigationRef}>
-        <DrawerNavigator />
-      </NavigationContainer>
+      {forcedImportJwt ? (
+        <ImportSettings
+          forcedJwt={forcedImportJwt}
+          onClose={() => setForcedImportJwt(null)}
+        />
+      ) : (
+        <NavigationContainer linking={linking} ref={navigationRef}>
+          <DrawerNavigator />
+        </NavigationContainer>
+      )}
     </UpgradeView>
   );
 }

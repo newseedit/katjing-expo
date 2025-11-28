@@ -14,7 +14,7 @@ import { AntDesign } from "@expo/vector-icons";
 import { decode as atob } from 'base-64';
 
 
-export const ImportSettings = () => {
+export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
   const [inputLink, setInputLink] = useState('');
   const [jwt, setJwt] = useState('');
   const [decoded, setDecoded] = useState(null);
@@ -31,8 +31,9 @@ export const ImportSettings = () => {
   const { themeSettings } = useContext(ThemeContext);
   const styles = ThemeService.getStyle(ImportSettingsStyle, themeSettings);
   const { t } = useTranslation();
-  const jwtParam = route.params?.jwt; // This will be the token from the URL
+  const jwtParam = forcedJwt ?? route.params?.jwt ?? null; // This will be the token from the URL
 
+  
 const extractAndDecodeJwt = (base64Jwt, setJwt, setError) => {
   try {
     const jwtString = atob(base64Jwt);
@@ -46,9 +47,11 @@ const extractAndDecodeJwt = (base64Jwt, setJwt, setError) => {
 
 // check the deep link param on mount
 useEffect(() => {
+  console.log('Route params on mount:', forcedJwt, route.params);
   if (jwtParam) {
     console.log('Deep link JWT detected:', jwtParam);
     const jwtString = extractAndDecodeJwt(jwtParam, setJwt, setError);
+    console.log('Extracted JWT:', jwtString);
     if (jwtString) {
       setShowLinkImport(true);
     }
@@ -145,7 +148,7 @@ useEffect(() => {
     );
   }
   // Forced import modal overlay
-  if (showLinkImport && decoded) {
+  if (showLinkImport && jwt) {
     return (
 
       <View style={styles.importContainer}>
