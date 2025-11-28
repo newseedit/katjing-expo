@@ -7,6 +7,7 @@ import CustomDrawerContent from "../components/CustomDrawerContent";
 import { Report } from "../layout/screens/report/Report";
 import { ThemeContext } from "../context/ThemeContext";
 import * as Linking from 'expo-linking';
+import { useNavigationContainerRef } from '@react-navigation/native';
 
 
 // Screens
@@ -111,25 +112,48 @@ function DrawerNavigator() {
 }
 
 export default function SideBarNavigator() {
+  const navigationRef = useNavigationContainerRef();
+  const [forcedImportJwt, setForcedImportJwt] = useState(null);
   const linking = {
   prefixes: ['https://katjing.newseed.se', 'katjing://'],
   config: {
     screens: {
-      ImportSettings: 'app/share-settings/:jwt',
+      ImportSettings: {
+        path: 'app/share-settings/:jwt',
+        parse: {
+          jwt: (jwt) => jwt,
+        }
+      },
+      // Add all screens:
+      Home: 'home',
+      Settings: 'settings',
+      Payment: 'payment',
+      Report: 'report'
     },
   },
 };
+ useEffect(() => {
+    const sub = Linking.addEventListener('url', ({ url }) => {
+      console.log("Deep link received:", url);
+      const { pathname } = Linking.parse(url);
 
-useEffect(() => {
-  const sub = Linking.addEventListener('url', (event) => {
-    console.log('Incoming URL:', event.url);
-  });
-  return () => sub.remove();
-}, []);
+      // Example: /app/share-settings/base64jwt
+      const match = pathname.match(/^\/app\/share-settings\/(.+)$/);
+
+      if (match) {
+        const jwt = match[1];
+        
+        // Force navigation to the ImportSettings screen
+        navigationRef.navigate("ImportSettings", { jwt });
+      }
+    });
+
+    return () => sub.remove();
+  }, []);
 
   return (
     <UpgradeView>
-      <NavigationContainer linking={linking}>
+      <NavigationContainer linking={linking} ref={navigationRef}>
         <DrawerNavigator />
       </NavigationContainer>
     </UpgradeView>

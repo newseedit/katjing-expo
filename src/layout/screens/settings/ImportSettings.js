@@ -145,7 +145,7 @@ useEffect(() => {
     );
   }
   // Forced import modal overlay
-  if (showLinkImport && jwt) {
+  if (showLinkImport && decoded) {
     return (
 
       <View style={styles.importContainer}>
