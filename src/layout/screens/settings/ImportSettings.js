@@ -34,16 +34,27 @@ export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
   const jwtParam = forcedJwt ?? route.params?.jwt ?? null; // This will be the token from the URL
 
   
-const extractAndDecodeJwt = (base64Jwt, setJwt, setError) => {
-  try {
-    const jwtString = atob(base64Jwt);
-    setJwt(jwtString);
-    return jwtString;
-  } catch (e) {
-    setError(t('DecodeLinkError'));
-    return null;
-  }
-};
+const extractAndDecodeJwt = (input, setJwt, setError) => {
+    const match = input.match(/#(.+)$/);
+
+
+    if (match) {
+      try {
+        const base64Jwt = match[1];
+        const jwtString = typeof atob === 'function'
+          ? atob(base64Jwt)
+          : Buffer.from(base64Jwt, 'base64').toString('utf-8');
+        setJwt(jwtString);
+        return jwtString;
+      } catch (e) {
+        setError('Could not decode the link.');
+        return null;
+      }
+    } else {
+      setError('No valid settings link found.');
+      return null;
+    }
+  };
 
 // check the deep link param on mount
 useEffect(() => {

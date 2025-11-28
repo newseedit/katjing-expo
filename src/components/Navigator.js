@@ -133,20 +133,20 @@ export default function SideBarNavigator() {
   // Handle deep links both on cold start and foreground
   useEffect(() => {
     const handleUrl = (url) => {
-  console.log("🔥 Deep link URL received:", url);
+  console.log("Deep link URL received:", url);
   const parsed = Linking.parse(url);
-  console.log("🔥 Parsed:", parsed);
+  console.log("Parsed:", parsed);
 
   // If using Expo Dev Client, the real link is inside queryParams.url
   let actualUrl = parsed.queryParams?.url ?? url;
 
   const parsedActual = Linking.parse(actualUrl);
-  console.log("🔥 Actual parsed:", parsedActual);
+  console.log("Actual parsed:", parsedActual);
 
   const match = parsedActual.path?.match(/^app\/share-settings\/(.+)$/);
   if (match) {
     const jwt = match[1];
-    console.log("🔥 Forced JWT extracted:", jwt);
+    console.log("Forced JWT extracted:", jwt);
     setForcedImportJwt(jwt);
   }
 };
