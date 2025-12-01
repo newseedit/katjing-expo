@@ -31,13 +31,12 @@ export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
   const { themeSettings } = useContext(ThemeContext);
   const styles = ThemeService.getStyle(ImportSettingsStyle, themeSettings);
   const { t } = useTranslation();
-  const jwtParam = forcedJwt ?? route.params?.jwt ?? null; // This will be the token from the URL
 
-  
-const extractAndDecodeJwt = (input, setJwt, setError) => {
+  const jwtParam = forcedJwt || null;
+
+
+  const extractAndDecodeJwt = (input, setJwt, setError) => {
     const match = input.match(/#(.+)$/);
-
-
     if (match) {
       try {
         const base64Jwt = match[1];
@@ -56,18 +55,18 @@ const extractAndDecodeJwt = (input, setJwt, setError) => {
     }
   };
 
-// check the deep link param on mount
-useEffect(() => {
-  console.log('Route params on mount:', forcedJwt, route.params);
-  if (jwtParam) {
-    console.log('Deep link JWT detected:', jwtParam);
-    const jwtString = extractAndDecodeJwt(jwtParam, setJwt, setError);
-    console.log('Extracted JWT:', jwtString);
-    if (jwtString) {
-      setShowLinkImport(true);
+  // check the deep link param on mount
+  useEffect(() => {
+    console.log('Route params on mount:', forcedJwt);
+    if (jwtParam) {
+      console.log('Deep link JWT detected:', jwtParam);
+      const jwtString = extractAndDecodeJwt(jwtParam, setJwt, setError);
+      console.log('Extracted JWT:', jwtString);
+      if (jwtString) {
+        setShowLinkImport(true);
+      }
     }
-  }
-}, [jwtParam]);
+  }, [jwtParam]);
   // Decode JWT if present
   useEffect(() => {
     if (jwt) {
@@ -197,11 +196,13 @@ useEffect(() => {
               onPress={handleImport}
             />
             <CustomButton
-              icon="close"
-              label={t("DecodedSettingsCancel")}
-              styleContainer={styles.button}
-              styleLabel={styles.buttonText}
-              onPress={handleCancelForcedImport}
+              icon={'close'}
+              label={t('childLockCancelBtn')}
+              styleContainer={[styles.button, styles.buttonDanger]}
+              styleLabel={[styles.buttonText, styles.buttonTextDanger]}
+              onPress={() => {
+                navigation.navigate('Settings');
+              }}
             />
           </>
         )}
@@ -282,7 +283,7 @@ useEffect(() => {
           <Text style={styles.paragraph}>{t('recipientNumberLabel')}: {decoded?.recipientNumber}</Text>
           <Text style={styles.paragraph}>{t('Language')}: {decoded?.language}</Text>
           <Text style={styles.paragraph}>{t('PaymentMethod')}: {decoded?.paymentMethod}</Text>
-          <View style={styles.buttonSpacing} >
+          <View style={styles.buttonContainer} >
             <CustomButton
               icon="import"
               label={t("ImportSettingBtn")}
@@ -291,11 +292,13 @@ useEffect(() => {
               onPress={handleImport}
             />
             <CustomButton
-              icon="close"
-              label={t("DecodedSettingsCancel")}
-              styleContainer={styles.button}
-              styleLabel={styles.buttonText}
-              onPress={handleCancelForcedImport}
+              icon={'close'}
+              label={t('childLockCancelBtn')}
+              styleContainer={[styles.button, styles.buttonDanger]}
+              styleLabel={[styles.buttonText, styles.buttonTextDanger]}
+              onPress={() => {
+                navigation.navigate('Settings');
+              }}
             />
           </View>
         </>
