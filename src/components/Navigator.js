@@ -113,69 +113,71 @@ function DrawerNavigator() {
 
 export default function SideBarNavigator() {
   const navigationRef = useNavigationContainerRef();
+  const { themeSettings } = useContext(ThemeContext);
   const [forcedImportJwt, setForcedImportJwt] = useState(null);
 
+  // Linking config
   const linking = {
-    prefixes: ["https://katjing.newseed.se", "katjing://"],
+    prefixes: ['https://katjing.newseed.se', 'katjing://'],
     config: {
       screens: {
-        ImportSettings: "app/share-settings/:jwt",
-        Home: "home",
-        Settings: "settings",
-        Payment: "payment",
-        Report: "report",
+        ImportSettings: 'app/share-settings/:jwt',
+        Home: 'home',
+        Settings: 'settings',
+        Payment: 'payment',
+        Report: 'report'
       },
     },
   };
 
-  // ⬇ FIXED DEEP-LINK HANDLER
-  const handleDeepLink = (url) => {
-    console.log("🔗 URL received:", url);
-
-    const parsed = Linking.parse(url);
-    console.log("Parsed:", parsed);
-
-    // JWT is always in the hash fragment:
-    // https://katjing.newseed.se/app/share-settings/#ENCODEDJWT
-    if (parsed.path === "app/share-settings" && parsed.fragment) {
-      console.log("✅ JWT extracted:", parsed.fragment);
-      setForcedImportJwt(parsed.fragment);
-      return;
-    }
-
-    console.log(" No JWT found in deep link.");
-  };
-
+  // Handle deep links both on cold start and foreground
   useEffect(() => {
+    const handleUrl = (url) => {
+      console.log("Deep link URL received:", url);
+      const parsed = Linking.parse(url);
+      console.log("Parsed:", parsed);
+
+      // If using Expo Dev Client, the real link is inside queryParams.url
+      let actualUrl = parsed.queryParams?.url ?? url;
+
+      const parsedActual = Linking.parse(actualUrl);
+      console.log("Actual parsed:", parsedActual);
+
+      const match = parsedActual.path?.match(/^app\/share-settings\/(.+)$/);
+      if (match) {
+        const jwt = match[1];
+        console.log("Forced JWT extracted:", jwt);
+        setForcedImportJwt(jwt);
+      }
+    };
+
+
+
     // Cold start
     Linking.getInitialURL().then((url) => {
-      if (url) handleDeepLink(url);
+      if (url) handleUrl(url);
     });
 
-    // Foreground
-    const sub = Linking.addEventListener("url", ({ url }) => handleDeepLink(url));
+    // Foreground links
+    const sub = Linking.addEventListener('url', ({ url }) => {
+      handleUrl(url);
+    });
 
     return () => sub.remove();
   }, []);
 
-  // If JWT is detected, show ImportSettings full-screen
-  if (forcedImportJwt) {
-    return (
-      <UpgradeView>
+  return (
+    <UpgradeView>
+      {forcedImportJwt ? (
         <ImportSettings
           forcedJwt={forcedImportJwt}
           onClose={() => setForcedImportJwt(null)}
         />
-      </UpgradeView>
-    );
-  }
-
-  return (
-    <UpgradeView>
-      <NavigationContainer linking={linking} ref={navigationRef}>
-        <DrawerNavigator />
-      </NavigationContainer>
+      ) : (
+        <NavigationContainer linking={linking} ref={navigationRef}>
+          <DrawerNavigator />
+        </NavigationContainer>
+      )}
     </UpgradeView>
   );
 }
-

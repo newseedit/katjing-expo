@@ -31,8 +31,7 @@ export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
   const { themeSettings } = useContext(ThemeContext);
   const styles = ThemeService.getStyle(ImportSettingsStyle, themeSettings);
   const { t } = useTranslation();
-
-  const jwtParam = forcedJwt || null;
+  const jwtParam = forcedJwt ?? route.params?.jwt ?? null; // This will be the token from the URL
 
 
   const extractAndDecodeJwt = (input, setJwt, setError) => {
@@ -57,7 +56,7 @@ export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
 
   // check the deep link param on mount
   useEffect(() => {
-    console.log('Route params on mount:', forcedJwt);
+    console.log('Route params on mount:', forcedJwt, route.params);
     if (jwtParam) {
       console.log('Deep link JWT detected:', jwtParam);
       const jwtString = extractAndDecodeJwt(jwtParam, setJwt, setError);
@@ -196,13 +195,11 @@ export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
               onPress={handleImport}
             />
             <CustomButton
-              icon={'close'}
-              label={t('childLockCancelBtn')}
-              styleContainer={[styles.button, styles.buttonDanger]}
-              styleLabel={[styles.buttonText, styles.buttonTextDanger]}
-              onPress={() => {
-                navigation.navigate('Settings');
-              }}
+              icon="close"
+              label={t("DecodedSettingsCancel")}
+              styleContainer={styles.button}
+              styleLabel={styles.buttonText}
+              onPress={handleCancelForcedImport}
             />
           </>
         )}
@@ -283,7 +280,7 @@ export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
           <Text style={styles.paragraph}>{t('recipientNumberLabel')}: {decoded?.recipientNumber}</Text>
           <Text style={styles.paragraph}>{t('Language')}: {decoded?.language}</Text>
           <Text style={styles.paragraph}>{t('PaymentMethod')}: {decoded?.paymentMethod}</Text>
-          <View style={styles.buttonContainer} >
+          <View style={styles.buttonSpacing} >
             <CustomButton
               icon="import"
               label={t("ImportSettingBtn")}
@@ -292,13 +289,11 @@ export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
               onPress={handleImport}
             />
             <CustomButton
-              icon={'close'}
-              label={t('childLockCancelBtn')}
-              styleContainer={[styles.button, styles.buttonDanger]}
-              styleLabel={[styles.buttonText, styles.buttonTextDanger]}
-              onPress={() => {
-                navigation.navigate('Settings');
-              }}
+              icon="close"
+              label={t("DecodedSettingsCancel")}
+              styleContainer={styles.button}
+              styleLabel={styles.buttonText}
+              onPress={handleCancelForcedImport}
             />
           </View>
         </>
