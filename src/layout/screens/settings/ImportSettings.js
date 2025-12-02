@@ -268,8 +268,8 @@ export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
           <CustomButton
             icon="close"
             label={t("DecodedSettingsCancel")}
-            styleContainer={styles.button}
-            styleLabel={styles.buttonText}
+            styleContainer={[styles.button, styles.buttonDanger]}
+            styleLabel={[styles.buttonText, styles.buttonTextDanger]}
             onPress={handleCancelForcedImport}
           />
         </>
@@ -291,8 +291,8 @@ export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
             <CustomButton
               icon="close"
               label={t("DecodedSettingsCancel")}
-              styleContainer={styles.button}
-              styleLabel={styles.buttonText}
+              styleContainer={[styles.button, styles.buttonDanger]}
+              styleLabel={[styles.buttonText, styles.buttonTextDanger]}
               onPress={handleCancelForcedImport}
             />
           </View>

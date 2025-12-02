@@ -130,7 +130,6 @@ export default function SideBarNavigator() {
     },
   };
 
-  // Handle deep links both on cold start and foreground
   useEffect(() => {
     const handleUrl = (url) => {
       console.log("Deep link URL received:", url);
