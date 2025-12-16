@@ -187,7 +187,7 @@
   "ImportLinkBtn": "Import",
   "ImportAppDataCameraInfo": "Use the camera to scan the QR code",
   "ImportSettingBtn": "Import",
-  "InvalidImportError": "Invalid link. Could not import.",
+  "InvalidImportError": "The code has expired. You cannot import this link.",
   "OpenCameraApp": "Open camera",
   "CloseCamera": "Close camera",
   "DecodedSettingsHeader": "The following information is retrieved from the link/QR code.",
@@ -196,5 +196,7 @@
   "DecodedSettingsImport": "Import",
   "DecodeLinkError": "Could not decode the link.",
   "language": "Language",
-  "PaymentMethod": "Payment method"
+  "PaymentMethod": "Payment method",
+  "ExportLinkError": "Error with export of settings",
+  "ExportShareError": "Settings could not be shared"
 }

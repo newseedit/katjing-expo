@@ -183,7 +183,7 @@
   "ImportLinkBtn": "Tuo",
   "ImportAppDataCameraInfo": "Käytä kameraa QR-koodin skannaamiseen",
   "ImportSettingBtn": "Tuo",
-  "InvalidImportError": "Virheellinen linkki. Tuonti epäonnistui.",
+  "InvalidImportError": "Koodi on vanhentunut. Et voi tuoda tätä linkkiä.",
   "OpenCameraApp": "Avaa kamera",
   "CloseCamera": "Sulje kamera",
   "DecodedSettingsHeader": "Seuraavat tiedot haetaan linkistä/QR-koodista.",
@@ -192,5 +192,7 @@
   "DecodedSettingsImport": "Tuo",
   "DecodeLinkError": "Linkkiä ei voitu dekoodata.",
   "language": "Kieli",
-  "PaymentMethod": "Maksutapa"
+  "PaymentMethod": "Maksutapa",
+  "ExportLinkError": "Virhe asetusten viennissä",
+  "ExportShareError": "Asetuksia ei voitu jakaa"
 }

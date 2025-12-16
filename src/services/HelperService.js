@@ -1,4 +1,5 @@
 import emojiRegex from 'emoji-regex'
+import { Buffer } from 'buffer';
 
 export const internationalPhoneNumberFormat = (number, countrycode = "46") => {
   if (!number) return "";
@@ -19,4 +20,16 @@ export function filterEmojis(text) {
   const filteredText = text.replace(emojiPattern, '');
 
   return filteredText;
+}
+
+export const decodeBase64 = (base64Jwt) => {
+  return typeof atob === 'function'
+    ? atob(base64Jwt)
+    : Buffer.from(base64Jwt, 'base64').toString('utf-8');
+}
+
+export const encodeBase64 = (str) => {
+  return typeof btoa === 'function'
+    ? btoa(str)
+    : Buffer.from(str, 'utf-8').toString('base64');
 }

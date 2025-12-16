@@ -24,13 +24,9 @@ import { Header } from "../components/Header";
 
 const Drawer = createDrawerNavigator();
 
-
 function DrawerNavigator() {
   const { t } = useTranslation();
   const { themeSettings } = useContext(ThemeContext);
-
-
-
 
   return (
     <Drawer.Navigator
@@ -113,8 +109,6 @@ function DrawerNavigator() {
 
 export default function SideBarNavigator() {
   const navigationRef = useNavigationContainerRef();
-  const { themeSettings } = useContext(ThemeContext);
-  const [forcedImportJwt, setForcedImportJwt] = useState(null);
 
   // Linking config
   const linking = {
@@ -133,24 +127,26 @@ export default function SideBarNavigator() {
   useEffect(() => {
     const handleUrl = (url) => {
       console.log("Deep link URL received:", url);
-      const parsed = Linking.parse(url);
-      console.log("Parsed:", parsed);
-
-      // If using Expo Dev Client, the real link is inside queryParams.url
-      let actualUrl = parsed.queryParams?.url ?? url;
-
-      const parsedActual = Linking.parse(actualUrl);
-      console.log("Actual parsed:", parsedActual);
-
-      const match = parsedActual.path?.match(/^app\/share-settings\/(.+)$/);
+      const match = url?.match(/app\/share-settings\/\#(.+)$/);
       if (match) {
         const jwt = match[1];
-        console.log("Forced JWT extracted:", jwt);
-        setForcedImportJwt(jwt);
+        const go = () => navigationRef.navigate('ImportSettings', { importJwt: url });
+
+        // wait for navigation to be ready
+        if (navigationRef?.isReady?.()) {
+          go();
+        } else {
+          const tick = () => {
+            if (navigationRef?.isReady?.()) {
+              go();
+            } else {
+              requestAnimationFrame(tick);
+            }
+          };
+          requestAnimationFrame(tick);
+        }
       }
     };
-
-
 
     // Cold start
     Linking.getInitialURL().then((url) => {
@@ -167,16 +163,9 @@ export default function SideBarNavigator() {
 
   return (
     <UpgradeView>
-      {forcedImportJwt ? (
-        <ImportSettings
-          forcedJwt={forcedImportJwt}
-          onClose={() => setForcedImportJwt(null)}
-        />
-      ) : (
-        <NavigationContainer linking={linking} ref={navigationRef}>
-          <DrawerNavigator />
-        </NavigationContainer>
-      )}
+      <NavigationContainer linking={linking} ref={navigationRef}>
+        <DrawerNavigator />
+      </NavigationContainer>
     </UpgradeView>
   );
 }

@@ -1,6 +1,5 @@
 // settings-jwt.ts
 import CryptoJS from 'crypto-js';
-import Constants from 'expo-constants';
 
 export interface Settings {
   recipientNumber: string;
@@ -12,10 +11,6 @@ export interface Settings {
   childLock: string | null;
 }
 
-const JWT_SECRET = Constants.expoConfig?.extra?.JWT_SECRET as string;
-
-console.log("JWT_SECRET:", JWT_SECRET);
-
 function base64url(input: string): string {
   const wordArray = CryptoJS.enc.Utf8.parse(input);
   return CryptoJS.enc.Base64.stringify(wordArray)
@@ -24,8 +19,6 @@ function base64url(input: string): string {
     .replace(/\//g, '_');
 }
 
-
-
 function base64urlDecode(input: string): string {
   let base64 = input.replace(/-/g, '+').replace(/_/g, '/');
   while (base64.length % 4) base64 += '=';
@@ -33,7 +26,7 @@ function base64urlDecode(input: string): string {
   return CryptoJS.enc.Utf8.stringify(parsedWordArray);
 }
 
-export function encodeSettings(settings: Settings): string {
+export function encodeSettings(settings: Settings, secret: string): string {
   const header = { alg: 'HS256', typ: 'JWT' };
   const now = Math.floor(Date.now() / 1000);
   const payload = {
@@ -44,7 +37,7 @@ export function encodeSettings(settings: Settings): string {
   };
   const headerB64 = base64url(JSON.stringify(header));
   const payloadB64 = base64url(JSON.stringify(payload));
-  const signature = CryptoJS.HmacSHA256(`${headerB64}.${payloadB64}`, JWT_SECRET)
+  const signature = CryptoJS.HmacSHA256(`${headerB64}.${payloadB64}`, secret)
     .toString(CryptoJS.enc.Base64)
     .replace(/=/g, '')
     .replace(/\+/g, '-')
@@ -52,9 +45,9 @@ export function encodeSettings(settings: Settings): string {
   return `${headerB64}.${payloadB64}.${signature}`;
 }
 
-export function decodeSettings(token: string): Settings | null {
+export function decodeSettings(token: string, secret: string): Settings | null {
   const [headerB64, payloadB64, signature] = token.split('.');
-  const validSignature = CryptoJS.HmacSHA256(`${headerB64}.${payloadB64}`, JWT_SECRET)
+  const validSignature = CryptoJS.HmacSHA256(`${headerB64}.${payloadB64}`, secret)
     .toString(CryptoJS.enc.Base64)
     .replace(/=/g, '')
     .replace(/\+/g, '-')

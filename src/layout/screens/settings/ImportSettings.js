@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useContext, useCallback } from 'react';
-import { View, Text, TextInput, Alert, StyleSheet, TouchableOpacity, Modal } from 'react-native';
+import React, { useState, useEffect, useContext } from 'react';
+import { View, Text, TextInput, Alert, StyleSheet, TouchableOpacity } from 'react-native';
 import { decodeSettings } from 'settings-jwt-lib';
-import { Buffer } from 'buffer';
 import { SettingsContext } from '../../../context/SettingsContext';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { ThemeContext } from '../../../context/ThemeContext';
@@ -11,82 +10,74 @@ import { useTranslation } from "react-i18next";
 import CustomButton from '../../../components/CustomButton';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { AntDesign } from "@expo/vector-icons";
-import { decode as atob } from 'base-64';
+import Constants from 'expo-constants';
+import { decodeBase64 } from "../../../services/HelperService";
+import { ToastKatjing } from '../../../services/ToastKatjing';
 
-
-export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
+export const ImportSettings = ({ importJwt = null }) => {
   const [inputLink, setInputLink] = useState('');
-  const [jwt, setJwt] = useState('');
-  const [decoded, setDecoded] = useState(null);
-  const [error, setError] = useState('');
+  const [decodedSettings, setDecodedSettings] = useState(null);
   const [showCamera, setShowCamera] = useState(false);
-  const [scanned, setScanned] = useState(false);
-  const [showLinkImport, setShowLinkImport] = useState(false);
   const route = useRoute();
 
   const { setSettings } = useContext(SettingsContext);
   const navigation = useNavigation();
 
-  const [permission, requestPermission] = useCameraPermissions();
+  const [ permission, requestPermission ] = useCameraPermissions();
   const { themeSettings } = useContext(ThemeContext);
   const styles = ThemeService.getStyle(ImportSettingsStyle, themeSettings);
   const { t } = useTranslation();
-  const jwtParam = forcedJwt ?? route.params?.jwt ?? null; // This will be the token from the URL
+  const jwtParam = route?.params?.importJwt ?? importJwt ?? null; // This will be the token from the URL (prefer route params)
+  const JWT_SECRET = Constants.expoConfig?.extra?.JWT_SECRET;
 
 
-  const extractAndDecodeJwt = (input, setJwt, setError) => {
-    const match = input.match(/#(.+)$/);
+  const extractJwtFromUrl = (url) => {
+    const match = url?.match(/app\/share-settings\/\#(.+)$/);
+    console.log('Extracting JWT from URL:', url, 'Match:', match);
     if (match) {
       try {
-        const base64Jwt = match[1];
-        const jwtString = typeof atob === 'function'
-          ? atob(base64Jwt)
-          : Buffer.from(base64Jwt, 'base64').toString('utf-8');
-        setJwt(jwtString);
-        return jwtString;
+        return decodeBase64(match[1]);
       } catch (e) {
-        setError('Could not decode the link.');
+        console.log(e);
+        handleError('Could not decode the link.');
         return null;
       }
     } else {
-      setError('No valid settings link found.');
+      handleError('No valid settings link found.');
       return null;
     }
   };
 
   // check the deep link param on mount
   useEffect(() => {
-    console.log('Route params on mount:', forcedJwt, route.params);
     if (jwtParam) {
-      console.log('Deep link JWT detected:', jwtParam);
-      const jwtString = extractAndDecodeJwt(jwtParam, setJwt, setError);
-      console.log('Extracted JWT:', jwtString);
-      if (jwtString) {
-        setShowLinkImport(true);
-      }
+      const jwtString = extractJwtFromUrl(jwtParam);
+      handleJwtDecodeSettings(jwtString);
     }
   }, [jwtParam]);
-  // Decode JWT if present
-  useEffect(() => {
+
+  const handleJwtDecodeSettings = (jwt) => {
     if (jwt) {
       try {
-        const settings = decodeSettings(jwt);
+        const settings = decodeSettings(jwt, JWT_SECRET);
         if (settings) {
-          setDecoded(settings);
+          setDecodedSettings(settings);
         } else {
-          setError(t('InvalidImportError'));
+          handleError(t('InvalidImportError'));
         }
       } catch (e) {
         console.error('Failed to decode settings:', e);
-        setError(t('InvalidImportError'));
-        setDecoded(null);
+        handleError(t('InvalidImportError'));
       }
     }
-  }, [jwt]);
+    else{
+      handleError(t('InvalidImportError'));
+    }
+  };
 
   // Import settings handler
   const handleImport = () => {
-    if (!decoded) return;
+    if (!decodedSettings) return;
     Alert.alert(
       t('ImportAppDataHeader'),
       t('DecodedSettingsInfo'),
@@ -96,8 +87,8 @@ export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
           text: t('DecodedSettingsImport'),
           style: "destructive",
           onPress: () => {
-            setSettings(decoded);
-            setShowLinkImport(false);
+            setSettings(decodedSettings);
+            resetState();
             navigation.navigate('Settings');
           }
         }
@@ -105,34 +96,50 @@ export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
     );
   };
 
-  // Cancel forced import
-  const handleCancelForcedImport = () => {
-    setShowLinkImport(false);
-    navigation.navigate('Settings');
+  const handleCancelImport = () => {
+    resetState();
   };
+
+  const handleError = (message) => {
+    resetState();
+    ToastKatjing(message);
+  }
+
+  const resetState = () => {
+    setDecodedSettings(null);
+    setInputLink('');
+  }
 
   // Paste/import from input
   const handlePasteImport = () => {
-    extractAndDecodeJwt(inputLink, setJwt, setError);
+    const jwtString = extractJwtFromUrl(inputLink);
+    handleJwtDecodeSettings(jwtString);
   };
 
   // Handle QR code scanned
   const handleBarcodeScanned = ({ data }) => {
-    if (scanned) return;
-    setScanned(true);
+    if (!data) return;
+    if (!showCamera) return;
     setShowCamera(false);
-
-    const jwtString = extractAndDecodeJwt(data, setJwt, setError);
-    if (jwtString) {
-      const settings = decodeSettings(jwtString);
-      if (settings) {
-        setDecoded(settings);
-      } else {
-        setError(t('InvalidQRScanError'));
-      }
-    }
+    const jwtString = extractJwtFromUrl(data);
+    handleJwtDecodeSettings(jwtString);
   };
 
+  const handleShowCamera = async () => {
+    const { granted } = await requestPermission();
+    if (granted) {
+      setShowCamera(true);
+    } else {
+      handleError(t('CameraPermissionDenied'));
+    }
+  }
+
+  const handleCloseImport = () => {
+    resetState();
+    navigation.navigate('Settings');
+  }
+
+  console.log('showCamera', showCamera)
   // Show fullscreen camera
   if (showCamera) {
     return (
@@ -156,37 +163,21 @@ export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
       </View>
     );
   }
-  // Forced import modal overlay
-  if (showLinkImport && jwt) {
+  // else if (jwt && !decodedSettings){
+  //  TODO: add loading/abort screen here if needed?
+  // }
+  else if (decodedSettings){
     return (
-
       <View style={styles.importContainer}>
-        <View style={styles.headerContainer}>
-          <TouchableOpacity onPress={() => navigation.navigate('Settings')}>
-            <AntDesign name="close" size={(themeSettings.fontSize * 2)} color={themeSettings.mainColor} />
-          </TouchableOpacity>
-          <View style={styles.headerText}>
-            <Text style={styles.header}>{t('ImportAppDataHeader')}</Text>
-          </View>
+        <View style={styles.headerText}>
+          <Text style={styles.header}>{t('ImportAppDataHeader')}</Text>
         </View>
-        {error ? (
-          <>
-            <Text style={styles.error}>{t('InvalidImportError')}</Text>
-            <CustomButton
-              icon="close"
-              label={t("DecodedSettingsCancel")}
-              styleContainer={styles.button}
-              styleLabel={styles.buttonText}
-              onPress={handleCancelForcedImport}
-            />
-          </>
-        ) : (
-          <>
-            <Text style={styles.paragraph}>{t('DecodedSettingsHeader')}</Text>
-            <Text style={styles.paragraph}>{t('Recipient')}: {decoded?.recipientName}</Text>
-            <Text style={styles.paragraph}>{t('Number')}: {decoded?.recipientNumber}</Text>
-            <Text style={styles.paragraph}>{t('Language')}: {decoded?.language}</Text>
-            <Text style={styles.paragraph}>{t('PaymentMethod')}: {decoded?.paymentMethod}</Text>
+          <Text style={styles.paragraph}>{t('DecodedSettingsHeader')}</Text>
+          <Text style={styles.paragraph}>{t('recipientNameLabel')}: {decodedSettings?.recipientName}</Text>
+          <Text style={styles.paragraph}>{t('recipientNumberLabel')}: {decodedSettings?.recipientNumber}</Text>
+          <Text style={styles.paragraph}>{t('Language')}: {decodedSettings?.language}</Text>
+          <Text style={styles.paragraph}>{t('PaymentMethod')}: {decodedSettings?.paymentMethod}</Text>
+          <View style={styles.buttonSpacing} >
             <CustomButton
               icon="import"
               label={t("ImportSettingBtn")}
@@ -197,21 +188,19 @@ export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
             <CustomButton
               icon="close"
               label={t("DecodedSettingsCancel")}
-              styleContainer={styles.button}
-              styleLabel={styles.buttonText}
-              onPress={handleCancelForcedImport}
+              styleContainer={[styles.button, styles.buttonDanger]}
+              styleLabel={[styles.buttonText, styles.buttonTextDanger]}
+              onPress={handleCancelImport}
             />
-          </>
-        )}
+          </View>
       </View>
-
     );
   }
-  if (!jwt) {
+  else { 
     return (
       <View style={styles.importContainer}>
         <View style={styles.headerContainer}>
-          <TouchableOpacity onPress={() => navigation.navigate('Settings')}>
+          <TouchableOpacity onPress={handleCloseImport}>
             <AntDesign name="close" size={(themeSettings.fontSize * 2)} color={themeSettings.mainColor} />
           </TouchableOpacity>
           <View style={styles.headerText}>
@@ -233,7 +222,6 @@ export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
             styleLabel={styles.buttonText}
             onPress={handlePasteImport}
           />
-          {error ? <Text style={styles.error}>{error}</Text> : null}
         </View>
 
         <View style={styles.cameraContainer}>
@@ -243,61 +231,10 @@ export const ImportSettings = ({ forcedJwt = null, onClose = null }) => {
             label={t("OpenCameraApp")}
             styleContainer={styles.button}
             styleLabel={styles.buttonText}
-            onPress={async () => {
-              setScanned(false);
-              const { granted } = await requestPermission();
-              if (granted) {
-                setShowCamera(true);
-              } else {
-                setError(t('CameraPermissionDenied'));
-              }
-            }}
+            onPress={handleShowCamera}
           />
         </View>
       </View>
     );
   }
-  return (
-    <View style={styles.importContainer}>
-      <View style={styles.headerText}>
-        <Text style={styles.header}>{t('ImportAppDataHeader')}</Text>
-      </View>
-      {error ? (
-        <>
-          <Text style={styles.error}>{error}</Text>
-          <CustomButton
-            icon="close"
-            label={t("DecodedSettingsCancel")}
-            styleContainer={[styles.button, styles.buttonDanger]}
-            styleLabel={[styles.buttonText, styles.buttonTextDanger]}
-            onPress={handleCancelForcedImport}
-          />
-        </>
-      ) : (
-        <>
-          <Text style={styles.paragraph}>{t('DecodedSettingsHeader')}</Text>
-          <Text style={styles.paragraph}>{t('recipientNameLabel')}: {decoded?.recipientName}</Text>
-          <Text style={styles.paragraph}>{t('recipientNumberLabel')}: {decoded?.recipientNumber}</Text>
-          <Text style={styles.paragraph}>{t('Language')}: {decoded?.language}</Text>
-          <Text style={styles.paragraph}>{t('PaymentMethod')}: {decoded?.paymentMethod}</Text>
-          <View style={styles.buttonSpacing} >
-            <CustomButton
-              icon="import"
-              label={t("ImportSettingBtn")}
-              styleContainer={styles.button}
-              styleLabel={styles.buttonText}
-              onPress={handleImport}
-            />
-            <CustomButton
-              icon="close"
-              label={t("DecodedSettingsCancel")}
-              styleContainer={[styles.button, styles.buttonDanger]}
-              styleLabel={[styles.buttonText, styles.buttonTextDanger]}
-              onPress={handleCancelForcedImport}
-            />
-          </View>
-        </>
-      )}
-    </View>
-  );
 };

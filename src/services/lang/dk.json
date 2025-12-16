@@ -185,7 +185,7 @@
   "ImportLinkBtn": "Importer",
   "ImportAppDataCameraInfo": "Brug kameraet til at scanne QR-koden",
   "ImportSettingBtn": "Importer",
-  "InvalidImportError": "Ugyldigt link. Kunne ikke importeres.",
+  "InvalidImportError": "Koden er udløbet. Du kan ikke importere dette link.",
   "OpenCameraApp": "Åbn kamera",
   "CloseCamera": "Luk kamera",
   "DecodedSettingsHeader": "Følgende oplysninger hentes fra linket/QR-koden.",
@@ -194,5 +194,7 @@
   "DecodedSettingsImport": "Importer",
   "DecodeLinkError": "Kunne ikke dekode linket.",
   "language": "Sprog",
-  "PaymentMethod": "Betalingsmetode"
+  "PaymentMethod": "Betalingsmetode",
+  "ExportLinkError": "Fejl ved eksport af indstillinger",
+  "ExportShareError": "Indstillinger kunne ikke deles"
 }
